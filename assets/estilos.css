@@ -921,3 +921,20 @@ a.tl-item.done:hover::after { color: #A5D6A7; }
   a.tl-item.done { border-color: #2E7D32 !important; }
   a.tl-item.done::after { color: #2E7D32 !important; }
 }
+
+/* ---------- ruta del documento ---------- */
+
+span.destino code {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: rgba(0, 43, 91, 0.06);
+  border: 1px solid rgba(0, 43, 91, 0.12);
+  border-radius: 3px;
+  padding: 0.04rem 0.32rem;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+@media print {
+  span.destino code { border-color: #bbb; background: #fff !important; }
+}

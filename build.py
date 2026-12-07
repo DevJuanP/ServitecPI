@@ -442,6 +442,9 @@ def build_index():
             if d["falta"]:
                 detalle.append(
                     f'<span style="display:block;margin-top:.25rem"><strong>Falta:</strong> {esc(d["falta"])}</span>')
+            if d.get("destino"):
+                detalle.append(
+                    f'<span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>{esc(d["destino"])}</code></span>')
             if not detalle:
                 detalle.append("Cerrado. No requiere trabajo adicional.")
             out.append(

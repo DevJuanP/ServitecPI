@@ -9,7 +9,8 @@
     "donde": "Diagnóstico del informe Grupo 10, capítulo 1.",
     "falta": "Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/00-gestion/D-01-ficha-de-propuesta/"
   },
   {
     "id": "D-02",
@@ -23,7 +24,8 @@
     "peso": "",
     "dependeDe": [
       "D-01"
-    ]
+    ],
+    "destino": "docs/00-gestion/D-02-acta-de-constitucion/"
   },
   {
     "id": "D-03",
@@ -37,7 +39,8 @@
     "peso": "",
     "dependeDe": [
       "D-02"
-    ]
+    ],
+    "destino": "docs/00-gestion/D-03-informe-de-viabilidad/"
   },
   {
     "id": "D-04",
@@ -51,7 +54,8 @@
     "peso": "",
     "dependeDe": [
       "D-01"
-    ]
+    ],
+    "destino": "docs/00-gestion/D-04-registro-de-interesados/"
   },
   {
     "id": "D-05",
@@ -65,7 +69,8 @@
     "peso": "",
     "dependeDe": [
       "D-01"
-    ]
+    ],
+    "destino": "docs/00-gestion/D-05-registro-de-riesgos/"
   },
   {
     "id": "D-10",
@@ -81,7 +86,8 @@
       "D-11",
       "D-12",
       "D-13"
-    ]
+    ],
+    "destino": "docs/01-informe/D-10-informe-del-proyecto/"
   },
   {
     "id": "D-11",
@@ -93,7 +99,8 @@
     "donde": "Capítulo 1 completo con las cinco variables y sus implicancias.",
     "falta": "Añadir cifra, gráfico y fuente primaria en las variables social, económica y ecológica.",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/01-informe/D-11-diagnostico-y-analisis-septe/"
   },
   {
     "id": "D-12",
@@ -107,7 +114,8 @@
     "peso": "",
     "dependeDe": [
       "D-11"
-    ]
+    ],
+    "destino": "docs/01-informe/D-12-objetivos-y-justificacion/"
   },
   {
     "id": "D-13",
@@ -121,7 +129,8 @@
     "peso": "",
     "dependeDe": [
       "D-40"
-    ]
+    ],
+    "destino": "docs/01-informe/D-13-conclusiones-y-aparato-critico/"
   },
   {
     "id": "D-20",
@@ -136,7 +145,8 @@
     "dependeDe": [
       "D-11",
       "D-12"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-20-product-backlog/"
   },
   {
     "id": "D-21",
@@ -150,7 +160,8 @@
     "peso": "",
     "dependeDe": [
       "D-20"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-21-release-plan/"
   },
   {
     "id": "D-22",
@@ -164,7 +175,8 @@
     "peso": "",
     "dependeDe": [
       "D-21"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-22-sprint-backlog-1/"
   },
   {
     "id": "D-23",
@@ -178,7 +190,8 @@
     "peso": "",
     "dependeDe": [
       "D-22"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-23-sprint-backlog-2/"
   },
   {
     "id": "D-24",
@@ -192,7 +205,8 @@
     "peso": "",
     "dependeDe": [
       "D-23"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-24-sprint-backlog-3/"
   },
   {
     "id": "D-25",
@@ -206,7 +220,8 @@
     "peso": "",
     "dependeDe": [
       "D-24"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-25-sprint-backlog-4/"
   },
   {
     "id": "D-26",
@@ -220,7 +235,8 @@
     "peso": "",
     "dependeDe": [
       "D-20"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-26-dor-y-dod/"
   },
   {
     "id": "D-27",
@@ -235,7 +251,8 @@
     "dependeDe": [
       "D-22",
       "D-25"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-27-informes-de-avance/"
   },
   {
     "id": "D-28",
@@ -250,7 +267,8 @@
     "dependeDe": [
       "D-22",
       "D-25"
-    ]
+    ],
+    "destino": "docs/02-scrum/D-28-evidencia-de-ceremonias/"
   },
   {
     "id": "D-30",
@@ -262,7 +280,8 @@
     "donde": "Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.",
     "falta": "",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/03-tecnico/D-30-documento-de-arquitectura/"
   },
   {
     "id": "D-31",
@@ -276,7 +295,8 @@
     "peso": "",
     "dependeDe": [
       "D-33"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-31-modelo-de-datos/"
   },
   {
     "id": "D-32",
@@ -291,7 +311,8 @@
     "dependeDe": [
       "D-31",
       "D-33"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-32-diccionario-de-datos/"
   },
   {
     "id": "D-33",
@@ -303,7 +324,8 @@
     "donde": "Migraciones V1 a V4 y seeds R__01 a R__04 existen en db/migrations.",
     "falta": "Verificar el contenido de las migraciones y exportarlas al anexo.",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/03-tecnico/D-33-scripts-de-base-de-datos/"
   },
   {
     "id": "D-34",
@@ -317,7 +339,8 @@
     "peso": "",
     "dependeDe": [
       "D-30"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-34-especificacion-de-api/"
   },
   {
     "id": "D-35",
@@ -329,7 +352,8 @@
     "donde": "Diecisiete capturas del sistema construido, superiores a cualquier mockup.",
     "falta": "",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/03-tecnico/D-35-prototipos-de-interfaz/"
   },
   {
     "id": "D-36",
@@ -341,7 +365,8 @@
     "donde": "Tres aplicaciones operativas en el monorepo.",
     "falta": "Enlazar la URL del repositorio y ordenar el historial de commits.",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/03-tecnico/D-36-aplicacion-desarrollada/"
   },
   {
     "id": "D-37",
@@ -356,7 +381,8 @@
     "dependeDe": [
       "D-35",
       "D-36"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-37-manual-de-usuario/"
   },
   {
     "id": "D-38",
@@ -368,7 +394,8 @@
     "donde": "Guía del backend con variables de entorno y endpoints, más tools/db-setup.",
     "falta": "",
     "peso": "",
-    "dependeDe": []
+    "dependeDe": [],
+    "destino": "docs/03-tecnico/D-38-guia-de-instalacion/"
   },
   {
     "id": "D-39",
@@ -383,7 +410,8 @@
     "dependeDe": [
       "D-20",
       "D-34"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-39-plan-de-pruebas/"
   },
   {
     "id": "D-40",
@@ -397,7 +425,8 @@
     "peso": "",
     "dependeDe": [
       "D-39"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-40-reporte-de-ejecucion/"
   },
   {
     "id": "D-41",
@@ -411,7 +440,8 @@
     "peso": "",
     "dependeDe": [
       "D-36"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-41-plan-de-integracion-continua/"
   },
   {
     "id": "D-42",
@@ -425,7 +455,8 @@
     "peso": "",
     "dependeDe": [
       "D-30"
-    ]
+    ],
+    "destino": "docs/03-tecnico/D-42-documento-de-seguridad/"
   },
   {
     "id": "D-50",
@@ -440,7 +471,8 @@
     "dependeDe": [
       "D-20",
       "D-34"
-    ]
+    ],
+    "destino": "docs/04-watson/D-50-diseno-del-asistente/"
   },
   {
     "id": "D-51",
@@ -455,7 +487,8 @@
     "dependeDe": [
       "D-50",
       "D-34"
-    ]
+    ],
+    "destino": "docs/04-watson/D-51-integracion-con-la-api/"
   },
   {
     "id": "D-52",
@@ -469,7 +502,8 @@
     "peso": "",
     "dependeDe": [
       "D-50"
-    ]
+    ],
+    "destino": "docs/04-watson/D-52-json-del-skill/"
   },
   {
     "id": "D-53",
@@ -483,7 +517,8 @@
     "peso": "",
     "dependeDe": [
       "D-51"
-    ]
+    ],
+    "destino": "docs/04-watson/D-53-evidencia-de-funcionamiento/"
   },
   {
     "id": "D-54",
@@ -497,7 +532,8 @@
     "peso": "",
     "dependeDe": [
       "D-50"
-    ]
+    ],
+    "destino": "docs/04-watson/D-54-guion-y-pruebas-del-bot/"
   },
   {
     "id": "D-60",
@@ -512,7 +548,8 @@
     "dependeDe": [
       "D-70",
       "D-53"
-    ]
+    ],
+    "destino": "docs/05-exposicion/D-60-ppt-de-sustentacion/"
   },
   {
     "id": "D-61",
@@ -526,7 +563,8 @@
     "peso": "",
     "dependeDe": [
       "D-60"
-    ]
+    ],
+    "destino": "docs/05-exposicion/D-61-guion-del-orador/"
   },
   {
     "id": "D-62",
@@ -541,7 +579,8 @@
     "dependeDe": [
       "D-36",
       "D-63"
-    ]
+    ],
+    "destino": "docs/05-exposicion/D-62-video-de-respaldo/"
   },
   {
     "id": "D-63",
@@ -555,7 +594,8 @@
     "peso": "",
     "dependeDe": [
       "D-36"
-    ]
+    ],
+    "destino": "docs/05-exposicion/D-63-datos-de-demostracion/"
   },
   {
     "id": "D-64",
@@ -571,7 +611,8 @@
       "D-60",
       "D-61",
       "D-62"
-    ]
+    ],
+    "destino": "docs/05-exposicion/D-64-ensayo-cronometrado/"
   },
   {
     "id": "D-70",
@@ -586,7 +627,8 @@
     "dependeDe": [
       "D-10",
       "D-13"
-    ]
+    ],
+    "destino": "docs/06-entrega-final/D-70-informe-consolidado/"
   },
   {
     "id": "D-71",
@@ -602,7 +644,8 @@
       "D-70",
       "D-36",
       "D-60"
-    ]
+    ],
+    "destino": "docs/06-entrega-final/D-71-paquete-de-entrega/"
   },
   {
     "id": "D-72",
@@ -616,6 +659,7 @@
     "peso": "",
     "dependeDe": [
       "D-70"
-    ]
+    ],
+    "destino": "docs/06-entrega-final/D-72-indice-de-anexos/"
   }
 ]
