@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregables · Servitec</title>
+<meta name="description" content="Los 44 entregables del Proyecto Integrador: 7 listos, 12 parciales y 25 pendientes, con el detalle de qué falta en cada uno.">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+<div class="page">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Servitec<span> / </span>Proyecto Integrador</a>
+    <nav class="topnav" aria-label="Navegación principal">
+      <a href="index.html" aria-current="page">Entregables</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <p class="eyebrow">Inventario completo</p>
+  <h1>Los 44 entregables</h1>
+  <p class="lede">
+    Todo lo que el curso califica, cruzado contra lo que Servitec ya tiene. Siete están listos y se
+    pueden cerrar sin trabajo nuevo. Doce existen a medias y en varios casos solo esperan la evidencia
+    que el propio informe declara pendiente. Veinticinco hay que producirlos desde cero, y ahí se
+    concentran los artefactos Scrum y Watson Assistant.
+  </p>
+  <ul class="chips">
+    <li class="chip"><span class="state has">7</span> listos</li>
+    <li class="chip"><span class="state part">12</span> parciales</li>
+    <li class="chip"><span class="state miss">25</span> pendientes</li>
+    <li class="chip">44 en total</li>
+    <li class="chip">7 sin dependencias</li>
+  </ul>
+  <p style="margin-top:1.3rem">
+    <a class="chip" href="#linea-tiempo" style="text-decoration:none">Ver la línea de tiempo ↓</a>
+    <a class="chip" href="#dependencias" style="text-decoration:none">Mapa de dependencias ↓</a>
+  </p>
+</div>
+
+<div class="wrap">
+
+  <div class="callout rule">
+    <span class="label">Cómo leer el estado</span>
+    <p>
+      <span class="state has">Listo</span> significa que el material existe y cumple el criterio.
+      <span class="state part">Parcial</span> significa que existe pero no completo: falta una cifra, una
+      evidencia o un reencuadre. <span class="state miss">Pendiente</span> significa que hay que
+      producirlo desde cero. Cada fila lleva en la última columna qué hacer con ella.
+    </p>
+  </div>
+
+  <div class="callout warn">
+    <span class="label">Las dependencias mandan</span>
+    <p>
+      La columna <strong>Depende de</strong> no es decorativa: dice qué tiene que estar cerrado antes de
+      empezar. Siete entregables no dependen de nadie y se pueden atacar hoy mismo. Los otros
+      37 esperan a alguien. Hay 54 enlaces de dependencia en total, sin
+      ningún ciclo.
+    </p>
+  </div>
+
+  <section id="resumen">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Resumen por bloque</h2></div>
+
+    <div class="table-shell">
+      <table>
+        <caption>La suma por columna cuadra con el total de 44 en cada eje.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Bloque</th>
+            <th scope="col" class="num">Total</th>
+            <th scope="col" class="num">Listo</th>
+            <th scope="col" class="num">Parcial</th>
+            <th scope="col" class="num">Pendiente</th>
+            <th scope="col">Peso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a href="#b0">Gestión del proyecto</a></th><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td>viabilidad</td></tr>
+          <tr><th scope="row"><a href="#b1">Informe formal</a></th><td class="num">4</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td>8 puntos</td></tr>
+          <tr><th scope="row"><a href="#b2">Artefactos Scrum</a></th><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num">9</td><td>AT1 · AT2 · AT3</td></tr>
+          <tr><th scope="row"><a href="#b3">Entregables técnicos</a></th><td class="num">13</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td>12 puntos</td></tr>
+          <tr><th scope="row"><a href="#b4">Watson Assistant</a></th><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td>6 puntos</td></tr>
+          <tr><th scope="row"><a href="#b5">Exposición</a></th><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td>40 % de la nota</td></tr>
+          <tr><th scope="row"><a href="#b6">Entrega final</a></th><td class="num">3</td><td class="num">0</td><td class="num">2</td><td class="num">1</td><td>requisito</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td class="num"><strong>44</strong></td>
+          <td class="num"><strong>7</strong></td><td class="num"><strong>12</strong></td>
+          <td class="num"><strong>25</strong></td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="stats">
+      <div><span class="n">7</span><span class="k">Listos</span></div>
+      <div><span class="n">12</span><span class="k">Parciales</span></div>
+      <div><span class="n">25</span><span class="k">Pendientes</span></div>
+      <div><span class="n">11</span><span class="k">Etapas del plan</span></div>
+    </div>
+  </section>
+
+  <section id="linea-tiempo">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Línea de tiempo</h2></div>
+
+    <p>
+      El proyecto completo en <strong>11 etapas</strong>. Cada etapa agrupa entregables que pueden
+      hacerse a la vez porque comparten los mismos prerequisitos. Cuando dentro de una etapa hay
+      entregables que van uno detrás de otro, se marcan como secuencia. Los de la ruta crítica van en
+      rojo: son los que, si se retrasan, retrasan todo lo demás.
+    </p>
+
+    <div class="legend">
+      <span><i class="l-root"></i> Se puede hacer en paralelo</span>
+      <span><i class="l-crit"></i> En la ruta crítica</span>
+      <span><i class="l-done"></i> Ya está listo</span>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">0</span>
+        <div class="tl-body">
+          <h3>Las raíces</h3>
+          <span class="tl-when">Etapa 0 de 10 · 7 entregables</span>
+          <p class="tl-note">Siete entregables que no esperan a nadie. Se pueden atacar hoy mismo, en paralelo.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-01" title="Ficha de propuesta — Parcial"><b>D-01</b> Ficha de propuesta</a>
+            <a class="tl-item crit done" href="#rD-11" title="Diagnóstico y análisis SEPTE — Listo"><b>D-11</b> Diagnóstico y análisis SEPTE</a>
+            <a class="tl-item done" href="#rD-30" title="Documento de arquitectura — Listo"><b>D-30</b> Documento de arquitectura</a>
+            <a class="tl-item" href="#rD-33" title="Scripts de base de datos — Parcial"><b>D-33</b> Scripts de base de datos</a>
+            <a class="tl-item done" href="#rD-35" title="Prototipos de interfaz — Listo"><b>D-35</b> Prototipos de interfaz</a>
+            <a class="tl-item done" href="#rD-36" title="Aplicación desarrollada — Listo"><b>D-36</b> Aplicación desarrollada</a>
+            <a class="tl-item done" href="#rD-38" title="Guía de instalación — Listo"><b>D-38</b> Guía de instalación</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">1</span>
+        <div class="tl-body">
+          <h3>Se abre la primera rama</h3>
+          <span class="tl-when">Etapa 1 de 10 · 10 entregables</span>
+          <p class="tl-note">El diagnóstico ya está, así que se derivan los objetivos y la ficha. La arquitectura y la base abre el modelo de datos. La aplicación abre manual, CI y datos de demo.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-02" title="Acta de constitución — Pendiente"><b>D-02</b> Acta de constitución</a>
+            <a class="tl-item" href="#rD-04" title="Registro de interesados — Parcial"><b>D-04</b> Registro de interesados</a>
+            <a class="tl-item done" href="#rD-05" title="Registro de riesgos — Listo"><b>D-05</b> Registro de riesgos</a>
+            <a class="tl-item crit done" href="#rD-12" title="Objetivos y justificación — Listo"><b>D-12</b> Objetivos y justificación</a>
+            <a class="tl-item" href="#rD-31" title="Modelo de datos — Parcial"><b>D-31</b> Modelo de datos</a>
+            <a class="tl-item" href="#rD-34" title="Especificación de API — Parcial"><b>D-34</b> Especificación de API</a>
+            <a class="tl-item" href="#rD-37" title="Manual de usuario — Pendiente"><b>D-37</b> Manual de usuario</a>
+            <a class="tl-item" href="#rD-41" title="Plan de integración continua — Pendiente"><b>D-41</b> Plan de integración continua</a>
+            <a class="tl-item" href="#rD-42" title="Documento de seguridad — Parcial"><b>D-42</b> Documento de seguridad</a>
+            <a class="tl-item" href="#rD-63" title="Datos de demostración — Pendiente"><b>D-63</b> Datos de demostración</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">2</span>
+        <div class="tl-body">
+          <h3>Viabilidad y backlog</h3>
+          <span class="tl-when">Etapa 2 de 10 · 4 entregables</span>
+          <p class="tl-note">El primer cuello de botella real: el Product Backlog. Sin él no arrancan los sprints ni las pruebas ni el asistente.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-03" title="Informe de viabilidad — Parcial"><b>D-03</b> Informe de viabilidad</a>
+            <a class="tl-item crit" href="#rD-20" title="Product Backlog — Pendiente"><b>D-20</b> Product Backlog</a>
+            <a class="tl-item" href="#rD-32" title="Diccionario de datos — Pendiente"><b>D-32</b> Diccionario de datos</a>
+            <a class="tl-item" href="#rD-62" title="Video de respaldo — Pendiente"><b>D-62</b> Video de respaldo</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">3</span>
+        <div class="tl-body">
+          <h3>Tres frentes a la vez</h3>
+          <span class="tl-when">Etapa 3 de 10 · 4 entregables</span>
+          <p class="tl-note">Del backlog salen los sprints y las pruebas. De la API sale el diseño del asistente. Son ramas independientes: se pueden trabajar en paralelo.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-21" title="Release Plan — Pendiente"><b>D-21</b> Release Plan</a>
+            <a class="tl-item" href="#rD-26" title="DoR y DoD — Pendiente"><b>D-26</b> DoR y DoD</a>
+            <a class="tl-item crit" href="#rD-39" title="Plan de pruebas — Parcial"><b>D-39</b> Plan de pruebas</a>
+            <a class="tl-item" href="#rD-50" title="Diseño del asistente — Pendiente"><b>D-50</b> Diseño del asistente</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">4</span>
+        <div class="tl-body">
+          <h3>Ejecución en cuatro frentes</h3>
+          <span class="tl-when">Etapa 4 de 10 · 5 entregables</span>
+          <p class="tl-note">Se ejecutan las pruebas, avanzan los sprints y se construye el asistente. Aquí se concentra el trabajo técnico.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-22" title="Sprint Backlog 1 — Pendiente"><b>D-22</b> Sprint Backlog 1</a>
+            <a class="tl-item crit" href="#rD-40" title="Reporte de ejecución — Pendiente"><b>D-40</b> Reporte de ejecución</a>
+            <a class="tl-item" href="#rD-51" title="Integración con la API — Pendiente"><b>D-51</b> Integración con la API</a>
+            <a class="tl-item" href="#rD-52" title="JSON del skill — Pendiente"><b>D-52</b> JSON del skill</a>
+            <a class="tl-item" href="#rD-54" title="Guión y pruebas del bot — Pendiente"><b>D-54</b> Guión y pruebas del bot</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">5</span>
+        <div class="tl-body">
+          <h3>Primeras conclusiones</h3>
+          <span class="tl-when">Etapa 5 de 10 · 3 entregables</span>
+          <p class="tl-note">Las pruebas ya corridas permiten redactar conclusiones. El tercer sprint avanza y el bot empieza a dar evidencia.</p>
+          <div class="tl-items">
+            <a class="tl-item crit" href="#rD-13" title="Conclusiones y aparato crítico — Parcial"><b>D-13</b> Conclusiones y aparato crítico</a>
+            <a class="tl-item" href="#rD-23" title="Sprint Backlog 2 — Pendiente"><b>D-23</b> Sprint Backlog 2</a>
+            <a class="tl-item" href="#rD-53" title="Evidencia de funcionamiento — Pendiente"><b>D-53</b> Evidencia de funcionamiento</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">6</span>
+        <div class="tl-body">
+          <h3>El informe toma forma</h3>
+          <span class="tl-when">Etapa 6 de 10 · 2 entregables</span>
+          <p class="tl-note">Con conclusiones y cuarto sprint llega el primer borrador del informe y el cierre del tablero.</p>
+          <div class="tl-items">
+            <a class="tl-item crit" href="#rD-10" title="Informe del proyecto — Parcial"><b>D-10</b> Informe del proyecto</a>
+            <a class="tl-item" href="#rD-24" title="Sprint Backlog 3 — Pendiente"><b>D-24</b> Sprint Backlog 3</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">7</span>
+        <div class="tl-body">
+          <h3>Consolidación</h3>
+          <span class="tl-when">Etapa 7 de 10 · 2 entregables</span>
+          <p class="tl-note">El informe se consolida y los sprints cierran. Todo lo anterior converge aquí.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-25" title="Sprint Backlog 4 — Pendiente"><b>D-25</b> Sprint Backlog 4</a>
+            <a class="tl-item crit" href="#rD-70" title="Informe consolidado — Parcial"><b>D-70</b> Informe consolidado</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">8</span>
+        <div class="tl-body">
+          <h3>Cierre de Scrum y arranque de la exposición</h3>
+          <span class="tl-when">Etapa 8 de 10 · 4 entregables</span>
+          <p class="tl-note">Últimos informes de avance, evidencia de ceremonias y numeración de anexos. Nace el PPT.</p>
+          <div class="tl-items">
+            <a class="tl-item" href="#rD-27" title="Informes de avance — Pendiente"><b>D-27</b> Informes de avance</a>
+            <a class="tl-item" href="#rD-28" title="Evidencia de ceremonias — Pendiente"><b>D-28</b> Evidencia de ceremonias</a>
+            <a class="tl-item crit" href="#rD-60" title="PPT de sustentación — Pendiente"><b>D-60</b> PPT de sustentación</a>
+            <a class="tl-item" href="#rD-72" title="Índice de anexos — Parcial"><b>D-72</b> Índice de anexos</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">9</span>
+        <div class="tl-body">
+          <h3>Guion y paquete</h3>
+          <span class="tl-when">Etapa 9 de 10 · 2 entregables</span>
+          <p class="tl-note">El PPT se convierte en guion del orador y en paquete de entrega digital.</p>
+          <div class="tl-items">
+            <a class="tl-item crit" href="#rD-61" title="Guión del orador — Pendiente"><b>D-61</b> Guión del orador</a>
+            <a class="tl-item" href="#rD-71" title="Paquete de entrega — Pendiente"><b>D-71</b> Paquete de entrega</a>
+          </div>
+        </div>
+      </li>
+      <li class="tl-stage on-path">
+        <span class="tl-marker" aria-hidden="true">10</span>
+        <div class="tl-body">
+          <h3>Último eslabón</h3>
+          <span class="tl-when">Etapa 10 de 10 · 1 entregable</span>
+          <p class="tl-note">El ensayo cronometrado. Nada puede ocurrir antes: necesita PPT, guion y video de respaldo.</p>
+          <div class="tl-items">
+            <a class="tl-item crit" href="#rD-64" title="Ensayo cronometrado — Pendiente"><b>D-64</b> Ensayo cronometrado</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <h3>Las tres cadenas que se leen de corrido</h3>
+    <p class="small muted">
+      Dentro del grafo hay secuencias donde cada entregable espera exactamente al anterior y nadie más
+      lo usa. Se pueden planificar como un bloque: empieza el primero y siguen los demás en orden.
+    </p>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr><th scope="col">Secuencia</th><th scope="col">Entregables en orden</th><th scope="col" class="num">Eslabones</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Los cuatro sprints</th>
+            <td class="deps-cell">D-21 → D-22 → D-23 → D-24 → D-25</td>
+            <td class="num">5</td>
+          </tr>
+          <tr>
+            <th scope="row">Pruebas</th>
+            <td class="deps-cell">D-39 → D-40</td>
+            <td class="num">2</td>
+          </tr>
+          <tr>
+            <th scope="row">Asistente</th>
+            <td class="deps-cell">D-51 → D-53</td>
+            <td class="num">2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout rule">
+      <span class="label">La ruta más larga del proyecto</span>
+      <p>
+        Once eslabones encadenados, de <strong>D-11</strong> a <strong>D-64</strong>. Es la secuencia que
+        fija el plazo mínimo: aunque todo lo demás estuviera listo, estos once no se pueden comprimir
+        porque cada uno necesita el anterior cerrado.
+      </p>
+      <p class="deps-cell" style="margin-top:.5rem;font-size:.78rem">
+        D-11 → D-12 → D-20 → D-39 → D-40 → D-13 → D-10 → D-70 → D-60 → D-61 → D-64
+      </p>
+    </div>
+  </section>
+
+  <section id="detalle">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Detalle, bloque por bloque</h2></div>
+
+  <h3 id="b0">Bloque 0 · Gestión del proyecto</h3>
+  <p class="small muted">Documentos que sostienen la viabilidad y la decisión. · 5 entregables · 1 listos, 3 parciales, 1 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-01"><td class="num">D-01</td><th scope="row">Ficha de propuesta<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Diagnóstico del informe Grupo 10, capítulo 1.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-02"><td class="num">D-02</td><th scope="row">Acta de constitución<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-01" title="Ficha de propuesta" class="dep">D-01</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> El informe no incluye acta de constitución.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-03"><td class="num">D-03</td><th scope="row">Informe de viabilidad<span class="small muted" style="display:block;font-weight:400">Nivel 2 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-02" title="Acta de constitución" class="dep">D-02</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Justificación técnica y estratégica del capítulo 1.4.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Añadir presupuesto desglosado, contingencia y análisis de retorno.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-04"><td class="num">D-04</td><th scope="row">Registro de interesados<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-01" title="Ficha de propuesta" class="dep">D-01</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Beneficiarios directos e indirectos del capítulo 2.6.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Construir la matriz poder e interés con los actores ya identificados.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-05"><td class="num">D-05</td><th scope="row">Registro de riesgos<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-01" title="Ficha de propuesta" class="dep">D-01</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Tabla 20 del informe: seis riesgos con mitigación y responsable.</span></td><td class="num">AT1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="b1">Bloque 1 · Informe formal</h3>
+  <p class="small muted">La parte que se califica con ocho puntos y donde más fácil se pierde nota. · 4 entregables · 2 listos, 2 parciales, 0 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-10"><td class="num">D-10</td><th scope="row">Informe del proyecto<span class="small muted" style="display:block;font-weight:400">Nivel 6 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-11" title="Diagnóstico y análisis SEPTE" class="dep">D-11</a> <a href="#rD-12" title="Objetivos y justificación" class="dep">D-12</a> <a href="#rD-13" title="Conclusiones y aparato crítico" class="dep">D-13</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Informe Grupo 10 con estructura correcta en tres capítulos.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-11"><td class="num">D-11</td><th scope="row">Diagnóstico y análisis SEPTE<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Capítulo 1 completo con las cinco variables y sus implicancias.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Añadir cifra, gráfico y fuente primaria en las variables social, económica y ecológica.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-12"><td class="num">D-12</td><th scope="row">Objetivos y justificación<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-11" title="Diagnóstico y análisis SEPTE" class="dep">D-11</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Objetivo general, tres específicos SMART con fórmula y matriz de verificación.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-13"><td class="num">D-13</td><th scope="row">Conclusiones y aparato crítico<span class="small muted" style="display:block;font-weight:400">Nivel 5 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-40" title="Reporte de ejecución" class="dep">D-40</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Conclusiones, recomendaciones y glosario ya redactados.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Rehacer la bibliografía en APA 7 con fuentes académicas, no solo documentación de librerías.</span></td><td class="num">Final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="b2">Bloque 2 · Artefactos Scrum</h3>
+  <p class="small muted">Product Backlog, releases, sprints y evidencias de avance. · 9 entregables · 0 listos, 0 parciales, 9 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-20"><td class="num">D-20</td><th scope="row">Product Backlog<span class="small muted" style="display:block;font-weight:400">Nivel 2 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-11" title="Diagnóstico y análisis SEPTE" class="dep">D-11</a> <a href="#rD-12" title="Objetivos y justificación" class="dep">D-12</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Existen solo siete historias (HU-01 a HU-07) en la Tabla 16.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.</span></td><td class="num">AT1</td></tr>
+          <tr id="rD-21"><td class="num">D-21</td><th scope="row">Release Plan<span class="small muted" style="display:block;font-weight:400">Nivel 3 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-20" title="Product Backlog" class="dep">D-20</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> El cronograma del informe es de siete semanas, no de cuatro sprints.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Construir la tabla de actividades por semana y el plan de cuatro releases.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-22"><td class="num">D-22</td><th scope="row">Sprint Backlog 1<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-21" title="Release Plan" class="dep">D-21</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe tablero.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Crear el tablero y poblarlo con las historias del sprint 1.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-23"><td class="num">D-23</td><th scope="row">Sprint Backlog 2<span class="small muted" style="display:block;font-weight:400">Nivel 5 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-22" title="Sprint Backlog 1" class="dep">D-22</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe tablero.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Mover y añadir tarjetas al cierre del sprint 1.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-24"><td class="num">D-24</td><th scope="row">Sprint Backlog 3<span class="small muted" style="display:block;font-weight:400">Nivel 6 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-23" title="Sprint Backlog 2" class="dep">D-23</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe tablero.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Idem, con foco en la integración de Watson.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-25"><td class="num">D-25</td><th scope="row">Sprint Backlog 4<span class="small muted" style="display:block;font-weight:400">Nivel 7 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-24" title="Sprint Backlog 3" class="dep">D-24</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe tablero.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Idem, con foco en pruebas y entrega.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-26"><td class="num">D-26</td><th scope="row">DoR y DoD<span class="small muted" style="display:block;font-weight:400">Nivel 3 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-20" title="Product Backlog" class="dep">D-20</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No están definidos.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Redactar ambos acuerdos y reflejarlos en el tablero.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-27"><td class="num">D-27</td><th scope="row">Informes de avance<span class="small muted" style="display:block;font-weight:400">Nivel 8 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-22" title="Sprint Backlog 1" class="dep">D-22</a> <a href="#rD-25" title="Sprint Backlog 4" class="dep">D-25</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existen informes de sprint.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Producir los cuatro informes al cierre de cada sprint.</span></td><td class="num">AT3</td></tr>
+          <tr id="rD-28"><td class="num">D-28</td><th scope="row">Evidencia de ceremonias<span class="small muted" style="display:block;font-weight:400">Nivel 8 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-22" title="Sprint Backlog 1" class="dep">D-22</a> <a href="#rD-25" title="Sprint Backlog 4" class="dep">D-25</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No hay evidencia de ceremonias.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Tomar capturas al cierre de cada sprint y redactar las actas.</span></td><td class="num">AT3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="b3">Bloque 3 · Entregables técnicos</h3>
+  <p class="small muted">Arquitectura, datos, API, pruebas, CI y seguridad. · 13 entregables · 4 listos, 5 parciales, 4 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-30"><td class="num">D-30</td><th scope="row">Documento de arquitectura<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-31"><td class="num">D-31</td><th scope="row">Modelo de datos<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-33" title="Scripts de base de datos" class="dep">D-33</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Nueve entidades identificadas en el inventario del monorepo.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Dibujar el diagrama entidad-relación en draw.io con cardinalidades y claves.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-32"><td class="num">D-32</td><th scope="row">Diccionario de datos<span class="small muted" style="display:block;font-weight:400">Nivel 2 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-31" title="Modelo de datos" class="dep">D-31</a> <a href="#rD-33" title="Scripts de base de datos" class="dep">D-33</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe diccionario.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Documentar tabla por tabla a partir de las migraciones SQL.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-33"><td class="num">D-33</td><th scope="row">Scripts de base de datos<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Migraciones V1 a V4 y seeds R__01 a R__04 existen en db/migrations.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Verificar el contenido de las migraciones y exportarlas al anexo.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-34"><td class="num">D-34</td><th scope="row">Especificación de API<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-30" title="Documento de arquitectura" class="dep">D-30</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Endpoints de autenticación documentados en la guía de instalación.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Documentar catálogo, citas, usuarios y notificaciones con sus contratos.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-35"><td class="num">D-35</td><th scope="row">Prototipos de interfaz<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Diecisiete capturas del sistema construido, superiores a cualquier mockup.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-36"><td class="num">D-36</td><th scope="row">Aplicación desarrollada<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Tres aplicaciones operativas en el monorepo.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Enlazar la URL del repositorio y ordenar el historial de commits.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-37"><td class="num">D-37</td><th scope="row">Manual de usuario<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-35" title="Prototipos de interfaz" class="dep">D-35</a> <a href="#rD-36" title="Aplicación desarrollada" class="dep">D-36</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe manual de usuario.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Redactar para cliente, asesor y administrador con capturas saneadas.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-38"><td class="num">D-38</td><th scope="row">Guía de instalación<span class="small muted" style="display:block;font-weight:400">Nivel 0 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><span class="state has">Sin dependencias</span></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Guía del backend con variables de entorno y endpoints, más tools/db-setup.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-39"><td class="num">D-39</td><th scope="row">Plan de pruebas<span class="small muted" style="display:block;font-weight:400">Nivel 3 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-20" title="Product Backlog" class="dep">D-20</a> <a href="#rD-34" title="Especificación de API" class="dep">D-34</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Siete casos definidos (P01 a P07) en la Tabla 17.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Añadir la matriz de trazabilidad y los criterios de salida.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-40"><td class="num">D-40</td><th scope="row">Reporte de ejecución<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-39" title="Plan de pruebas" class="dep">D-39</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Ningún caso ejecutado con evidencia.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Ejecutar los siete casos y capturar cada resultado.</span></td><td class="num">AT3</td></tr>
+          <tr id="rD-41"><td class="num">D-41</td><th scope="row">Plan de integración continua<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-36" title="Aplicación desarrollada" class="dep">D-36</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe plan de CI.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Definir el flujo de ramas y montar el pipeline con captura.</span></td><td class="num">AT2</td></tr>
+          <tr id="rD-42"><td class="num">D-42</td><th scope="row">Documento de seguridad<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-30" title="Documento de arquitectura" class="dep">D-30</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> JWT, BCrypt, roles y CORS mencionados en el informe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Redactar los cinco controles con justificación y matriz de riesgos.</span></td><td class="num">Final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="b4">Bloque 4 · Watson Assistant</h3>
+  <p class="small muted">Diseño, integración, exportación y evidencia del asistente. · 5 entregables · 0 listos, 0 parciales, 5 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-50"><td class="num">D-50</td><th scope="row">Diseño del asistente<span class="small muted" style="display:block;font-weight:400">Nivel 3 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-20" title="Product Backlog" class="dep">D-20</a> <a href="#rD-34" title="Especificación de API" class="dep">D-34</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Antecedente: chatbot por palabras clave del informe Grupo 13.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Diseñar seis intenciones con foco en recomendación de hardware por presupuesto.</span></td><td class="num">AT3</td></tr>
+          <tr id="rD-51"><td class="num">D-51</td><th scope="row">Integración con la API<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a> <a href="#rD-34" title="Especificación de API" class="dep">D-34</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe integración.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Construir el endpoint de recomendación y conectarlo a la extensión.</span></td><td class="num">AT3</td></tr>
+          <tr id="rD-52"><td class="num">D-52</td><th scope="row">JSON del skill<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Exportar el skill al terminar el diseño.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-53"><td class="num">D-53</td><th scope="row">Evidencia de funcionamiento<span class="small muted" style="display:block;font-weight:400">Nivel 5 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-51" title="Integración con la API" class="dep">D-51</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Grabar la conversación completa con datos del catálogo.</span></td><td class="num">AT3</td></tr>
+          <tr id="rD-54"><td class="num">D-54</td><th scope="row">Guión y pruebas del bot<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Documentar diez diálogos incluyendo casos sin coincidencia.</span></td><td class="num">Final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="b5">Bloque 5 · Exposición</h3>
+  <p class="small muted">PPT, guion, video de respaldo y ensayos. · 5 entregables · 0 listos, 0 parciales, 5 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-60"><td class="num">D-60</td><th scope="row">PPT de sustentación<span class="small muted" style="display:block;font-weight:400">Nivel 8 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-70" title="Informe consolidado" class="dep">D-70</a> <a href="#rD-53" title="Evidencia de funcionamiento" class="dep">D-53</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe presentación para este curso.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Construir el PPT siguiendo el guion del documento 01.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-61"><td class="num">D-61</td><th scope="row">Guión del orador<span class="small muted" style="display:block;font-weight:400">Nivel 9 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-60" title="PPT de sustentación" class="dep">D-60</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Redactar y repartir los tramos entre los cuatro integrantes.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-62"><td class="num">D-62</td><th scope="row">Video de respaldo<span class="small muted" style="display:block;font-weight:400">Nivel 2 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-36" title="Aplicación desarrollada" class="dep">D-36</a> <a href="#rD-63" title="Datos de demostración" class="dep">D-63</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Grabar en la semana 7 como seguro frente a fallos en clase.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-63"><td class="num">D-63</td><th scope="row">Datos de demostración<span class="small muted" style="display:block;font-weight:400">Nivel 1 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-36" title="Aplicación desarrollada" class="dep">D-36</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Hoy la agenda muestra registros basura: holaaa, aaaaa, asdasd.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Limpiar la base y cargar un relato de demo consistente.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-64"><td class="num">D-64</td><th scope="row">Ensayo cronometrado<span class="small muted" style="display:block;font-weight:400">Nivel 10 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-60" title="PPT de sustentación" class="dep">D-60</a> <a href="#rD-61" title="Guión del orador" class="dep">D-61</a> <a href="#rD-62" title="Video de respaldo" class="dep">D-62</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No se ha ensayado.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Ensayar en las semanas 7 y 8.</span></td><td class="num">Final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="b6">Bloque 6 · Entrega final</h3>
+  <p class="small muted">Consolidado, paquete digital y anexos. · 3 entregables · 0 listos, 2 parciales, 1 pendientes.</p>
+
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Entregable</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Depende de</th>
+          <th scope="col">Qué hay y qué falta</th>
+          <th scope="col">Momento</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr id="rD-70"><td class="num">D-70</td><th scope="row">Informe consolidado<span class="small muted" style="display:block;font-weight:400">Nivel 7 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-10" title="Informe del proyecto" class="dep">D-10</a> <a href="#rD-13" title="Conclusiones y aparato crítico" class="dep">D-13</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Material completo en el informe Grupo 10.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Consolidar con la nomenclatura del curso y las secciones nuevas.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-71"><td class="num">D-71</td><th scope="row">Paquete de entrega<span class="small muted" style="display:block;font-weight:400">Nivel 9 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-70" title="Informe consolidado" class="dep">D-70</a> <a href="#rD-36" title="Aplicación desarrollada" class="dep">D-36</a> <a href="#rD-60" title="PPT de sustentación" class="dep">D-60</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Armar la carpeta comprimida final.</span></td><td class="num">Final</td></tr>
+          <tr id="rD-72"><td class="num">D-72</td><th scope="row">Índice de anexos<span class="small muted" style="display:block;font-weight:400">Nivel 8 de la cadena</span></th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-70" title="Informe consolidado" class="dep">D-70</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Quince evidencias listadas en el informe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Renumerar todo de forma correlativa y añadir remisiones.</span></td><td class="num">Final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </section>
+
+  <section id="dependencias">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Mapa de dependencias</h2></div>
+
+    <p>
+      El grafo completo del proyecto: siete raíces que no esperan a nadie, once niveles de cadena
+      y cincuenta y cuatro enlaces. Ningún ciclo. Las raíces son el punto de arranque real.
+    </p>
+
+    <h3>Las 7 raíces: no dependen de nadie</h3>
+    <p class="small muted">Se pueden atacar hoy mismo, sin esperar a otro entregable.</p>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Entregable</th><th scope="col">Estado</th><th scope="col">Desbloquea a</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">D-01</td><th scope="row">Ficha de propuesta</th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-02" title="Acta de constitución" class="dep">D-02</a> <a href="#rD-04" title="Registro de interesados" class="dep">D-04</a> <a href="#rD-05" title="Registro de riesgos" class="dep">D-05</a></td></tr>
+          <tr><td class="num">D-11</td><th scope="row">Diagnóstico y análisis SEPTE</th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-10" title="Informe del proyecto" class="dep">D-10</a> <a href="#rD-12" title="Objetivos y justificación" class="dep">D-12</a> <a href="#rD-20" title="Product Backlog" class="dep">D-20</a></td></tr>
+          <tr><td class="num">D-30</td><th scope="row">Documento de arquitectura</th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-34" title="Especificación de API" class="dep">D-34</a> <a href="#rD-42" title="Documento de seguridad" class="dep">D-42</a></td></tr>
+          <tr><td class="num">D-33</td><th scope="row">Scripts de base de datos</th><td><span class="state part">Parcial</span></td><td class="deps-cell"><a href="#rD-31" title="Modelo de datos" class="dep">D-31</a> <a href="#rD-32" title="Diccionario de datos" class="dep">D-32</a></td></tr>
+          <tr><td class="num">D-35</td><th scope="row">Prototipos de interfaz</th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-37" title="Manual de usuario" class="dep">D-37</a></td></tr>
+          <tr><td class="num">D-36</td><th scope="row">Aplicación desarrollada</th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-37" title="Manual de usuario" class="dep">D-37</a> <a href="#rD-41" title="Plan de integración continua" class="dep">D-41</a> <a href="#rD-62" title="Video de respaldo" class="dep">D-62</a> <a href="#rD-63" title="Datos de demostración" class="dep">D-63</a> <a href="#rD-71" title="Paquete de entrega" class="dep">D-71</a></td></tr>
+          <tr><td class="num">D-38</td><th scope="row">Guía de instalación</th><td><span class="state has">Listo</span></td><td class="deps-cell">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Los once niveles de la cadena</h3>
+    <p class="small muted">
+      Nivel cero son las raíces. Cada nivel siguiente solo se puede empezar cuando el anterior está
+      cerrado. Un solo entregable llega al nivel diez: es el último de toda la cadena.
+    </p>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr><th scope="col" class="num">Nivel</th><th scope="col" class="num">Cantidad</th><th scope="col">Entregables</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="num">7</td><td class="deps-cell"><a href="#rD-01" title="Ficha de propuesta" class="dep">D-01</a> <a href="#rD-11" title="Diagnóstico y análisis SEPTE" class="dep">D-11</a> <a href="#rD-30" title="Documento de arquitectura" class="dep">D-30</a> <a href="#rD-33" title="Scripts de base de datos" class="dep">D-33</a> <a href="#rD-35" title="Prototipos de interfaz" class="dep">D-35</a> <a href="#rD-36" title="Aplicación desarrollada" class="dep">D-36</a> <a href="#rD-38" title="Guía de instalación" class="dep">D-38</a></td></tr>
+          <tr><td class="num">1</td><td class="num">10</td><td class="deps-cell"><a href="#rD-02" title="Acta de constitución" class="dep">D-02</a> <a href="#rD-04" title="Registro de interesados" class="dep">D-04</a> <a href="#rD-05" title="Registro de riesgos" class="dep">D-05</a> <a href="#rD-12" title="Objetivos y justificación" class="dep">D-12</a> <a href="#rD-31" title="Modelo de datos" class="dep">D-31</a> <a href="#rD-34" title="Especificación de API" class="dep">D-34</a> <a href="#rD-37" title="Manual de usuario" class="dep">D-37</a> <a href="#rD-41" title="Plan de integración continua" class="dep">D-41</a> <a href="#rD-42" title="Documento de seguridad" class="dep">D-42</a> <a href="#rD-63" title="Datos de demostración" class="dep">D-63</a></td></tr>
+          <tr><td class="num">2</td><td class="num">4</td><td class="deps-cell"><a href="#rD-03" title="Informe de viabilidad" class="dep">D-03</a> <a href="#rD-20" title="Product Backlog" class="dep">D-20</a> <a href="#rD-32" title="Diccionario de datos" class="dep">D-32</a> <a href="#rD-62" title="Video de respaldo" class="dep">D-62</a></td></tr>
+          <tr><td class="num">3</td><td class="num">4</td><td class="deps-cell"><a href="#rD-21" title="Release Plan" class="dep">D-21</a> <a href="#rD-26" title="DoR y DoD" class="dep">D-26</a> <a href="#rD-39" title="Plan de pruebas" class="dep">D-39</a> <a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td></tr>
+          <tr><td class="num">4</td><td class="num">5</td><td class="deps-cell"><a href="#rD-22" title="Sprint Backlog 1" class="dep">D-22</a> <a href="#rD-40" title="Reporte de ejecución" class="dep">D-40</a> <a href="#rD-51" title="Integración con la API" class="dep">D-51</a> <a href="#rD-52" title="JSON del skill" class="dep">D-52</a> <a href="#rD-54" title="Guión y pruebas del bot" class="dep">D-54</a></td></tr>
+          <tr><td class="num">5</td><td class="num">3</td><td class="deps-cell"><a href="#rD-13" title="Conclusiones y aparato crítico" class="dep">D-13</a> <a href="#rD-23" title="Sprint Backlog 2" class="dep">D-23</a> <a href="#rD-53" title="Evidencia de funcionamiento" class="dep">D-53</a></td></tr>
+          <tr><td class="num">6</td><td class="num">2</td><td class="deps-cell"><a href="#rD-10" title="Informe del proyecto" class="dep">D-10</a> <a href="#rD-24" title="Sprint Backlog 3" class="dep">D-24</a></td></tr>
+          <tr><td class="num">7</td><td class="num">2</td><td class="deps-cell"><a href="#rD-25" title="Sprint Backlog 4" class="dep">D-25</a> <a href="#rD-70" title="Informe consolidado" class="dep">D-70</a></td></tr>
+          <tr><td class="num">8</td><td class="num">4</td><td class="deps-cell"><a href="#rD-27" title="Informes de avance" class="dep">D-27</a> <a href="#rD-28" title="Evidencia de ceremonias" class="dep">D-28</a> <a href="#rD-60" title="PPT de sustentación" class="dep">D-60</a> <a href="#rD-72" title="Índice de anexos" class="dep">D-72</a></td></tr>
+          <tr><td class="num">9</td><td class="num">2</td><td class="deps-cell"><a href="#rD-61" title="Guión del orador" class="dep">D-61</a> <a href="#rD-71" title="Paquete de entrega" class="dep">D-71</a></td></tr>
+          <tr><td class="num">10</td><td class="num">1</td><td class="deps-cell"><a href="#rD-64" title="Ensayo cronometrado" class="dep">D-64</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Los que más desbloquean</h3>
+    <p class="small muted">
+      Si hay que priorizar, se priorizan estos: cerrar uno de ellos habilita varios de golpe.
+    </p>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Entregable</th><th scope="col" class="num">Desbloquea</th><th scope="col">A cuáles</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">D-36</td><th scope="row">Aplicación desarrollada</th><td class="num">5</td><td class="deps-cell"><a href="#rD-37" title="Manual de usuario" class="dep">D-37</a> <a href="#rD-41" title="Plan de integración continua" class="dep">D-41</a> <a href="#rD-62" title="Video de respaldo" class="dep">D-62</a> <a href="#rD-63" title="Datos de demostración" class="dep">D-63</a> <a href="#rD-71" title="Paquete de entrega" class="dep">D-71</a></td></tr>
+          <tr><td class="num">D-20</td><th scope="row">Product Backlog</th><td class="num">4</td><td class="deps-cell"><a href="#rD-21" title="Release Plan" class="dep">D-21</a> <a href="#rD-26" title="DoR y DoD" class="dep">D-26</a> <a href="#rD-39" title="Plan de pruebas" class="dep">D-39</a> <a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td></tr>
+          <tr><td class="num">D-01</td><th scope="row">Ficha de propuesta</th><td class="num">3</td><td class="deps-cell"><a href="#rD-02" title="Acta de constitución" class="dep">D-02</a> <a href="#rD-04" title="Registro de interesados" class="dep">D-04</a> <a href="#rD-05" title="Registro de riesgos" class="dep">D-05</a></td></tr>
+          <tr><td class="num">D-11</td><th scope="row">Diagnóstico y análisis SEPTE</th><td class="num">3</td><td class="deps-cell"><a href="#rD-10" title="Informe del proyecto" class="dep">D-10</a> <a href="#rD-12" title="Objetivos y justificación" class="dep">D-12</a> <a href="#rD-20" title="Product Backlog" class="dep">D-20</a></td></tr>
+          <tr><td class="num">D-22</td><th scope="row">Sprint Backlog 1</th><td class="num">3</td><td class="deps-cell"><a href="#rD-23" title="Sprint Backlog 2" class="dep">D-23</a> <a href="#rD-27" title="Informes de avance" class="dep">D-27</a> <a href="#rD-28" title="Evidencia de ceremonias" class="dep">D-28</a></td></tr>
+          <tr><td class="num">D-34</td><th scope="row">Especificación de API</th><td class="num">3</td><td class="deps-cell"><a href="#rD-39" title="Plan de pruebas" class="dep">D-39</a> <a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a> <a href="#rD-51" title="Integración con la API" class="dep">D-51</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="label">Lo que revela el grafo</span>
+      <p>
+        <strong>D-36 Aplicación desarrollada</strong> es el que más desbloquea: cinco entregables
+        dependen de él. Pero ya está listo, así que en la práctica no bloquea nada. El cuello de botella
+        real es <strong>D-20 Product Backlog</strong>, que desbloquea cuatro y está pendiente: sin él no
+        arrancan los sprints, ni las pruebas, ni el diseño del asistente.
+      </p>
+      <p>
+        Y el último de la cadena es <strong>D-64 Ensayo cronometrado</strong>, en el nivel diez. Tiene
+        sentido: no se puede ensayar hasta que existan el PPT, el guion y el video de respaldo.
+        Es el único entregable que está tan abajo.
+      </p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Servitec</strong> · Proyecto Integrador · Cibertec, ciclo 6.</p>
+    <p>Fuente canónica: SERVITEC_Informe_Final_Grupo10.docx. Estado: inventario de 44 entregables.</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

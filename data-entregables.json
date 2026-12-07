@@ -1,0 +1,621 @@
+[
+  {
+    "id": "D-01",
+    "nombre": "Ficha de propuesta",
+    "bloque": 0,
+    "estado": "parcial",
+    "momento": "AT1",
+    "contenido": "Problema, solución, alcance, equipo y enfoque en una página.",
+    "donde": "Diagnóstico del informe Grupo 10, capítulo 1.",
+    "falta": "Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-02",
+    "nombre": "Acta de constitución",
+    "bloque": 0,
+    "estado": "falta",
+    "momento": "AT1",
+    "contenido": "Objetivo, patrocinador, equipo, hitos, restricciones y criterios de aceptación.",
+    "donde": "El informe no incluye acta de constitución.",
+    "falta": "Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.",
+    "peso": "",
+    "dependeDe": [
+      "D-01"
+    ]
+  },
+  {
+    "id": "D-03",
+    "nombre": "Informe de viabilidad",
+    "bloque": 0,
+    "estado": "parcial",
+    "momento": "AT1",
+    "contenido": "Viabilidad técnica, económica y operativa; presupuesto con contingencia del 10 por ciento.",
+    "donde": "Justificación técnica y estratégica del capítulo 1.4.",
+    "falta": "Añadir presupuesto desglosado, contingencia y análisis de retorno.",
+    "peso": "",
+    "dependeDe": [
+      "D-02"
+    ]
+  },
+  {
+    "id": "D-04",
+    "nombre": "Registro de interesados",
+    "bloque": 0,
+    "estado": "parcial",
+    "momento": "AT1",
+    "contenido": "Matriz poder e interés, expectativas y estrategia de comunicación.",
+    "donde": "Beneficiarios directos e indirectos del capítulo 2.6.",
+    "falta": "Construir la matriz poder e interés con los actores ya identificados.",
+    "peso": "",
+    "dependeDe": [
+      "D-01"
+    ]
+  },
+  {
+    "id": "D-05",
+    "nombre": "Registro de riesgos",
+    "bloque": 0,
+    "estado": "hecho",
+    "momento": "AT1",
+    "contenido": "Riesgo, probabilidad, impacto, respuesta y responsable.",
+    "donde": "Tabla 20 del informe: seis riesgos con mitigación y responsable.",
+    "falta": "",
+    "peso": "",
+    "dependeDe": [
+      "D-01"
+    ]
+  },
+  {
+    "id": "D-10",
+    "nombre": "Informe del proyecto",
+    "bloque": 1,
+    "estado": "parcial",
+    "momento": "Final",
+    "contenido": "Documento completo según plantilla Nivel 2: introducción, tres capítulos, cierre y anexos.",
+    "donde": "Informe Grupo 10 con estructura correcta en tres capítulos.",
+    "falta": "Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.",
+    "peso": "",
+    "dependeDe": [
+      "D-11",
+      "D-12",
+      "D-13"
+    ]
+  },
+  {
+    "id": "D-11",
+    "nombre": "Diagnóstico y análisis SEPTE",
+    "bloque": 1,
+    "estado": "hecho",
+    "momento": "AT1",
+    "contenido": "Diagnóstico situacional, adversidades y cinco variables con dato y nota al pie.",
+    "donde": "Capítulo 1 completo con las cinco variables y sus implicancias.",
+    "falta": "Añadir cifra, gráfico y fuente primaria en las variables social, económica y ecológica.",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-12",
+    "nombre": "Objetivos y justificación",
+    "bloque": 1,
+    "estado": "hecho",
+    "momento": "AT1",
+    "contenido": "Objetivos SMART con indicador y fórmula; justificación con beneficiarios.",
+    "donde": "Objetivo general, tres específicos SMART con fórmula y matriz de verificación.",
+    "falta": "",
+    "peso": "",
+    "dependeDe": [
+      "D-11"
+    ]
+  },
+  {
+    "id": "D-13",
+    "nombre": "Conclusiones y aparato crítico",
+    "bloque": 1,
+    "estado": "parcial",
+    "momento": "Final",
+    "contenido": "Tres conclusiones, tres recomendaciones, glosario y bibliografía APA 7.",
+    "donde": "Conclusiones, recomendaciones y glosario ya redactados.",
+    "falta": "Rehacer la bibliografía en APA 7 con fuentes académicas, no solo documentación de librerías.",
+    "peso": "",
+    "dependeDe": [
+      "D-40"
+    ]
+  },
+  {
+    "id": "D-20",
+    "nombre": "Product Backlog",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT1",
+    "contenido": "Cuarenta historias o más con identificador, prioridad, puntos y criterios de aceptación.",
+    "donde": "Existen solo siete historias (HU-01 a HU-07) en la Tabla 16.",
+    "falta": "Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.",
+    "peso": "",
+    "dependeDe": [
+      "D-11",
+      "D-12"
+    ]
+  },
+  {
+    "id": "D-21",
+    "nombre": "Release Plan",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Cuatro sprints de dos semanas, objetivo por release y cronograma por semana.",
+    "donde": "El cronograma del informe es de siete semanas, no de cuatro sprints.",
+    "falta": "Construir la tabla de actividades por semana y el plan de cuatro releases.",
+    "peso": "",
+    "dependeDe": [
+      "D-20"
+    ]
+  },
+  {
+    "id": "D-22",
+    "nombre": "Sprint Backlog 1",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Tablero Trello del sprint con tareas, responsable y criterios en la tarjeta.",
+    "donde": "No existe tablero.",
+    "falta": "Crear el tablero y poblarlo con las historias del sprint 1.",
+    "peso": "",
+    "dependeDe": [
+      "D-21"
+    ]
+  },
+  {
+    "id": "D-23",
+    "nombre": "Sprint Backlog 2",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Mismo tablero, segundo sprint.",
+    "donde": "No existe tablero.",
+    "falta": "Mover y añadir tarjetas al cierre del sprint 1.",
+    "peso": "",
+    "dependeDe": [
+      "D-22"
+    ]
+  },
+  {
+    "id": "D-24",
+    "nombre": "Sprint Backlog 3",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Mismo tablero, tercer sprint.",
+    "donde": "No existe tablero.",
+    "falta": "Idem, con foco en la integración de Watson.",
+    "peso": "",
+    "dependeDe": [
+      "D-23"
+    ]
+  },
+  {
+    "id": "D-25",
+    "nombre": "Sprint Backlog 4",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Mismo tablero, cuarto sprint, con tareas de cierre y despliegue.",
+    "donde": "No existe tablero.",
+    "falta": "Idem, con foco en pruebas y entrega.",
+    "peso": "",
+    "dependeDe": [
+      "D-24"
+    ]
+  },
+  {
+    "id": "D-26",
+    "nombre": "DoR y DoD",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Criterios de entrada de una historia y definición de terminado.",
+    "donde": "No están definidos.",
+    "falta": "Redactar ambos acuerdos y reflejarlos en el tablero.",
+    "peso": "",
+    "dependeDe": [
+      "D-20"
+    ]
+  },
+  {
+    "id": "D-27",
+    "nombre": "Informes de avance",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT3",
+    "contenido": "Uno por sprint: planificado contra ejecutado y puntos entregados sobre comprometidos.",
+    "donde": "No existen informes de sprint.",
+    "falta": "Producir los cuatro informes al cierre de cada sprint.",
+    "peso": "",
+    "dependeDe": [
+      "D-22",
+      "D-25"
+    ]
+  },
+  {
+    "id": "D-28",
+    "nombre": "Evidencia de ceremonias",
+    "bloque": 2,
+    "estado": "falta",
+    "momento": "AT3",
+    "contenido": "Capturas del tablero Trello al cierre y actas de review y retrospectiva.",
+    "donde": "No hay evidencia de ceremonias.",
+    "falta": "Tomar capturas al cierre de cada sprint y redactar las actas.",
+    "peso": "",
+    "dependeDe": [
+      "D-22",
+      "D-25"
+    ]
+  },
+  {
+    "id": "D-30",
+    "nombre": "Documento de arquitectura",
+    "bloque": 3,
+    "estado": "hecho",
+    "momento": "AT2",
+    "contenido": "Diagramas de contexto, componentes y despliegue.",
+    "donde": "Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.",
+    "falta": "",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-31",
+    "nombre": "Modelo de datos",
+    "bloque": 3,
+    "estado": "parcial",
+    "momento": "AT2",
+    "contenido": "Diagrama entidad-relación con cardinalidades y claves.",
+    "donde": "Nueve entidades identificadas en el inventario del monorepo.",
+    "falta": "Dibujar el diagrama entidad-relación en draw.io con cardinalidades y claves.",
+    "peso": "",
+    "dependeDe": [
+      "D-33"
+    ]
+  },
+  {
+    "id": "D-32",
+    "nombre": "Diccionario de datos",
+    "bloque": 3,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Nueve entidades con campo, tipo, longitud, nulo y regla de validación.",
+    "donde": "No existe diccionario.",
+    "falta": "Documentar tabla por tabla a partir de las migraciones SQL.",
+    "peso": "",
+    "dependeDe": [
+      "D-31",
+      "D-33"
+    ]
+  },
+  {
+    "id": "D-33",
+    "nombre": "Scripts de base de datos",
+    "bloque": 3,
+    "estado": "parcial",
+    "momento": "AT2",
+    "contenido": "Esquema, datos de prueba y procedimientos en SQL.",
+    "donde": "Migraciones V1 a V4 y seeds R__01 a R__04 existen en db/migrations.",
+    "falta": "Verificar el contenido de las migraciones y exportarlas al anexo.",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-34",
+    "nombre": "Especificación de API",
+    "bloque": 3,
+    "estado": "parcial",
+    "momento": "AT2",
+    "contenido": "Endpoints, método, contrato de entrada y salida, códigos de error.",
+    "donde": "Endpoints de autenticación documentados en la guía de instalación.",
+    "falta": "Documentar catálogo, citas, usuarios y notificaciones con sus contratos.",
+    "peso": "",
+    "dependeDe": [
+      "D-30"
+    ]
+  },
+  {
+    "id": "D-35",
+    "nombre": "Prototipos de interfaz",
+    "bloque": 3,
+    "estado": "hecho",
+    "momento": "AT2",
+    "contenido": "Pantallas del alcance con estados vacío, error y carga.",
+    "donde": "Diecisiete capturas del sistema construido, superiores a cualquier mockup.",
+    "falta": "",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-36",
+    "nombre": "Aplicación desarrollada",
+    "bloque": 3,
+    "estado": "hecho",
+    "momento": "Final",
+    "contenido": "Código fuente en repositorio con historial de commits y rama estable.",
+    "donde": "Tres aplicaciones operativas en el monorepo.",
+    "falta": "Enlazar la URL del repositorio y ordenar el historial de commits.",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-37",
+    "nombre": "Manual de usuario",
+    "bloque": 3,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Recorrido por rol con capturas reales del sistema.",
+    "donde": "No existe manual de usuario.",
+    "falta": "Redactar para cliente, asesor y administrador con capturas saneadas.",
+    "peso": "",
+    "dependeDe": [
+      "D-35",
+      "D-36"
+    ]
+  },
+  {
+    "id": "D-38",
+    "nombre": "Guía de instalación",
+    "bloque": 3,
+    "estado": "hecho",
+    "momento": "Final",
+    "contenido": "Requisitos, configuración, despliegue y solución de problemas.",
+    "donde": "Guía del backend con variables de entorno y endpoints, más tools/db-setup.",
+    "falta": "",
+    "peso": "",
+    "dependeDe": []
+  },
+  {
+    "id": "D-39",
+    "nombre": "Plan de pruebas",
+    "bloque": 3,
+    "estado": "parcial",
+    "momento": "AT2",
+    "contenido": "Casos, matriz de trazabilidad historia contra caso, criterios de entrada y salida.",
+    "donde": "Siete casos definidos (P01 a P07) en la Tabla 17.",
+    "falta": "Añadir la matriz de trazabilidad y los criterios de salida.",
+    "peso": "",
+    "dependeDe": [
+      "D-20",
+      "D-34"
+    ]
+  },
+  {
+    "id": "D-40",
+    "nombre": "Reporte de ejecución",
+    "bloque": 3,
+    "estado": "falta",
+    "momento": "AT3",
+    "contenido": "Resultados de los casos, defectos, severidad y evidencia de cierre.",
+    "donde": "Ningún caso ejecutado con evidencia.",
+    "falta": "Ejecutar los siete casos y capturar cada resultado.",
+    "peso": "",
+    "dependeDe": [
+      "D-39"
+    ]
+  },
+  {
+    "id": "D-41",
+    "nombre": "Plan de integración continua",
+    "bloque": 3,
+    "estado": "falta",
+    "momento": "AT2",
+    "contenido": "Ramas, pipeline, compuertas de calidad y ambientes; captura del pipeline.",
+    "donde": "No existe plan de CI.",
+    "falta": "Definir el flujo de ramas y montar el pipeline con captura.",
+    "peso": "",
+    "dependeDe": [
+      "D-36"
+    ]
+  },
+  {
+    "id": "D-42",
+    "nombre": "Documento de seguridad",
+    "bloque": 3,
+    "estado": "parcial",
+    "momento": "Final",
+    "contenido": "Cinco controles alineados a ISO/IEC 27001:2022 y matriz de riesgos.",
+    "donde": "JWT, BCrypt, roles y CORS mencionados en el informe.",
+    "falta": "Redactar los cinco controles con justificación y matriz de riesgos.",
+    "peso": "",
+    "dependeDe": [
+      "D-30"
+    ]
+  },
+  {
+    "id": "D-50",
+    "nombre": "Diseño del asistente",
+    "bloque": 4,
+    "estado": "falta",
+    "momento": "AT3",
+    "contenido": "Intenciones, entidades, acciones, flujo conversacional y mensajes de error.",
+    "donde": "Antecedente: chatbot por palabras clave del informe Grupo 13.",
+    "falta": "Diseñar seis intenciones con foco en recomendación de hardware por presupuesto.",
+    "peso": "",
+    "dependeDe": [
+      "D-20",
+      "D-34"
+    ]
+  },
+  {
+    "id": "D-51",
+    "nombre": "Integración con la API",
+    "bloque": 4,
+    "estado": "falta",
+    "momento": "AT3",
+    "contenido": "Extensión que consulta el sistema, con autenticación y mapeo de respuesta.",
+    "donde": "No existe integración.",
+    "falta": "Construir el endpoint de recomendación y conectarlo a la extensión.",
+    "peso": "",
+    "dependeDe": [
+      "D-50",
+      "D-34"
+    ]
+  },
+  {
+    "id": "D-52",
+    "nombre": "JSON del skill",
+    "bloque": 4,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Archivo exportado desde la herramienta, requisito explícito del enunciado.",
+    "donde": "No existe.",
+    "falta": "Exportar el skill al terminar el diseño.",
+    "peso": "",
+    "dependeDe": [
+      "D-50"
+    ]
+  },
+  {
+    "id": "D-53",
+    "nombre": "Evidencia de funcionamiento",
+    "bloque": 4,
+    "estado": "falta",
+    "momento": "AT3",
+    "contenido": "Capturas y video del bot devolviendo datos reales del sistema.",
+    "donde": "No existe.",
+    "falta": "Grabar la conversación completa con datos del catálogo.",
+    "peso": "",
+    "dependeDe": [
+      "D-51"
+    ]
+  },
+  {
+    "id": "D-54",
+    "nombre": "Guión y pruebas del bot",
+    "bloque": 4,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Diálogos de ejemplo, casos límite y resultado esperado.",
+    "donde": "No existe.",
+    "falta": "Documentar diez diálogos incluyendo casos sin coincidencia.",
+    "peso": "",
+    "dependeDe": [
+      "D-50"
+    ]
+  },
+  {
+    "id": "D-60",
+    "nombre": "PPT de sustentación",
+    "bloque": 5,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Quince diapositivas con el guion de diez minutos.",
+    "donde": "No existe presentación para este curso.",
+    "falta": "Construir el PPT siguiendo el guion del documento 01.",
+    "peso": "",
+    "dependeDe": [
+      "D-70",
+      "D-53"
+    ]
+  },
+  {
+    "id": "D-61",
+    "nombre": "Guión del orador",
+    "bloque": 5,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Notas por diapositiva, transiciones y responsable de cada tramo.",
+    "donde": "No existe.",
+    "falta": "Redactar y repartir los tramos entre los cuatro integrantes.",
+    "peso": "",
+    "dependeDe": [
+      "D-60"
+    ]
+  },
+  {
+    "id": "D-62",
+    "nombre": "Video de respaldo",
+    "bloque": 5,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Grabación del recorrido funcional completo.",
+    "donde": "No existe.",
+    "falta": "Grabar en la semana 7 como seguro frente a fallos en clase.",
+    "peso": "",
+    "dependeDe": [
+      "D-36",
+      "D-63"
+    ]
+  },
+  {
+    "id": "D-63",
+    "nombre": "Datos de demostración",
+    "bloque": 5,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Conjunto coherente que reemplace los registros de prueba actuales.",
+    "donde": "Hoy la agenda muestra registros basura: holaaa, aaaaa, asdasd.",
+    "falta": "Limpiar la base y cargar un relato de demo consistente.",
+    "peso": "",
+    "dependeDe": [
+      "D-36"
+    ]
+  },
+  {
+    "id": "D-64",
+    "nombre": "Ensayo cronometrado",
+    "bloque": 5,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Dos ensayos completos y plan de contingencia.",
+    "donde": "No se ha ensayado.",
+    "falta": "Ensayar en las semanas 7 y 8.",
+    "peso": "",
+    "dependeDe": [
+      "D-60",
+      "D-61",
+      "D-62"
+    ]
+  },
+  {
+    "id": "D-70",
+    "nombre": "Informe consolidado",
+    "bloque": 6,
+    "estado": "parcial",
+    "momento": "Final",
+    "contenido": "Todas las secciones, figuras con pie y anexos, editable y PDF.",
+    "donde": "Material completo en el informe Grupo 10.",
+    "falta": "Consolidar con la nomenclatura del curso y las secciones nuevas.",
+    "peso": "",
+    "dependeDe": [
+      "D-10",
+      "D-13"
+    ]
+  },
+  {
+    "id": "D-71",
+    "nombre": "Paquete de entrega",
+    "bloque": 6,
+    "estado": "falta",
+    "momento": "Final",
+    "contenido": "Informe editable, desarrollos y presentación.",
+    "donde": "No existe.",
+    "falta": "Armar la carpeta comprimida final.",
+    "peso": "",
+    "dependeDe": [
+      "D-70",
+      "D-36",
+      "D-60"
+    ]
+  },
+  {
+    "id": "D-72",
+    "nombre": "Índice de anexos",
+    "bloque": 6,
+    "estado": "parcial",
+    "momento": "Final",
+    "contenido": "Glosario, diagramas y especificaciones con numeración correlativa.",
+    "donde": "Quince evidencias listadas en el informe.",
+    "falta": "Renumerar todo de forma correlativa y añadir remisiones.",
+    "peso": "",
+    "dependeDe": [
+      "D-70"
+    ]
+  }
+]
