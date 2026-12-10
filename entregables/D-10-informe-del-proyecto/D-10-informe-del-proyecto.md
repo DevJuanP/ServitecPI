@@ -42,7 +42,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-70 — Informe consolidado](../D-70-informe-consolidado/D-70-informe-consolidado.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-70 — Informe consolidado](../D-70-informe-consolidado/D-70-informe-consolidado.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 

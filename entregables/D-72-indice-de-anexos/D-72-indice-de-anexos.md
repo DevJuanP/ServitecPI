@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Oscar Eduardo Carrillo Bautista |
 | Depende de | D-70 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-70 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-72-indice-de-anexos/` |
 
 ## Qué debe contener
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-70 — Informe consolidado](../D-70-informe-consolidado/D-70-informe-consolidado.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-70 — Informe consolidado](../D-70-informe-consolidado/D-70-informe-consolidado.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

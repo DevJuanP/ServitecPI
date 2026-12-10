@@ -23,8 +23,8 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 38 |
-| Iniciado (`parcial`) | 2 |
+| Completado (`hecho`) | 39 |
+| Iniciado (`parcial`) | 1 |
 | Pendiente (`falta`) | 4 |
 | **Total** | **44** |
 
@@ -78,7 +78,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-62](D-62-video-de-respaldo/D-62-video-de-respaldo.md) | Video de respaldo | Completado (terminado) | 5 · Exposición | Final | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-63](D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) | [D-64](D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md) |
 | [D-63](D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) | Datos de demostración | Completado (terminado) | 5 · Exposición | Final | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | [D-62](D-62-video-de-respaldo/D-62-video-de-respaldo.md) |
 | [D-64](D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md) | Ensayo cronometrado | Pendiente (no iniciado) | 5 · Exposición | Final | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md), [D-61](D-61-guion-del-orador/D-61-guion-del-orador.md), [D-62](D-62-video-de-respaldo/D-62-video-de-respaldo.md) | — |
-| [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) | Informe consolidado | Iniciado (parcial) | 6 · Entrega final | Final | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md), [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md), [D-72](D-72-indice-de-anexos/D-72-indice-de-anexos.md) |
+| [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) | Informe consolidado | Completado (terminado) | 6 · Entrega final | Final | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md), [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md), [D-72](D-72-indice-de-anexos/D-72-indice-de-anexos.md) |
 | [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) | Paquete de entrega | Pendiente (no iniciado) | 6 · Entrega final | Final | [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) | — |
 | [D-72](D-72-indice-de-anexos/D-72-indice-de-anexos.md) | Índice de anexos | Iniciado (parcial) | 6 · Entrega final | Final | [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) | — |
 

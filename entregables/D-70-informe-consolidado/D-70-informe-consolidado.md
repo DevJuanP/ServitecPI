@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 6 · Entrega final |
 | Momento | Final |
 | Nivel en la cadena | 7 |
@@ -20,11 +20,11 @@ Todas las secciones, figuras con pie y anexos, editable y PDF.
 
 ## Dónde está hoy
 
-Fuente MD consolidada desde D-10 (371 líneas) con actualización quirúrgica de §§2.5/3.4/anexos para D-50…D-54/D-62/D-63, 6 figuras incrustadas con pie (procedencias en _fuentes/D-70-manifiesto-fuentes-inventario.md) y las 9 referencias APA de D-13 sin añadir: depositados D-70-informe-consolidado-fuente.md (64 422 bytes) y D-70-informe-consolidado.docx editable verificado por reapertura (183 párrafos, 9 tablas, 6 imágenes; 3 215 592 bytes). PDF pendiente de generación con causa literal en el manifiesto (pandoc/soffice no existen en la máquina vía subprocess; weasyprint/reportlab/fpdf no importan; python-docx 1.2.0 sí).
+Consolidado completo desde D-10 (371 líneas) con actualización quirúrgica de §§2.5/3.4/anexos para D-50…D-54/D-62/D-63, 6 figuras incrustadas con pie (procedencias en _fuentes/D-70-manifiesto-fuentes-inventario.md) y las 9 referencias APA de D-13 sin añadir, salvedades de estado intactas. Depositados: D-70-informe-consolidado-fuente.md (64 422 bytes), D-70-informe-consolidado.docx editable verificado por reapertura (183 párrafos, 9 tablas, 6 imágenes; 3 215 592 bytes, python-docx 1.2.0) y D-70-informe-consolidado.pdf generado en la continuación con reportlab 5.1.0 desde la misma fuente (3 288 962 bytes, 22 páginas, SHA-256 9b2fc957c7a3cfa4ff69e85aa7fb463c9420f140afd4465e2ae4ad2d170cc7fc; detalle y literales en el manifiesto, sección Continuación PDF / DEC-136).
 
 ## Qué falta para cerrarlo
 
-Generar D-70-informe-consolidado.pdf desde D-70-informe-consolidado-fuente.md con los comandos del manifiesto _fuentes/D-70-manifiesto-fuentes-inventario.md §2 (motivo literal: FileNotFoundError pandoc y soffice vía python -c + subprocess; ModuleNotFoundError reportlab/fpdf/weasyprint/markdown; import docx = 1.2.0).
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -47,8 +47,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Generar D-70-informe-consolidado.pdf desde D-70-informe-consolidado-fuente.md con los comandos del manifiesto _fuentes/D-70-manifiesto-fuentes-inventario.md §2 (motivo literal: FileNotFoundError pandoc y soffice vía python -c + subprocess; ModuleNotFoundError reportlab/fpdf/weasyprint/markdown; import docx = 1.2.0).
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-70-informe-consolidado/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
