@@ -547,3 +547,48 @@ todos los campos:
 - **Motivo / fuente:** DEC-018/024/031 y patrón verificaciones D-23..25; D-26 §5.2 ID3-ID4 y §7 cláusula condensada; relectura Trello planificador 2026-12-10.
 - **Impacto:** fase Trello, Bloque C Resumen, _fuentes verificación, variante donde; reversible devolviendo tarjetas con DEC nueva.
 - **Resultado de la ejecución (2026-12-10):** 13/13 movimientos «Sí ejecutada» (12 HU Sprint 4 + Goal Sprint 4 0Wxhyk2k) de «Sprint en curso» a «En revisión (Review)», un intento por tarjeta sin reintentos ni fallos; relectura posterior verificada: conteos reales antes 0/1/13/36/0, después 0/1/0/49/0, total 50→50 (variante A en el `donde`).
+
+## DEC-044 — Las actas de ceremonias van en un único Markdown combinado por sprint, con manifiesto en _fuentes/ y capturas condicionales en _evidencias/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-28 — Evidencia de ceremonias
+- **Decidió:** planificador
+- **Contexto:** contenido pide capturas y actas sin extensión; web actas narrativas PDF/page con retro separada referenciada (Scrum Guide/Atlassian/Corcava); repo narrativos .md D-03/DEC-003 y D-26/DEC-035, registros fórmulas .xlsx, capturas D-35-<nn>-slug.png _evidencias/ D-35; .md slug carpeta colisiona ficha.
+- **Decisión:** único documento actas D-28-actas-review-retrospectiva.md (slug reducido) 8 actas combinadas por sprint (Review+Retrospective c/u), más _fuentes/D-28-verificacion-trello.md manifiesto y solo si ejecutables 10 PNG _evidencias/ lista cerrada spec; sin _evidencias si no hay capturas; sin DOCX/PDF/XLSX.
+- **Alternativas descartadas:** (a) XLSX tabular — sin SUM auditar en acta y cantidades citan D-27, dos fuentes divergibles. (b) Ocho archivos sueltos — fragmenta cierre sin exigirlo contenido. (c) DOCX D-02 — acta constitución no registro ceremonias sprint. (d) solo capturas sin acta — imagen no registra alcance/estado HD/acuerdos.
+- **Motivo / fuente:** jerarquía contenido JSON → AGENTS.md/precedentes D-26/D-35 → D-21/D-26/D-27/tablero; web citada spec (desvío: acta .md coursework sin demo/feedback/asistencia inventados).
+- **Impacto:** tres rutas nuevas (actas, manifiesto, _evidencias condicional); reversible conversión/exportación sin tocar tablero.
+
+## DEC-045 — Conjunto de capturas del estado acumulado verificado, con fallback total/puntual al manifiesto si no hay sesión Trello o no se puede depositar el PNG
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-28 — Evidencia de ceremonias
+- **Decidió:** planificador
+- **Contexto:** condensada DEC-013 no existen 4 instantes cierre separados: tablero verificado planificador 2026-12-10 lastActivityAt 13:31:27Z acumula 4 lotes Review (0/1/0/49/0=50); browse conectado Chrome en planificación pero sesión Trello perfil no constatada, planificador no navegó/capturó por instrucción.
+- **Decisión:** lista cerrada 10 capturas (tablero completo, 4 Goal, HU-02 —sustitución HU-16/HU-01 solo árbol spec—, HU-03, HU-06, HU-39, HU-44) con verificación visual posterior cada PNG. Si falla conexión/sesión o guardado binario fallback total al manifiesto textual por captura error exacto y sin _evidencias/; fallo puntual «No ejecutada» solo esa fila. Nunca fabricar imágenes ni afirmar capturas no releídas. (Resultado real en la línea siguiente.)
+- **Alternativas descartadas:** (a) cuatro capturas board «al cierre cada sprint» — cuatro fotos mismo estado presente falseando cronología. (b) capturar 50 tarjetas — ilegible/redundante sin valor probatorio añadido frente Goal+muestra lote. (c) exigir captura sin fallback — bloquearía entregable o tentaría fabricar.
+- **Motivo / fuente:** relectura planificador 2026-12-10 conteos/Goals/checklists-comentarios HU-01/03/06/39/44; browse.status conectado sin sesión constatada; precedente D-35 nomenclatura/manifiesto visual; patrón fallback DEC-017/022.
+- **Impacto:** _evidencias solo si PNGs verificados; variante A/B donde JSON; reversible Sebastian F. toma capturas con sesión y sustituye manifiesto con DEC nueva.
+- **Resultado de la ejecución (2026-12-10):** Sí ejecutadas 10/10 (D-28-01 tablero completo, D-28-02 a D-28-05 Goals Sprint 1-4, D-28-06 HU-02 sin sustitución por conservar comentario, D-28-07 HU-03, D-28-08 HU-06, D-28-09 HU-39, D-28-10 HU-44 excepción), cada PNG releído visualmente y verificado legible (título/checklist) según _fuentes/D-28-verificacion-trello.md §4; variante A en el `donde` (DEC-045).
+
+## DEC-046 — Inspección documental registrada en las actas, pero ninguna tarjeta pasa a Terminado: Done estricto se mantiene en 0 por HD2 (y HD1 en HU-44)
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-28 — Evidencia de ceremonias
+- **Decidió:** planificador
+- **Contexto:** D-26 HD6 exige inspección evidenciada en D-28 y constancia en D-27 antes de Terminado, pero inspección D-27 dejó Done 0 porque HD2 sin verificación por historia (D-39 sin matriz; D-40 sin casos ejecutados) y HU-44 falla HD1 DEC-037/041. Surge si acta documental basta HD6 y mover tarjetas.
+- **Decisión:** actas dejan constancia inspección DOCUMENTAL alcance (Goal D-21, lote Review, cantidades D-27, excepciones) sin sustituir Sprint Review celebrada con stakeholders; HD6 no dado por cumplido sentido pleno y, en cualquier caso, ninguna HU cumple HD1-HD6 completos. Ninguna tarjeta pasa a Terminado (DoD) en D-28 y tablero permanece sin movimientos corrida. HU-44/45 quedan No Done/Parcial con corrección/reformulación y retorno PB gestión pendiente tras D-28/D-40 con DEC nueva.
+- **Alternativas descartadas:** (a) mover a Terminado tras acta — afirmaría Done con HD2 (y HD1 HU-44) incumplidos contra D-26 §§5/7 y DEC-041. (b) declarar HD6 cumplido por acta — convertiría redacción condensada en ceremonia celebrada sin evidencia stakeholders/feedback. (c) devolver lotes a PB ahora — anticiparía gestión cierre que D-26/D-27 difieren y falsearía patrón lotes verificado.
+- **Motivo / fuente:** D-26 §§5.1 HD1-HD6, 5.2 ID2-ID4, 7 y 8; DEC-036/037/038/041/042/043; JSON D-27/D-39/D-40; Scrum Guide 2020 sin DoD no Incremento presentable Done vía spec.
+- **Impacto:** estado HD en 4 Reviews, conteos tablero sin cambios, regla para D-39/D-40; reversible con D-40 ejecutado, HD2 evidenciado por historia y DEC nueva reclasificar HD1-HD6.
+
+## DEC-047 — Actas como registro documental condensado con fecha real de redacción y participantes por rol sin afirmar asistencia
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-28 — Evidencia de ceremonias
+- **Decidió:** planificador
+- **Contexto:** falta manda redactar actas review/retro pero condensada DEC-013 no constan sesiones celebradas semanas 1-8, ni asistentes, diálogos, feedback; plan solo carriles (Sebastian F. operador Scrum/titular D-28; titulares por carril lote) y evidencia sprint a sprint llega cierre formal tras D-25.
+- **Decisión:** encabezado común rotula actas registro documental condensado redactado 2026-12-10 (fecha real redacción, sin fechas calendario ceremonia), participantes «por rol convocados» sin afirmar asistencia, contenido derivado solo D-21/D-22..25/D-26/D-27/tablero. Acuerdos retro son acciones acotadas máx3/sprint derivadas desviaciones evidenciadas (rechazos MCP add_member/memberId, identidades no verificadas, checklist planificación sin marcar, ritmo 26,50 vs 27,75 supuesta, HU-44/45, HD2/D-39/D-40 pendiente), cada una responsable por rol y remisión, nunca citas ni decisiones presenciales inventadas.
+- **Alternativas descartadas:** (a) actas en pasado como si ceremonias celebradas — fabricaría hecho que D-28 debe evidenciar. (b) listas nominales asistentes «presentes» — ninguna fuente constata asistencia. (c) fechas calendario por sprint desde inicio supuesto — DEC-013 prohíbe por falta fuente.
+- **Motivo / fuente:** DEC-013; plan carriles/Fase2-3; verificaciones D-22..27 y DEC-016/021/027/029/041/042; Atlassian/Scrum Guide vía spec solo estructura (bien/mejorar/acciones owner).
+- **Impacto:** encabezado y textos base actas; ninguna dependencia desbloquea con afirmaciones nuevas; reversible si equipo celebra/documenta ceremonias reales se anexan actas presenciales con DEC reemplazo.
