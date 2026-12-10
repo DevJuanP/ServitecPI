@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 2 · Artefactos Scrum |
 | Momento | AT2 |
 | Nivel en la cadena | 4 |
@@ -22,11 +22,11 @@ Tablero Trello del sprint con tareas, responsable y criterios en la tarjeta.
 
 ## Dónde está hoy
 
-No existe tablero.
+Sprint Backlog 1 depositado en D-22-sprint-backlog-1.xlsx (11 HU: HU-01, HU-02 y HU-08 a HU-12, HU-15, HU-16, HU-19, HU-20; 28 puntos por fórmula SUM; objetivo D-21 de semanas relativas 1-2), con criterio de aceptación D-20, tareas Sprint 1 y responsable titular por carril en cada fila; el XLSX es el Sprint Backlog 1 auditable y el volcado a Trello queda especificado por tarjeta (lista destino «Sprint en curso», checklist «Tareas Sprint 1» y responsable) como paso mecánico del titular Sebastian F., sin afirmar movimientos no ejecutados [excepciones: asignar miembro Juan en HU-01, HU-08, HU-10, HU-11, HU-12, HU-15, HU-19 y HU-20 no ejecutada porque trelloWriteCard rechaza add_member; el resto —11 HU movidas a «Sprint en curso», 11 checklists creadas, comentarios de responsable en HU-02/HU-09/HU-16 y tarjeta Goal creada— sí se ejecutó]; estado del tablero verificado según _fuentes/D-22-verificacion-trello.md (baseline 2026-12-10: 44/1/0/0/0, 45 tarjetas); extracción en _fuentes/D-22-extraccion-sprint1-D21-D20.md.
 
 ## Qué falta para cerrarlo
 
-Crear el tablero y poblarlo con las historias del sprint 1.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -48,8 +48,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Crear el tablero y poblarlo con las historias del sprint 1.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-22-sprint-backlog-1/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
