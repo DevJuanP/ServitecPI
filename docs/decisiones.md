@@ -1330,3 +1330,47 @@ todos los campos:
 - **Motivo / fuente:** D-50 §§4/6/7/8, D-52 (52 enunciados literales), D-51 §§5/8, seed D-33 `R__03`, Crosscheck (flujo multi-turno con aserción por turno; transcript completo).
 - **Impacto:** §Guion del documento principal y §5 (procedimiento) de la spec; D-54 conserva intactos sus diez diálogos; reversible al sustituir el guion por la transcripción real de la grabación con su DEC de reemplazo.
 
+## DEC-116 — Formato de D-54 en Markdown con slug reducido más manifiesto en `_fuentes/`, sin XLSX/`_evidencias/`
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-54 — Guión y pruebas del bot
+- **Decidió:** planificador
+- **Contexto:** El `contenido` pide diálogos, casos límite y resultado esperado sin fijar extensión; la carpeta ya contiene la ficha generada `D-54-guion-y-pruebas-del-bot.md`; D-50/D-53 depositaron guiones narrativos/tabulados en Markdown con manifiesto, mientras que la web también sugiere hojas de cálculo, YAML o suites ejecutables.
+- **Decisión:** Depositar `D-54-guion-pruebas-bot.md` como fuente canónica única y `_fuentes/D-54-manifiesto-fuentes-inventario.md`; sin XLSX, sin JSON/YAML de casos, sin DOCX/PDF y sin `_evidencias/`.
+- **Alternativas descartadas:** (a) XLSX: sin fórmulas y menos legible para turnos narrativos y literales; además exigiría mantener una segunda fuente. (b) YAML/JSON: duplicaría D-52 y sugeriría una suite ejecutable no corrida. (c) `_evidencias/` vacía: prohibida por `AGENTS.md` mientras no haya media depositada.
+- **Motivo / fuente:** `contenido`/`falta` del JSON, `AGENTS.md`, precedentes D-50/D-51/D-53 y DEC-096/101/112; investigación web de Crosscheck, Conversational AI Design, QAPractices e ISTQB. Desvío declarado: la web favorece suites ejecutables; aquí no hay ejecución y manda el precedente documental del curso.
+- **Impacto:** Dos archivos autorales en `entregables/D-54-guion-y-pruebas-del-bot/`; reversible generando una vista automatizable futura sin sustituir esta fuente.
+
+## DEC-117 — Lista cerrada G-01 a G-10 sin copiar el hilo único de D-53 ni la batería P01-P07
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-54 — Guión y pruebas del bot
+- **Decidió:** planificador
+- **Contexto:** D-53 depositó un solo hilo de turnos 0-6 como recreación para evidencia futura; D-39/P01-P07 es la batería técnica del sistema y excluye los casos del asistente. D-54 exige diez diálogos del bot con casos sin coincidencia.
+- **Decisión:** Lista cerrada G-01 recomendación S/ 700, G-02 sinónimo portátil S/ 1800, G-03 E-03 presupuesto imposible, G-04 slot filling/E-08, G-05 E-02 tres niveles y derivación, G-06 E-01 e I-01 garantía, G-07 I-03 existente/inexistente, G-08 I-04 citas, G-09 E-06 sin sesión/expirada y G-10 I-05 historial con confirmación no/sí condicionada. Cada diálogo se aísla por intención, riesgo y oráculo; no se reproduce la secuencia de D-53.
+- **Alternativas descartadas:** (a) Diez turnos sueltos: no probarían memoria multi-turno. (b) Copiar el hilo D-53 y añadir casos: mezclaría recreación de evidencia con guion de pruebas. (c) Reutilizar P01-P07: son pruebas de login/citas/catálogo/API, no diálogos del asistente. (d) Un solo diálogo por intención sin casos límite: incumpliría E-02, E-03, E-06, E-08 e I-05.
+- **Motivo / fuente:** `contenido`/`falta` D-54; D-50 §§4-9.2; D-53 §§3 y 5; D-39 `:31-35`; Crosscheck (8-12 flujos con aserción por turno) y QAPractices (intención, entidades, multi-turno, fallback y slots).
+- **Impacto:** Tabla resumen, diez subsecciones y matrices de cobertura de `D-54-guion-pruebas-bot.md`; reversible renumerando G-01 a G-10 con una DEC de reemplazo.
+
+## DEC-118 — Enunciados literales de D-50/D-52, variantes rotuladas y oráculos cerrados contra el seed
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-54 — Guión y pruebas del bot
+- **Decidió:** planificador
+- **Contexto:** D-50 deposita literales con llaves `{entidad:valor}` y D-52 los consume sin redefinirlos. Algunos casos obligatorios no tienen literal directo: presupuesto imposible S/ 100, abandono del slot filling, producto inexistente y petición de borrado sin confirmación.
+- **Decisión:** Todo literal se cita carácter a carácter con llaves y se acompaña del texto limpio a enviar. Toda adaptación se rotula «variante de prueba D-54» o «entrada de guion D-54»: G-03 cambia el monto de I-02 enunciado 1 a S/ 100; G-04 omite el presupuesto y añade respuestas de no entrega; G-07-T2 usa «MacBook Pro 16 M3 Max», ausente en `R__03:25-84`; G-10 abre el borrado sin `confirmacion=si`. Producto, precio y stock solo salen del seed con línea; la igualdad de presupuesto se trata como dentro del límite.
+- **Alternativas descartadas:** (a) Presentar adaptaciones como literales D-50: falsearía la procedencia. (b) Inventar productos o precios: prohibido por D-50 §3.1. (c) Sustituir el producto inexistente por MacBook Air M2: ocultaría el caso de consulta vacía. (d) Excluir la igualdad S/ 700/S/ 1800: contradice «hasta» del enunciado y el oráculo de borde.
+- **Motivo / fuente:** D-50 `:36`, `:63`, `:68-69`, `:89`, `:118-124`; D-52 intenciones y reglas; `R__03:25-34,50`; patrón de variante rotulada de D-53 turno 6.
+- **Impacto:** Columnas de procedencia y oráculos de los diez diálogos; reversible sustituyendo una variante solo con rótulo y línea nuevos.
+
+## DEC-119 — Resultados esperados de diseño frente a conducta actual; ejecución solo fuera de este circuito
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-54 — Guión y pruebas del bot
+- **Decidió:** planificador
+- **Contexto:** D-54 documenta resultado esperado, pero no hubo corrida en vivo: D-51 verificó por lectura, D-53 no obtuvo video/capturas del bot y D-40 quedó bloqueado 0/7. Además divergen diseño y conducta en E-03 e historial.
+- **Decisión:** Cada turno separa «esperado (diseño)», «PASS/FAIL esperado» y «conducta actual constatada». G-03 declara E-03 como diseño y la recomendación fuera de presupuesto como brecha actual; G-10 condiciona lectura/borrado a `chat_messages` no verificada. Se incluye el procedimiento futuro con pin N1, Flyway/seeds, resolución previa de `chat_messages`, login demo sin transcribir contraseña, transcripción completa y veredicto por turno. Ningún diálogo se presenta como ejecutado.
+- **Alternativas descartadas:** (a) Levantar servicios o afirmar corridas: fuera de este circuito y sin evidencia. (b) Presentar la conducta E-03 actual como PASS: ocultaría HU-44 No Done. (c) Omitir la conducta actual: impediría juzgar la brecha. (d) Declarar persistencia por `ddl-auto: update`: D-51/D-53 lo prohíben expresamente.
+- **Motivo / fuente:** D-51 §§6-8 y 11; D-53 §§3-5; D-50 §§8, 9.2 y 10; DEC-113/115; Crosscheck y Conversational AI Design sobre oráculos, transcripciones completas y separación esperado/observado.
+- **Impacto:** Caja de salvedades, columnas por turno, G-03/G-10 y sección de ejecución futura; reversible solo al depositar una corrida real con manifiesto y DEC de reemplazo.
+

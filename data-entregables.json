@@ -524,11 +524,11 @@
     "id": "D-54",
     "nombre": "Guión y pruebas del bot",
     "bloque": 4,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "Final",
     "contenido": "Diálogos de ejemplo, casos límite y resultado esperado.",
-    "donde": "No existe.",
-    "falta": "Documentar diez diálogos incluyendo casos sin coincidencia.",
+    "donde": "Guión y pruebas del bot depositados en D-54-guion-pruebas-bot.md: diez diálogos G-01 a G-10 con resultado esperado de diseño, incluyendo recomendación dentro de presupuesto, sinónimo portátil, presupuesto imposible E-03, slot filling E-08, sin coincidencia E-02 con derivación, FAQ E-01, consulta existente e inexistente en el seed, derivación a citas, sin sesión/E-06 e historial I-05 con confirmación no/sí condicionado por chat_messages; enunciados reutilizados de D-50/D-52 y oráculos de productos contra R__03_seed_catalogo.sql por línea. No ejecutados en vivo; manifiesto en _fuentes/D-54-manifiesto-fuentes-inventario.md.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-50"
