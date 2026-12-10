@@ -446,3 +446,59 @@ todos los campos:
 - **Alternativas descartadas:** (a) éxito absoluto sin fallback — bloquearía o tentaría afirmar no ejecutado. (b) no intentar Trello — incumple "en la tarjeta" pudiendo ejecutarse (precedentes con escritura). (c) lote S3 a Terminado por código hecho — confunde planificación con DoD D-26 y cierre D-27/D-28. (d) fechas por HU inicio supuesto — ninguna fuente fija inicio.
 - **Motivo / fuente:** contenido/falta D-25; DEC-017 adaptado y DEC-022/028; Scrum Guide/plantillas web vía spec; D-26/27/28 falta JSON; DEC-013; autonomía decisiones.md.
 - **Impacto:** fase Trello completa, evidencia por operación, variante donde, conteos Tablero_Estado; reversible Sebastian F. ejecuta resto desde XLSX, D-27/D-28 evidencian cierres.
+
+## DEC-035 — El acuerdo DoR/DoD se deposita en Markdown con slug reducido y manifiesto Trello en _fuentes/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-26 — DoR y DoD
+- **Decidió:** planificador
+- **Contexto:** contenido no fija extensión; web página viva/checklist en tracker; repo narrativos .md (D-01,D-03,D-12,D-30,D-34,D-38) y registros con fórmulas .xlsx (D-04,D-05,D-20..D-25); .md slug carpeta colisiona ficha.
+- **Decisión:** único documento real D-26-acuerdo-dor-dod.md (slug reducido patrón D-03/DEC-003) con tablas checklist DR/HD integradas + _fuentes/D-26-verificacion-trello.md (baseline, antes/después, resultado por operación); sin _evidencias/XLSX/DOCX/PDF/YAML.
+- **Alternativas descartadas:** (a) XLSX único — sin SUM que auditar, tablas viven en .md, dos fuentes divergibles. (b) DOCX D-02 — acta formal no acuerdo normativo. (c) PDF solo — no editable/auditable. (d) solo Trello vivo — incumple AGENTS.md y precedente documento+volcado D-22..25.
+- **Motivo / fuente:** jerarquía JSON sin extensión → AGENTS.md/precedentes (.md narrativos; .xlsx solo fórmulas) → tablero como reflejo; web Scrum Guide/Scrum.org/Atlassian citadas spec.
+- **Impacto:** dos archivos nuevos; reversible conversión en D-70.
+
+## DEC-036 — Contenido normativo: DoR DR1–DR8 y DoD por niveles (historia/incremento/release), con umbrales declarados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-26 — DoR y DoD
+- **Decidió:** planificador
+- **Contexto:** falta manda redactar ambos pero solo existía mini-DoR provisional D-22..25 (DEC-017/022/028/034) y promesa «DoD formal pendiente en D-26»; Scrum Guide define DoD compromiso Incremento y no usa término DoR; web sugiere INVEST completo y DoD con despliegue.
+- **Decisión:** DoR DR1-DR8 (formato, criterio verificable, prioridad/orden, estimación completable en sprint —umbral >5pts obliga dividir, máximo vigente D-20—, respaldo trazable remisión D-34, dependencias identificadas sin bloqueo, responsable por carril, tareas esbozadas). DoD niveles historia HD1-HD6, incremento ID1-ID4, release R1-R4 (metas OBJ D-12 como medidas release no por historia). Despliegue producción fuera DoD prototipo; instalación local remitida D-38.
+- **Alternativas descartadas:** (a) INVEST literal — independencia absoluta contradice dependencias D-21 DEC-012 y negociable no bloqueante en historias ya acotadas D-20. (b) DoD solo historia — Scrum Guide lo ata al Incremento. (c) incluir despliegue producción — falso sin evidencia (P[229], DEC-030). (d) exigir P01-P07 en cada HU — excede funciones prioritarias OBJ2 y anticiparía D-40.
+- **Motivo / fuente:** campos D-20 vía extracción D-21; mini-DoR DEC-017; Scrum Guide 2020 (DoD compromiso; ready/completables en sprint; sizing por quienes hacen trabajo); Scrum.org/Atlassian vía spec con desvíos declarados (dependencias identificadas≠independencia; sin gatekeeping: DR verifican campos ya existentes D-20/tarjetas).
+- **Impacto:** §§3/5/6/13 documento y textos Trello; reversible ajustando con DEC nueva (retro D-28 o cierre D-39/D-40).
+
+## DEC-037 — HU-44 y HU-45 son excepciones declaradas (no Done) y el acuerdo no reescribe el historial D-22..D-25
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-26 — DoR y DoD
+- **Decidió:** planificador
+- **Contexto:** HU-44 «Hecha (con observación)» (sin producto en presupuesto recomienda fuera) y HU-45 «Parcial» (derivación no en todos los temas; D-21 «trabajo Sprint 4, no como hecho»); ambas en Sprint en curso por planificación condensada y lotes ya en Review sin DoD formal.
+- **Decisión:** HU-44/45 no Done bajo HD1/HD2 hasta corrección/reformulación criterio y reverificación; no cuentan entregadas en D-27 sin verificación; D-26 no las mueve/marca. Regla general rige desde vigencia para D-27/D-28: sin DoR no entra (refinamiento/PB); sin DoD no se presenta Done, no pasa a Terminado ni suma entregado, retorno se registra en D-27.
+- **Alternativas descartadas:** (a) darlas Done por estado código — contradice criterios literales y «no como hecho». (b) moverlas ahora a PB/Terminado — falsearía D-22..25 y anticiparía cierre D-27/D-28. (c) excepción tácita — acuerdo exige declaración previa para admisión con DR incumplido.
+- **Motivo / fuente:** literales HU-44/45 extracción D-21 y D-25-extraccion; Scrum Guide 2020 (sin DoD no Review; vuelve backlog); DEC-013/017/018/024/031 (condensada, Review≠Terminado).
+- **Impacto:** §8 documento, textos Trello, conteo entregados D-27; reversible reverificación con evidencia y DEC nueva al corregir/reformular.
+
+## DEC-038 — El acuerdo remite a D-39/D-40 y alimenta a D-27/D-28 sin duplicarlos ni anticipar resultados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-26 — DoR y DoD
+- **Decidió:** planificador
+- **Contexto:** HD2/HD3 necesitan casos/resultados inexistentes: D-39 parcial (faltan matriz HU↔caso y criterios salida; P01-P07 Tabla17), D-40 falta (ningún caso ejecutado con evidencia), D-27/D-28 falta; metas OBJ D-12 son criterios no resultados medidos en D-12.
+- **Decisión:** DoD exige verificación proporcional registrada (caso D-39 aplicable o verificación contra criterio) sin anticipar D-40; cierre release Nivel3 sí requiere D-40 y medición OBJ. D-26 remite D-39/D-40/D-34/D-38/D-12 y deja a D-27 conteo entregados y D-28 evidencia ceremonias, sin editar otro entregable en esta corrida.
+- **Alternativas descartadas:** (a) duplicar casos/matriz en D-26 — inventaría matriz faltante D-39. (b) declarar OBJ/pruebas cumplidas — resultados no medidos (P[227]/D-03). (c) exigir D-40 cerrado para todo Done individual — bloquearía HD2 proporcional evidenciable por historia.
+- **Motivo / fuente:** JSON D-39/D-40/D-27/D-28; D-12 §§2-3 OBJ metas; D-03 §2.2 y D-30 §8.2 cautelas P[217]/P[227]/P[229].
+- **Impacto:** §§5-6 y 9 documento; al cerrar D-39/D-40 HD2 se lee contra matriz vigente sin reescribir acuerdo (DEC ajuste si cambia criterio).
+
+## DEC-039 — Reflejo en Trello: descripción del board + tarjeta-documento en «DoR — Listo para Sprint», sin mover ninguna HU
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-26 — DoR y DoD
+- **Decidió:** planificador
+- **Contexto:** falta exige reflejarlos; relectura 2026-12-10 PB0/DoR0/Sprint13/Review36/Terminado0 total49; descripción board enuncia flujo sin criterios; no existe tarjeta D-26; vía MCP sin descripción listas (solo renombra) y trelloWriteBoard campos update con acción no confirmada runtime; trelloWriteCard create probado (Goals D-22..25).
+- **Decisión:** dos operaciones un intento c/u textos exactos spec: (1) anexar párrafo acuerdo a descripción vigente board conservando texto actual íntegro; (2) crear —solo si no existe título exacto— tarjeta «D-26 — Acuerdo DoR y DoD vigente (documento; no es HU)» en DoR pos top sin due/miembros/etiquetas/checklist. Ninguna HU/Goal se mueve/edita/comenta; nada a Terminado. Fallo puntual específico: error exacto registrado y continuar otra op; fallo genérico MCP primera escritura: detener toda escritura (fallback total). Esperado todo Sí: DoR1 (solo documento), total50.
+- **Alternativas descartadas:** (a) comentarios en 49 HU o 4 Goal — ruido y falsa apariencia cierre por tarjeta. (b) tarjeta en Terminado o PB — falsearía cierre/pila. (c) descripción listas — mecanismo inexistente MCP. (d) checklist Trello en tarjeta-documento — ~14 ops innecesarias (DR/HD en descripción). (e) segundo tablero vía create — prohibido.
+- **Motivo / fuente:** relecturas Trello spec (conteos, descripción literal, búsquedas 0, custom fields 0); schemas MCP y precedentes runtime D-22..25 (create/comentarios probados; DEC-027/034); DEC-013/017/030 (condensada sin falsear cierres/despliegue).
+- **Impacto:** descripción board y si se crea tarjeta nueva total50; manifiesto _fuentes y variante A/B donde; reversible Sebastian F. retira/ajusta anexo o tarjeta con DEC nueva; documento depositado permanece acuerdo.
+- **Resultado de la ejecución (2026-12-10):** Op1 descripción del board «No ejecutada» —`Invalid arguments for tool "trello_trelloWriteBoard": action: Expected "create"` (update no habilitado; no se creó segundo tablero)—; Op2 tarjeta-documento creada https://trello.com/c/D8IPAasg/50-d-26-acuerdo-dor-y-dod-vigente-documento-no-es-hu verificada por relectura; conteos reales 0/1/13/36/0, total 50 (variante A en el `donde`).
