@@ -555,11 +555,11 @@
     "id": "D-61",
     "nombre": "Guión del orador",
     "bloque": 5,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "Final",
     "contenido": "Notas por diapositiva, transiciones y responsable de cada tramo.",
-    "donde": "No existe.",
-    "falta": "Redactar y repartir los tramos entre los cuatro integrantes.",
+    "donde": "Guion del orador depositado en D-61-guion-orador.md con manifiesto en _fuentes/D-61-manifiesto-fuentes-inventario.md: texto a decir para las 15 láminas de D-60 en 600 s, repartido entre los 5 integrantes —corrige el «cuatro» previo— según carriles del plan, como propuesta a ensayar en D-64, sin tiempos reales medidos.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-60"

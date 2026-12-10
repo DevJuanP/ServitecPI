@@ -1585,3 +1585,58 @@ todos los campos:
 - **Motivo / fuente:** Manifiesto D-70 `:73-80` y D-37 `:20,23,31-40` (tamaños/hash y saneamiento); D-53 `:13-21` (sin capturas del bot y regla expresa para D-60); `AGENTS.md:36-37` (demo visible sin difuminar, personales reales fuera).
 - **Impacto:** Tres imágenes dentro del `.pptx` con procedencia re-hasheada en el manifiesto D-60; ningún binario nuevo en el repo. Reversible sustituyendo una incrustación por remisión con una DEC nueva.
 
+## DEC-141 — D-61 se deposita como guion Markdown (`D-61-guion-orador.md`) + manifiesto `_fuentes/`, sin XLSX/PDF/`_evidencias/` y sin tocar el PPTX de D-60
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-61 — Guión del orador
+- **Decidió:** planificador
+- **Contexto:** El `contenido` pide «Notas por diapositiva, transiciones y responsable de cada tramo» sin fijar extensión; precedentes D-53/D-54 en `.md`; DEC-139 reservó el guion corrido a D-61 sin invadir el binario de D-60.
+- **Decisión:** Depositar como documento principal `D-61-guion-orador.md` (slug reducido que no colisiona con la ficha generada `D-61-guion-del-orador.md`) y manifiesto `_fuentes/D-61-manifiesto-fuentes-inventario.md` con mapa lámina→fuente/segundos/palabras/orador, método de conteo y barridos. Sin XLSX/PDF ni `_evidencias/`; el `.pptx` de D-60 no se toca.
+- **Alternativas descartadas:** XLSX (sin datos tabulables por fórmula), PDF/DOCX (no pedidos y duplicarían la fuente editable; D-71 empaquetará lo depositado), editar las notas del PPTX (prohibido por DEC-139).
+- **Motivo / fuente:** `data-entregables.json:560` (`contenido`); `AGENTS.md:7-13`; precedentes D-53/D-54/D-60 y DEC-137/DEC-139.
+- **Impacto:** Guion y manifiesto en `entregables/D-61-guion-del-orador/`; desbloquea D-64. Reversible sustituyendo el formato con una DEC nueva.
+
+## DEC-142 — Reparto en 5 oradores (6 intervenciones: Oscar abre S1–S3 y cierra S13–S15) por carriles, como propuesta para D-64; corrige el «cuatro integrantes» del JSON
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-61 — Guión del orador
+- **Decidió:** planificador
+- **Contexto:** El equipo vigente es de 5 integrantes (`plan-de-accion.md:12-14`; D-70 portada línea 11), aunque el `falta` previo de D-61 hablaba de «cuatro integrantes»; carriles en `plan-de-accion.md:32-36`; Oscar es titular de D-60/D-61/D-70 y de las conclusiones D-13 (`plan-de-accion.md:32,117`).
+- **Decisión:** Oscar S1–S3 (110 s) y S13–S15 (90 s), Juan S4–S6 (130 s), Sebastian F. S7–S8 (95 s), Sebastian A. S9–S10 (80 s) y Yaxon S11–S12 (95 s); suma 600 s, cada lámina con único responsable, sin solapes. Es propuesta para ensayar en D-64: no consta acuerdo del equipo ni ensayo alguno, y el guion no los afirma. La corrección del «cuatro» queda en el `donde` nuevo del JSON al cerrar (el `falta` se vacía, no se reescribe).
+- **Alternativas descartadas:** 5 bloques únicos con Yaxon cerrando conclusiones/recomendaciones ajenas a su carril (D-13/D-70 de Oscar/Juan); reparto solo entre 4 (descartado por la lista vigente de 5).
+- **Motivo / fuente:** `plan-de-accion.md:12-14,32-36,117`; D-70 línea 11; `data-entregables.json:562` corregido vía `donde`.
+- **Impacto:** Reparto y tiempos por tramo en el guion y el manifiesto de D-61. Reversible reasignando tramos con una DEC nueva antes de D-64.
+
+## DEC-143 — Ritmo de planificación 130 ppm (≈1.300 palabras / 600 s), tolerancia ±10 % por lámina y total 1.200-1.400; sin tiempos reales afirmados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-61 — Guión del orador
+- **Decidió:** planificador
+- **Contexto:** Estudio Express prescribe 120-150 palabras por minuto en exposición oral y el divisor 130 para calcular duración en español; TrainMyVoice advierte que no hay norma fija de ppm en español (se miden sílabas/segundo) y recomienda medir la propia voz y ensayar completo con cronómetro; Titulema estructura la defensa de 10 minutos en apertura→desarrollo→resultados→cierre con ensayos cronometrados.
+- **Decisión:** Dimensionar el texto a decir a 130 ppm (≈2,17 palabras/s; 600 s ≈ 1.300 palabras) con presupuestos por lámina según los segundos de D-60, tolerancia ±10 % por lámina y total entre 1.200 y 1.400 palabras. El conteo excluye encabezados, notas al pie, marcas de pausa y el recuadro de contingencia. 130 ppm es presupuesto de planificación, no medición: ningún tiempo real se afirma en D-61; la medición corresponde a D-64. Desvío declarado frente a la web: se mantienen exactamente 15 láminas en 600 s y texto a decir en frases orales completas, porque manda D-60/D-61.
+- **Alternativas descartadas:** 120 ppm (más lento, dejaría ~1.200 palabras con poco margen de recorte); 150 ppm (riesgo de atropello con cambios de orador).
+- **Motivo / fuente:** Fuentes web citadas en la spec §2 de D-61 (Estudio Express, divisor 130; TrainMyVoice, sin norma fija en español); segundos de D-60 (manifiesto D-60 §3).
+- **Impacto:** Presupuestos por lámina, conteos ejecutados y barrido en el manifiesto de D-61 (total 1.286 palabras). Reversible ajustando el ritmo con una DEC nueva antes de D-64.
+
+## DEC-144 — Contingencia oral si falla la demo en vivo: pase a capturas del PPT + guion D-62 en ≤30 s sin depurar, sin prometer video
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-61 — Guión del orador
+- **Decidió:** planificador
+- **Contexto:** D-62 §5.5 (`D-62-guion-video-respaldo.md:76-81`) prescribe disparador, frase única y fallback en menos de 30 s sin depurar en vivo hacia un video de respaldo; pero D-62 es guion sin grabación obtenida y D-53 consta sin capturas del bot ni video (conversación recreada, no observada), por lo que «pasamos al video» sería falso.
+- **Decisión:** Incluir en S11, en recuadro de cautela no contado en el presupuesto, la frase: «Si en este momento la demostración en vivo no respondiera, no nos detendríamos a depurar frente al jurado: pasaríamos, en menos de treinta segundos, a las capturas de esta presentación y al guion de respaldo D-62, que recorren el mismo flujo por rol.»
+- **Alternativas descartadas:** Prometer «el video de respaldo» (inexistente); depurar en vivo frente al jurado (penaliza tiempo y credibilidad).
+- **Motivo / fuente:** D-62 §5.5 (`:76-81`); D-53 (sin capturas del bot); caveats del manifiesto D-60 (§7).
+- **Impacto:** Frase de contingencia en S11 del guion de D-61, adaptada a capturas/guion sin video. Reversible sustituyendo la frase con una DEC nueva.
+
+## DEC-145 — Denegación de shell constatada literalmente + contingencia de comando simple alternativo; lo denegado no se afirma como ejecutado
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-61 — Guión del orador
+- **Decidió:** ejecutor (constancia de corrida)
+- **Contexto:** En esta corrida el comando simple `git branch --show-current` devolvió literalmente `{"error":{"type":"permission.rejected","message":"Permission denied: shell"},"content":[]}`. La rama quedó constatada con el comando simple alternativo `git status` (`On branch entregable/D-61-guion-del-orador`), sí ejecutado.
+- **Decisión:** Registrar la denegación literal en el manifiesto (§1), usar el comando simple alternativo que sí se ejecutó y no afirmar como ejecutado lo denegado. DEC-145 aplica solo por esta denegación constatada en la corrida de D-61.
+- **Alternativas descartadas:** Repetir en bucle el comando denegado; afirmar la rama sin constancia ejecutada.
+- **Motivo / fuente:** Manifiesto `_fuentes/D-61-manifiesto-fuentes-inventario.md` §1 (literal de la denegación y de `git status`).
+- **Impacto:** Constancia honesta de una denegación y de su contingencia; ningún paso de la spec se da por ejecutado sin literal. Reversible por naturaleza al no constarse nuevas denegaciones.
+
