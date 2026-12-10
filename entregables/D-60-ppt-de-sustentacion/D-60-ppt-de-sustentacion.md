@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 5 · Exposición |
 | Momento | Final |
 | Nivel en la cadena | 8 |
@@ -20,11 +20,11 @@ Quince diapositivas con el guion de diez minutos.
 
 ## Dónde está hoy
 
-No existe presentación para este curso.
+Presentación de sustentación depositada en D-60-ppt-de-sustentacion.pptx (15 diapositivas en total, 16:9, generada con python-pptx 1.0.2; 3025592 bytes, SHA-256 0cab369eb4316c629efaf59b6f2874a7dd230c644e89db4a52ef2ec40c185e23): guion de diez minutos (600 s repartidos en el manifiesto _fuentes/D-60-manifiesto-fuentes-inventario.md) derivado del informe consolidado D-70 por no existir guion cerrado de 15 en el repo («documento 01» sin referente localizable); 3 imágenes incrustadas desde origen D-30/D-37 (Fig. 1 y Figs. 2/5 de D-70, capturas estáticas anteriores a D-63) sin copiar binarios; notas breves por lámina (tiempo, fuente D-70 y transición) sin invadir el guion del orador D-61; salvedades intactas (Done estricto 0 y código 106/111, batería D-40 0/7, CI D-41 no instalado, asistente HU-44 No Done/HU-45 Parcial con E-03 y chat_messages, sin afirmar bot/demo en vivo, video ni conformidad). Sin PDF extra ni _evidencias/ por decisión de la spec (DEC-137/DEC-140).
 
 ## Qué falta para cerrarlo
 
-Construir el PPT siguiendo el guion del documento 01.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -47,8 +47,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Construir el PPT siguiendo el guion del documento 01.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-60-ppt-de-sustentacion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

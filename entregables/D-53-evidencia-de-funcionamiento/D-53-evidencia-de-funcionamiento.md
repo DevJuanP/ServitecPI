@@ -42,7 +42,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-60 — PPT de sustentación](../D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-60 — PPT de sustentación](../D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 

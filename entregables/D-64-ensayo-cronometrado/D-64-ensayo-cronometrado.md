@@ -11,7 +11,7 @@
 | Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez |
 | Depende de | D-60, D-61, D-62 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-60, D-61 |
+| ¿Dependencias cerradas? | No — faltan: D-61 |
 | Carpeta del documento | `entregables/D-64-ensayo-cronometrado/` |
 
 ## Qué debe contener
@@ -36,7 +36,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-60 — PPT de sustentación](../D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-60 — PPT de sustentación](../D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-61 — Guión del orador](../D-61-guion-del-orador/D-61-guion-del-orador.md) — **Pendiente (no iniciado)** · JSON: `falta`
 - [D-62 — Video de respaldo](../D-62-video-de-respaldo/D-62-video-de-respaldo.md) — **Completado (terminado)** · JSON: `hecho`
 
