@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Yaxon Paul Calle Castillo (titular, con apoyo de Juan Alonso Esteban Pajuelo Chipana) |
 | Depende de | D-50, D-34 |
 | Desbloquea a | D-53 |
-| ¿Dependencias cerradas? | No — faltan: D-50 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-51-integracion-con-la-api/` |
 
 ## Nota del plan de acción
@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse

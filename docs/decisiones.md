@@ -1122,5 +1122,60 @@ todos los campos:
 - **Motivo / fuente:** Campo `donde` de D-30 en el JSON; D-30 `_fuentes` §C (lectura de la infografía) y `D-30-arquitectura-monorepo.md` (Figura 1); regla de destino de `AGENTS.md` (la evidencia vive en la carpeta del entregable dueño). Barrido de esta corrida (`_fuentes` §C): la Figura 1 es la única figura numerada de la fuente.
 - **Impacto:** Enlace Markdown en la sección 3.1 y fila 2 del Anexo B. Reversible: D-70 puede incorporar copias finales en el paquete impreso declarando su procedencia.
 
+## DEC-096 — Formato de D-50 en Markdown con slug reducido más manifiesto en `_fuentes/`, sin XLSX/JSON/`_evidencias/`
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-50 — Diseño del asistente
+- **Decidió:** planificador
+- **Contexto:** El JSON D-50 pide intenciones, entidades, acciones, flujo y mensajes de error; la carpeta ya contiene la ficha generada homónima, por lo que el documento real necesita un slug reducido sin colisionar con ella.
+- **Decisión:** Depositar `D-50-diseno-asistente.md` y `_fuentes/D-50-manifiesto-fuentes-inventario.md`; sin `_evidencias/`, sin XLSX, sin JSON y sin DOCX/PDF.
+- **Alternativas descartadas:** XLSX (sin fórmulas; duplicaría la matriz y divergiría), JSON (es D-52), DOCX/PDF (fuera del precedente narrativo D-30/D-34/D-37/D-38).
+- **Motivo / fuente:** `contenido`/`falta` del JSON, `AGENTS.md`, precedentes D-34/D-37/D-38 y la equivalencia D-50/D-52; patrón de slug reducido de D-34/D-03/D-01.
+- **Impacto:** Archivos de `entregables/D-50-diseno-del-asistente/`; reversible renombrando la corrida si D-52 exige otra forma.
+
+## DEC-097 — Lista cerrada de seis intenciones con ancla HU y núcleo en recomendación por presupuesto
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-50 — Diseño del asistente
+- **Decidió:** planificador
+- **Contexto:** La `falta` de D-50 exige «seis intenciones con foco en recomendación de hardware por presupuesto» y hay siete HU (39–45) en el módulo.
+- **Decisión:** I-01..I-06 con su mapeo HU-39..45 (§9.1 del diseño), ≥8 enunciados por intención y ≥10 en I-02 (núcleo HU-44+HU-43), `presupuesto_pen` obligatoria con slot filling.
+- **Alternativas descartadas:** Siete intenciones, una por HU (rompe el «seis» de la `falta`); intenciones libres sin ancla HU/D-34.
+- **Motivo / fuente:** `falta` de D-50, D-20 HU-39..45 (spot-check XLSX ejecutado), teoría web de intenciones de la spec §2 (ajuste declarado: mínimo operativo 8/10 en vez de 10–20, por tratarse de un backend con prompt + respuestas locales).
+- **Impacto:** §§4–7 y §9 del diseño; D-54 reutilizará estos enunciados.
+
+## DEC-098 — Tratamiento de `chat_messages`: persistencia diseñada y declarada, tabla ausente, sin migración en D-50
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-50 — Diseño del asistente
+- **Decidió:** planificador
+- **Contexto:** HU-41/HU-42 exigen historial, pero grep `chat_messages` en `db/` del monorepo = 0 y D-40 quedó bloqueado 0/7 por «Schema validation: missing table [chat_messages]», pese a la entidad JPA constatada.
+- **Decisión:** Diseñar la persistencia por turnos y declarar el contrato `GET`/`DELETE /api/chat/historial` (D-34 §9.2) dejando I-05 «diseñado, bloqueado en persistencia»; D-50 no crea la migración ni afirma persistencia funcionando.
+- **Alternativas descartadas:** Omitir el historial (HU-41/42 lo exigen); copiar un DDL como si existiera (sería falso: V1–V4 no lo contienen).
+- **Motivo / fuente:** D-33 (9 tablas), D-40/DEC-070..077 (smoke bloqueado), entidad JPA `ChatMessage` constatada, grep en `db/` = 0 verificado en esta corrida.
+- **Impacto:** §10.3 y E-07 del diseño; crear la migración es trabajo de código vía D-51 con su propia DEC.
+
+## DEC-099 — Equivalencia rúbrica: Watson→DeepSeek/`local`, D-50 diseña y D-52 exporta el JSON; divergencia de rama declarada
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-50 — Diseño del asistente
+- **Decidió:** planificador
+- **Contexto:** La web entrega el artefacto como skill JSON de Dialogflow/Watson, pero `AGENTS.md` fija D-52 como JSON exportado y DEC-023 descarta Watson; además el monorepo en `main` avanzó a `ca7dafa…` y la rama `feat/paul-cambios` aún contiene rutas Gemini/Watson frente a la baseline DeepSeek único de D-34.
+- **Decisión:** D-50 es el diseño documental canónico con mapa a D-52 (§2); proveedor efectivo DeepSeek por créditos + `local` (D-34 §9.1); la rama con Gemini/Watson se declara divergencia constatada, no diseño vigente; pin re-fijado en el manifiesto.
+- **Alternativas descartadas:** Diseñar un skill Watson importable (descartado por DEC-023 y sin herramienta); afirmar DeepSeek único en todo el monorepo (la rama constatada aún contiene Gemini/Watson).
+- **Motivo / fuente:** `AGENTS.md`, DEC-023, D-34 §9.1, inventario del monorepo (grep `consultarGemini`/`WatsonService` en `feat/paul-cambios` @824491c) y `.git/refs/heads/main` = `ca7dafa26ae7246a4d416661e3f6025db5dbc209`.
+- **Impacto:** §§1–2 y §10.1 del diseño, manifiesto §6; cerrar la brecha es trabajo de código/D-51.
+
+## DEC-100 — Shell denegada en un comando: error literal consignado y variante aplicada sin afirmar lo denegado
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-50 — Diseño del asistente
+- **Decidió:** ejecutor
+- **Contexto:** En esta corrida, el comando simple `git rev-parse HEAD` fue denegado con el error literal `Permission denied: shell`. Comandos simples posteriores (`git status`, spot-check del XLSX, extracción mínima del DOCX Grupo 13, `python build.py`, `python entregables/generar-entregables.py`) sí se ejecutaron.
+- **Decisión:** Consignar el error literal en el manifiesto (§5) y en esta DEC; no afirmar como ejecutado lo denegado. La rama se confirmó leyendo `.git/HEAD` y `git status`; el spot-check HU-39..45 y la extracción Grupo 13 se ejecutaron con comandos simples posteriores, por lo que la variante del borrador D-20 quedó como respaldo y no como sustituto.
+- **Alternativas descartadas:** Repetir el comando denegado en variantes compuestas; afirmar la ejecución del comando denegado; detener el entregable pese a que el resto de comandos simples funcionó (patrón DEC-006).
+- **Motivo / fuente:** Spec §6 (comandos simples de uno en uno; declarar el error literal y seguir) y DEC-006.
+- **Impacto:** Constancia en manifiesto §5 y en este registro; pendiente para el orquestador: ninguno sobre el contenido de D-50, salvo que decida re-ejecutar `git rev-parse HEAD` por trazabilidad.
+
 
 

@@ -23,9 +23,9 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 31 |
+| Completado (`hecho`) | 32 |
 | Iniciado (`parcial`) | 2 |
-| Pendiente (`falta`) | 11 |
+| Pendiente (`falta`) | 10 |
 | **Total** | **44** |
 
 - **Raíces** (sin dependencias, atacables de inmediato): [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md), [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md), [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md)
@@ -68,7 +68,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-40](D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) | Reporte de ejecución | Completado (terminado) | 3 · Entregables técnicos | AT3 | [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) | [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) |
 | [D-41](D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md) | Plan de integración continua | Completado (terminado) | 3 · Entregables técnicos | AT2 | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | — |
 | [D-42](D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) | Documento de seguridad | Completado (terminado) | 3 · Entregables técnicos | Final | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | — |
-| [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) | Diseño del asistente | Pendiente (no iniciado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-20](D-20-product-backlog/D-20-product-backlog.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md), [D-52](D-52-json-del-skill/D-52-json-del-skill.md), [D-54](D-54-guion-y-pruebas-del-bot/D-54-guion-y-pruebas-del-bot.md) |
+| [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) | Diseño del asistente | Completado (terminado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-20](D-20-product-backlog/D-20-product-backlog.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md), [D-52](D-52-json-del-skill/D-52-json-del-skill.md), [D-54](D-54-guion-y-pruebas-del-bot/D-54-guion-y-pruebas-del-bot.md) |
 | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) | Integración con la API | Pendiente (no iniciado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-53](D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) |
 | [D-52](D-52-json-del-skill/D-52-json-del-skill.md) | JSON del skill | Pendiente (no iniciado) | 4 · Watson Assistant (asistente IA) | Final | [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) | — |
 | [D-53](D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) | Evidencia de funcionamiento | Pendiente (no iniciado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) |

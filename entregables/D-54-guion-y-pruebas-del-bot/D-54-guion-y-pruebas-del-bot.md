@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Yaxon Paul Calle Castillo |
 | Depende de | D-50 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-50 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-54-guion-y-pruebas-del-bot/` |
 
 ## Qué debe contener
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

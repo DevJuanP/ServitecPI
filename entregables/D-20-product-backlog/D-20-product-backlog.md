@@ -44,7 +44,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 - [D-21 — Release Plan](../D-21-release-plan/D-21-release-plan.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-26 — DoR y DoD](../D-26-dor-y-dod/D-26-dor-y-dod.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
