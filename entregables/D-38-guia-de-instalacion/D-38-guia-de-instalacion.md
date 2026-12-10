@@ -18,7 +18,7 @@ Requisitos, configuración, despliegue y solución de problemas.
 
 ## Dónde está hoy
 
-Guía del backend con variables de entorno y endpoints, más tools/db-setup.
+Guía de instalación local y despliegue de SERVITEC en D-38-guia-instalacion.md, redactada desde README.md y tools/db-setup/README.md del monorepo (feat/paul-cambios@824491c8c928f526c32a1a9c910139a267b8b7b9, según D-36), con manifiesto de fuentes en _fuentes/D-38-manifiesto-fuentes.md; sin valores de secretos ni código copiado; remite a D-30 (arquitectura/puertos), D-34 (29 operaciones/API) y D-36 (identificación URL/rama/HEAD).
 
 ## Qué falta para cerrarlo
 
