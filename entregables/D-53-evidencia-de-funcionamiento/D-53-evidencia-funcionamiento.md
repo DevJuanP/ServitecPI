@@ -99,13 +99,12 @@ Naturaleza declarada por el propio D-35: «capturas estáticas del sistema final
 
 | HU | Intención D-50 | Dónde se constata cada pieza |
 |---|---|---|
-| HU-39 | I-01 (FAQ) | Guion turno 4; diseño D-50 §4 I-01; contrato D-51 |
-| HU-40 | I-02 (recomendación por presupuesto) | Guion turnos 1 y 6; seed `R__03:25,27,28`; `recomendar()` máx. 4 (D-51 §8) |
-| HU-41 | I-03 (consulta de producto) | Guion turnos 2-3; seed `R__03:25,32` |
-| HU-42 | I-06 → E-02 (fuera de alcance) | Guion turno 5; D-50 E-02 (`:192`) |
-| HU-43 | E-03 (sin presupuesto posible) | Guion turno 6 (variante); D-50 E-03 (`:193`); brecha vigente D-51 §8 |
-| HU-44 | Cierre del asistente | **No Done** (DEC-037/041; D-50 §10.2, D-51 §13.2) |
-| HU-45 | Recomendación dentro de presupuesto | **Parcial** (DEC-037/041; D-50 §10.2, D-51 §13.2) |
+| HU-39 | Enviar/recibir mensaje — transporte de I-01..I-06 | Guion turnos 1-6 (todo el hilo viaja por este transporte); contrato D-51 |
+| HU-40 | Preguntas frecuentes | Guion turnos 2-4 (I-03/I-01): consulta de producto/precio y horarios; diseño D-50 §4 |
+| HU-41 + HU-42 | Recuperar historial + borrar historial = I-05 | **Sin turno en este guion** (I-05 no forma parte del hilo 0-6); sin persistencia verificada (`chat_messages` ausente, D-40 0/7) |
+| HU-43 | Recomendaciones junto a la respuesta | Guion turnos 1-3, tarjetas `nombre/precio/categoría/stock/motivo` (D-51 §5); máx. 4 (D-51 §8) |
+| HU-44 | Recomendar hardware por presupuesto = I-02 | Guion turnos 1 y 6; seed `R__03:25,27,28`; filo E-03 (turno 6 variante, brecha vigente D-51 §8); **No Done** (DEC-037/041; D-50 §10.2, D-51 §13.2) |
+| HU-45 | Sin coincidencia → derivar = I-06 → E-02 | Guion turno 5; D-50 E-02 (`:192`); con apoyo de derivación I-04 según D-50 §9.1; **Parcial** (DEC-037/041; D-50 §10.2, D-51 §13.2) |
 
 Piezas de proyecto: D-51 (integración API, sin corrida en vivo §11), D-52 (configuración del asistente: 52 enunciados literales), D-33 (seed R__03), D-35 (capturas estáticas remitidas por ruta), D-37 §4.6 («Sin captura»), D-40 (0/7 por `chat_messages` ausente).
 
@@ -124,7 +123,7 @@ Desvío declarado: la web sugiere video + capturas de una corrida real; aquí ma
 **Proyecto (ruta:línea):**
 
 - `data-entregables.json:508-522` — ficha D-53 (`contenido`, `falta`, `dependeDe: [D-51]`).
-- `entregables/D-51-integracion-api/D-51-integracion-api.md` §§5, 7, 8, 11, 13.2 — tarjetas, `chat_messages`, `recomendar()`/E-03, sin corrida en vivo, HU-44/HU-45.
+- `entregables/D-51-integracion-con-la-api/D-51-integracion-api.md` §§5, 7, 8, 11, 13.2 — tarjetas, `chat_messages`, `recomendar()`/E-03, sin corrida en vivo, HU-44/HU-45.
 - `entregables/D-50-*/` §4 (`:47,63,68,84,87,135`), E-02 (`:192`), E-03 (`:193`), §10.2 — enunciados literales y casos límite (fuente del guion §3).
 - `entregables/D-33-scripts-de-base-de-datos/R__03_seed_catalogo.sql:25,27,28,32` — Alienware m16 R2 S/ 1800 stock 5; Razer Blade 16 S/ 3500; Lenovo Legion Pro 7i Gen 9 S/ 2299; Acer Aspire 5 S/ 700 stock 12.
 - `entregables/D-35-prototipos-de-interfaz/D-35-prototipos-interfaz.md:16-18,230` y `_evidencias/` (P-01..P-10) — capturas estáticas sin chat, remitidas por ruta en §2.

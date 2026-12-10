@@ -88,3 +88,4 @@ Fuente: `entregables/D-33-scripts-de-base-de-datos/R__03_seed_catalogo.sql`.
 - `python build.py` → `Generado: index.html` (ejecutado, sin denegación).
 - `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (35 completados, 2 iniciados, 7 pendientes)` (ejecutado después, sin denegación).
 - La regeneración sí se ejecutó en esta corrida; no se editó a mano ninguna ficha ni `index.html`.
+- Corrección ordenada por el revisor (sin DEC nueva): actualizada la cláusula del `donde` de D-53 en `data-entregables.json` al literal «sin capturas del bot ni video obtenidos en esta corrida» y regenerado en orden sobre el JSON final — `python build.py` → `Generado: index.html`; `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (35 completados, 2 iniciados, 7 pendientes)`. Sin denegaciones en esta corrección; DEC-116 sigue ausente.

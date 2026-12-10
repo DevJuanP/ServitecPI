@@ -1298,7 +1298,7 @@ todos los campos:
 - **Motivo / fuente:** DEC-100 y DEC-106 (patrón de shell denegada) y §6 de esta spec.
 - **Impacto:** Constancia en manifiesto y en este registro; al ejecutarse la validación con shell, esta entrada queda como constancia histórica de la desviación.
 
-**DEC-112 — Formato de D-53 en Markdown de slug reducido más manifiesto en `_fuentes/`, sin `_evidencias/`, sin video ni copias**
+## DEC-112 — Formato de D-53 en Markdown de slug reducido más manifiesto en `_fuentes/`, sin `_evidencias/`, sin video ni copias
 - **Fecha:** 2026-12-10 · **Entregable:** D-53 — Evidencia de funcionamiento · **Decidió:** planificador
 - **Contexto:** El `contenido` pide «capturas y video» sin fijar extensión; la carpeta ya contiene la ficha generada `D-53-evidencia-de-funcionamiento.md`; en este circuito no se obtuvo captura del bot ni video (ver DEC-113), y `AGENTS.md` prohíbe crear carpetas vacías.
 - **Decisión:** Depositar `D-53-evidencia-funcionamiento.md` (slug reducido, patrón D-50/D-51/D-37) y `_fuentes/D-53-manifiesto-fuentes-inventario.md`; sin `_evidencias/`, sin `.mp4/.webm/.mov`, sin PNG copiados y sin XLSX/DOCX/PDF/JSON separado.
@@ -1306,7 +1306,7 @@ todos los campos:
 - **Motivo / fuente:** Jerarquía `contenido` del JSON → `AGENTS.md` y precedentes D-40/D-50/D-51/D-52/D-37 → investigación web (transcript + media etiquetada; desvío declarado: sin media real disponible manda el reporte honesto tipo D-40).
 - **Impacto:** Dos archivos autorales en `entregables/D-53-evidencia-de-funcionamiento/`; reversible depositando la media real futura con una DEC de reemplazo.
 
-**DEC-113 — Alcance honesto de D-53 frente a `contenido`/`falta`: `hecho` tipo D-40 sin capturas del bot ni video, con guion rotulado y procedimiento de grabación pendiente**
+## DEC-113 — Alcance honesto de D-53 frente a `contenido`/`falta`: `hecho` tipo D-40 sin capturas del bot ni video, con guion rotulado y procedimiento de grabación pendiente
 - **Fecha:** 2026-12-10 · **Entregable:** D-53 — Evidencia de funcionamiento · **Decidió:** planificador
 - **Contexto:** `contenido`/`falta` piden capturas y video grabando la conversación completa, pero en esta corrida no hay servicios levantados verificables, ni navegador de captura, ni persistencia del chat verificada (D-51 §11 sin corrida; D-40 0/7 por `chat_messages`; globs de video = 0; capturas de chat en todo el repo = 0). Levantar el stack con `ddl-auto: update` mutaría la BD demo enmascarando el hueco Flyway.
 - **Decisión:** Cerrar D-53 como reporte honesto del estado (patrón D-40): inventario constatado, remisión sin copia a D-35, un guion de conversación única rotulado «recreación derivada — no observada» y el procedimiento exacto para grabar fuera de este circuito; `estado: hecho`, `falta: ""` solo tras depositar los archivos, con el `donde` declarando «sin capturas del bot ni video obtenidos». Queda prohibido afirmar funcionamiento en vivo o que el video existe.
@@ -1314,7 +1314,7 @@ todos los campos:
 - **Motivo / fuente:** D-51 §13.5, D-40 (0/7, DEC-070..077), DEC-102 (pin N1), DEC-104 (ejemplos ilustrativos rotulados), investigación web ContextQA («never present historical media as a live run»; fallback etiquetado si el preflight falla).
 - **Impacto:** `donde`/`estado`/`falta` de D-53, caja de salvedades y aviso a D-60 (§4.9 de la spec); reversible: al depositarse la grabación real con metadatos, una DEC de reemplazo actualiza el alcance.
 
-**DEC-114 — Capturas existentes solo por remisión-ruta, sin copia ni incrustación; la de usuarios con dato personal real queda excluida**
+## DEC-114 — Capturas existentes solo por remisión-ruta, sin copia ni incrustación; la de usuarios con dato personal real queda excluida
 - **Fecha:** 2026-12-10 · **Entregable:** D-53 — Evidencia de funcionamiento · **Decidió:** planificador
 - **Contexto:** D-35 deposita 10 capturas (P-01..P-10, sistema construido según su §1, estáticas y sin chat); D-37 las reutilizó copiadas con prefijo (9 byte-idénticas + 1 saneada solo en la celda del correo personal real de P-05, DEC-060). En D-53 ninguna prueba el `contenido` (ninguna es del bot) y copiarlas duplicaría binarios.
 - **Decisión:** Referenciar D-35 por ruta relativa en la tabla de inventario, sin copiar ni incrustar PNG alguno; en particular no se reproduce P-05 (`D-35-04-usuarios-roles.png`), con su correo personal real, cuyo saneamiento sigue remitido a D-63. Datos demo `@servitec.pe` permanecen visibles por diseño en sus carpetas dueñas, sin difuminar.
@@ -1322,7 +1322,7 @@ todos los campos:
 - **Motivo / fuente:** DEC-095 (figuras remitidas por ruta sin duplicar binarios), DEC-060/061 (P-05 y «sin captura» del asistente), `AGENTS.md` (demo visible; fuera solo dato personal real ajeno al demo).
 - **Impacto:** Tabla de inventario de D-53 y ausencia deliberada de `_evidencias/`; reversible si una futura captura del chat se deposita con su manifiesto.
 
-**DEC-115 — Conversación completa como guion único derivado de D-50 con datos del seed D-33, sin invadir D-54**
+## DEC-115 — Conversación completa como guion único derivado de D-50 con datos del seed D-33, sin invadir D-54
 - **Fecha:** 2026-12-10 · **Entregable:** D-53 — Evidencia de funcionamiento · **Decidió:** planificador
 - **Contexto:** La `falta` pide «grabar la conversación completa con datos del catálogo» (un hilo) y D-54 pedirá diez diálogos con casos límite (`dependeDe: [D-50]`, no depende de D-53). Sin corrida en vivo, las respuestas solo pueden ser **esperadas/tipo** del diseño, nunca observadas.
 - **Decisión:** Un solo hilo de turnos 0-6: enunciados literales D-50 §4 (I-02 presupuesto 1800, I-03 Alienware m16 R2, I-03 Acer Aspire 5, I-01 horarios, I-06 dólar→E-02, I-02 presupuesto imposible S/ 100→E-03), cada respuesta como «esperada/tipo D-50» contra datos del seed `R__03` verificados por línea (Alienware m16 R2 S/ 1800 stock 5 `:25`; Acer Aspire 5 S/ 700 stock 12 `:32`), bajo el rótulo «guion derivado — no observado». El turno E-03 declara la conducta actual (recomienda fuera igual, D-51 §8) frente al diseño esperado.
