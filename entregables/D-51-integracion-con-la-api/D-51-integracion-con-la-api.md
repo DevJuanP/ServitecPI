@@ -43,7 +43,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-53 — Evidencia de funcionamiento](../D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-53 — Evidencia de funcionamiento](../D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
