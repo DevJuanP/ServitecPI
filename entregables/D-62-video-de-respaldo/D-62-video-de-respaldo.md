@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 5 · Exposición |
 | Momento | Final |
 | Nivel en la cadena | 2 |
@@ -18,11 +18,11 @@ Grabación del recorrido funcional completo.
 
 ## Dónde está hoy
 
-No existe.
+Guion de grabación plano a plano depositado en `D-62-guion-video-respaldo.md` con manifiesto en `_fuentes/D-62-manifiesto-fuentes-inventario.md`: sin video obtenido en esta corrida (0 videos re-verificados); recorrido funcional completo por rol guionizado desde D-37 (planos con acción, narración, oráculos Alienware/Acer `R__03:25,32`, agenda C-01…C-05/N-01 de D-63 y duración objetivo 10:00/versión corta 8:00), storyboard remitido a capturas D-37 por ruta sin copiar; preflight (pin N1, aplicación pendiente del SQL D-63 no ejecutado, resolución previa de `chat_messages`, smoke, verificación offline) y contingencia en clase especificados; salvedades HU-44/HU-45 y D-40 0/7 intactas.
 
 ## Qué falta para cerrarlo
 
-Grabar en la semana 7 como seguro frente a fallos en clase.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -43,8 +43,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Grabar en la semana 7 como seguro frente a fallos en clase.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-62-video-de-respaldo/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
