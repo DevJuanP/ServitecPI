@@ -362,8 +362,8 @@
     "estado": "hecho",
     "momento": "Final",
     "contenido": "Código fuente en repositorio con historial de commits y rama estable.",
-    "donde": "Tres aplicaciones operativas en el monorepo.",
-    "falta": "Enlazar la URL del repositorio y ordenar el historial de commits.",
+    "donde": "Aplicación identificada en el repositorio externo https://github.com/DevJuanP/SERVITEC-Monorepo, rama auditada feat/paul-cambios, HEAD 824491c8c928f526c32a1a9c910139a267b8b7b9, depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto _fuentes/D-36-manifiesto-monorepo.md; sin código copiado porque el código vive en ../SERVITEC-Monorepo (AGENTS.md).",
+    "falta": "",
     "peso": "",
     "dependeDe": [],
     "destino": "entregables/D-36-aplicacion-desarrollada/"
