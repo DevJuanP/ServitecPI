@@ -18,7 +18,7 @@ Riesgo, probabilidad, impacto, respuesta y responsable.
 
 ## Dónde está hoy
 
-Tabla 20 del informe: seis riesgos con mitigación y responsable.
+Tabla 20 del informe (servitec - docs/SERVITEC_Informe_Final_Grupo10.docx): seis riesgos con probabilidad, impacto, mitigación y responsable, depositados en D-05-registro-de-riesgos.xlsx.
 
 ## Qué falta para cerrarlo
 
