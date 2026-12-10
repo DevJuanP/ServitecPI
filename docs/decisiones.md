@@ -1428,3 +1428,39 @@ todos los campos:
 - **Motivo / fuente:** `V1:11`; `R__02:1-13` sin reproducir su hash; `D-33-manifiesto…:62`; `D-37…:19`; DEC-050, DEC-062, DEC-105/110.
 - **Impacto:** Alcance del SQL, tabla de usuarios del MD y barridos del cierre; reversible solo si el mecanismo de provisión del monorepo cambia, con DEC de reemplazo.
 
+## DEC-126 — Formato de D-62 en Markdown de slug reducido más manifiesto en `_fuentes/`, sin video ni `_evidencias/`
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-62 — Video de respaldo · **Decidió:** planificador
+- **Contexto:** `contenido` pide una grabación sin fijar extensión; la carpeta contiene la ficha `D-62-video-de-respaldo.md`; no se obtuvo video (DEC-127) y `AGENTS.md:11-13` prohíbe carpetas vacías.
+- **Decisión:** Depositar `D-62-guion-video-respaldo.md` (slug reducido) y `_fuentes/D-62-manifiesto-fuentes-inventario.md`; sin `.mp4/.webm/.mov`, sin `_evidencias/`, sin PNG copiados, sin XLSX/DOCX/PDF ni `.srt` separado.
+- **Alternativas descartadas:** (a) Video real — imposible honesto en este circuito (§3.3). (b) `_evidencias/` vacío — prohibido por `AGENTS.md`. (c) XLSX shot-list — segunda fuente divergible sin fórmulas. (d) Copiar capturas D-37 — duplicaría binarios (DEC-095/114).
+- **Motivo / fuente:** Jerarquía: `contenido` JSON → `AGENTS.md` y precedentes D-40/D-53/D-54/D-63 (DEC-112/113/116/120) → investigación web (storyboard+media etiquetada); desvío: la web sugiere entregar el `mp4`, aquí manda el reporte honesto tipo D-40/D-53.
+- **Impacto:** Dos archivos nuevos en `entregables/D-62-video-de-respaldo/`; reversible depositando la grabación real futura en `_evidencias/` con DEC de reemplazo.
+
+## DEC-127 — Alcance honesto de D-62 frente a `contenido`: `hecho` tipo D-40/D-53 sin video, con guion plano a plano y producción pendiente
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-62 — Video de respaldo · **Decidió:** planificador
+- **Contexto:** `contenido`/`falta` piden grabar el recorrido completo, pero sin stack verificable, sin navegador de captura, con SQL D-63 sin aplicar y `chat_messages` bloqueante (D-40 0/7); globs de video = 0 re-verificados.
+- **Decisión:** Cerrar D-62 como reporte honesto (patrón D-40/D-53): guion por planos cronometrado, remisión sin copia a capturas D-37, preflight exacto y contingencia en clase; `estado: hecho`, `falta: ""` solo tras depositar, con `donde` declarando «sin video obtenido en esta corrida». Prohibido afirmar que existe grabación o demo funcionando.
+- **Alternativas descartadas:** (a) Levantar stack en el subagente — inviable sin navegador/captura y con riesgo de falsear origen/persistencia. (b) Presentar capturas D-35/D-37 como el recorrido grabado — son estáticas, sin interactividad ni chat. (c) Dejar D-62 en `falta` sin depositar — no mejora la verdad y bloquea a D-64, que consume este respaldo.
+- **Motivo / fuente:** D-40 (`:9,21,34`), D-53 manifiesto §2, DEC-113 (alcance honesto sin video), D-63 salvedad 1 (`:11`).
+- **Impacto:** `estado/donde/falta` de D-62, caja de salvedades y aviso a D-64; reversible solo depositando la grabación real con metadatos (§5.6) y DEC de reemplazo.
+
+## DEC-128 — Capturas solo por remisión-ruta a D-37 (P-05 saneada), sin copia ni incrustación
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-62 — Video de respaldo · **Decidió:** planificador
+- **Contexto:** D-35/D-37 depositan 10 capturas estáticas P-01..P-10; la P-05 original de D-35 contiene correo personal real y la copia de D-37 ya está saneada en una celda (manifiesto D-37 §1-2).
+- **Decisión:** Remitir cada plano a su ruta `../D-37-manual-de-usuario/_evidencias/D-37-<nn>-<slug>.png` (P-05 siempre la saneada de D-37); sin copiar ni incrustar PNG; datos demo `@servitec.pe` visibles por diseño en su carpeta dueña, sin difuminar.
+- **Alternativas descartadas:** (a) Copias con prefijo D-62 — duplicarían binarios y sugerirían evidencia nueva (DEC-095/114). (b) Incrustar imágenes en el guion — una imagen aislada sin la toma no prueba el recorrido. (c) Remitir P-05 a la original de D-35 — arrastraría el correo personal real prohibido.
+- **Motivo / fuente:** DEC-095, DEC-114, DEC-060 (saneamiento P-05), `AGENTS.md:36-37`.
+- **Impacto:** Columna de referencia visual de la tabla §5.3 y ausencia de `_evidencias/`; reversible remitiendo a recapturas futuras con su manifiesto.
+
+## DEC-129 — Guion cerrado en 13 planos + título/cierre (10:00; 8:00 sin condicionados) con preflight y contingencia, sin invadir D-60/D-61/D-64
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-62 — Video de respaldo · **Decidió:** planificador
+- **Contexto:** El recorrido completo debe cubrir cliente, asesor y administrador (D-37 §§4-6) en ≤10 min de sustentación, con datos demo D-63 aún sin aplicar y chat bloqueado; D-61 (orador) y D-64 (ensayos) existen como entregables separados.
+- **Decisión:** Lista cerrada T0 + planos 1-13 con inicio acumulado, acción, narración-modelo, oráculo con línea (`R__03:25,32`; agenda C-01…C-05/N-01) y duración; planos 9 (asesor), 10 (usuarios) y 12 (asistente) **condicionados** a preflight (vista propia, BD saneada, `chat_messages`+smoke); preflight §5.4, verificación offline y contingencia en clase §5.5, nomenclatura/metadatos futuros §5.6. Sin guion del orador ni cronometraje de ensayos.
+- **Alternativas descartadas:** (a) Un solo plano por rol — mezcla acciones y rompe el salto por índice en contingencia. (b) Incluir el asistente como plano incondicional — afirmaría un bot vivo bloqueado por `chat_messages` (HU-44/45). (c) Guion de orador o plan de ensayos — invade D-61/D-64. (d) Duración libre — sin tope no sirve como seguro dentro de los 10 min.
+- **Motivo / fuente:** D-37 §§2-7, D-63 §8 (`:112-114`), D-53 §§3-4, D-40; web verificada (IBM storyboard por paso, SlidesMate/Waveup fallback; desvío de duración: 10:00 por «recorrido completo» frente a 2-5 min habitual).
+- **Impacto:** Tabla §5.3, preflight y contingencia del documento principal, y uso por D-64; reversible ajustando duraciones/planos con DEC de reemplazo al grabar.
+
