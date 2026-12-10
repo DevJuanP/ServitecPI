@@ -43,7 +43,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## Qué desbloquea al cerrarse
 
 - [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Pendiente (no iniciado)** · JSON: `falta`
 
 ## Checklist de cierre

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 4 · Watson Assistant (asistente IA) |
 | Momento | AT3 |
 | Nivel en la cadena | 3 |
@@ -22,11 +22,11 @@ Intenciones, entidades, acciones, flujo conversacional y mensajes de error.
 
 ## Dónde está hoy
 
-Antecedente: chatbot por palabras clave del informe Grupo 13.
+Diseño del asistente depositado en D-50-diseno-asistente.md: seis intenciones cerradas I-01..I-06 (≥8 enunciados por intención, ≥10 en I-02 recomendar_hardware_por_presupuesto, con entidades tipadas del seed D-33/DTO D-34), tabla global de entidades con rol desde JWT, contrato POST /api/chat/mensaje (op. 25) y GET/DELETE /api/chat/historial (ops. 26-29), flujo por turnos con slot filling de presupuesto_pen y mensajes E-01..E-08; equivalencia D-50 diseña / D-52 exporta el JSON, sin Watson (DEC-023, DeepSeek+local según D-34 §9.1, con divergencia de rama feat/paul-cambios declarada); salvedades: HU-44 No Done y HU-45 Parcial (DEC-037/041), tabla chat_messages ausente en Flyway V1-V4 (I-05 diseñado, bloqueado en persistencia); inventario y pin en _fuentes/D-50-manifiesto-fuentes-inventario.md.
 
 ## Qué falta para cerrarlo
 
-Diseñar seis intenciones con foco en recomendación de hardware por presupuesto.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -49,8 +49,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Diseñar seis intenciones con foco en recomendación de hardware por presupuesto.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-50-diseno-del-asistente/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
