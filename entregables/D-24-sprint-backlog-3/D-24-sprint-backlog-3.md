@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez |
 | Depende de | D-23 |
 | Desbloquea a | D-25 |
-| ¿Dependencias cerradas? | No — faltan: D-23 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-24-sprint-backlog-3/` |
 
 ## Qué debe contener
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-23 — Sprint Backlog 2](../D-23-sprint-backlog-2/D-23-sprint-backlog-2.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-23 — Sprint Backlog 2](../D-23-sprint-backlog-2/D-23-sprint-backlog-2.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
