@@ -380,3 +380,69 @@ todos los campos:
 - **Alternativas descartadas:** (a) éxito absoluto sin fallback — bloquearía o tentaría afirmar no ejecutado. (b) no intentar Trello — incumple "en la tarjeta" pudiendo ejecutarse (D-22/D-23). (c) lote S2 a Terminado por código hecho — confunde planificación con DoD D-26 y cierre D-27/D-28 (DEC-017/024). (d) fechas por HU inicio supuesto — ninguna fuente fija inicio (DEC-013).
 - **Motivo / fuente:** contenido/falta D-24; DEC-017 adaptado y DEC-022; Scrum Guide/Atlassian vía spec; D-26/27/28 falta JSON; DEC-013; autonomía decisiones.md.
 - **Impacto:** fase Trello completa, evidencia por operación, variante donde, conteos Tablero_Estado; reversible: Sebastian F. ejecuta resto desde XLSX, D-27/D-28 evidencian cierres.
+
+## DEC-029 — Responsables del Sprint 4 con carril IA de Yaxon; en Trello, responsable por comentario sin reintentar las operaciones ya rechazadas
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-25 — Sprint Backlog 4
+- **Decidió:** planificador
+- **Contexto:** contenido exige responsable con criterio en tarjeta sin fuente persona-por-HU; carriles plan (Juan backend/datos/CI, Sebastian Alejandro frontend/demo, Yaxon asistente IA titular D-50..54 con Juan apoyando D-51, Sebastian F. operador); respaldo literal por HU 2026-12-10; tablero 4 miembros, Sebastian Alejandro no identificable (LonelyGlitch_ no equiparado, 3 verificaciones), Oscar no miembro; trelloWriteCard sin add_member (D-22) y memberId add_item rechazado runtime D-23.
+- **Decisión:** titular por respaldo predominante Juan HU-13/14 (4pts), Sebastian Alejandro HU-36/37/38 (7pts), Yaxon HU-39..45 (16pts), apoyo contrario principal (Juan para todo bloque IA); Sebastian F. operador nunca titular desarrollo; en Trello un comentario/HU textos modelo spec, ítems sin memberId/due, sin reintentos aunque schema liste parámetros; yaxcallecastillo consta miembro sin equiparación formal a Yaxon (titularidad por plan, no membresía).
+- **Alternativas descartadas:** (a) solo Juan/Sebastian Alejandro ignorando carril IA — contradice plan y deja asistente 7HU sin titular de plan. (b) reintentar memberId por schema — ya rechazado runtime D-23 error exacto, sin evidencia nueva. (c) equiparar lonelyglitch_=Sebastian Alejandro o yaxcallecastillo=Yaxon sin confirmación — identidades no verificadas. (d) Sebastian F. titular todo — confunde operación con desarrollo. (e) rebalancear contra respaldo — titularidad sigue respaldo no carga (precedente D-23 21/6).
+- **Motivo / fuente:** plan carriles y decisión IA sin Watson (proveedor por créditos, D-52 JSON exportado); DEC-016/021/027; respaldos literales 12 tarjetas 2026-12-10; D-22-verificacion §4 y D-23-verificacion §5 errores exactos.
+- **Impacto:** cols responsable Sprint_Backlog, comentarios Trello, §5 _fuentes verificación; reversible con DEC nueva (cuentas confirmadas o MCP habilita asignación).
+
+## DEC-030 — «Cierre y despliegue» y «foco en pruebas y entrega» se cumplen como verificación y cierre planificados, sin afirmar despliegue a producción
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-25 — Sprint Backlog 4
+- **Decidió:** planificador
+- **Contexto:** contenido manda tareas cierre/despliegue y falta foco pruebas/entrega, pero corrida condensada sin despliegue evidenciado (DEC-013 semanas relativas; D-38 documenta instalación/despliegue local sin afirmar producción); semana 8 D-21 es cierre/Review final/retro/evidencia condensada; D-26/D-27/D-28 falta.
+- **Decisión:** cierre sin inventar despliegue: (1) Goal4 semana 8 planificada y remisión D-38/D-27/D-28/D-26; (2) Metodologia §6 checklist textual verificación rotulada planificado no ejecutado; (3) Tareas 2-3/HU verbos comprobación contra criterio/respaldo (foco pruebas); ninguna HU nueva/punto alterado (12/27 intactos), ningún ítem «desplegar a producción», nada a Terminado.
+- **Alternativas descartadas:** (a) afirmar despliegue ejecutado — falso sin evidencia. (b) HU/tarea despliegue con puntos — falsearía SUM=27 y duplicaría D-38. (c) omitir cierre — incumple contenido/falta.
+- **Motivo / fuente:** cronograma D-21 semanas 7-8 vía spot-check; DEC-013/017/022/028; JSON D-25/D-26/D-27/D-28/D-38; Scrum Guide sin DoD no presentable como terminado vía spec.
+- **Impacto:** descripción Goal4, Metodologia §6, Tareas 2-3/HU, donde cierre; reversible con DEC reemplazo si despliegue real evidenciado.
+
+## DEC-031 — Al abrir el Sprint 4, el lote del Sprint 3 (13 HU + Goal) pasa a «En revisión (Review)», no a Terminado
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-25 — Sprint Backlog 4
+- **Decidió:** planificador
+- **Contexto:** patrón DEC-018/024; condensada DEC-013; D-26 falta, D-27/D-28 falta; lote S3 íntegro en Sprint en curso re-verificado 2026-12-10 (checklist Tareas Sprint 3 + comentario/HU).
+- **Decisión:** Goal3 (oLjnB6az) + 13 HU a Review conservando checklists/comentarios; sin marcar/archivar/retirar miembros ni afirmar Review celebrada ni DoD; 12 Sprint 4 ocupan Sprint en curso.
+- **Alternativas descartadas:** (a) Terminado por código "Hecha" D-20 — confunde planificación con DoD D-26 y cierre D-27/D-28 (DEC-017). (b) lote mezclado en Sprint en curso — borra frontera sprints. (c) devolver a Product Backlog — sin inspección DoD (Scrum Guide), pierde lote listo D-27/D-28. (d) archivar Goal3 — pierde trazabilidad.
+- **Motivo / fuente:** JSON D-25/D-26/D-27/D-28; DEC-013/017/018/022/024/028; relectura Trello 2026-12-10 y D-24-verificacion.
+- **Impacto:** fase Trello 14 movimientos, Tablero_Estado, _fuentes verificación, donde; reversible devolviendo con DEC nueva.
+
+## DEC-032 — Goal del Sprint 4 como tarjeta única sin puntos; Sprint 4 a «Sprint en curso» y Product Backlog a 0
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-25 — Sprint Backlog 4
+- **Decidió:** planificador
+- **Contexto:** Sprint Backlog=Goal+ítems+plan Scrum Guide; Goals S1-S3 sin puntos (DEC-019/025); búsqueda 2026-12-10 no existe Goal4; las 12 restantes en PB son exactamente Sprint 4 (conteos 12/0/14/22/0=48).
+- **Decisión:** crear (solo si no existe título exacto) «Sprint 4 — Goal: cierre del prototipo con panel admin/asesor y asistente con recomendación por presupuesto (27 pts, semanas relativas 7-8)» en Sprint en curso top, objetivo/hito literales D-21 (spot-check, DEC-030), alcance 12HU, relativas sin fechas, remisiones D-26/D-27/D-28/D-38; no HU, sin puntos/checklist/due/miembros; mover 12 HU a Sprint en curso; esperados si todo Sí PB0/DoR0/Sprint13/Review36/Terminado0/total49 a verificar por relectura.
+- **Alternativas descartadas:** (a) objetivo solo XLSX — tablero sin why visible. (b) contar Goal entre 12 o puntos — falsea SUM=27. (c) Goal por módulo panel/asistente — contra unicidad Sprint Goal. (d) dejar resto en PB — ninguna tarjeta fuera Sprint 4 en PB verificado.
+- **Motivo / fuente:** Scrum Guide vía spec; precedentes Goals ycIfs1Qs/wF3ZVt7O/oLjnB6az DEC-019/025; DEC-012/013; relectura 2026-12-10.
+- **Impacto:** tarjeta nueva (total esperado 49), fase Trello 12 movimientos, Tablero_Estado; reversible con DEC, no archivar.
+
+## DEC-033 — El Sprint Backlog 4 se deposita en Excel de 3 hojas con dos fuentes en _fuentes/ y sin evidencias ni compañero
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-25 — Sprint Backlog 4
+- **Decidió:** planificador
+- **Contexto:** contenido sin extensión; práctica tablero vivo + plantillas Excel web citadas; repo .xlsx D-20/D-21/D-22/D-23/D-24; .md slug completo colisiona ficha; D-27 necesita SUM; capturas D-28.
+- **Decisión:** único documento real D-25-sprint-backlog-4.xlsx 3 hojas análogas D-24 (Sprint_Backlog 12HU 14cols D14=SUM(D2:D13)=27 criterio/respaldo literales tareas titular/apoyo mecanismo/resultado lista/URL; Tablero_Estado antes/esperado/real; Metodologia 8 apartados) + ambos _fuentes/; sin _evidencias/DOCX/PDF/MD, sin burndown/fechas por HU. En la ejecución el spot-check XLSX sí se ejecutó con secuencias cortas `python -c`/openpyxl permitidas; los comandos `git` y de script suelto fueron denegados con el error exacto `Permission denied: shell` (sin simular ese acceso), patrón DEC-006 solo para esa contingencia.
+- **Alternativas descartadas:** (a) solo Trello vivo — incumple AGENTS.md y D-27 sin cifras. (b) Markdown único — colisión y pierde SUM. (c) XLSX+MD duplicado — divergible. (d) capturas en D-25 — criterio D-28 no garantizado.
+- **Motivo / fuente:** jerarquía contenido tabular → AGENTS.md/precedentes .xlsx DEC-007/011/015/020/026 → D-21/tarjetas; web spec (desvío snapshot manda).
+- **Impacto:** tres archivos nuevos; reversible regenerando/exportando sin tocar tablero.
+
+## DEC-034 — Alcance Trello de esta corrida: solo operaciones especificadas, un intento por operación y fallback total o puntual; mini-DoR provisional sin D-26
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-25 — Sprint Backlog 4
+- **Decidió:** planificador
+- **Contexto:** condensada DEC-013; no toda sesión escritura Trello confirmada (DEC-006); board sin custom fields útiles; D-26 falta no afirmar formal.
+- **Decisión:** orden lote S3→Review DEC-031; por HU S4 checklist Tareas Sprint 4 3 ítems sin marcar sin memberId/due, comentario responsable DEC-029 y movimiento a Sprint en curso; Goal4 solo si no existe DEC-032; registrar por operación y reverificar. Fallo puntual: "No ejecutada" error exacto y seguir. Fallback total: primera escritura denegada/MCP no disponible → detener toda escritura, XLSX backlog auditable listo p/ volcado Sebastian F., resultados "No ejecutado", donde variante B. Nunca due/custom fields/etiquetas nuevas/renombrados/archivar/mark_done/ítems marcados/Terminado/afirmar Review-DoD; mini-DoR provisional D-26 pendiente; sin fechas por HU DEC-013.
+- **Alternativas descartadas:** (a) éxito absoluto sin fallback — bloquearía o tentaría afirmar no ejecutado. (b) no intentar Trello — incumple "en la tarjeta" pudiendo ejecutarse (precedentes con escritura). (c) lote S3 a Terminado por código hecho — confunde planificación con DoD D-26 y cierre D-27/D-28. (d) fechas por HU inicio supuesto — ninguna fuente fija inicio.
+- **Motivo / fuente:** contenido/falta D-25; DEC-017 adaptado y DEC-022/028; Scrum Guide/plantillas web vía spec; D-26/27/28 falta JSON; DEC-013; autonomía decisiones.md.
+- **Impacto:** fase Trello completa, evidencia por operación, variante donde, conteos Tablero_Estado; reversible Sebastian F. ejecuta resto desde XLSX, D-27/D-28 evidencian cierres.
