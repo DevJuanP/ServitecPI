@@ -215,3 +215,47 @@ todos los campos:
 - **Alternativas descartadas:** (a) Recortar el plan a siete semanas — incumple el contenido «cuatro sprints de dos semanas». (b) Reescribir el horizonte del informe a ocho semanas — contradice D-12 y el barrido del DOCX Grupo 10. (c) Asignar fechas calendario — serían inventadas, sin fecha de inicio en ninguna fuente.
 - **Motivo / fuente:** Contenido y `donde` de D-21; `plan-de-accion.md` (planificación documentada y evidencia condensada, única fecha límite: entrega final); extracción de D-12 (`_fuentes/D-12-extraccion-objetivos-justificacion.md`: OBJ1 semanas 5-7, OBJ2/OBJ3 cierre semana 7) y barrido del DOCX Grupo 10 (tabla de semanas 1-7, sin plan de sprints por HU).
 - **Impacto:** Hoja Cronograma_Semana (8 filas) y Metodologia §5. Reversible: fijando una fecha de inicio real con una DEC de reemplazo.
+
+## DEC-014 — El tablero ya existe y ya tiene las 45 tarjetas; «poblar el Sprint 1» es completarlas, no crear tablero ni tarjetas
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-22 — Sprint Backlog 1
+- **Decidió:** planificador
+- **Contexto:** JSON dice "No existe tablero"/"Crear el tablero…" vs plan-de-accion líneas 52-55 tablero creado 2026-12-09 con 5 listas operado por Sebastian F.; ficha D-22 advierte desactualización; verificación real 2026-12-10: board abierto, 5 listas, 45 tarjetas (44 PB, 1 DoR, 0 Sprint/Review/Terminado), 11 HU Sprint 1 con criterios en descripción.
+- **Decisión:** Se tiene por bueno el tablero existente y por creadas las 45 HU; en D-22 poblar = completar las 11 existentes (mover a Sprint en curso, checklist Tareas Sprint 1, responsable DEC-016/017) y depositar XLSX auditable; no segundo tablero ni duplicadas (solo crear HU si relectura confirma ausencia, registrándolo).
+- **Alternativas descartadas:** (a) tablero nuevo — duplica oficial. (b) 11 tarjetas nuevas — duplican HU ya pobladas 2026-12-10. (c) detenerse a preguntar — la realidad verificada resuelve.
+- **Motivo / fuente:** Verificación §1.1 (44/1/0/0/0, URLs 11 HU); plan-de-accion 52-55; ficha D-22:17; JSON D-22 líneas 172-174.
+- **Impacto:** Alcance fase Trello y donde al cerrar; reversible retirando movimientos/checklists, historial no se borra.
+
+## DEC-015 — El Sprint Backlog 1 se deposita en Excel de 3 hojas con dos fuentes en _fuentes/ y sin evidencias ni compañero
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-22 — Sprint Backlog 1
+- **Decidió:** planificador
+- **Contexto:** Contenido no fija extensión; web tablero vivo o tabla snapshot Markdown (Scrum Guide, Scrum.org, Atlassian, MarkdownTables); repo registros .xlsx D-20/D-21/D-04/D-05 (DEC-007/011); .md slug completo colisiona con ficha; D-27 necesita fórmula; D-28 aporta capturas; shell planificador denegó relectura XLSX D-21 (spot-check paso 2 ejecutor).
+- **Decisión:** Único documento real D-22-sprint-backlog-1.xlsx 3 hojas (Sprint_Backlog 11 HU SUM=28 criterio literal tareas responsable lista URL resultado; Tablero_Estado; Metodologia 8 apartados) + ambos _fuentes/; sin _evidencias/DOCX/PDF/MD compañero.
+- **Alternativas descartadas:** (a) solo Trello vivo — incumple AGENTS.md y D-27 sin cifras. (b) Markdown único — colisión y sin fórmula. (c) XLSX+MD duplicado — divergible. (d) capturas en D-22 — son D-28, no garantizadas.
+- **Motivo / fuente:** Jerarquía contenido tabular → AGENTS.md/precedentes .xlsx → fuente D-21 y tablero poblado → web citada (desvío: donde web sugiere Markdown manda .xlsx curso).
+- **Impacto:** Tres archivos nuevos; reversible regenerando/exportando sin tocar tablero.
+
+## DEC-016 — Responsables del Sprint 1 por carril técnico con límites de membresía Trello verificados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-22 — Sprint Backlog 1
+- **Decidió:** planificador
+- **Contexto:** Contenido exige responsable pero ninguna fuente asigna persona por HU; carriles plan líneas 32-36 (Juan backend/datos/CI, Sebastian Alejandro frontend/demo, Sebastian F. Scrum/titular D-22...); board 4 miembros Juan admin/Yax/Sebastian Egusquiza/LonelyGlitch_ no verificable; Oscar no miembro; 10/11 tarjetas sin miembro, HU-01 Yax preexistente.
+- **Decisión:** Titular por respaldo en tarjeta: Juan en HU-01,08,10,11,12,15,19,20 y Sebastian Alejandro en HU-02,09,16 con apoyos tabla; Sebastian F. operador/titular D-22 no titular desarrollo; en Trello miembro solo Juan (ARI verificado) donde titular; HU Sebastian Alejandro comentario con responsable del plan (cuenta no identificada sin ambigüedad, LonelyGlitch_ no equiparado); miembro HU-01 no retirado, registrado distinto del titular.
+- **Alternativas descartadas:** (a) responsable en blanco/equipo — incumple contenido. (b) Sebastian F. a todo — confunde operación con desarrollo. (c) asumir LonelyGlitch_=Sebastian Alejandro — identidad no verificada. (d) presentarlo como autoría histórica — código ya hecho en D-20, esto es planificación condensada.
+- **Motivo / fuente:** Carriles plan 32-36; respaldos en descripciones Trello verificadas §1.1; miembros por trelloReadMember.
+- **Impacto:** Col F, comentarios/miembros Trello; reversible reasignando con DEC.
+
+## DEC-017 — Alcance Trello de esta corrida: completar las 11 tarjetas con fallback automático; mini-DoR provisional sin D-26
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-22 — Sprint Backlog 1
+- **Decidió:** planificador
+- **Contexto:** No consta que todo ejecutor tenga escritura Trello (precedente shell denegada DEC-006); board sin custom fields ni etiquetas útiles; D-26 falta, no fingir existe; DEC-013 semanas relativas sin fechas.
+- **Decisión:** Vía principal sobre existentes en orden numérico: checklist «Tareas Sprint 1» 3 ítems si no existe, responsable DEC-016, movimiento a Sprint en curso, tarjeta Goal solo si no existe, registrando por operación y reverificando. Fallback automático: si escritura no disponible o primera escritura denegada, detener toda escritura Trello, XLSX ES el backlog auditable especificado por tarjeta listo para volcado mecánico de Sebastian F., resultados «No ejecutado», donde variante B. Fallo puntual: «No ejecutada» en esa HU y seguir, un intento/operación. Nunca due dates/custom fields/etiquetas sin nombre/mover Review-Terminar/marcar completado/DoR-DoD formal: solo mini-DoR provisional (historia+puntos+prioridad+criterio+respaldo+responsable+tareas), D-26 pendiente declarado.
+- **Alternativas descartadas:** (a) exigir Trello absoluto sin fallback — bloquearía D-22 y tentar afirmaciones falsas. (b) nunca intentar Trello — incumple "en la tarjeta" pudiendo ejecutarse. (c) mover a Terminado porque código hecho en D-20 — confunde planificación con cierre D-27/D-28 bajo D-26. (d) fechas por HU — sin fechas en fuentes (DEC-013).
+- **Motivo / fuente:** Contenido/falta D-22; tablero verificado §1.1; Scrum Guide/Scrum.org/Atlassian; D-26 falta JSON; DEC-013; autonomía docs/decisiones.md.
+- **Impacto:** Fase Trello, evidencia por tarjeta y variante donde; reversible: Sebastian F. ejecuta resto sin cambiar XLSX, D-23/D-28 lo evidencian.

@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez |
 | Depende de | D-22, D-25 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-22, D-25 |
+| ¿Dependencias cerradas? | No — faltan: D-25 |
 | Carpeta del documento | `entregables/D-28-evidencia-de-ceremonias/` |
 
 ## Nota del plan de acción
@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-22 — Sprint Backlog 1](../D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-22 — Sprint Backlog 1](../D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-25 — Sprint Backlog 4](../D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) — **Pendiente (no iniciado)** · JSON: `falta`
 
 ## Qué desbloquea al cerrarse
