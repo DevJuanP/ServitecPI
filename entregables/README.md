@@ -23,8 +23,8 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 25 |
-| Iniciado (`parcial`) | 6 |
+| Completado (`hecho`) | 26 |
+| Iniciado (`parcial`) | 5 |
 | Pendiente (`falta`) | 13 |
 | **Total** | **44** |
 
@@ -64,7 +64,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | Aplicación desarrollada | Completado (terminado) | 3 · Entregables técnicos | Final | — (raíz) | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md), [D-41](D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md), [D-62](D-62-video-de-respaldo/D-62-video-de-respaldo.md), [D-63](D-63-datos-de-demostracion/D-63-datos-de-demostracion.md), [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) |
 | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md) | Manual de usuario | Completado (terminado) | 3 · Entregables técnicos | Final | [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | — |
 | [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md) | Guía de instalación | Completado (terminado) | 3 · Entregables técnicos | Final | — (raíz) | — |
-| [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) | Plan de pruebas | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | [D-20](D-20-product-backlog/D-20-product-backlog.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-40](D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) |
+| [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) | Plan de pruebas | Completado (terminado) | 3 · Entregables técnicos | AT2 | [D-20](D-20-product-backlog/D-20-product-backlog.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-40](D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) |
 | [D-40](D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) | Reporte de ejecución | Pendiente (no iniciado) | 3 · Entregables técnicos | AT3 | [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) | [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) |
 | [D-41](D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md) | Plan de integración continua | Pendiente (no iniciado) | 3 · Entregables técnicos | AT2 | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | — |
 | [D-42](D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) | Documento de seguridad | Iniciado (parcial) | 3 · Entregables técnicos | Final | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | — |

@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 3 · Entregables técnicos |
 | Momento | AT2 |
 | Nivel en la cadena | 3 |
@@ -24,11 +24,11 @@ Casos, matriz de trazabilidad historia contra caso, criterios de entrada y salid
 
 ## Dónde está hoy
 
-Siete casos definidos (P01 a P07) en la Tabla 17.
+Plan de pruebas depositado en D-39-plan-pruebas.md y matriz canónica en D-39-plan-de-pruebas.xlsx (hojas Matriz_HU con 45 HU, Casos_P P01-P07, Resumen con fórmulas COUNTIF/COUNTIFS y Metodologia; ambos generados desde un inventario único, precedencia XLSX para matriz/conteos y MD para casos/criterios): batería cerrada de la Tabla 17 real (§3.2.4, caption literal «Tabla 17. Plan de pruebas técnicas (casos y evidencia)», P01 inicio de sesión con credenciales válidas, P02 intento de acceso no autorizado, P03 crear cita disponible, P04 conflicto de horario, P05 cancelar una cita, P06 consultar catálogo por categoría, P07 API sin conexión a BD) con escenario, resultado esperado y evidencia literales («Captura / log por adjuntar» P01-P06, «Log por adjuntar» P07; P[198]) y desarrollo mínimo derivado rotulado en _fuentes/D-39-extraccion-tabla17.md (Tabla 17 real primaria; T[22] de §4.5 como contraste distinto); matriz HU↔caso con cobertura Directa 7, Parcial 6 y Sin caso directo 32 (verificación proporcional HD2 por criterio/endpoint D-34, sin crear casos P08+; P07 API sin conexión a BD sin HU y fuera de OBJ2, ejecutado aislado sin bloquear P01-P06 pero requerido 7/7); casos críticos OBJ2 P01-P06; criterios de entrada E1-E7, suspensión y salida S1-S7 (7/7 ejecutados en D-40, 6/6 críticos aprobados, 0 defectos críticos abiertos, HU-44/HU-45 siguen excepción); sin resultados ejecutados: D-40 queda pendiente con su evidencia por caso especificada. Rama preexistente feat/D-39-plan-de-pruebas@a96b4270144b6ec5c46fd1a2b362e488ced648bb: inspeccionada y no reutilizada por ser ancestro de main cuyo HEAD es el cierre de D-34 (0 commits por delante; sin merge/checkout/copia).
 
 ## Qué falta para cerrarlo
 
-Añadir la matriz de trazabilidad y los criterios de salida.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -49,8 +49,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Añadir la matriz de trazabilidad y los criterios de salida.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-39-plan-de-pruebas/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
