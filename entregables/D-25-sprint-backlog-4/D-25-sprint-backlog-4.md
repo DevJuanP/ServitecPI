@@ -39,7 +39,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## Qué desbloquea al cerrarse
 
 - [D-27 — Informes de avance](../D-27-informes-de-avance/D-27-informes-de-avance.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-28 — Evidencia de ceremonias](../D-28-evidencia-de-ceremonias/D-28-evidencia-de-ceremonias.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-28 — Evidencia de ceremonias](../D-28-evidencia-de-ceremonias/D-28-evidencia-de-ceremonias.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
