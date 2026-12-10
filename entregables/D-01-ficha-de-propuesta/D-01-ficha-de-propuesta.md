@@ -39,7 +39,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## Qué desbloquea al cerrarse
 
 - [D-02 — Acta de constitución](../D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-04 — Registro de interesados](../D-04-registro-de-interesados/D-04-registro-de-interesados.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-04 — Registro de interesados](../D-04-registro-de-interesados/D-04-registro-de-interesados.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-05 — Registro de riesgos](../D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
