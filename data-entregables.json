@@ -447,11 +447,11 @@
     "id": "D-42",
     "nombre": "Documento de seguridad",
     "bloque": 3,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "Final",
     "contenido": "Cinco controles alineados a ISO/IEC 27001:2022 y matriz de riesgos.",
-    "donde": "JWT, BCrypt, roles y CORS mencionados en el informe.",
-    "falta": "Redactar los cinco controles con justificación y matriz de riesgos.",
+    "donde": "Documento de seguridad depositado en D-42-documento-seguridad.md, con cinco controles del Anexo A de ISO/IEC 27001:2022 constatados por lectura del código del monorepo (8.5 autenticación segura JWT/BCrypt, 8.3 restricción de acceso por rol y propiedad, 8.24 criptografía HS256 con brecha por secreto por defecto en código no reproducido, 8.26 requisitos de aplicación con validación y CORS, 8.15 logging parcial de excepciones), sin pruebas de seguridad ejecutadas (D-40 bloqueado) ni afirmación de conformidad; matriz canónica en D-42-matriz-riesgos-seguridad.xlsx (8 riesgos: RS-01 heredado y reclasificado del registro D-05, RS-02 a RS-08 nuevos de seguridad; niveles por fórmula probabilidad×impacto; residuales abiertos) y remisiones a D-30 (arquitectura) y D-34 (contrato API); sin secretos transcritos.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-30"

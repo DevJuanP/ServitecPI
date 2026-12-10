@@ -39,7 +39,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## Qué desbloquea al cerrarse
 
 - [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-42 — Documento de seguridad](../D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-42 — Documento de seguridad](../D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 3 · Entregables técnicos |
 | Momento | Final |
 | Nivel en la cadena | 1 |
@@ -22,11 +22,11 @@ Cinco controles alineados a ISO/IEC 27001:2022 y matriz de riesgos.
 
 ## Dónde está hoy
 
-JWT, BCrypt, roles y CORS mencionados en el informe.
+Documento de seguridad depositado en D-42-documento-seguridad.md, con cinco controles del Anexo A de ISO/IEC 27001:2022 constatados por lectura del código del monorepo (8.5 autenticación segura JWT/BCrypt, 8.3 restricción de acceso por rol y propiedad, 8.24 criptografía HS256 con brecha por secreto por defecto en código no reproducido, 8.26 requisitos de aplicación con validación y CORS, 8.15 logging parcial de excepciones), sin pruebas de seguridad ejecutadas (D-40 bloqueado) ni afirmación de conformidad; matriz canónica en D-42-matriz-riesgos-seguridad.xlsx (8 riesgos: RS-01 heredado y reclasificado del registro D-05, RS-02 a RS-08 nuevos de seguridad; niveles por fórmula probabilidad×impacto; residuales abiertos) y remisiones a D-30 (arquitectura) y D-34 (contrato API); sin secretos transcritos.
 
 ## Qué falta para cerrarlo
 
-Redactar los cinco controles con justificación y matriz de riesgos.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -46,8 +46,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Redactar los cinco controles con justificación y matriz de riesgos.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-42-documento-de-seguridad/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
