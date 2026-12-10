@@ -259,3 +259,58 @@ todos los campos:
 - **Alternativas descartadas:** (a) exigir Trello absoluto sin fallback — bloquearía D-22 y tentar afirmaciones falsas. (b) nunca intentar Trello — incumple "en la tarjeta" pudiendo ejecutarse. (c) mover a Terminado porque código hecho en D-20 — confunde planificación con cierre D-27/D-28 bajo D-26. (d) fechas por HU — sin fechas en fuentes (DEC-013).
 - **Motivo / fuente:** Contenido/falta D-22; tablero verificado §1.1; Scrum Guide/Scrum.org/Atlassian; D-26 falta JSON; DEC-013; autonomía docs/decisiones.md.
 - **Impacto:** Fase Trello, evidencia por tarjeta y variante donde; reversible: Sebastian F. ejecuta resto sin cambiar XLSX, D-23/D-28 lo evidencian.
+
+## DEC-018 — Al abrir el Sprint 2, el lote del Sprint 1 (11 HU + Goal) pasa a «En revisión (Review)», no a Terminado
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-23 — Sprint Backlog 2
+- **Decidió:** planificador
+- **Contexto:** falta manda mover/añadir al cierre S1 pero corrida condensada (DEC-013, evidencia en días), D-26 falta, cierres D-27/D-28 falta.
+- **Decisión:** 11 HU + Goal (https://trello.com/c/ycIfs1Qs) a En revisión (Review) conservando checklists y miembro HU-01; sin marcar completado/archivar ni afirmar Review celebrada ni DoD; las 9 S2 ocupan Sprint en curso en la misma corrida.
+- **Alternativas descartadas:** (a) Terminado porque código "Hecha" en D-20 — confunde con DoD D-26 y cierre D-27/D-28 (DEC-017). (b) dejar lote mezclado en Sprint en curso — borra frontera sprints. (c) devolver a Product Backlog (Scrum Guide si no cumple DoD) — aquí no hay inspección y se pierde lote listo p/ D-27/D-28. (d) archivar Goal — pierde trazabilidad.
+- **Motivo / fuente:** JSON D-23/D-26/D-27/D-28; DEC-013/017; Scrum Guide 2020 vía spec; estado tablero 2026-12-10.
+- **Impacto:** fase Trello (12 movimientos), Tablero_Estado, _fuentes verificación y donde; reversible devolviendo tarjetas con DEC nueva.
+
+## DEC-019 — Goal del Sprint 2 como tarjeta única análoga, sin puntos y fuera de las 9 HU
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-23 — Sprint Backlog 2
+- **Decidió:** planificador
+- **Contexto:** Sprint Backlog = Goal(why)+PBIs(what)+plan(how); D-22 creó Goal S1 sin puntos; S2 necesita objetivo visible sin alterar compromiso 9HU/27pts.
+- **Decisión:** crear (solo si no existe título exacto) «Sprint 2 — Goal: flujo principal de citas sin solapamientos (27 pts, semanas relativas 3-4)» en Sprint en curso, objetivo/hito D-21, alcance 9 HU, no es HU ni suma, semanas relativas sin fechas, remisión Review/Terminado/DoD a D-27/D-28/D-26.
+- **Alternativas descartadas:** (a) objetivo solo XLSX — tablero sin why visible. (b) contar Goal en 9 o asignar puntos — falsea SUM=27. (c) Goal por HU — multiplica objetivos contra unicidad.
+- **Motivo / fuente:** Scrum Guide/Scrum.org vía spec; precedente D-22 Goal (ycIfs1Qs sin puntos); DEC-012/013.
+- **Impacto:** tarjeta nueva (total esperado 47), separada de las 9; reversible con DEC nueva, no archivar en esta corrida.
+
+## DEC-020 — El Sprint Backlog 2 se deposita en Excel de 3 hojas con dos fuentes en _fuentes/ y sin evidencias ni compañero
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-23 — Sprint Backlog 2
+- **Decidió:** planificador
+- **Contexto:** contenido no fija extensión; práctica tablero vivo + plantillas Excel (Scrum Guide/Atlassian/StakeholderMap); repo .xlsx D-20/D-21/D-04/D-05/D-22 (DEC-015); .md colisiona ficha; D-27 necesita fórmula; capturas D-28.
+- **Decisión:** único documento real D-23-sprint-backlog-2.xlsx 3 hojas análogas D-22 (Sprint_Backlog 9 HU SUM=27 criterio/respaldo literales tareas responsable lista URL resultado; Tablero_Estado antes/esperado/real con totales; Metodologia 8 apartados) + ambos _fuentes/; sin _evidencias/DOCX/PDF/MD.
+- **Alternativas descartadas:** (a) solo Trello vivo — incumple AGENTS.md y D-27 sin cifras. (b) Markdown único — colisión, sin SUM. (c) XLSX+MD duplicado — divergible. (d) capturas en D-23 — criterio D-28 no garantizado.
+- **Motivo / fuente:** jerarquía contenido tabular sin extensión → AGENTS.md/precedentes .xlsx (DEC-007/011/015) → D-21/D-20 y tablero; web spec (desvío: snapshot XLSX manda sobre tablero-como-único-artefacto).
+- **Impacto:** tres archivos nuevos; reversible regenerando/exportando sin tocar tablero.
+
+## DEC-021 — Responsables del Sprint 2 por carril técnico; en Trello, miembro en ítems de checklist para Juan y comentario para Sebastian Alejandro, nunca miembro de tarjeta vía MCP
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-23 — Sprint Backlog 2
+- **Decidió:** planificador
+- **Contexto:** contenido exige responsable en tarjeta sin fuente persona-por-HU; carriles plan; tablero 4 miembros (Juan/Yax/Sebastian Egusquiza=Sebastian F./LonelyGlitch_ no verificable), Sebastian Alejandro no identificable sin ambigüedad; trelloWriteCard sin add_member (rechazado D-22), trelloWriteChecklist add_item sí admite memberId en schema actual.
+- **Decisión:** titular por respaldo predominante: Juan HU-03,05,07,24,25,27,28 (21pts), Sebastian Alejandro HU-04,30 (6pts), apoyo carril contrario; Sebastian F. operador. En Trello no prometer miembro de tarjeta: Juan un intento memberId en ítems checklist Sprint 2 vía add_item (declarado miembro de ÍTEM no de tarjeta, verificado en relectura); si rechazado/no reflejado, ítem una sola vez sin memberId y responsable Juan por comentario. Sebastian Alejandro comentario spec, sin LonelyGlitch_.
+- **Alternativas descartadas:** (a) add_member tarjeta Juan — enum lo rechaza (D-22). (b) equiparar LonelyGlitch_ — no verificable en 2 relecturas. (c) Sebastian F. titular todo — confunde operación con desarrollo. (d) responsable solo XLSX sin reflejo Trello — precedente D-22 exige reflejarlo donde MCP permite.
+- **Motivo / fuente:** plan carriles/operador; DEC-016; respaldos tarjetas re-leídas 2026-12-10; miembros verificados; schema MCP consultado.
+- **Impacto:** cols J-L, ítems/comentarios Trello, registro por operación; reversible con DEC nueva. En la ejecución el intento memberId fue rechazado («args due/memberId are not enabled») y se aplicó el fallback por comentario previsto.
+
+## DEC-022 — Alcance Trello de esta corrida: solo operaciones especificadas, un intento por operación y fallback total o puntual; mini-DoR provisional sin D-26
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-23 — Sprint Backlog 2
+- **Decidió:** planificador
+- **Contexto:** corrida condensada; no toda sesión tiene escritura Trello (DEC-006); board sin custom fields/etiquetas útiles; D-26 falta.
+- **Decisión:** orden lote S1→Review (DEC-018); por HU S2 checklist 3 ítems sin marcar, responsable DEC-021, movimiento a Sprint en curso; Goal S2 si no existe (DEC-019), registrando y reverificando. Fallo puntual: "No ejecutada" y seguir. Fallback total: primera escritura denegada/MCP no disponible → detener toda escritura, XLSX es backlog auditable listo p/ volcado de Sebastian F., resultados "No ejecutado", donde variante B. Nunca due dates/custom fields/etiquetas nuevas/renombrados/archivar/mark_done/Terminado/DoR-DoD formal; mini-DoR provisional con D-26 pendiente; sin fechas por HU (DEC-013).
+- **Alternativas descartadas:** (a) éxito absoluto sin fallback — bloquearía o tentaría afirmar no ejecutado. (b) no intentar Trello — incumple "en la tarjeta" pudiendo ejecutarse. (c) lote S1 a Terminado por código hecho — confunde planificación con DoD D-26 y cierre D-27/D-28. (d) fechas por HU desde inicio supuesto — ninguna fuente fija inicio.
+- **Motivo / fuente:** contenido/falta D-23; DEC-017 adaptado (Review sí, Terminado no); Scrum Guide/Atlassian vía spec; D-26/27/28 falta JSON; DEC-013.
+- **Impacto:** fase Trello completa, evidencia por operación y variante donde; reversible: Sebastian F. ejecuta resto desde XLSX, D-27/D-28 evidencian cierres.
