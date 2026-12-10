@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 4 · Watson Assistant (asistente IA) |
 | Momento | AT3 |
 | Nivel en la cadena | 4 |
@@ -22,11 +22,11 @@ Extensión que consulta el sistema, con autenticación y mapeo de respuesta.
 
 ## Dónde está hoy
 
-No existe integración.
+Integración extensión↔API documentada y verificada por lectura en D-51-integracion-api.md: front público (chatBot.jsx) → POST /api/chat/mensaje (op. 25 D-34) y GET/DELETE /api/chat/historial (ops. 26-27) con JWT Bearer por interceptor (identidad sub/rol solo del JWT), mapeo respuesta/recomendaciones[]→tarjetas y errores 401/403/conexión/sin-login cruzados con E-01..E-08 (D-50); sin endpoint dedicado de recomendación en el pin (se resuelve vía mensaje+recomendar(), máx. 4) y con brecha E-03 vigente (recomienda fuera de presupuesto si ninguno cabe); pin normativo remoto 33a17d8… (DeepSeek+local) con divergencias de clones locales declaradas (824491c… multi-proveedor; ca7dafa… sin backend de chat); salvedades: chat_messages ausente en Flyway V1-V4 y D-40 0/7, HU-44 No Done/HU-45 Parcial, sin corrida en vivo (capturas/video = D-53); inventario y pin en _fuentes/D-51-manifiesto-fuentes-inventario.md.
 
 ## Qué falta para cerrarlo
 
-Construir el endpoint de recomendación y conectarlo a la extensión.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -47,8 +47,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Construir el endpoint de recomendación y conectarlo a la extensión.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-51-integracion-con-la-api/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

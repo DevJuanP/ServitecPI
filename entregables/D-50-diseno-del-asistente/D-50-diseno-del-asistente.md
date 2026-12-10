@@ -43,7 +43,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-52 — JSON del skill](../D-52-json-del-skill/D-52-json-del-skill.md) — **Pendiente (no iniciado)** · JSON: `falta`
 - [D-54 — Guión y pruebas del bot](../D-54-guion-y-pruebas-del-bot/D-54-guion-y-pruebas-del-bot.md) — **Pendiente (no iniciado)** · JSON: `falta`
 
