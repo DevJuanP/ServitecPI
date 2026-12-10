@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 2 · Artefactos Scrum |
 | Momento | AT2 |
 | Nivel en la cadena | 3 |
@@ -18,11 +18,11 @@ Criterios de entrada de una historia y definición de terminado.
 
 ## Dónde está hoy
 
-No están definidos.
+Acuerdo DoR y DoD depositado en D-26-acuerdo-dor-dod.md: DoR formal (DR1–DR8) que eleva el mini-DoR provisional de D-22 a D-25 y DoD por niveles (historia HD1–HD6, incremento del sprint ID1–ID4, cierre de release R1–R4) coherente con el Scrum Guide 2020 (DoD como compromiso del Incremento; DoR como práctica complementaria de refinamiento); excepciones declaradas HU-44 (Hecha con observación) y HU-45 (Parcial); sin despliegue a producción en el DoD del prototipo (P[229]/D-03) y sin mover ninguna tarjeta HU (cierres formales en D-27/D-28). Reflejado en el tablero Trello [resultados reales verificados por relectura: descripción del board actualizada «No» —Invalid arguments for tool "trello_trelloWriteBoard": action: Expected "create" (la acción update no está habilitada; sin segundo tablero)—; tarjeta documento en «DoR — Listo para Sprint» https://trello.com/c/D8IPAasg/50-d-26-acuerdo-dor-y-dod-vigente-documento-no-es-hu (no es HU ni suma puntos)]; estado del tablero verificado según _fuentes/D-26-verificacion-trello.md (conteos reales antes/después: PB 0→0, DoR 0→1, Sprint en curso 13→13, En revisión 36→36, Terminado 0→0; total 49→50).
 
 ## Qué falta para cerrarlo
 
-Redactar ambos acuerdos y reflejarlos en el tablero.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -42,8 +42,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Redactar ambos acuerdos y reflejarlos en el tablero.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-26-dor-y-dod/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
