@@ -23,8 +23,8 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 11 |
-| Iniciado (`parcial`) | 10 |
+| Completado (`hecho`) | 12 |
+| Iniciado (`parcial`) | 9 |
 | Pendiente (`falta`) | 23 |
 | **Total** | **44** |
 
@@ -39,7 +39,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | --- | --- | --- | --- | --- | --- | --- |
 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | Ficha de propuesta | Completado (terminado) | 0 · Gestión del proyecto | AT1 | — (raíz) | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md), [D-04](D-04-registro-de-interesados/D-04-registro-de-interesados.md), [D-05](D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) |
 | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | Acta de constitución | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) |
-| [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) | Informe de viabilidad | Iniciado (parcial) | 0 · Gestión del proyecto | AT1 | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | — |
+| [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) | Informe de viabilidad | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | — |
 | [D-04](D-04-registro-de-interesados/D-04-registro-de-interesados.md) | Registro de interesados | Iniciado (parcial) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | — |
 | [D-05](D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) | Registro de riesgos | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | — |
 | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) | Informe del proyecto | Iniciado (parcial) | 1 · Informe formal | Final | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md), [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) |

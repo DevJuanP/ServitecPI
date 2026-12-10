@@ -31,11 +31,11 @@
     "id": "D-03",
     "nombre": "Informe de viabilidad",
     "bloque": 0,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "AT1",
     "contenido": "Viabilidad técnica, económica y operativa; presupuesto con contingencia del 10 por ciento.",
-    "donde": "Justificación técnica y estratégica del capítulo 1.4.",
-    "falta": "Añadir presupuesto desglosado, contingencia y análisis de retorno.",
+    "donde": "Informe de viabilidad depositado en D-03-informe-viabilidad.md: §1.4 (justificación técnica y operativa; estratégica y de entorno, con Tabla 4) y §4.7 P[231] transcritos en _fuentes/D-03-extraccion-capitulo-1-4-y-4-7.md; presupuesto desglosado en soles construido como supuesto declarado del caso (sin cotizaciones en la fuente), contingencia del 10% (subtotal S/ 10,450; contingencia S/ 1,045; total S/ 11,495) y análisis de retorno por escenarios sin VPN/TIR presentados como reales.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-02"

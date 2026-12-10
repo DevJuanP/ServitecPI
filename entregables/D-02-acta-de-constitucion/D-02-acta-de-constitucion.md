@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-03 — Informe de viabilidad](../D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-03 — Informe de viabilidad](../D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
