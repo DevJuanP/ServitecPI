@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez |
 | Depende de | D-20 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-20 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-26-dor-y-dod/` |
 
 ## Qué debe contener
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
