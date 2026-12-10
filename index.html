@@ -30,9 +30,9 @@
     concentran los artefactos Scrum y Watson Assistant.
   </p>
   <ul class="chips">
-    <li class="chip"><span class="state has">33</span> listos</li>
+    <li class="chip"><span class="state has">34</span> listos</li>
     <li class="chip"><span class="state part">2</span> parciales</li>
-    <li class="chip"><span class="state miss">9</span> pendientes</li>
+    <li class="chip"><span class="state miss">8</span> pendientes</li>
     <li class="chip">44 en total</li>
     <li class="chip">7 sin dependencias</li>
   </ul>
@@ -85,22 +85,22 @@
           <tr><th scope="row"><a href="#b1">Informe formal</a></th><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td>8 puntos</td></tr>
           <tr><th scope="row"><a href="#b2">Artefactos Scrum</a></th><td class="num">9</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td>AT1 · AT2 · AT3</td></tr>
           <tr><th scope="row"><a href="#b3">Entregables técnicos</a></th><td class="num">13</td><td class="num">13</td><td class="num">0</td><td class="num">0</td><td>12 puntos</td></tr>
-          <tr><th scope="row"><a href="#b4">Watson Assistant</a></th><td class="num">5</td><td class="num">2</td><td class="num">0</td><td class="num">3</td><td>6 puntos</td></tr>
+          <tr><th scope="row"><a href="#b4">Watson Assistant</a></th><td class="num">5</td><td class="num">3</td><td class="num">0</td><td class="num">2</td><td>6 puntos</td></tr>
           <tr><th scope="row"><a href="#b5">Exposición</a></th><td class="num">5</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td>40 % de la nota</td></tr>
           <tr><th scope="row"><a href="#b6">Entrega final</a></th><td class="num">3</td><td class="num">0</td><td class="num">2</td><td class="num">1</td><td>requisito</td></tr>
         </tbody>
         <tfoot>
           <tr><th scope="row">Total</th><td class="num"><strong>44</strong></td>
-          <td class="num"><strong>33</strong></td><td class="num"><strong>2</strong></td>
-          <td class="num"><strong>9</strong></td><td></td></tr>
+          <td class="num"><strong>34</strong></td><td class="num"><strong>2</strong></td>
+          <td class="num"><strong>8</strong></td><td></td></tr>
         </tfoot>
       </table>
     </div>
 
     <div class="stats">
-      <div><span class="n">33</span><span class="k">Listos</span></div>
+      <div><span class="n">34</span><span class="k">Listos</span></div>
       <div><span class="n">2</span><span class="k">Parciales</span></div>
-      <div><span class="n">9</span><span class="k">Pendientes</span></div>
+      <div><span class="n">8</span><span class="k">Pendientes</span></div>
       <div><span class="n">11</span><span class="k">Etapas del plan</span></div>
     </div>
   </section>
@@ -197,7 +197,7 @@
             <a class="tl-item done" href="#rD-22" title="Sprint Backlog 1 — Listo"><b>D-22</b> Sprint Backlog 1</a>
             <a class="tl-item crit done" href="#rD-40" title="Reporte de ejecución — Listo"><b>D-40</b> Reporte de ejecución</a>
             <a class="tl-item done" href="#rD-51" title="Integración con la API — Listo"><b>D-51</b> Integración con la API</a>
-            <a class="tl-item" href="#rD-52" title="JSON del skill — Pendiente"><b>D-52</b> JSON del skill</a>
+            <a class="tl-item done" href="#rD-52" title="JSON del skill — Listo"><b>D-52</b> JSON del skill</a>
             <a class="tl-item" href="#rD-54" title="Guión y pruebas del bot — Pendiente"><b>D-54</b> Guión y pruebas del bot</a>
           </div>
         </div>
@@ -437,7 +437,7 @@
   </div>
 
   <h3 id="b4">Bloque 4 · Watson Assistant</h3>
-  <p class="small muted">Diseño, integración, exportación y evidencia del asistente. · 5 entregables · 2 listos, 0 parciales, 3 pendientes.</p>
+  <p class="small muted">Diseño, integración, exportación y evidencia del asistente. · 5 entregables · 3 listos, 0 parciales, 2 pendientes.</p>
 
   <div class="table-shell">
     <table>
@@ -454,7 +454,7 @@
       <tbody>
           <tr id="rD-50"><td class="num">D-50</td><th scope="row">Diseño del asistente<span class="small muted" style="display:block;font-weight:400">Nivel 3 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-20" title="Product Backlog" class="dep">D-20</a> <a href="#rD-34" title="Especificación de API" class="dep">D-34</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Diseño del asistente depositado en D-50-diseno-asistente.md: seis intenciones cerradas I-01..I-06 (≥8 enunciados por intención, ≥10 en I-02 recomendar_hardware_por_presupuesto, con entidades tipadas del seed D-33/DTO D-34), tabla global de entidades con rol desde JWT, contrato POST /api/chat/mensaje (op. 25) y GET/DELETE /api/chat/historial (ops. 26-29), flujo por turnos con slot filling de presupuesto_pen y mensajes E-01..E-08; equivalencia D-50 diseña / D-52 exporta el JSON, sin Watson (DEC-023, DeepSeek+local según D-34 §9.1, con divergencia de rama feat/paul-cambios declarada); salvedades: HU-44 No Done y HU-45 Parcial (DEC-037/041), tabla chat_messages ausente en Flyway V1-V4 (I-05 diseñado, bloqueado en persistencia); inventario y pin en _fuentes/D-50-manifiesto-fuentes-inventario.md.</span><span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>entregables/D-50-diseno-del-asistente/</code></span></td><td class="num">AT3</td></tr>
           <tr id="rD-51"><td class="num">D-51</td><th scope="row">Integración con la API<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a> <a href="#rD-34" title="Especificación de API" class="dep">D-34</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> Integración extensión↔API documentada y verificada por lectura en D-51-integracion-api.md: front público (chatBot.jsx) → POST /api/chat/mensaje (op. 25 D-34) y GET/DELETE /api/chat/historial (ops. 26-27) con JWT Bearer por interceptor (identidad sub/rol solo del JWT), mapeo respuesta/recomendaciones[]→tarjetas y errores 401/403/conexión/sin-login cruzados con E-01..E-08 (D-50); sin endpoint dedicado de recomendación en el pin (se resuelve vía mensaje+recomendar(), máx. 4) y con brecha E-03 vigente (recomienda fuera de presupuesto si ninguno cabe); pin normativo remoto 33a17d8… (DeepSeek+local) con divergencias de clones locales declaradas (824491c… multi-proveedor; ca7dafa… sin backend de chat); salvedades: chat_messages ausente en Flyway V1-V4 y D-40 0/7, HU-44 No Done/HU-45 Parcial, sin corrida en vivo (capturas/video = D-53); inventario y pin en _fuentes/D-51-manifiesto-fuentes-inventario.md.</span><span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>entregables/D-51-integracion-con-la-api/</code></span></td><td class="num">AT3</td></tr>
-          <tr id="rD-52"><td class="num">D-52</td><th scope="row">JSON del skill<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Exportar el skill al terminar el diseño.</span><span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>entregables/D-52-json-del-skill/</code></span></td><td class="num">Final</td></tr>
+          <tr id="rD-52"><td class="num">D-52</td><th scope="row">JSON del skill<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state has">Listo</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> JSON de configuración del asistente depositado en D-52-skill-asistente.json con esquema propio declarado servitec.skill/v1, construido desde D-50/D-34/D-51 (no exportado desde ninguna consola Watson/Dialogflow: DEC-023, proveedor DeepSeek por créditos con respaldo local según D-34 §9.1, pin normativo N1 33a17d8…): 6 intenciones I-01..I-06 con 52 enunciados literales de D-50 §4 (8/12/8/8/8/8) con parámetros anotados, 11 entidades D-50 §5, acciones a ops. 25–29 (sin ruta dedicada de recomendación vía POST /api/chat/mensaje, máx. 4), mensajes E-01..E-08 y reglas de contrato (JWT nunca del cuerpo, recomendaciones puede vacía, presupuesto_pen obligatoria, E-03 honesto); correspondencia, validación y salvedades (HU-44 No Done, HU-45 Parcial, chat_messages ausente) en _fuentes/D-52-manifiesto-fuentes-inventario.md.</span><span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>entregables/D-52-json-del-skill/</code></span></td><td class="num">Final</td></tr>
           <tr id="rD-53"><td class="num">D-53</td><th scope="row">Evidencia de funcionamiento<span class="small muted" style="display:block;font-weight:400">Nivel 5 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-51" title="Integración con la API" class="dep">D-51</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Grabar la conversación completa con datos del catálogo.</span><span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>entregables/D-53-evidencia-de-funcionamiento/</code></span></td><td class="num">AT3</td></tr>
           <tr id="rD-54"><td class="num">D-54</td><th scope="row">Guión y pruebas del bot<span class="small muted" style="display:block;font-weight:400">Nivel 4 de la cadena</span></th><td><span class="state miss">Pendiente</span></td><td class="deps-cell"><a href="#rD-50" title="Diseño del asistente" class="dep">D-50</a></td><td class="small"><span style="display:block"><strong>Ya existe:</strong> No existe.</span><span style="display:block;margin-top:.25rem"><strong>Falta:</strong> Documentar diez diálogos incluyendo casos sin coincidencia.</span><span class="destino" style="display:block;margin-top:.35rem"><strong>Va en:</strong> <code>entregables/D-54-guion-y-pruebas-del-bot/</code></span></td><td class="num">Final</td></tr>
       </tbody>

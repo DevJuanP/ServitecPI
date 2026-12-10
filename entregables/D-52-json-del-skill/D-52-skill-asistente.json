@@ -1,0 +1,907 @@
+{
+  "entregable": "D-52 — JSON del skill",
+  "schema": "servitec.skill/v1",
+  "metadatos": {
+    "fecha": "2026-12-10",
+    "fuentes": [
+      "D-50 — Diseño del asistente (entregables/D-50-diseno-del-asistente/D-50-diseno-asistente.md §§2, 4, 5, 6, 7, 8, 9.2, 10)",
+      "D-34 — Especificación de API REST (D-34-openapi.yaml:625,638-645,1185-1224; D-34-especificacion-api-rest.md §9:352-390)",
+      "D-51 — Integración con la API (pin N1, E-03 vigente, §§3-4, 8-9)"
+    ],
+    "pin_normativo_monorepo": "33a17d8fdd0e31fd5b47170ec436b8665210bcb3",
+    "procedencia": "JSON de configuración del asistente construido en esta corrida desde el diseño D-50, el contrato D-34 y la verificación D-51. No fue exportado desde IBM Watson, Dialogflow ni ninguna consola: no existe tal consola en el proyecto (DEC-023) y el proveedor efectivo es un backend propio."
+  },
+  "proveedor": {
+    "externo": "DeepSeek por créditos",
+    "respuesta_proveedores_permitidos": [
+      "deepseek",
+      "local"
+    ],
+    "respaldo": "local sin clave ante ausencia o fallo del proveedor externo (E-05)",
+    "watson": "no usado (DEC-023)",
+    "clasificador": "Sin clasificador ML de herramienta externa: el backend propio resuelve por prompt y respuestas locales por palabras clave (D-51 §8)",
+    "variables_solo_nombres": [
+      "DEEPSEEK_API_KEY",
+      "DEEPSEEK_MODEL",
+      "DEEPSEEK_URL",
+      "app.deepseek.api-key",
+      "app.deepseek.model",
+      "app.deepseek.url"
+    ]
+  },
+  "intenciones": [
+    {
+      "id": "I-01",
+      "nombre": "saludar_consultar_faq_servitec",
+      "hu": [
+        "HU-40",
+        "HU-39"
+      ],
+      "descripcion": "Saludar y consultar preguntas frecuentes de Servitec",
+      "ejemplos": [
+        {
+          "texto": "Hola, ¿qué tal? Quiero saber qué servicios ofrece Servitec {tema_faq:servicios}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "servicios"
+            }
+          ]
+        },
+        {
+          "texto": "¿Cuál es el horario de atención de la tienda? {tema_faq:horarios}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "horarios"
+            }
+          ]
+        },
+        {
+          "texto": "¿Cómo contacto a Servitec? Teléfono o correo {tema_faq:contacto}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "contacto"
+            }
+          ]
+        },
+        {
+          "texto": "¿Los productos tienen garantía? {tema_faq:garantia}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "garantia"
+            }
+          ]
+        },
+        {
+          "texto": "¿Hacen envíos a provincias? {tema_faq:envio}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "envio"
+            }
+          ]
+        },
+        {
+          "texto": "¿Cuál es la política de devoluciones? {tema_faq:devolucion}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "devolucion"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué medios de pago aceptan? {tema_faq:pago}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "pago"
+            }
+          ]
+        },
+        {
+          "texto": "Por cierto, ¿cómo agendo una cita? {tema_faq:como_agendar}",
+          "parametros": [
+            {
+              "entidad": "tema_faq",
+              "valor": "como_agendar"
+            }
+          ]
+        }
+      ],
+      "entidades": [
+        "tema_faq"
+      ],
+      "accion": {
+        "metodo": "POST",
+        "ruta": "/api/chat/mensaje",
+        "operacion_d34": 25,
+        "nota": "Rama FAQ local (0 tokens); sin endpoint extra (D-50 §4 I-01, §6)"
+      },
+      "respuesta_tipo": "Respuesta fija breve del tema; si el tema no consta, no inventa: pasa a I-06."
+    },
+    {
+      "id": "I-02",
+      "nombre": "recomendar_hardware_por_presupuesto",
+      "hu": [
+        "HU-44",
+        "HU-43"
+      ],
+      "descripcion": "Recomendar hardware por presupuesto (intención núcleo)",
+      "ejemplos": [
+        {
+          "texto": "Quiero una laptop para jugar, mi presupuesto es {presupuesto_pen:1500} soles {categoria_hardware:laptops} {uso:gaming}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "1500"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "laptops"
+            },
+            {
+              "entidad": "uso",
+              "valor": "gaming"
+            }
+          ]
+        },
+        {
+          "texto": "Recomiéndame una PC de escritorio para oficina hasta {presupuesto_pen:1200} soles {categoria_hardware:pc} {uso:oficina}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "1200"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "pc"
+            },
+            {
+              "entidad": "uso",
+              "valor": "oficina"
+            }
+          ]
+        },
+        {
+          "texto": "Busco un componente para armar mi equipo, tengo {presupuesto_pen:800} soles {categoria_hardware:componentes}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "800"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "componentes"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué laptops profesionales hay por menos de {presupuesto_pen:2000} soles? {categoria_hardware:laptops} {uso:profesional}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "2000"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "laptops"
+            },
+            {
+              "entidad": "uso",
+              "valor": "profesional"
+            }
+          ]
+        },
+        {
+          "texto": "Necesito una computadora para trabajar, mi presupuesto es {presupuesto_pen:1600} soles {uso:profesional}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "1600"
+            },
+            {
+              "entidad": "uso",
+              "valor": "profesional"
+            }
+          ]
+        },
+        {
+          "texto": "Portátil para gaming hasta {presupuesto_pen:1800} soles, por favor {categoria_hardware:laptops} {uso:gaming}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "1800"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "laptops"
+            },
+            {
+              "entidad": "uso",
+              "valor": "gaming"
+            }
+          ]
+        },
+        {
+          "texto": "Tengo {presupuesto_pen:700} soles, ¿qué laptop me recomiendas? {categoria_hardware:laptops}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "700"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "laptops"
+            }
+          ]
+        },
+        {
+          "texto": "Mi presupuesto es de {presupuesto_pen:750} soles para un monitor gamer {categoria_hardware:componentes} {subcategoria_hardware:monitores}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "750"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "componentes"
+            },
+            {
+              "entidad": "subcategoria_hardware",
+              "valor": "monitores"
+            }
+          ]
+        },
+        {
+          "texto": "Hasta {presupuesto_pen:1350} soles, ¿qué combo gamer me alcanza? {subcategoria_hardware:combos}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "1350"
+            },
+            {
+              "entidad": "subcategoria_hardware",
+              "valor": "combos"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué hardware me alcanza con {presupuesto_pen:950} soles?",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "950"
+            }
+          ]
+        },
+        {
+          "texto": "Quiero armar una PC gamer con {presupuesto_pen:1650} soles de presupuesto {categoria_hardware:pc} {uso:gaming}",
+          "parametros": [
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "1650"
+            },
+            {
+              "entidad": "categoria_hardware",
+              "valor": "pc"
+            },
+            {
+              "entidad": "uso",
+              "valor": "gaming"
+            }
+          ]
+        },
+        {
+          "texto": "Recomienda una {categoria_hardware:pc} de uso {uso:general} por {presupuesto_pen:2000} soles",
+          "parametros": [
+            {
+              "entidad": "categoria_hardware",
+              "valor": "pc"
+            },
+            {
+              "entidad": "uso",
+              "valor": "general"
+            },
+            {
+              "entidad": "presupuesto_pen",
+              "valor": "2000"
+            }
+          ]
+        }
+      ],
+      "entidades": [
+        "categoria_hardware",
+        "subcategoria_hardware",
+        "presupuesto_pen",
+        "uso"
+      ],
+      "accion": {
+        "metodo": "POST",
+        "ruta": "/api/chat/mensaje",
+        "operacion_d34": 25,
+        "nota": "recomendaciones[] con id, nombre, precio, stock, categoria, motivo; sin ruta dedicada de recomendación: vía recomendar(), máx. 4 recomendaciones (D-50 §4 I-02, §6; D-51 §8)"
+      },
+      "respuesta_tipo": "Confirmación del criterio + una viñeta por producto «• Nombre — S/ precio · categoría · stock · motivo» y tarjetas; solo productos reales, dentro del presupuesto (ver E-03 si ninguno cabe)."
+    },
+    {
+      "id": "I-03",
+      "nombre": "consultar_catalogo_disponibilidad",
+      "hu": [
+        "HU-40",
+        "HU-43"
+      ],
+      "descripcion": "Consultar catálogo y disponibilidad",
+      "ejemplos": [
+        {
+          "texto": "¿Tienen en stock la {termino_busqueda:Alienware m16 R2}?",
+          "parametros": [
+            {
+              "entidad": "termino_busqueda",
+              "valor": "Alienware m16 R2"
+            }
+          ]
+        },
+        {
+          "texto": "¿Cuántas laptops gaming tienen disponibles? {categoria_hardware:laptops} {subcategoria_hardware:gaming} {disponibilidad:con_stock}",
+          "parametros": [
+            {
+              "entidad": "categoria_hardware",
+              "valor": "laptops"
+            },
+            {
+              "entidad": "subcategoria_hardware",
+              "valor": "gaming"
+            },
+            {
+              "entidad": "disponibilidad",
+              "valor": "con_stock"
+            }
+          ]
+        },
+        {
+          "texto": "Muéstrame el catálogo de {categoria_hardware:componentes}",
+          "parametros": [
+            {
+              "entidad": "categoria_hardware",
+              "valor": "componentes"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué precio tiene la {termino_busqueda:Acer Aspire 5}?",
+          "parametros": [
+            {
+              "entidad": "termino_busqueda",
+              "valor": "Acer Aspire 5"
+            }
+          ]
+        },
+        {
+          "texto": "Busco monitores con stock {subcategoria_hardware:monitores} {disponibilidad:con_stock}",
+          "parametros": [
+            {
+              "entidad": "subcategoria_hardware",
+              "valor": "monitores"
+            },
+            {
+              "entidad": "disponibilidad",
+              "valor": "con_stock"
+            }
+          ]
+        },
+        {
+          "texto": "¿Está disponible el {termino_busqueda:Monitor Gamer 24\" Full HD 144Hz}?",
+          "parametros": [
+            {
+              "entidad": "termino_busqueda",
+              "valor": "Monitor Gamer 24\" Full HD 144Hz"
+            }
+          ]
+        },
+        {
+          "texto": "Revisa la disponibilidad de PCs de oficina {subcategoria_hardware:oficinas}",
+          "parametros": [
+            {
+              "entidad": "subcategoria_hardware",
+              "valor": "oficinas"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué productos hay en la subcategoría {subcategoria_hardware:otras}?",
+          "parametros": [
+            {
+              "entidad": "subcategoria_hardware",
+              "valor": "otras"
+            }
+          ]
+        }
+      ],
+      "entidades": [
+        "categoria_hardware",
+        "subcategoria_hardware",
+        "termino_busqueda",
+        "disponibilidad"
+      ],
+      "accion": {
+        "metodo": "GET",
+        "ruta": "/api/productos",
+        "operacion_d34": null,
+        "rutas_adicionales": [
+          "GET /api/categorias"
+        ],
+        "nota": "Filtros categoria y subcategoria (D-34 §5), resumido vía el chat (D-50 §4 I-03, §6)"
+      },
+      "respuesta_tipo": "Conteo/categorías o lista acotada con precio y stock por producto; nunca un precio ni stock global inventado."
+    },
+    {
+      "id": "I-04",
+      "nombre": "consultar_citas_y_derivar_a_agenda",
+      "hu": [
+        "HU-40",
+        "HU-45"
+      ],
+      "descripcion": "Consultar citas y derivar a la agenda",
+      "ejemplos": [
+        {
+          "texto": "¿Cómo agendo una cita {tipo_cita:Presencial}?",
+          "parametros": [
+            {
+              "entidad": "tipo_cita",
+              "valor": "Presencial"
+            }
+          ]
+        },
+        {
+          "texto": "Quiero agendar una cita {tipo_cita:Virtual}, ¿dónde la registro?",
+          "parametros": [
+            {
+              "entidad": "tipo_cita",
+              "valor": "Virtual"
+            }
+          ]
+        },
+        {
+          "texto": "¿Tengo citas registradas?",
+          "parametros": []
+        },
+        {
+          "texto": "¿Cuántas citas tengo programadas?",
+          "parametros": []
+        },
+        {
+          "texto": "Muéstrame mis citas próximas {tipo_cita:Presencial}",
+          "parametros": [
+            {
+              "entidad": "tipo_cita",
+              "valor": "Presencial"
+            }
+          ]
+        },
+        {
+          "texto": "Necesito una asesoría {tipo_cita:Virtual}, ¿dónde la agendo?",
+          "parametros": [
+            {
+              "entidad": "tipo_cita",
+              "valor": "Virtual"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué tipo de cita me conviene agendar, {tipo_cita:Presencial} o {tipo_cita:Virtual}?",
+          "parametros": [
+            {
+              "entidad": "tipo_cita",
+              "valor": "Presencial"
+            },
+            {
+              "entidad": "tipo_cita",
+              "valor": "Virtual"
+            }
+          ]
+        },
+        {
+          "texto": "No encuentro cómo agendar, derívame a la agenda de citas",
+          "parametros": []
+        }
+      ],
+      "entidades": [
+        "tipo_cita",
+        "fecha_cita"
+      ],
+      "accion": {
+        "metodo": "POST",
+        "ruta": "/api/cita/agregarCita",
+        "operacion_d34": 13,
+        "nota": "Consulta por el contexto del chat; creación fuera del chat en la sección Citas: el chat solo deriva, no crea citas (D-50 §4 I-04, §6)"
+      },
+      "respuesta_tipo": "«Tienes N cita(s)…» o «No tienes citas registradas. Puedes agendar una desde la sección Citas», con tipo y fecha si aplica."
+    },
+    {
+      "id": "I-05",
+      "nombre": "gestionar_historial_conversacion",
+      "hu": [
+        "HU-41",
+        "HU-42"
+      ],
+      "descripcion": "Gestionar el historial de la conversación",
+      "ejemplos": [
+        {
+          "texto": "Muéstrame mi historial de chat",
+          "parametros": []
+        },
+        {
+          "texto": "Quiero ver mis mensajes anteriores",
+          "parametros": []
+        },
+        {
+          "texto": "Recupera nuestra conversación anterior",
+          "parametros": []
+        },
+        {
+          "texto": "Borra mi historial {confirmacion:si}",
+          "parametros": [
+            {
+              "entidad": "confirmacion",
+              "valor": "si"
+            }
+          ]
+        },
+        {
+          "texto": "Limpia el chat y empieza de cero {confirmacion:si}",
+          "parametros": [
+            {
+              "entidad": "confirmacion",
+              "valor": "si"
+            }
+          ]
+        },
+        {
+          "texto": "Sí, borra todo mi historial {confirmacion:si}",
+          "parametros": [
+            {
+              "entidad": "confirmacion",
+              "valor": "si"
+            }
+          ]
+        },
+        {
+          "texto": "No, no borres todavía {confirmacion:no}",
+          "parametros": [
+            {
+              "entidad": "confirmacion",
+              "valor": "no"
+            }
+          ]
+        },
+        {
+          "texto": "¿Qué hablamos antes en esta conversación?",
+          "parametros": []
+        }
+      ],
+      "entidades": [
+        "confirmacion"
+      ],
+      "accion": {
+        "metodo": "GET/DELETE",
+        "ruta": "/api/chat/historial",
+        "operacion_d34": 26,
+        "operaciones_d34": [
+          26,
+          27,
+          28,
+          29
+        ],
+        "nota": "GET /api/chat/historial (op. 26, recuperar) y DELETE /api/chat/historial (op. 27, borrar tras confirmar); rutas legacy solo-dueño GET /api/chat/historial/{usuarioId} y DELETE /api/chat/limpiar/{usuarioId} (ops. 28-29) (D-50 §4 I-05, §6)"
+      },
+      "respuesta_tipo": "Historial propio ordenado, o aviso «sin mensajes» / confirmación «Historial limpiado correctamente» (literal D-34)."
+    },
+    {
+      "id": "I-06",
+      "nombre": "fallback_sin_coincidencia",
+      "hu": [
+        "HU-45",
+        "HU-40"
+      ],
+      "descripcion": "Fallback sin coincidencia",
+      "ejemplos": [
+        {
+          "texto": "¿Cuál es el precio del dólar hoy?",
+          "parametros": []
+        },
+        {
+          "texto": "Cuéntame un chiste",
+          "parametros": []
+        },
+        {
+          "texto": "¿Qué tiempo hará mañana en Lima?",
+          "parametros": []
+        },
+        {
+          "texto": "Escríbeme una redacción sobre la independencia",
+          "parametros": []
+        },
+        {
+          "texto": "¿Quién ganó el partido de ayer?",
+          "parametros": []
+        },
+        {
+          "texto": "Traduce al inglés: «no tengo stock»",
+          "parametros": []
+        },
+        {
+          "texto": "Dame una cotización para comprar un departamento",
+          "parametros": []
+        },
+        {
+          "texto": "Habla de un tema fuera del catálogo, por ejemplo astrología",
+          "parametros": []
+        }
+      ],
+      "entidades": [],
+      "accion": {
+        "metodo": null,
+        "ruta": null,
+        "operacion_d34": null,
+        "nota": "Sin acción de negocio; deriva a I-03 / I-04 / contacto (D-50 §4 I-06, §6)"
+      },
+      "respuesta_tipo": "Nivel 1, repregunta corta; Nivel 2, opciones («catálogo, citas, servicios, contacto u horarios»); al agotar intentos, cierre declarando el límite y derivando a agendar cita o contacto (texto E-02)."
+    }
+  ],
+  "entidades": [
+    {
+      "nombre": "tema_faq",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "servicios",
+        "horarios",
+        "contacto",
+        "garantia",
+        "envio",
+        "devolucion",
+        "pago",
+        "cotizacion",
+        "como_agendar"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [
+        "I-01"
+      ],
+      "origen": "Textos FAQ constatados en ChatService.respuestaLocal()"
+    },
+    {
+      "nombre": "categoria_hardware",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "laptops",
+        "pc",
+        "componentes"
+      ],
+      "sinonimos": {
+        "laptops": [
+          "laptop",
+          "portátil"
+        ],
+        "pc": [
+          "computadora",
+          "pc de escritorio"
+        ]
+      },
+      "obligatoria_en": [],
+      "origen": "Seed D-33 categorias (ids 1-3)"
+    },
+    {
+      "nombre": "subcategoria_hardware",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "gaming",
+        "otras",
+        "combos",
+        "profesional",
+        "oficinas",
+        "monitores",
+        "cases",
+        "mb",
+        "ram",
+        "cpus",
+        "memorias",
+        "otros"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [],
+      "origen": "Seed D-33 subcategorias (ids 101-112)"
+    },
+    {
+      "nombre": "presupuesto_pen",
+      "tipo": "número > 0 (soles)",
+      "valores_permitidos": [],
+      "sinonimos": {},
+      "obligatoria_en": [
+        "I-02"
+      ],
+      "origen": "HU-44 / D-20; extracción constatada: patrón «presupuesto|hasta|menos de|max…» + monto de 2-6 dígitos, o monto seguido de «soles|S/» (extraerPresupuesto())"
+    },
+    {
+      "nombre": "uso",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "gaming",
+        "oficina",
+        "profesional",
+        "general"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [],
+      "origen": "Diseño D-50 (sinónimos de subcategoría)"
+    },
+    {
+      "nombre": "termino_busqueda",
+      "tipo": "texto libre",
+      "valores_permitidos": [],
+      "sinonimos": {},
+      "obligatoria_en": [],
+      "origen": "Seed D-33 productos"
+    },
+    {
+      "nombre": "disponibilidad",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "con_stock",
+        "cualquiera"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [],
+      "origen": "Semántica de stock del DTO"
+    },
+    {
+      "nombre": "tipo_cita",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "Presencial",
+        "Virtual"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [],
+      "origen": "Seed D-33 tipos_cita"
+    },
+    {
+      "nombre": "fecha_cita",
+      "tipo": "fecha (texto libre)",
+      "valores_permitidos": [],
+      "sinonimos": {},
+      "obligatoria_en": [],
+      "origen": "D-34 op. 13 (sección Citas)"
+    },
+    {
+      "nombre": "confirmacion",
+      "tipo": "enum",
+      "valores_permitidos": [
+        "si",
+        "no"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [
+        "I-05"
+      ],
+      "origen": "Diseño D-50 (HU-42)"
+    },
+    {
+      "nombre": "rol_usuario",
+      "tipo": "contextual JWT",
+      "valores_permitidos": [
+        "ADMIN",
+        "ASESOR",
+        "CLIENTE"
+      ],
+      "sinonimos": {},
+      "obligatoria_en": [
+        "Todas"
+      ],
+      "origen": "Claim rol del JWT (D-34 §9.1); nunca del texto del usuario ni del cuerpo"
+    }
+  ],
+  "mensajes_error": [
+    {
+      "codigo": "E-01",
+      "disparador": "Mensaje vacío",
+      "http_o_campo": null,
+      "texto": "Escribe una pregunta sobre el catálogo, citas, usuarios, contacto u horarios.",
+      "siguiente_paso": "Repreguntar en el mismo turno; no consume el contador de No Match"
+    },
+    {
+      "codigo": "E-02",
+      "disparador": "Sin coincidencia (HU-45)",
+      "http_o_campo": null,
+      "texto": "N1: disculpa breve + repregunta. N2: «Puedo ayudarte con el catálogo, citas, servicios, contacto u horarios. ¿Sobre cuál consultas?» Al agotar intentos: se declara el límite y se deriva a agendar cita/contacto",
+      "siguiente_paso": "Ofrecer opciones; derivar a I-03/I-04"
+    },
+    {
+      "codigo": "E-03",
+      "disparador": "Sin producto dentro del presupuesto (HU-44)",
+      "http_o_campo": "recomendaciones: []",
+      "texto": "No encontré productos de esa categoría dentro de tu presupuesto de S/ X. ¿Quieres que te muestre el más cercano fuera de presupuesto?",
+      "siguiente_paso": "Prohibido presentar opciones fuera de presupuesto como si estuvieran dentro"
+    },
+    {
+      "codigo": "E-04",
+      "disparador": "Catálogo sin datos o error de lectura",
+      "http_o_campo": null,
+      "texto": "No pude leer el catálogo en este momento. Revisa la sección Catálogo del panel.",
+      "siguiente_paso": "Remitir a la sección Catálogo; no inventar datos"
+    },
+    {
+      "codigo": "E-05",
+      "disparador": "Proveedor no disponible / sin clave",
+      "http_o_campo": "proveedor: \"local\"",
+      "texto": null,
+      "siguiente_paso": "Respuesta local con datos reales, sin error visible por la caída del proveedor; nunca mencionar a Watson como proveedor vigente; el enum D-34 es deepseek|local"
+    },
+    {
+      "codigo": "E-06",
+      "disparador": "Sin autenticación / sin permiso",
+      "http_o_campo": "401 / 403",
+      "texto": "401 → «Tu sesión expiró. Inicia sesión para continuar y guardar tu historial.»; 403 historial ajeno → «No autorizado»",
+      "siguiente_paso": "Exigir login; temas de rol sin datos ajenos"
+    },
+    {
+      "codigo": "E-07",
+      "disparador": "Persistencia no disponible (chat_messages)",
+      "http_o_campo": null,
+      "texto": null,
+      "siguiente_paso": "Mensaje de sistema honesto si el historial falla, sin afirmar que se guardó; la tabla no existe en V1-V4; no afirmar persistencia"
+    },
+    {
+      "codigo": "E-08",
+      "disparador": "Dato obligatorio ausente tras 2 repreguntas",
+      "http_o_campo": null,
+      "texto": null,
+      "siguiente_paso": "Cierre del slot filling con opciones concretas (sin bucle); ofrecer categorías/temas y derivación a cita/contacto"
+    }
+  ],
+  "reglas": [
+    {
+      "regla": "Identidad y rol solo desde el JWT, nunca del cuerpo del mensaje ni del texto libre",
+      "fuente": "D-50 §3.2; D-34 §9.1"
+    },
+    {
+      "regla": "La lista recomendaciones puede venir vacía",
+      "fuente": "D-50 §3.3 y §6; D-34 §9.1"
+    },
+    {
+      "regla": "presupuesto_pen obligatoria en I-02; slot filling con máx. 2 repreguntas por dato",
+      "fuente": "D-50 §4 I-02 y §7"
+    },
+    {
+      "regla": "E-03 honesto: las opciones fuera de presupuesto nunca se presentan como si estuvieran dentro (brecha vigente)",
+      "fuente": "D-50 §8 E-03; D-51 §8"
+    },
+    {
+      "regla": "Solo datos reales del catálogo; prohibido inventar productos, precios o stock",
+      "fuente": "D-50 §3.1"
+    },
+    {
+      "regla": "El proveedor externo nunca es imprescindible: respaldo local declarando proveedor \"local\" en el contrato",
+      "fuente": "D-50 §3.4; D-34 §9.1"
+    },
+    {
+      "regla": "El chat no crea citas; deriva a la sección Citas",
+      "fuente": "D-50 §4 I-04 y §6"
+    },
+    {
+      "regla": "El borrado de historial solo se ejecuta tras confirmacion: si",
+      "fuente": "D-50 §4 I-05 y §5"
+    },
+    {
+      "regla": "Máx. 4 recomendaciones",
+      "fuente": "D-51 §8 (MAX_RECOMENDACIONES = 4)"
+    },
+    {
+      "regla": "Los diez diálogos de prueba son D-54 y reutilizan estos enunciados y E-02; la evidencia de funcionamiento con datos reales es D-53",
+      "fuente": "D-50 §9.2"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 4 · Watson Assistant (asistente IA) |
 | Momento | Final |
 | Nivel en la cadena | 4 |
@@ -22,11 +22,11 @@ Archivo exportado desde la herramienta, requisito explícito del enunciado.
 
 ## Dónde está hoy
 
-No existe.
+JSON de configuración del asistente depositado en D-52-skill-asistente.json con esquema propio declarado servitec.skill/v1, construido desde D-50/D-34/D-51 (no exportado desde ninguna consola Watson/Dialogflow: DEC-023, proveedor DeepSeek por créditos con respaldo local según D-34 §9.1, pin normativo N1 33a17d8…): 6 intenciones I-01..I-06 con 52 enunciados literales de D-50 §4 (8/12/8/8/8/8) con parámetros anotados, 11 entidades D-50 §5, acciones a ops. 25–29 (sin ruta dedicada de recomendación vía POST /api/chat/mensaje, máx. 4), mensajes E-01..E-08 y reglas de contrato (JWT nunca del cuerpo, recomendaciones puede vacía, presupuesto_pen obligatoria, E-03 honesto); correspondencia, validación y salvedades (HU-44 No Done, HU-45 Parcial, chat_messages ausente) en _fuentes/D-52-manifiesto-fuentes-inventario.md.
 
 ## Qué falta para cerrarlo
 
-Exportar el skill al terminar el diseño.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -46,8 +46,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Exportar el skill al terminar el diseño.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-52-json-del-skill/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
