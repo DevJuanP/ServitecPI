@@ -625,3 +625,48 @@ todos los campos:
 - **Alternativas descartadas:** (a) redactar hash en copia exportada — rompería exportarlas fidelidad byte-idéntica y precedente no difuminar demo D-35. (b) excluir R__02 por hash — eliminaría octavo esquema prueba exigido y ocultaría credencial demo conocida curso. (c) copiar ciegamente main@33a17d8 D-36 como HEAD local — .git locales hoy no lo sostienen y no se ejecutó fetch. (d) limpiar seeds «por si acaso» — limpieza BD viva es D-63 y seeds ya limpios grep.
 - **Motivo / fuente:** AGENTS.md demo no difuminar/datos personales reales a D-63; lectura completa R__02 y README migraciones; grep db/=0; .git monorepo leído planificador y manifiesto D-36 §§1-3 reauditoría main@33a17d8; política no afirmar no medido DEC-006/033.
 - **Impacto:** §7-8 manifiesto, texto donde JSON, método hashes y contingencia shell; reversible rotar/sustituir credencial demo monorepo y re-exportar con DEC reemplazo; si HEAD local se re-fija tras fetch autorizado actualizar manifiesto manteniendo hashes archivos exportados.
+
+## DEC-051 — El modelo de datos se deposita como fuente draw.io editable (.drawio plano) más documento .md auditable con Mermaid de lectura, sin PNG/SVG ni _fuentes/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-31 — Modelo de datos
+- **Decidió:** planificador
+- **Contexto:** La falta manda draw.io sin fijar archivos; el repo no tenía .drawio previo (glob vacío) y los precedentes de diagramas son D-30 (.md con PNG en _evidencias/) y D-35 (capturas PNG); exportar PNG/SVG exigiría la herramienta draw.io real, no garantizada en la corrida.
+- **Decisión:** Depositar `D-31-modelo-datos.drawio` (XML plano mxfile, generado por script temporal no depositado y reverificado por parseo) como fuente editable y `D-31-modelo-datos.md` como documento auditable con el inventario por tabla, la Tabla 2 (R-01..R-09) con evidencia DDL y un bloque Mermaid solo de relaciones como representación de lectura derivada; sin PNG/SVG, sin `_fuentes/` ni `_evidencias/` (el DDL canónico ya está en D-33).
+- **Alternativas descartadas:** (a) Solo .drawio — no auditable en el repo sin abrir draw.io ni evidencia textual de la derivación. (b) PNG/SVG exportado — no generable garantizado en la corrida; un SVG dibujado a mano no es draw.io y rotularlo así sería falso. (c) Mermaid como artefacto principal — incumple la falta, que pide draw.io. (d) Copiar los .sql a `_fuentes/` — duplicaría la fuente canónica de D-33 con riesgo de divergencia.
+- **Motivo / fuente:** Jerarquía: falta del JSON (draw.io) → `AGENTS.md` (identificador en el nombre; slug reducido patrón D-03/D-26/D-30 para no colisionar con la ficha) y precedentes D-30/D-34 (.md + artefacto canónico) → estructura del DDL V1-V4 en D-33; formato draw.io (XML plano) y notaciones Crow's Foot/Mermaid verificadas en web en la investigación de la spec (desvío declarado: la imagen embebida habitual cede ante la imposibilidad de garantizar el exportador).
+- **Impacto:** Dos archivos nuevos en `entregables/D-31-modelo-de-datos/` y el texto del campo `donde` del JSON al cerrar; reversible exportando PNG/SVG desde el .drawio con una DEC nueva si se dispone de la herramienta.
+
+## DEC-052 — Cardinalidades como pares (mín,máx) leídos en cada extremo; todas las relaciones son 1:(0,N) salvo (0,1) en notificaciones.cita_id, y no identificadoras
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-31 — Modelo de datos
+- **Decidió:** planificador
+- **Contexto:** El contenido exige cardinalidades pero ninguna fuente las declara: hay que derivarlas del DDL. «1:N» se lee a menudo como (1,N) obligatorio, aunque una FK NOT NULL no obliga a que todo padre tenga hijos; ninguna FK integra la PK de la tabla hija.
+- **Decisión:** Notación única en el .drawio, el .md y la equivalencia Mermaid: pares (mín,máx) leídos en el extremo que tocan. R-01..R-08: (1,1) junto al padre y (0,N) junto al hijo. R-09: cada notificación tiene (0,1) cita (porque `cita_id` es NULL, V4:18) y cada cita tiene (0,N) notificaciones; en el .drawio, conforme a la spec de aristas, la arista R-09 va de `t_citas` (source, etiqueta src `(0,1)`) a `t_notificaciones` (target, etiqueta tgt `(0,N)`), y la Tabla 2 del .md lo expresa por tabla (notificaciones (0,1) cita; citas (1,1):(0,N) notificaciones) sin contradicción. Todas las relaciones son no identificadoras (Mermaid `..`).
+- **Alternativas descartadas:** (a) Solo glifos Crow's Foot con puntas de flecha draw.io — dependen de estilos no verificables por parseo y son ambiguos en el XML como texto. (b) «1:N» sin paréntesis — afirma un mínimo de 1 hijo por padre que el DDL no impone. (c) Marcar relaciones identificadoras — falso en el modelo físico: las PK `id` de las 9 tablas son independientes.
+- **Motivo / fuente:** Derivación desde el DDL V1-V4 de D-33 (FK NOT NULL sin UNIQUE sobre la columna ⇒ (1,1) hijo→padre y (0,N) padre→hijos; único FK NULL en V4:18); teoría Crow's Foot (leer ambos extremos; una FK no fuerza hijos en el padre) y sintaxis Mermaid (`--` identificadora frente a `..` no identificadora), URLs en la spec.
+- **Impacto:** Etiquetas de las 9 aristas del .drawio, columnas de cardinalidad de la Tabla 2 y tokens del bloque Mermaid; reversible solo con un cambio del DDL y una DEC de reemplazo.
+
+## DEC-053 — Solo se dibujan las 9 FK reales; la jerarquía de catálogo es transitiva y los roles cliente/asesor de citas son derivación no impuesta por el DDL
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-31 — Modelo de datos
+- **Decidió:** planificador
+- **Contexto:** `productos` referencia únicamente `subcategoria_id` (V2:19), no `categorias`; `citas` referencia `usuarios` dos veces (`cliente_id` V3:8, `asesor_id` V3:9) sin CHECK de rol ni desigualdad entre ambos. Había que decidir si dibujar una FK directa categorías→productos, cajas separadas clientes/asesores o cómo tratar la doble FK.
+- **Decisión:** El .drawio dibuja exactamente las 9 FK reales, sin aristas derivadas ni punteadas. La ruta categorías→subcategorías→productos se explica en el .md como derivación transitiva garantizada por la cadena de FK. `citas` conserva una sola caja `usuarios` con dos aristas paralelas etiquetadas `cliente_id`/`asesor_id`; el .md declara que la intención de rol se apoya en los nombres de columna y las seeds R__01/R__04, pero el DDL no la impone (sin CHECK de rol ni `cliente_id<>asesor_id`), y que `uq_citas_agenda` acota de facto a una cita no cancelada por asesor y `fecha_cita` exacta sin cambiar la cardinalidad general.
+- **Alternativas descartadas:** (a) Arista directa categorias→productos — inventa una FK inexistente (V2:19 es la única FK de productos). (b) Cajas clientes/asesores separadas o auto-relación de usuarios — entidades o grafo que el DDL no define. (c) Aristas punteadas derivadas en el diagrama — duplican lo que la Tabla 2 audita y se prestarían a leerse como FK. (d) Omitir o fusionar la doble FK — ocultaría una ambigüedad real del esquema.
+- **Motivo / fuente:** DDL V2:9-19 y V3:8-10, 23-25 leídos línea a línea en D-33; seeds R__01 (2=asesor, 3=cliente) y R__04 como evidencia de uso, no de enforcement; manifiesto de D-33 §§4-5.
+- **Impacto:** Grafo del .drawio (9 aristas), notas de ambigüedad del .md y líneas Mermaid R-05/R-06 duplicadas; reversible si el DDL añade una FK directa o un CHECK de rol, redibujando con una DEC de reemplazo.
+
+## DEC-054 — Agrupación del lienzo en cuatro zonas V1/V2/V3/V4 sobre una sola capa, con posiciones y leyenda fijadas en la spec
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-31 — Modelo de datos
+- **Decidió:** planificador
+- **Contexto:** El .drawio generado por script temporal debe ser legible al abrirlo sin retoques manuales; había que elegir la agrupación por módulos del DDL, la estructura de las celdas-tabla y cómo tratar los cruces (usuarios↔citas queda lejos entre zonas).
+- **Decisión:** Lienzo único 1750x1150, una sola capa, cuatro encabezados de zona —Seguridad y usuarios (V1, + contacto V4), Catálogo (V2), Citas (V3, + contacto V4) y Notificaciones (V4)— con las coordenadas exactas de la spec, una celda por tabla con sus campos y marcas en líneas dentro del `value` HTML, y una celda de leyenda con la notación. Sin contenedores swimlane. Las columnas de contacto de V4 permanecen en las cajas de `usuarios`/`citas` de su zona original, declarado en el encabezado de zona.
+- **Alternativas descartadas:** (a) Rejilla alfabética sin zonas — pierde la trazabilidad V1-V4 que organiza el DDL. (b) Un diagrama por módulo — duplicaría `usuarios`/`citas` y partiría las aristas entre páginas. (c) Tabla contenedora swimlane con una celda por fila — válida, pero más frágil de generar y verificar por script sin beneficio en esta corrida. (d) Mover `usuarios` junto a `citas` — rompería la zona de seguridad que comparte con `roles`.
+- **Motivo / fuente:** Correspondencia módulo↔archivo del manifiesto de D-33 §4; formato plano mxfile y jerarquía de celdas de la documentación oficial de draw.io; posicionamiento fijo para una verificación XML determinista.
+- **Impacto:** Geometría de las 9 cajas, los 4 encabezados y la leyenda del .drawio; reversible editando el .drawio en draw.io y regenerando la verificación, sin tocar el .md salvo que cambie una relación.
+

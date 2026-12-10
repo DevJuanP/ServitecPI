@@ -287,11 +287,11 @@
     "id": "D-31",
     "nombre": "Modelo de datos",
     "bloque": 3,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "AT2",
     "contenido": "Diagrama entidad-relación con cardinalidades y claves.",
-    "donde": "Nueve entidades identificadas en el inventario del monorepo.",
-    "falta": "Dibujar el diagrama entidad-relación en draw.io con cardinalidades y claves.",
+    "donde": "Diagrama entidad-relación físico depositado en D-31-modelo-datos.drawio (fuente editable draw.io, XML plano mxfile: 9 tablas, 9 relaciones FK reales con cardinalidades (mín,máx) y claves PK/FK/UQ) y explicado/auditable en D-31-modelo-datos.md (inventario por tabla desde V1-V4 de D-33, tabla R-01..R-09 con evidencia DDL línea a línea y bloque Mermaid de lectura); sin PNG/SVG exportado en esta corrida (no se rotula un dibujo manual como draw.io).",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-33"
