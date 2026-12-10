@@ -152,11 +152,11 @@
     "id": "D-21",
     "nombre": "Release Plan",
     "bloque": 2,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "AT2",
     "contenido": "Cuatro sprints de dos semanas, objetivo por release y cronograma por semana.",
-    "donde": "El cronograma del informe es de siete semanas, no de cuatro sprints.",
-    "falta": "Construir la tabla de actividades por semana y el plan de cuatro releases.",
+    "donde": "Plan de release depositado en D-21-release-plan.xlsx (4 sprints/releases de 2 semanas, semanas 1-8): 45 historias HU-01 a HU-45 asignadas una sola vez desde D-20-product-backlog.xlsx (111 puntos Fibonacci: Sprint 1, 28; Sprint 2, 27; Sprint 3, 29; Sprint 4, 27), con objetivo por release, cronograma semana a semana y velocidad de referencia de 27,75 puntos/sprint rotulada como supuesto derivado (111/4), no observada; extracción del backlog en _fuentes/D-21-extraccion-product-backlog-D20.md.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-20"

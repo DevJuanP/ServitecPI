@@ -182,3 +182,36 @@ todos los campos:
 - **Alternativas descartadas:** (a) Copiar el beneficio como cita de expectativa — borra la frontera entre transcripción y redacción. (b) Inventar actitudes o correos de ejemplo — datos fabricados. (c) Cadencias vagas tipo «según necesidad» — incumpliría la estrategia de comunicación exigida.
 - **Motivo / fuente:** Beneficios de Tabla 11/Tabla 4 vía D-12/D-03; mecanismos de D-01 §§2/5 y D-02 (hitos y tabla de aprobación); Nielsen Norman Group (actitud como dimensión separada: no suponerla) y ProjectManager/VanillaPM (canal + frecuencia + responsable).
 - **Impacto:** Columna F de Registro, hoja Comunicacion completa y §§3/5 de Metodologia. Reversible: con canales o actitudes reales aportados por la organización y una DEC de reemplazo.
+
+## DEC-011 — El Release Plan se deposita en Excel con cuatro hojas y extracción del backlog en _fuentes/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-21 — Release Plan
+- **Decidió:** planificador
+- **Contexto:** El contenido de D-21 no fija extensión pero exige cuatro sprints de dos semanas, objetivo por release y cronograma por semana; las plantillas web de release plan (Neural Project Institute, Smartsheet) son Excel/Sheets y un .md compañero colisionaría con la ficha generada homónima.
+- **Decisión:** Depositar como único documento real `D-21-release-plan.xlsx` con cuatro hojas —Release_Plan (con fórmulas COUNTIF/SUMIF), Asignacion_HU (45 filas), Cronograma_Semana (8 filas) y Metodologia— más `_fuentes/D-21-extraccion-product-backlog-D20.md`; sin `_evidencias/`, sin DOCX/PDF/MD compañero.
+- **Alternativas descartadas:** (a) Markdown — colisión con la ficha y pérdida de las fórmulas auditables. (b) DOCX como D-02 — el acta formal no es un registro de releases. (c) PDF solo — no auditable ni editable. (d) XLSX + MD duplicado — dos fuentes de cifras divergibles.
+- **Motivo / fuente:** Jerarquía del curso: JSON tabular sin extensión fijada → `AGENTS.md` y precedentes D-20/D-05/D-04 en .xlsx (DEC-007) → fuente D-20 en .xlsx; investigación web de plantillas Excel/Sheets.
+- **Impacto:** Dos archivos nuevos en `entregables/D-21-release-plan/`. Reversible: conversión de formato en D-70 si el consolidado lo exige.
+
+## DEC-012 — Asignación por prioridad de D-20 con dependencias; velocidad de referencia supuesta, no observada
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-21 — Release Plan
+- **Decidió:** planificador
+- **Contexto:** D-20 suma 45 HU (22 Alta/64 pts, 21 Media/45 pts, 2 Baja/2 pts, total 111) según el barrido directo del XLSX ejecutado por el ejecutor —la investigación previa indicaba 21 Alta/62 y 22 Media/47, corregido a favor del XLSX, que coincide con su hoja Resumen, sin cambiar la asignación por historia—, pero la asignación a sprints no consta en ninguna fuente y no hay velocidad observada (D-27 en falta). Un orden estrictamente decreciente por prioridad ignoraría dependencias (el asistente necesita el catálogo completo; las notificaciones necesitan las citas).
+- **Decisión:** Cada HU una sola vez, por prioridad dentro de bloques temáticos con dependencias y puntos equilibrados: Sprint 1 (28 pts/11 HU) acceso y catálogo base; Sprint 2 (27/9) citas sin solapamiento; Sprint 3 (29/13) operación diaria y notificaciones; Sprint 4 (27/12) panel y asistente. Las Alta HU-06, HU-21 y HU-35 van al Sprint 3 y HU-39 y HU-44 al Sprint 4, por dependencia y declarado. Velocidad de referencia 111/4 = 27,75 pts/sprint, rotulada como supuesto derivado aritméticamente, no como velocidad observada; si la velocidad real difiere, recortar primero Baja/Media de Sprints 3-4 (HU-34, HU-42 y luego medias), nunca las Alta de Sprints 1-2 ni HU-07.
+- **Alternativas descartadas:** (a) Orden decreciente puro por prioridad — pondría el asistente antes que el catálogo que lo alimenta y rompería el Sprint Goal único. (b) Bloques temáticos ignorando la prioridad — contradice D-20. (c) Presentar 27,75 como velocidad medida — sería falso sin informes de sprint. (d) Sprints sin comprometer puntos — incumple la falta de D-21.
+- **Motivo / fuente:** Prioridades y puntos de D-20 según barrido directo del XLSX (ver `_fuentes/D-21-extraccion-product-backlog-D20.md`); contenido y falta de D-21; Scrum Guide 2020 (Sprint Goal), Scrum Alliance (velocidad y capacidad) y Neural Project Institute (pronóstico por valor) vía investigación web de la spec.
+- **Impacto:** Hojas Release_Plan y Asignacion_HU y cifras 28/27/29/27 citadas en el `donde` del JSON. Reversible: reasignando historias con una DEC de reemplazo cuando D-27 mida velocidades reales.
+
+## DEC-013 — Ocho semanas relativas de planificación documentada; la semana 7 del informe es el hito de cierre dentro del Sprint 4
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-21 — Release Plan
+- **Decidió:** planificador
+- **Contexto:** El informe Grupo 10 llega al prototipo en la semana 7 y los objetivos SMART de D-12 cierran en la semana 7, mientras el contenido de D-21 exige 4 sprints × 2 semanas = 8 y el `donde` previo declaraba «El cronograma del informe es de siete semanas, no de cuatro sprints»; `plan-de-accion.md` aclara que se trata de planificación documentada con evidencia condensada y que la única fecha límite es la entrega final, sin fecha de inicio en las fuentes.
+- **Decisión:** Planificar en semanas relativas 1-8 sin fechas calendario inventadas: la semana 7 (asistente completo, alineada a OBJ2 de D-12) es el hito de cierre dentro del Sprint 4, y la semana 8 —más livera a propósito— aloja panel/dashboard, revisión final, retrospectiva y evidencia condensada para D-22 a D-28. Ningún texto afirma ocho semanas calendario ejecutadas.
+- **Alternativas descartadas:** (a) Recortar el plan a siete semanas — incumple el contenido «cuatro sprints de dos semanas». (b) Reescribir el horizonte del informe a ocho semanas — contradice D-12 y el barrido del DOCX Grupo 10. (c) Asignar fechas calendario — serían inventadas, sin fecha de inicio en ninguna fuente.
+- **Motivo / fuente:** Contenido y `donde` de D-21; `plan-de-accion.md` (planificación documentada y evidencia condensada, única fecha límite: entrega final); extracción de D-12 (`_fuentes/D-12-extraccion-objetivos-justificacion.md`: OBJ1 semanas 5-7, OBJ2/OBJ3 cierre semana 7) y barrido del DOCX Grupo 10 (tabla de semanas 1-7, sin plan de sprints por HU).
+- **Impacto:** Hoja Cronograma_Semana (8 filas) y Metodologia §5. Reversible: fijando una fecha de inicio real con una DEC de reemplazo.

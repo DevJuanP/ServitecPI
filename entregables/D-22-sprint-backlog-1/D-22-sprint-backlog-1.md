@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez |
 | Depende de | D-21 |
 | Desbloquea a | D-23, D-27, D-28 |
-| ¿Dependencias cerradas? | No — faltan: D-21 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-22-sprint-backlog-1/` |
 
 ## Nota del plan de acción
@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-21 — Release Plan](../D-21-release-plan/D-21-release-plan.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-21 — Release Plan](../D-21-release-plan/D-21-release-plan.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

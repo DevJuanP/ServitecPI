@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 2 · Artefactos Scrum |
 | Momento | AT2 |
 | Nivel en la cadena | 3 |
@@ -22,11 +22,11 @@ Cuatro sprints de dos semanas, objetivo por release y cronograma por semana.
 
 ## Dónde está hoy
 
-El cronograma del informe es de siete semanas, no de cuatro sprints.
+Plan de release depositado en D-21-release-plan.xlsx (4 sprints/releases de 2 semanas, semanas 1-8): 45 historias HU-01 a HU-45 asignadas una sola vez desde D-20-product-backlog.xlsx (111 puntos Fibonacci: Sprint 1, 28; Sprint 2, 27; Sprint 3, 29; Sprint 4, 27), con objetivo por release, cronograma semana a semana y velocidad de referencia de 27,75 puntos/sprint rotulada como supuesto derivado (111/4), no observada; extracción del backlog en _fuentes/D-21-extraccion-product-backlog-D20.md.
 
 ## Qué falta para cerrarlo
 
-Construir la tabla de actividades por semana y el plan de cuatro releases.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -46,8 +46,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Construir la tabla de actividades por semana y el plan de cuatro releases.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-21-release-plan/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
