@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-37 — Manual de usuario](../D-37-manual-de-usuario/D-37-manual-de-usuario.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-37 — Manual de usuario](../D-37-manual-de-usuario/D-37-manual-de-usuario.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 

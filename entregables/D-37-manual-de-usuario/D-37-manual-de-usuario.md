@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 3 · Entregables técnicos |
 | Momento | Final |
 | Nivel en la cadena | 1 |
@@ -22,11 +22,11 @@ Recorrido por rol con capturas reales del sistema.
 
 ## Dónde está hoy
 
-No existe manual de usuario.
+Manual de usuario depositado en D-37-manual-usuario.md: recorrido por rol (cliente, asesor y administrador) con las 10 capturas reales de D-35 reutilizadas en _evidencias/ con prefijo D-37 (9 copias byte-idénticas verificadas por SHA-256 contra D-35 y 1 copia —la de usuarios— saneada solo en la celda de correo personal real de la fila indicada, sin difuminar los datos demo @servitec.pe; manifiesto en _fuentes/D-37-manifiesto-capturas.md); los flujos sin captura propia (registro/login de cliente, mis citas pobladas y cancelación, notificaciones, chat/asistente y vistas propias del asesor) se rotulan «sin captura depositada» y se respaldan solo en HU-01..45 (D-20) y las 29 operaciones de D-34, con los límites HU-44/HU-45 del asistente declarados; estados de error y carga sin evidencia visual según D-35; prerrequisitos de acceso remitidos a D-38 y versión auditada a D-36.
 
 ## Qué falta para cerrarlo
 
-Redactar para cliente, asesor y administrador con capturas saneadas.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -47,8 +47,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Redactar para cliente, asesor y administrador con capturas saneadas.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-37-manual-de-usuario/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
