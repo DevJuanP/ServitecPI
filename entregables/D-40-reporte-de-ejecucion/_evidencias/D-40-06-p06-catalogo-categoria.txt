@@ -1,0 +1,14 @@
+D-40 — Evidencia P06 (Consultar catálogo por categoría)
+Fecha: 2026-12-10 (hora no constatada: shell denegó los comandos de compuerta)
+Caso: P06 · Método previsto: ApiIntegrationTest.p06CatalogoPorCategoria · Endpoint: GET /api/productos?categoria=laptops (#4)
+HEAD real constatado por lectura (.git/HEAD + refs/heads/feat/paul-cambios): feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9
+
+INTENTO DE EJECUCIÓN (paso 2, compuerta de herramientas):
+- `git rev-parse HEAD` (workdir ../SERVITEC-Monorepo) → "Permission denied: shell"
+- `java -version` → "Permission denied: shell"
+- `.\mvnw.cmd -version` (workdir ../SERVITEC-Monorepo/apps/api) → "Permission denied: shell"
+
+Resultado del método en Surefire: NO EJECUTADO. Sin testcase, sin línea txt de clase, sin líneas de consola.
+Veredicto: Bloqueado — motivo exacto idéntico para los siete casos: la shell denegó los comandos de compuerta/build con el literal "Permission denied: shell"; conforme a la spec (paso 2, rama Bloqueado-total) no se ejecutaron más comandos build ni corridas parciales.
+Observable esperado (Tabla 17 literal «Listado coherente con BD»): 200 con arreglo cuyo tamaño iguala findPublico("laptops", null), todo elemento con categoria.name=laptops y stock>0.
+Sanitización: sin tokens, contraseñas ni rutas absolutas.

@@ -45,7 +45,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-40 — Reporte de ejecución](../D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-40 — Reporte de ejecución](../D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
