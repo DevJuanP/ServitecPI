@@ -10,7 +10,7 @@
 | Depende de | D-51 |
 | Desbloquea a | D-60 |
 | ¿Dependencias cerradas? | No — faltan: D-51 |
-| Carpeta del documento | `docs/04-watson/D-53-evidencia-de-funcionamiento/` |
+| Carpeta del documento | `entregables/D-53-evidencia-de-funcionamiento/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ No existe.
 
 Grabar la conversación completa con datos del catálogo.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-53-evidencia-de-funcionamiento/`), con un nombre que repita el identificador
+(ej. `D-53-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Pendiente (no iniciado)** · JSON: `falta`
@@ -40,7 +48,7 @@ Grabar la conversación completa con datos del catálogo.
 
 - [ ] Grabar la conversación completa con datos del catálogo.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/04-watson/D-53-evidencia-de-funcionamiento/`.
+- [ ] Archivo final depositado en `entregables/D-53-evidencia-de-funcionamiento/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

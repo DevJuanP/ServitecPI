@@ -10,7 +10,7 @@
 | Depende de | — (raíz) |
 | Desbloquea a | D-34, D-42 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-30-documento-de-arquitectura/` |
+| Carpeta del documento | `entregables/D-30-documento-de-arquitectura/` |
 
 ## Qué debe contener
 
@@ -22,7 +22,15 @@ Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.
 
 ## Qué falta para cerrarlo
 
-Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su carpeta `docs/`.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-30-documento-de-arquitectura/`), con un nombre que repita el identificador
+(ej. `D-30-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -37,7 +45,7 @@ Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su c
 
 - [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
 - [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-30-documento-de-arquitectura/`.
+- [ ] Archivo final depositado en `entregables/D-30-documento-de-arquitectura/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

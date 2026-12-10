@@ -10,7 +10,7 @@
 | Depende de | D-70, D-36, D-60 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | No — faltan: D-70, D-60 |
-| Carpeta del documento | `docs/06-entrega-final/D-71-paquete-de-entrega/` |
+| Carpeta del documento | `entregables/D-71-paquete-de-entrega/` |
 
 ## Qué debe contener
 
@@ -23,6 +23,14 @@ No existe.
 ## Qué falta para cerrarlo
 
 Armar la carpeta comprimida final.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-71-paquete-de-entrega/`), con un nombre que repita el identificador
+(ej. `D-71-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -38,7 +46,7 @@ Armar la carpeta comprimida final.
 
 - [ ] Armar la carpeta comprimida final.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/06-entrega-final/D-71-paquete-de-entrega/`.
+- [ ] Archivo final depositado en `entregables/D-71-paquete-de-entrega/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

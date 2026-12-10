@@ -10,7 +10,7 @@
 | Depende de | D-01 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | No — faltan: D-01 |
-| Carpeta del documento | `docs/00-gestion/D-05-registro-de-riesgos/` |
+| Carpeta del documento | `entregables/D-05-registro-de-riesgos/` |
 
 ## Qué debe contener
 
@@ -22,7 +22,15 @@ Tabla 20 del informe: seis riesgos con mitigación y responsable.
 
 ## Qué falta para cerrarlo
 
-Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su carpeta `docs/`.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-05-registro-de-riesgos/`), con un nombre que repita el identificador
+(ej. `D-05-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -36,7 +44,7 @@ Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su c
 
 - [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
 - [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/00-gestion/D-05-registro-de-riesgos/`.
+- [ ] Archivo final depositado en `entregables/D-05-registro-de-riesgos/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

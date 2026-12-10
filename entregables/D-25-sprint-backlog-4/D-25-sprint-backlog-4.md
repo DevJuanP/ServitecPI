@@ -10,7 +10,7 @@
 | Depende de | D-24 |
 | Desbloquea a | D-27, D-28 |
 | ¿Dependencias cerradas? | No — faltan: D-24 |
-| Carpeta del documento | `docs/02-scrum/D-25-sprint-backlog-4/` |
+| Carpeta del documento | `entregables/D-25-sprint-backlog-4/` |
 
 ## Qué debe contener
 
@@ -23,6 +23,14 @@ No existe tablero.
 ## Qué falta para cerrarlo
 
 Idem, con foco en pruebas y entrega.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-25-sprint-backlog-4/`), con un nombre que repita el identificador
+(ej. `D-25-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -37,7 +45,7 @@ Idem, con foco en pruebas y entrega.
 
 - [ ] Idem, con foco en pruebas y entrega.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/02-scrum/D-25-sprint-backlog-4/`.
+- [ ] Archivo final depositado en `entregables/D-25-sprint-backlog-4/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

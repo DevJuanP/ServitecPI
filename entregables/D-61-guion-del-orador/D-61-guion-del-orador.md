@@ -12,7 +12,7 @@
 | Depende de | D-60 |
 | Desbloquea a | D-64 |
 | ¿Dependencias cerradas? | No — faltan: D-60 |
-| Carpeta del documento | `docs/05-exposicion/D-61-guion-del-orador/` |
+| Carpeta del documento | `entregables/D-61-guion-del-orador/` |
 
 ## Nota del plan de acción
 
@@ -30,6 +30,14 @@ No existe.
 
 Redactar y repartir los tramos entre los cuatro integrantes.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-61-guion-del-orador/`), con un nombre que repita el identificador
+(ej. `D-61-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-60 — PPT de sustentación](../D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) — **Pendiente (no iniciado)** · JSON: `falta`
@@ -42,7 +50,7 @@ Redactar y repartir los tramos entre los cuatro integrantes.
 
 - [ ] Redactar y repartir los tramos entre los cuatro integrantes.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/05-exposicion/D-61-guion-del-orador/`.
+- [ ] Archivo final depositado en `entregables/D-61-guion-del-orador/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

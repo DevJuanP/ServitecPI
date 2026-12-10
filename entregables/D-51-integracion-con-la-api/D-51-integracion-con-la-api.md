@@ -10,7 +10,7 @@
 | Depende de | D-50, D-34 |
 | Desbloquea a | D-53 |
 | ¿Dependencias cerradas? | No — faltan: D-50, D-34 |
-| Carpeta del documento | `docs/04-watson/D-51-integracion-con-la-api/` |
+| Carpeta del documento | `entregables/D-51-integracion-con-la-api/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ No existe integración.
 
 Construir el endpoint de recomendación y conectarlo a la extensión.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-51-integracion-con-la-api/`), con un nombre que repita el identificador
+(ej. `D-51-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
@@ -41,7 +49,7 @@ Construir el endpoint de recomendación y conectarlo a la extensión.
 
 - [ ] Construir el endpoint de recomendación y conectarlo a la extensión.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/04-watson/D-51-integracion-con-la-api/`.
+- [ ] Archivo final depositado en `entregables/D-51-integracion-con-la-api/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

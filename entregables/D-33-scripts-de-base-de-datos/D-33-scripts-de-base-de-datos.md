@@ -10,7 +10,7 @@
 | Depende de | — (raíz) |
 | Desbloquea a | D-31, D-32 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-33-scripts-de-base-de-datos/` |
+| Carpeta del documento | `entregables/D-33-scripts-de-base-de-datos/` |
 
 ## Qué debe contener
 
@@ -23,6 +23,14 @@ Migraciones V1 a V4 y seeds R__01 a R__04 existen en db/migrations.
 ## Qué falta para cerrarlo
 
 Verificar el contenido de las migraciones y exportarlas al anexo.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-33-scripts-de-base-de-datos/`), con un nombre que repita el identificador
+(ej. `D-33-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -37,7 +45,7 @@ Verificar el contenido de las migraciones y exportarlas al anexo.
 
 - [ ] Verificar el contenido de las migraciones y exportarlas al anexo.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-33-scripts-de-base-de-datos/`.
+- [ ] Archivo final depositado en `entregables/D-33-scripts-de-base-de-datos/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

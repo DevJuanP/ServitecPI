@@ -10,7 +10,7 @@
 | Depende de | D-31, D-33 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | No — faltan: D-31, D-33 |
-| Carpeta del documento | `docs/03-tecnico/D-32-diccionario-de-datos/` |
+| Carpeta del documento | `entregables/D-32-diccionario-de-datos/` |
 
 ## Qué debe contener
 
@@ -23,6 +23,14 @@ No existe diccionario.
 ## Qué falta para cerrarlo
 
 Documentar tabla por tabla a partir de las migraciones SQL.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-32-diccionario-de-datos/`), con un nombre que repita el identificador
+(ej. `D-32-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -37,7 +45,7 @@ Documentar tabla por tabla a partir de las migraciones SQL.
 
 - [ ] Documentar tabla por tabla a partir de las migraciones SQL.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-32-diccionario-de-datos/`.
+- [ ] Archivo final depositado en `entregables/D-32-diccionario-de-datos/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

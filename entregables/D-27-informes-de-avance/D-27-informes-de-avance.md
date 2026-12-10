@@ -10,7 +10,7 @@
 | Depende de | D-22, D-25 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | No — faltan: D-22, D-25 |
-| Carpeta del documento | `docs/02-scrum/D-27-informes-de-avance/` |
+| Carpeta del documento | `entregables/D-27-informes-de-avance/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ No existen informes de sprint.
 
 Producir los cuatro informes al cierre de cada sprint.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-27-informes-de-avance/`), con un nombre que repita el identificador
+(ej. `D-27-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-22 — Sprint Backlog 1](../D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) — **Pendiente (no iniciado)** · JSON: `falta`
@@ -41,7 +49,7 @@ Producir los cuatro informes al cierre de cada sprint.
 
 - [ ] Producir los cuatro informes al cierre de cada sprint.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/02-scrum/D-27-informes-de-avance/`.
+- [ ] Archivo final depositado en `entregables/D-27-informes-de-avance/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 
