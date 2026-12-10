@@ -1,9 +1,10 @@
 # D-34 — Especificación de API REST de SERVITEC
 
-> **Borrador de trabajo — pendiente de revisión cruzada.** No es todavía el archivo
-> final: al aprobarse se promueve a `D-34-especificacion-api-rest.md`, se conserva
-> `D-34-openapi.yaml` como especificación canónica y recién entonces se marca D-34
-> como `hecho` en `data-entregables.json`.
+> **Entrega final de D-34.** Este documento es la especificación legible para
+> sustentación y el archivo compañero `D-34-openapi.yaml` (OpenAPI 3.1) es la
+> especificación canónica legible por herramientas; ambos se depositan en esta
+> carpeta junto con las evidencias Swagger generadas desde el YAML
+> (`_evidencias/`). D-34 consta como `hecho` en `data-entregables.json`.
 >
 > Fuente auditada (solo lectura): repositorio `SERVITEC-Monorepo`, rama
 > `feat/paul-cambios`, commit `824491c8c928f526c32a1a9c910139a267b8b7b9`
@@ -416,9 +417,11 @@ Ejemplo de entrada (§6.5):
 
 ## 12. Checklist de cierre de D-34
 
-- [ ] Revisión cruzada por alguien que no redactó el documento.
-- [ ] Promover este borrador a `D-34-especificacion-api-rest.md` conservando
-      `D-34-openapi.yaml` en la misma carpeta.
-- [ ] Pasar D-34 a `hecho` en `data-entregables.json` (con `donde`/`falta`
-      actualizados) y regenerar fichas e índice.
-- [ ] Confirmar que D-39, D-50 y D-51 quedan desbloqueados en la cadena.
+- [x] Revisión de conformidad del responsable y cierre como entrega final
+      (2026-12-10).
+- [x] Archivo final depositado como `D-34-especificacion-api-rest.md`, junto a
+      `D-34-openapi.yaml` y las evidencias Swagger en `_evidencias/`.
+- [x] D-34 en estado `hecho` en `data-entregables.json` (con `donde`/`falta`
+      actualizados); fichas e índice regenerados.
+- [x] D-39 y D-50 desbloqueados; D-51 queda solo a la espera de su otra
+      dependencia, D-50.

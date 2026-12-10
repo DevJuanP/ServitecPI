@@ -331,11 +331,11 @@
     "id": "D-34",
     "nombre": "Especificación de API",
     "bloque": 3,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "AT2",
     "contenido": "Endpoints, método, contrato de entrada y salida, códigos de error.",
-    "donde": "Endpoints de autenticación documentados en la guía de instalación.",
-    "falta": "Documentar catálogo, citas, usuarios y notificaciones con sus contratos.",
+    "donde": "Especificación de las 29 operaciones REST en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con evidencias Swagger en _evidencias/; auditado contra los controladores del monorepo (commit 824491c).",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-30"

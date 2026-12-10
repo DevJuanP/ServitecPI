@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Yaxon Paul Calle Castillo |
 | Depende de | D-20, D-34 |
 | Desbloquea a | D-51, D-52, D-54 |
-| ¿Dependencias cerradas? | No — faltan: D-34 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-50-diseno-del-asistente/` |
 
 ## Nota del plan de acción
@@ -39,7 +39,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## De qué depende
 
 - [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

@@ -1,8 +1,8 @@
 # SERVITEC — Especificación de API REST (D-34)
 # Fuente: controladores REST del monorepo SERVITEC-Monorepo (rama feat/paul-cambios,
 # commit 824491c8c928f526c32a1a9c910139a267b8b7b9), auditados el 2026-12-09.
-# Documento de trabajo para revisión; la versión aprobada se promueve junto con
-# D-34-especificacion-api-rest.md y el cierre de D-34 en data-entregables.json.
+# Entrega final de D-34. Documento legible asociado: D-34-especificacion-api-rest.md
+# (mismo contenido en prosa); evidencias de renderizado en _evidencias/.
 openapi: 3.1.0
 info:
   title: SERVITEC API
