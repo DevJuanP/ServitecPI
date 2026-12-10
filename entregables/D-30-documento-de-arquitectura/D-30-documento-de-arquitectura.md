@@ -10,7 +10,7 @@
 | Depende de | — (raíz) |
 | Desbloquea a | D-34, D-42 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-30-documento-de-arquitectura/` |
+| Carpeta del documento | `entregables/D-30-documento-de-arquitectura/` |
 
 ## Qué debe contener
 
@@ -18,11 +18,19 @@ Diagramas de contexto, componentes y despliegue.
 
 ## Dónde está hoy
 
-Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.
+Infografía del monorepo con las tres capas en assets/servitec/01-arquitectura-monorepo.png, incorporada en D-30-arquitectura-monorepo.md con copia idéntica en _evidencias/D-30-arquitectura-monorepo.png, y tabla de rutas del capítulo 4 de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx, extraída literalmente en _fuentes/D-30-extraccion-capitulo-4.md.
 
 ## Qué falta para cerrarlo
 
-Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su carpeta `docs/`.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-30-documento-de-arquitectura/`), con un nombre que repita el identificador
+(ej. `D-30-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -30,14 +38,14 @@ Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su c
 
 ## Qué desbloquea al cerrarse
 
-- [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-42 — Documento de seguridad](../D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) — **Iniciado (parcial)** · JSON: `parcial`
 
 ## Checklist de cierre
 
 - [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
 - [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-30-documento-de-arquitectura/`.
+- [ ] Archivo final depositado en `entregables/D-30-documento-de-arquitectura/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

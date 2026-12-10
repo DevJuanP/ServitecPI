@@ -1,0 +1,1224 @@
+# SERVITEC — Especificación de API REST (D-34)
+# Fuente: controladores REST del monorepo SERVITEC-Monorepo (rama feat/paul-cambios,
+# commit 824491c8c928f526c32a1a9c910139a267b8b7b9), auditados el 2026-12-09.
+# Entrega final de D-34. Documento legible asociado: D-34-especificacion-api-rest.md
+# (mismo contenido en prosa); evidencias de renderizado en _evidencias/.
+openapi: 3.1.0
+info:
+  title: SERVITEC API
+  summary: API REST de SERVITEC (catálogo, citas, usuarios, notificaciones y asistente)
+  description: |
+    Especificación de la API REST de SERVITEC — Proyecto Integrador 02423.
+    Autenticación con JWT Bearer (HS256, expira a los 120 minutos); el usuario se
+    identifica desde el claim `sub` del token y el rol desde el claim `rol`, nunca
+    desde el cuerpo de la petición. Roles: ADMIN, ASESOR, CLIENTE.
+    Todos los errores devuelven un JSON con la forma `{"error": "<mensaje>"}`.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Desarrollo local (puerto por defecto del backend)
+  - url: /
+    description: Mismo despliegue (ruta relativa)
+tags:
+  - name: Autenticación
+    description: Registro e inicio de sesión.
+  - name: Catálogo
+    description: Categorías y productos de la tienda.
+  - name: Citas
+    description: Tipos de cita, disponibilidad, agenda y acciones sobre citas.
+  - name: Usuarios
+    description: Perfil propio, listado y gestión de asesores.
+  - name: Notificaciones
+    description: Bandeja de notificaciones del usuario autenticado.
+  - name: Asistente IA
+    description: Chat con el asistente, recomendaciones e historial. El diseño
+      funcional del asistente corresponde a D-50/D-51; aquí se documenta la
+      superficie HTTP ya implementada.
+security:
+  - bearerAuth: []
+paths:
+  /api/auth/register:
+    post:
+      tags: [Autenticación]
+      summary: Registrar un cliente nuevo
+      operationId: register
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Cuenta creada (rol cliente).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: El correo ya está registrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: El correo ya está registrado
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/auth/login:
+    post:
+      tags: [Autenticación]
+      summary: Iniciar sesión
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Sesión iniciada; el token se devuelve en el cuerpo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: Credenciales inválidas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Credenciales inválidas
+        '403':
+          description: Usuario inactivo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Usuario inactivo
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/categorias:
+    get:
+      tags: [Catálogo]
+      summary: Árbol de categorías y subcategorías
+      operationId: categorias
+      security: []
+      responses:
+        '200':
+          description: Categorías con sus subcategorías.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriasResponse'
+  /api/productos:
+    get:
+      tags: [Catálogo]
+      summary: Listado público paginado de productos
+      operationId: listarProductosPublicos
+      security: []
+      parameters:
+        - name: categoria
+          in: query
+          required: false
+          schema: {type: string}
+          description: Filtro exacto por nombre de categoría.
+        - name: subcategoria
+          in: query
+          required: false
+          schema: {type: string}
+          description: Filtro exacto por nombre de subcategoría.
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+      responses:
+        '200':
+          description: Página de productos (formato Page de Spring).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaProductos'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      tags: [Catálogo]
+      summary: Crear un producto (ADMIN)
+      operationId: crearProducto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoRequest'
+      responses:
+        '201':
+          description: Producto creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/productos/admin:
+    get:
+      tags: [Catálogo]
+      summary: Inventario completo, incluidos agotados (ADMIN)
+      operationId: listarProductosAdmin
+      parameters:
+        - name: categoria
+          in: query
+          required: false
+          schema: {type: string}
+        - name: subcategoria
+          in: query
+          required: false
+          schema: {type: string}
+      responses:
+        '200':
+          description: Todos los productos que coinciden con los filtros.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/productos/{id}:
+    parameters:
+      - $ref: '#/components/parameters/ProductoId'
+    put:
+      tags: [Catálogo]
+      summary: Actualizar un producto (ADMIN)
+      operationId: actualizarProducto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoRequest'
+      responses:
+        '200':
+          description: Producto actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Catálogo]
+      summary: Eliminar un producto (ADMIN)
+      operationId: eliminarProducto
+      responses:
+        '200':
+          description: Producto eliminado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MensajeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/cita/tipoCita:
+    get:
+      tags: [Citas]
+      summary: Tipos de cita disponibles
+      operationId: listarTiposCita
+      security: []
+      responses:
+        '200':
+          description: Tipos de cita registrados.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TipoCitasResponse'
+  /api/cita/disponibilidad:
+    get:
+      tags: [Citas]
+      summary: Franjas libres de un asesor en una fecha
+      operationId: disponibilidadDiaria
+      parameters:
+        - name: asesorId
+          in: query
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+        - name: fecha
+          in: query
+          required: true
+          schema: {type: string, format: date, example: '2026-12-15'}
+          description: Día en formato YYYY-MM-DD.
+      responses:
+        '200':
+          description: Franjas del día con su disponibilidad.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisponibilidadResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/cita/disponibilidadSemana:
+    get:
+      tags: [Citas]
+      summary: Disponibilidad semanal de un asesor
+      operationId: disponibilidadSemanal
+      parameters:
+        - name: asesorId
+          in: query
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+        - name: desde
+          in: query
+          required: true
+          schema: {type: string, format: date, example: '2026-12-15'}
+          description: Primer día del rango, en formato YYYY-MM-DD.
+      responses:
+        '200':
+          description: Días del rango con sus franjas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisponibilidadSemanaResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/cita:
+    get:
+      tags: [Citas]
+      summary: Agenda de citas (ADMIN o ASESOR)
+      operationId: listarCitas
+      description: |
+        El alcance lo impone el token: el asesor solo ve sus citas; el
+        administrador puede filtrar por asesor, cliente y estado.
+      parameters:
+        - name: asesorId
+          in: query
+          required: false
+          schema: {type: integer, format: int64}
+        - name: clienteId
+          in: query
+          required: false
+          schema: {type: integer, format: int64}
+        - name: estado
+          in: query
+          required: false
+          schema: {type: string, example: pendiente}
+          description: pendiente, aprobada, cancelada o completada.
+      responses:
+        '200':
+          description: Citas según el rol y los filtros.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitasResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/cita/agregarCita:
+    post:
+      tags: [Citas]
+      summary: Solicitar una cita (CLIENTE)
+      operationId: agregarCita
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgregarCitaRequest'
+      responses:
+        '201':
+          description: Cita creada con estado pendiente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitaCreadaResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/cita/agregarCitaAdmin:
+    post:
+      tags: [Citas]
+      summary: Agendar una cita en nombre de un cliente (ADMIN)
+      operationId: agregarCitaAdmin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgregarCitaAdminRequest'
+      responses:
+        '201':
+          description: Cita creada por el administrador.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitaCreadaResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/cita/aprobarCita:
+    post:
+      tags: [Citas]
+      summary: Aprobar una cita (ADMIN o ASESOR)
+      operationId: aprobarCita
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CitaActionRequest'
+      responses:
+        '200':
+          description: Cita aprobada; se notifica al cliente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitaActionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/cita/cancelarCita:
+    post:
+      tags: [Citas]
+      summary: Cancelar una cita (autenticado; el servicio valida propiedad o rol)
+      operationId: cancelarCita
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CitaActionRequest'
+      responses:
+        '200':
+          description: Cita cancelada; se notifica al cliente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitaActionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/cita/completarCita:
+    post:
+      tags: [Citas]
+      summary: Completar una cita con observación (ADMIN o ASESOR)
+      operationId: completarCita
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompletarCitaRequest'
+      responses:
+        '200':
+          description: Cita completada con la observación registrada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitaActionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/user/myInfo:
+    get:
+      tags: [Usuarios]
+      summary: Perfil del usuario autenticado
+      operationId: myInfo
+      responses:
+        '200':
+          description: Datos del usuario del token, con sus citas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyInfoResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/user:
+    get:
+      tags: [Usuarios]
+      summary: Listar todos los usuarios (ADMIN)
+      operationId: listarUsuarios
+      responses:
+        '200':
+          description: Usuarios con rol, estado, fecha de registro y citas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/user/asesores:
+    get:
+      tags: [Usuarios]
+      summary: Listar asesores activos
+      operationId: listarAsesores
+      responses:
+        '200':
+          description: Asesores disponibles para agendar citas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsesoresResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Usuarios]
+      summary: Dar de alta un asesor (ADMIN)
+      operationId: crearAsesor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsesorCreateRequest'
+      responses:
+        '201':
+          description: Asesor creado con rol asesor.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsesorCreateResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+  /api/user/clientesPorCorreo/{texto}:
+    get:
+      tags: [Usuarios]
+      summary: Buscar clientes por texto en el correo (ADMIN)
+      operationId: clientesPorCorreo
+      parameters:
+        - name: texto
+          in: path
+          required: true
+          schema: {type: string}
+          description: Subcadena a buscar dentro del correo.
+      responses:
+        '200':
+          description: Clientes cuyo correo contiene el texto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/notificaciones:
+    get:
+      tags: [Notificaciones]
+      summary: Bandeja del usuario autenticado
+      operationId: listarNotificaciones
+      responses:
+        '200':
+          description: Notificaciones propias ordenadas por fecha descendente.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificacionesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /api/notificaciones/leer:
+    post:
+      tags: [Notificaciones]
+      summary: Marcar una notificación como leída, o todas
+      operationId: leerNotificacion
+      description: |
+        Enviar `notificacionId` para marcar una, o `{"todas": true}` para
+        marcar toda la bandeja. Sin ninguno de los dos, responde 400.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeerRequest'
+      responses:
+        '200':
+          description: Notificación(es) marcada(s) como leída(s).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MensajeResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/chat/mensaje:
+    post:
+      tags: [Asistente IA]
+      summary: Enviar un mensaje al asistente
+      operationId: enviarMensajeChat
+      description: |
+        El usuario y el rol se toman del JWT, nunca del cuerpo. El cuerpo es
+        opcional: sin `mensaje` se trata como texto vacío.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Respuesta del asistente con recomendaciones del catálogo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/chat/historial:
+    get:
+      tags: [Asistente IA]
+      summary: Historial del usuario autenticado
+      operationId: obtenerHistorialChat
+      responses:
+        '200':
+          description: Mensajes propios, del más antiguo al más reciente.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChatMessage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Asistente IA]
+      summary: Borrar el historial del usuario autenticado
+      operationId: limpiarHistorialChat
+      responses:
+        '200':
+          description: Historial eliminado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatHistorialBorradoResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/chat/historial/{usuarioId}:
+    get:
+      tags: [Asistente IA]
+      summary: Historial por usuario — compatibilidad con clientes anteriores
+      operationId: obtenerHistorialLegacy
+      description: Solo se autoriza si el usuario del token es el dueño del historial.
+      parameters:
+        - $ref: '#/components/parameters/UsuarioId'
+      responses:
+        '200':
+          description: Mensajes del usuario indicado.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChatMessage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: El token no pertenece al usuario solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: No autorizado
+  /api/chat/limpiar/{usuarioId}:
+    delete:
+      tags: [Asistente IA]
+      summary: Borrar historial por usuario — compatibilidad con clientes anteriores
+      operationId: limpiarHistorialLegacy
+      description: Solo se autoriza si el usuario del token es el dueño del historial.
+      parameters:
+        - $ref: '#/components/parameters/UsuarioId'
+      responses:
+        '200':
+          description: Historial eliminado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MensajeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: El token no pertenece al usuario solicitado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: No autorizado
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        Token emitido por POST /api/auth/login. Claims: `sub` = id del usuario,
+        `rol` = ADMIN, ASESOR o CLIENTE. Expira a los 120 minutos.
+  parameters:
+    Page:
+      name: page
+      in: query
+      required: false
+      schema: {type: integer, minimum: 0, default: 0}
+      description: Número de página (base 0).
+    Size:
+      name: size
+      in: query
+      required: false
+      schema: {type: integer, minimum: 1, default: 50}
+      description: Elementos por página.
+    Sort:
+      name: sort
+      in: query
+      required: false
+      schema: {type: string, example: 'price,asc'}
+      description: Orden estilo Spring Pageable (campo,dirección).
+    ProductoId:
+      name: id
+      in: path
+      required: true
+      schema: {type: integer, format: int64}
+    UsuarioId:
+      name: usuarioId
+      in: path
+      required: true
+      schema: {type: integer, format: int64}
+  responses:
+    BadRequest:
+      description: |
+        Datos inválidos. El mensaje identifica el primer campo con error
+        (`campo: detalle`) o "Solicitud inválida" si el JSON o un parámetro
+        no pudieron interpretarse.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Sin token, token vencido o inválido.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: No autenticado
+    Forbidden:
+      description: El rol autenticado no tiene permiso para esta operación.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Acceso denegado
+    NotFound:
+      description: Recurso inexistente (producto, cita, usuario, asesor, cliente, tipo de cita o notificación según la operación).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: |
+        Conflicto de negocio o de datos: correo duplicado, horario ocupado,
+        cita ya cancelada o transición de estado inválida.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InternalError:
+      description: Error interno del servidor.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Error interno del servidor
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string, example: 'Credenciales inválidas'}
+    MensajeResponse:
+      type: object
+      properties:
+        mensaje: {type: string, example: 'Producto eliminado con éxito'}
+    RegisterRequest:
+      type: object
+      required: [nombre, correo, password]
+      properties:
+        nombre: {type: string, maxLength: 120}
+        apellido: {type: string, maxLength: 120}
+        correo: {type: string, format: email, maxLength: 150}
+        telefono: {type: string, maxLength: 30}
+        password: {type: string, format: password, minLength: 6, maxLength: 72}
+    UsuarioRegistrado:
+      type: object
+      properties:
+        nombre: {type: string, example: 'Ana'}
+        correo: {type: string, format: email, example: 'ana@servitec.pe'}
+        rol: {type: string, example: cliente}
+    RegisterResponse:
+      type: object
+      properties:
+        mensaje: {type: string, example: 'Usuario registrado correctamente'}
+        usuario:
+          $ref: '#/components/schemas/UsuarioRegistrado'
+    LoginRequest:
+      type: object
+      required: [correo, password]
+      properties:
+        correo: {type: string}
+        password: {type: string, format: password}
+    UsuarioAutenticado:
+      type: object
+      properties:
+        nombre: {type: string, example: 'Ana'}
+        rol: {type: string, example: cliente}
+    LoginResponse:
+      type: object
+      properties:
+        mensaje: {type: string, example: 'Inicio de sesión correcto'}
+        token: {type: string, example: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.…'}
+        usuario:
+          $ref: '#/components/schemas/UsuarioAutenticado'
+    CategoriaTreeItem:
+      type: object
+      properties:
+        name: {type: string, example: Procesadores}
+        Subcategoria:
+          type: array
+          items: {type: string}
+          example: [Intel, AMD]
+    CategoriasResponse:
+      type: object
+      properties:
+        categorias:
+          type: array
+          items:
+            $ref: '#/components/schemas/CategoriaTreeItem'
+    CategoriaProducto:
+      type: object
+      properties:
+        name: {type: string, example: Procesadores}
+        Subcategoria: {type: string, example: Intel}
+    Producto:
+      type: object
+      properties:
+        id: {type: integer, format: int64, example: 12}
+        name: {type: string, example: 'Procesador Intel Core i5-12400F'}
+        price: {type: number, format: decimal, example: 649.00}
+        stock: {type: integer, example: 8}
+        description:
+          type: array
+          items: {type: string}
+          example: ['6 núcleos, socket LGA1700']
+        img: {type: string, example: 'https://…/producto.jpg'}
+        categoria:
+          $ref: '#/components/schemas/CategoriaProducto'
+    CategoriaRef:
+      type: object
+      required: [name, Subcategoria]
+      properties:
+        name: {type: string}
+        Subcategoria: {type: string}
+    ProductoRequest:
+      type: object
+      required: [name, price, stock, categoria]
+      properties:
+        name: {type: string, maxLength: 150}
+        price: {type: number, format: decimal, exclusiveMinimum: 0}
+        stock: {type: integer, minimum: 0}
+        description:
+          type: array
+          items: {type: string, maxLength: 300}
+        img: {type: string, maxLength: 500}
+        categoria:
+          $ref: '#/components/schemas/CategoriaRef'
+    ProductoResponse:
+      type: object
+      properties:
+        mensaje: {type: string}
+        producto:
+          $ref: '#/components/schemas/Producto'
+    PaginaProductos:
+      type: object
+      description: Página de Spring (Page). Se listan los campos habituales del JSON serializado.
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Producto'
+        totalElements: {type: integer, format: int64}
+        totalPages: {type: integer}
+        size: {type: integer}
+        number: {type: integer}
+        first: {type: boolean}
+        last: {type: boolean}
+        empty: {type: boolean}
+    TipoCita:
+      type: object
+      properties:
+        _id: {type: integer, format: int64, example: 1}
+        type: {type: string, example: 'Asesoría de hardware'}
+    TipoCitasResponse:
+      type: object
+      properties:
+        tiposCitas:
+          type: array
+          items:
+            $ref: '#/components/schemas/TipoCita'
+    Contacto:
+      type: object
+      properties:
+        nombre: {type: string, maxLength: 120}
+        apellido: {type: string, maxLength: 120}
+        correo: {type: string, format: email, maxLength: 150}
+        telefono: {type: string, maxLength: 30}
+    UsuarioResumen:
+      type: object
+      properties:
+        _id: {type: integer, format: int64}
+        nombre: {type: string}
+        correo: {type: string, format: email}
+    Cita:
+      type: object
+      properties:
+        _id: {type: integer, format: int64, example: 31}
+        fechaCita: {type: string, format: date-time}
+        fechaCreacion: {type: string, format: date-time}
+        estado:
+          type: string
+          enum: [pendiente, aprobada, cancelada, completada]
+        descripcion: {type: [string, "null"]}
+        observacion: {type: [string, "null"]}
+        contacto:
+          anyOf:
+            - $ref: '#/components/schemas/Contacto'
+            - type: "null"
+        cliente:
+          $ref: '#/components/schemas/UsuarioResumen'
+        asesor:
+          $ref: '#/components/schemas/UsuarioResumen'
+        tipoCita:
+          $ref: '#/components/schemas/TipoCita'
+    CitaUsuario:
+      type: object
+      description: 'Cita vista desde el usuario; no incluye al cliente porque el dueño es el propio usuario.'
+      properties:
+        _id: {type: integer, format: int64}
+        fechaCita: {type: string, format: date-time}
+        fechaCreacion: {type: string, format: date-time}
+        estado: {type: string, enum: [pendiente, aprobada, cancelada, completada]}
+        descripcion: {type: [string, "null"]}
+        observacion: {type: [string, "null"]}
+        contacto:
+          anyOf:
+            - $ref: '#/components/schemas/Contacto'
+            - type: "null"
+        asesor:
+          $ref: '#/components/schemas/UsuarioResumen'
+        tipoCita:
+          $ref: '#/components/schemas/TipoCita'
+    AgregarCitaRequest:
+      type: object
+      required: [asesorId, tipoCitaId, fechaCita]
+      properties:
+        asesorId: {type: integer, format: int64, minimum: 1}
+        tipoCitaId: {type: integer, format: int64, minimum: 1}
+        fechaCita:
+          type: string
+          format: date-time
+          description: Instante de la cita en UTC (ISO-8601).
+        descripcion: {type: string, maxLength: 1000}
+        contacto:
+          $ref: '#/components/schemas/Contacto'
+    AgregarCitaAdminRequest:
+      type: object
+      required: [clienteId, asesorId, tipoCitaId, fechaCita]
+      properties:
+        clienteId: {type: integer, format: int64, minimum: 1}
+        asesorId: {type: integer, format: int64, minimum: 1}
+        tipoCitaId: {type: integer, format: int64, minimum: 1}
+        fechaCita: {type: string, format: date-time}
+        descripcion: {type: string, maxLength: 1000}
+        contacto:
+          $ref: '#/components/schemas/Contacto'
+    CitaCreadaResponse:
+      type: object
+      properties:
+        mensaje: {type: string}
+        cita:
+          $ref: '#/components/schemas/Cita'
+    CitasResponse:
+      type: object
+      properties:
+        citas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cita'
+    CitaActionRequest:
+      type: object
+      required: [citaId]
+      properties:
+        citaId: {type: integer, format: int64, minimum: 1}
+    CitaActionResponse:
+      type: object
+      properties:
+        mensaje: {type: string}
+        citaId: {type: integer, format: int64}
+    CompletarCitaRequest:
+      type: object
+      required: [citaId, observacion]
+      properties:
+        citaId: {type: integer, format: int64, minimum: 1}
+        observacion: {type: string, minLength: 1, maxLength: 1000}
+    Franja:
+      type: object
+      properties:
+        hora: {type: string, example: '09:00'}
+        disponible: {type: boolean, example: true}
+    DisponibilidadResponse:
+      type: object
+      properties:
+        asesorId: {type: integer, format: int64}
+        fecha: {type: string, example: '2026-12-15'}
+        franjas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Franja'
+    DiaDisponibilidad:
+      type: object
+      properties:
+        fecha: {type: string, example: '2026-12-15'}
+        franjas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Franja'
+    DisponibilidadSemanaResponse:
+      type: object
+      properties:
+        asesorId: {type: integer, format: int64}
+        desde: {type: string, example: '2026-12-15'}
+        dias:
+          type: array
+          items:
+            $ref: '#/components/schemas/DiaDisponibilidad'
+    UsuarioDetalle:
+      type: object
+      properties:
+        _id: {type: integer, format: int64}
+        nombre: {type: string}
+        correo: {type: string, format: email}
+        rol: {type: string, example: cliente}
+        activo: {type: boolean}
+        citas:
+          type: array
+          items:
+            $ref: '#/components/schemas/CitaUsuario'
+    MyInfoResponse:
+      type: object
+      properties:
+        usuario:
+          $ref: '#/components/schemas/UsuarioDetalle'
+    UsuarioAdminItem:
+      type: object
+      properties:
+        _id: {type: integer, format: int64}
+        nombre: {type: string}
+        correo: {type: string, format: email}
+        rol: {type: string}
+        activo: {type: boolean}
+        fechaRegistro: {type: string, format: date-time}
+        citas:
+          type: array
+          items:
+            $ref: '#/components/schemas/CitaUsuario'
+    UserListResponse:
+      type: object
+      properties:
+        usuarios:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsuarioAdminItem'
+    AsesoresResponse:
+      type: object
+      properties:
+        asesores:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsuarioResumen'
+    ClientesResponse:
+      type: object
+      properties:
+        clientes:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsuarioResumen'
+    AsesorCreateRequest:
+      type: object
+      required: [nombre, correo, password]
+      properties:
+        nombre: {type: string, maxLength: 120}
+        correo: {type: string, format: email, maxLength: 150}
+        password: {type: string, format: password, minLength: 6, maxLength: 72}
+    UsuarioRol:
+      type: object
+      properties:
+        _id: {type: integer, format: int64}
+        nombre: {type: string}
+        correo: {type: string, format: email}
+        rol: {type: string, example: asesor}
+    AsesorCreateResponse:
+      type: object
+      properties:
+        mensaje: {type: string}
+        usuario:
+          $ref: '#/components/schemas/UsuarioRol'
+    Notificacion:
+      type: object
+      properties:
+        _id: {type: integer, format: int64}
+        tipo: {type: string, example: CITA_APROBADA}
+        mensaje: {type: string}
+        leida: {type: boolean}
+        fecha: {type: string, format: date-time}
+        citaId: {type: [integer, "null"], format: int64}
+    NotificacionesResponse:
+      type: object
+      properties:
+        notificaciones:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notificacion'
+    LeerRequest:
+      type: object
+      description: 'Indicar notificacionId (una) o todas=true (todas); al menos uno es obligatorio.'
+      properties:
+        notificacionId: {type: integer, format: int64, minimum: 1}
+        todas: {type: boolean}
+    ChatRequest:
+      type: object
+      properties:
+        mensaje: {type: string, example: 'Quiero un procesador para jugar, presupuesto 700 soles'}
+    Recomendacion:
+      type: object
+      properties:
+        id: {type: integer, format: int64}
+        nombre: {type: string}
+        precio: {type: number, format: decimal}
+        stock: {type: integer}
+        categoria: {type: string}
+        motivo: {type: string}
+    ChatResponse:
+      type: object
+      properties:
+        respuesta: {type: string}
+        recomendaciones:
+          type: array
+          items:
+            $ref: '#/components/schemas/Recomendacion'
+        proveedor:
+          type: string
+          description: Proveedor que respondió según la configuración del servidor.
+          enum: [gemini, deepseek, local, watson]
+        usuarioId: {type: integer, format: int64}
+    ChatHistorialBorradoResponse:
+      type: object
+      properties:
+        mensaje: {type: string, example: 'Historial limpiado correctamente'}
+        usuarioId: {type: integer, format: int64}
+    ChatMessage:
+      type: object
+      description: Mensaje persistido del historial (entidad del backend tal cual se serializa).
+      properties:
+        id: {type: integer, format: int64}
+        usuarioId: {type: integer, format: int64}
+        rol: {type: string}
+        contenido: {type: string}
+        creadoEn: {type: string, format: date-time}

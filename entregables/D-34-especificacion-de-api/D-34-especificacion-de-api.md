@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 3 · Entregables técnicos |
 | Momento | AT2 |
 | Nivel en la cadena | 1 |
@@ -10,7 +10,7 @@
 | Depende de | D-30 |
 | Desbloquea a | D-39, D-50, D-51 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-34-especificacion-de-api/` |
+| Carpeta del documento | `entregables/D-34-especificacion-de-api/` |
 
 ## Nota del plan de acción
 
@@ -22,11 +22,19 @@ Endpoints, método, contrato de entrada y salida, códigos de error.
 
 ## Dónde está hoy
 
-Endpoints de autenticación documentados en la guía de instalación.
+Especificación de las 29 operaciones REST en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con evidencias Swagger en _evidencias/; auditado contra los controladores del monorepo (commit 824491c).
 
 ## Qué falta para cerrarlo
 
-Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-34-especificacion-de-api/`), con un nombre que repita el identificador
+(ej. `D-34-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -40,9 +48,9 @@ Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
 
 ## Checklist de cierre
 
-- [ ] Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-34-especificacion-de-api/`.
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [ ] Archivo final depositado en `entregables/D-34-especificacion-de-api/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

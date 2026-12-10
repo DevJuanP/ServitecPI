@@ -10,7 +10,7 @@
 | Depende de | D-35, D-36 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-37-manual-de-usuario/` |
+| Carpeta del documento | `entregables/D-37-manual-de-usuario/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ No existe manual de usuario.
 
 Redactar para cliente, asesor y administrador con capturas saneadas.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-37-manual-de-usuario/`), con un nombre que repita el identificador
+(ej. `D-37-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-35 — Prototipos de interfaz](../D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md) — **Completado (terminado)** · JSON: `hecho`
@@ -41,7 +49,7 @@ Redactar para cliente, asesor y administrador con capturas saneadas.
 
 - [ ] Redactar para cliente, asesor y administrador con capturas saneadas.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-37-manual-de-usuario/`.
+- [ ] Archivo final depositado en `entregables/D-37-manual-de-usuario/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

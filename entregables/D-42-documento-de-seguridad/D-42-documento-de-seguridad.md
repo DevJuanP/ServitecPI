@@ -10,7 +10,7 @@
 | Depende de | D-30 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-42-documento-de-seguridad/` |
+| Carpeta del documento | `entregables/D-42-documento-de-seguridad/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ JWT, BCrypt, roles y CORS mencionados en el informe.
 
 Redactar los cinco controles con justificación y matriz de riesgos.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-42-documento-de-seguridad/`), con un nombre que repita el identificador
+(ej. `D-42-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-30 — Documento de arquitectura](../D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) — **Completado (terminado)** · JSON: `hecho`
@@ -40,7 +48,7 @@ Redactar los cinco controles con justificación y matriz de riesgos.
 
 - [ ] Redactar los cinco controles con justificación y matriz de riesgos.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-42-documento-de-seguridad/`.
+- [ ] Archivo final depositado en `entregables/D-42-documento-de-seguridad/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

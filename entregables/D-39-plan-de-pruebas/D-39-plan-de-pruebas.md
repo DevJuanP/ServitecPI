@@ -11,8 +11,8 @@
 | Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez (titular, con Juan Alonso Esteban Pajuelo Chipana) |
 | Depende de | D-20, D-34 |
 | Desbloquea a | D-40 |
-| ¿Dependencias cerradas? | No — faltan: D-20, D-34 |
-| Carpeta del documento | `docs/03-tecnico/D-39-plan-de-pruebas/` |
+| ¿Dependencias cerradas? | Sí |
+| Carpeta del documento | `entregables/D-39-plan-de-pruebas/` |
 
 ## Nota del plan de acción
 
@@ -30,10 +30,18 @@ Siete casos definidos (P01 a P07) en la Tabla 17.
 
 Añadir la matriz de trazabilidad y los criterios de salida.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-39-plan-de-pruebas/`), con un nombre que repita el identificador
+(ej. `D-39-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
-- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Pendiente (no iniciado)** · JSON: `falta`
-- [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Completado (terminado)** · JSON: `hecho`
+- [D-34 — Especificación de API](../D-34-especificacion-de-api/D-34-especificacion-de-api.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
@@ -43,7 +51,7 @@ Añadir la matriz de trazabilidad y los criterios de salida.
 
 - [ ] Añadir la matriz de trazabilidad y los criterios de salida.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-39-plan-de-pruebas/`.
+- [ ] Archivo final depositado en `entregables/D-39-plan-de-pruebas/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

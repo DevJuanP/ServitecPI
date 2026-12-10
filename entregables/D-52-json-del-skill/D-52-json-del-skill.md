@@ -10,7 +10,7 @@
 | Depende de | D-50 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | No — faltan: D-50 |
-| Carpeta del documento | `docs/04-watson/D-52-json-del-skill/` |
+| Carpeta del documento | `entregables/D-52-json-del-skill/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ No existe.
 
 Exportar el skill al terminar el diseño.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-52-json-del-skill/`), con un nombre que repita el identificador
+(ej. `D-52-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
@@ -40,7 +48,7 @@ Exportar el skill al terminar el diseño.
 
 - [ ] Exportar el skill al terminar el diseño.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/04-watson/D-52-json-del-skill/`.
+- [ ] Archivo final depositado en `entregables/D-52-json-del-skill/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

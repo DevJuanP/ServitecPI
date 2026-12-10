@@ -10,7 +10,7 @@
     "falta": "Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/00-gestion/D-01-ficha-de-propuesta/"
+    "destino": "entregables/D-01-ficha-de-propuesta/"
   },
   {
     "id": "D-02",
@@ -25,7 +25,7 @@
     "dependeDe": [
       "D-01"
     ],
-    "destino": "docs/00-gestion/D-02-acta-de-constitucion/"
+    "destino": "entregables/D-02-acta-de-constitucion/"
   },
   {
     "id": "D-03",
@@ -40,7 +40,7 @@
     "dependeDe": [
       "D-02"
     ],
-    "destino": "docs/00-gestion/D-03-informe-de-viabilidad/"
+    "destino": "entregables/D-03-informe-de-viabilidad/"
   },
   {
     "id": "D-04",
@@ -55,7 +55,7 @@
     "dependeDe": [
       "D-01"
     ],
-    "destino": "docs/00-gestion/D-04-registro-de-interesados/"
+    "destino": "entregables/D-04-registro-de-interesados/"
   },
   {
     "id": "D-05",
@@ -64,13 +64,13 @@
     "estado": "hecho",
     "momento": "AT1",
     "contenido": "Riesgo, probabilidad, impacto, respuesta y responsable.",
-    "donde": "Tabla 20 del informe: seis riesgos con mitigación y responsable.",
+    "donde": "Tabla 20 del informe (servitec - docs/SERVITEC_Informe_Final_Grupo10.docx): seis riesgos con probabilidad, impacto, mitigación y responsable, depositados en D-05-registro-de-riesgos.xlsx.",
     "falta": "",
     "peso": "",
     "dependeDe": [
       "D-01"
     ],
-    "destino": "docs/00-gestion/D-05-registro-de-riesgos/"
+    "destino": "entregables/D-05-registro-de-riesgos/"
   },
   {
     "id": "D-10",
@@ -87,7 +87,7 @@
       "D-12",
       "D-13"
     ],
-    "destino": "docs/01-informe/D-10-informe-del-proyecto/"
+    "destino": "entregables/D-10-informe-del-proyecto/"
   },
   {
     "id": "D-11",
@@ -100,7 +100,7 @@
     "falta": "",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/01-informe/D-11-diagnostico-y-analisis-septe/"
+    "destino": "entregables/D-11-diagnostico-y-analisis-septe/"
   },
   {
     "id": "D-12",
@@ -109,13 +109,13 @@
     "estado": "hecho",
     "momento": "AT1",
     "contenido": "Objetivos SMART con indicador y fórmula; justificación con beneficiarios.",
-    "donde": "Objetivo general, tres específicos SMART con fórmula y matriz de verificación.",
+    "donde": "Objetivo general, tres específicos SMART con fórmula y matriz de verificación, extraídos literalmente de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx y depositados en D-12-objetivos-justificacion.md (transcripción en _fuentes/D-12-extraccion-objetivos-justificacion.md).",
     "falta": "",
     "peso": "",
     "dependeDe": [
       "D-11"
     ],
-    "destino": "docs/01-informe/D-12-objetivos-y-justificacion/"
+    "destino": "entregables/D-12-objetivos-y-justificacion/"
   },
   {
     "id": "D-13",
@@ -130,23 +130,23 @@
     "dependeDe": [
       "D-40"
     ],
-    "destino": "docs/01-informe/D-13-conclusiones-y-aparato-critico/"
+    "destino": "entregables/D-13-conclusiones-y-aparato-critico/"
   },
   {
     "id": "D-20",
     "nombre": "Product Backlog",
     "bloque": 2,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "AT1",
     "contenido": "Cuarenta historias o más con identificador, prioridad, puntos y criterios de aceptación.",
-    "donde": "Existen solo siete historias (HU-01 a HU-07) en la Tabla 16.",
-    "falta": "Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.",
+    "donde": "45 historias (HU-01 a HU-45) en D-20-product-backlog.xlsx, con prioridad, puntos Fibonacci y criterios de aceptación; auditoría de código: 44 hechas, HU-45 parcial.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-11",
       "D-12"
     ],
-    "destino": "docs/02-scrum/D-20-product-backlog/"
+    "destino": "entregables/D-20-product-backlog/"
   },
   {
     "id": "D-21",
@@ -161,7 +161,7 @@
     "dependeDe": [
       "D-20"
     ],
-    "destino": "docs/02-scrum/D-21-release-plan/"
+    "destino": "entregables/D-21-release-plan/"
   },
   {
     "id": "D-22",
@@ -176,7 +176,7 @@
     "dependeDe": [
       "D-21"
     ],
-    "destino": "docs/02-scrum/D-22-sprint-backlog-1/"
+    "destino": "entregables/D-22-sprint-backlog-1/"
   },
   {
     "id": "D-23",
@@ -191,7 +191,7 @@
     "dependeDe": [
       "D-22"
     ],
-    "destino": "docs/02-scrum/D-23-sprint-backlog-2/"
+    "destino": "entregables/D-23-sprint-backlog-2/"
   },
   {
     "id": "D-24",
@@ -206,7 +206,7 @@
     "dependeDe": [
       "D-23"
     ],
-    "destino": "docs/02-scrum/D-24-sprint-backlog-3/"
+    "destino": "entregables/D-24-sprint-backlog-3/"
   },
   {
     "id": "D-25",
@@ -221,7 +221,7 @@
     "dependeDe": [
       "D-24"
     ],
-    "destino": "docs/02-scrum/D-25-sprint-backlog-4/"
+    "destino": "entregables/D-25-sprint-backlog-4/"
   },
   {
     "id": "D-26",
@@ -236,7 +236,7 @@
     "dependeDe": [
       "D-20"
     ],
-    "destino": "docs/02-scrum/D-26-dor-y-dod/"
+    "destino": "entregables/D-26-dor-y-dod/"
   },
   {
     "id": "D-27",
@@ -252,7 +252,7 @@
       "D-22",
       "D-25"
     ],
-    "destino": "docs/02-scrum/D-27-informes-de-avance/"
+    "destino": "entregables/D-27-informes-de-avance/"
   },
   {
     "id": "D-28",
@@ -268,7 +268,7 @@
       "D-22",
       "D-25"
     ],
-    "destino": "docs/02-scrum/D-28-evidencia-de-ceremonias/"
+    "destino": "entregables/D-28-evidencia-de-ceremonias/"
   },
   {
     "id": "D-30",
@@ -277,11 +277,11 @@
     "estado": "hecho",
     "momento": "AT2",
     "contenido": "Diagramas de contexto, componentes y despliegue.",
-    "donde": "Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.",
+    "donde": "Infografía del monorepo con las tres capas en assets/servitec/01-arquitectura-monorepo.png, incorporada en D-30-arquitectura-monorepo.md con copia idéntica en _evidencias/D-30-arquitectura-monorepo.png, y tabla de rutas del capítulo 4 de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx, extraída literalmente en _fuentes/D-30-extraccion-capitulo-4.md.",
     "falta": "",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/03-tecnico/D-30-documento-de-arquitectura/"
+    "destino": "entregables/D-30-documento-de-arquitectura/"
   },
   {
     "id": "D-31",
@@ -296,7 +296,7 @@
     "dependeDe": [
       "D-33"
     ],
-    "destino": "docs/03-tecnico/D-31-modelo-de-datos/"
+    "destino": "entregables/D-31-modelo-de-datos/"
   },
   {
     "id": "D-32",
@@ -312,7 +312,7 @@
       "D-31",
       "D-33"
     ],
-    "destino": "docs/03-tecnico/D-32-diccionario-de-datos/"
+    "destino": "entregables/D-32-diccionario-de-datos/"
   },
   {
     "id": "D-33",
@@ -325,22 +325,22 @@
     "falta": "Verificar el contenido de las migraciones y exportarlas al anexo.",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/03-tecnico/D-33-scripts-de-base-de-datos/"
+    "destino": "entregables/D-33-scripts-de-base-de-datos/"
   },
   {
     "id": "D-34",
     "nombre": "Especificación de API",
     "bloque": 3,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "AT2",
     "contenido": "Endpoints, método, contrato de entrada y salida, códigos de error.",
-    "donde": "Endpoints de autenticación documentados en la guía de instalación.",
-    "falta": "Documentar catálogo, citas, usuarios y notificaciones con sus contratos.",
+    "donde": "Especificación de las 29 operaciones REST en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con evidencias Swagger en _evidencias/; auditado contra los controladores del monorepo (commit 824491c).",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-30"
     ],
-    "destino": "docs/03-tecnico/D-34-especificacion-de-api/"
+    "destino": "entregables/D-34-especificacion-de-api/"
   },
   {
     "id": "D-35",
@@ -349,11 +349,11 @@
     "estado": "hecho",
     "momento": "AT2",
     "contenido": "Pantallas del alcance con estados vacío, error y carga.",
-    "donde": "Diecisiete capturas del sistema construido, superiores a cualquier mockup.",
+    "donde": "Diez capturas de interfaz del sistema construido (archivos 02–11 de assets/servitec/; el 01-arquitectura-monorepo.png pertenece a D-30 y se excluye), depositadas como copias byte-idénticas en _evidencias/D-35-<nn>-<slug>.png bajo el prefijo D-35, incorporadas en D-35-prototipos-interfaz.md (orden por rol/flujo P-01…P-10) y con inventario, clasificación visual y SHA-256 en _fuentes/D-35-manifiesto-capturas.md. Conteo real verificado: 11 PNG en assets/servitec/ (corrige el «17» previo). Cobertura parcial de estados: vacío solo evidenciado en 08-formulario-cita.png; sin evidencia visual de error ni de carga en la fuente. Excepción de datos: 04-usuarios-roles.png va tal cual (Gmail personal real de la fila «oscar» visible), pendiente de saneamiento en D-63 sin difuminar; el resto de datos demo se mantiene visible a propósito.",
     "falta": "",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/03-tecnico/D-35-prototipos-de-interfaz/"
+    "destino": "entregables/D-35-prototipos-de-interfaz/"
   },
   {
     "id": "D-36",
@@ -362,11 +362,11 @@
     "estado": "hecho",
     "momento": "Final",
     "contenido": "Código fuente en repositorio con historial de commits y rama estable.",
-    "donde": "Tres aplicaciones operativas en el monorepo.",
-    "falta": "Enlazar la URL del repositorio y ordenar el historial de commits.",
+    "donde": "Aplicación identificada en el repositorio externo https://github.com/DevJuanP/SERVITEC-Monorepo, rama auditada feat/paul-cambios, HEAD 824491c8c928f526c32a1a9c910139a267b8b7b9, depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto _fuentes/D-36-manifiesto-monorepo.md; sin código copiado porque el código vive en ../SERVITEC-Monorepo (AGENTS.md).",
+    "falta": "",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/03-tecnico/D-36-aplicacion-desarrollada/"
+    "destino": "entregables/D-36-aplicacion-desarrollada/"
   },
   {
     "id": "D-37",
@@ -382,7 +382,7 @@
       "D-35",
       "D-36"
     ],
-    "destino": "docs/03-tecnico/D-37-manual-de-usuario/"
+    "destino": "entregables/D-37-manual-de-usuario/"
   },
   {
     "id": "D-38",
@@ -391,11 +391,11 @@
     "estado": "hecho",
     "momento": "Final",
     "contenido": "Requisitos, configuración, despliegue y solución de problemas.",
-    "donde": "Guía del backend con variables de entorno y endpoints, más tools/db-setup.",
+    "donde": "Guía de instalación local y despliegue de SERVITEC en D-38-guia-instalacion.md, redactada desde README.md y tools/db-setup/README.md del monorepo (feat/paul-cambios@824491c8c928f526c32a1a9c910139a267b8b7b9, según D-36), con manifiesto de fuentes en _fuentes/D-38-manifiesto-fuentes.md; sin valores de secretos ni código copiado; remite a D-30 (arquitectura/puertos), D-34 (29 operaciones/API) y D-36 (identificación URL/rama/HEAD).",
     "falta": "",
     "peso": "",
     "dependeDe": [],
-    "destino": "docs/03-tecnico/D-38-guia-de-instalacion/"
+    "destino": "entregables/D-38-guia-de-instalacion/"
   },
   {
     "id": "D-39",
@@ -411,7 +411,7 @@
       "D-20",
       "D-34"
     ],
-    "destino": "docs/03-tecnico/D-39-plan-de-pruebas/"
+    "destino": "entregables/D-39-plan-de-pruebas/"
   },
   {
     "id": "D-40",
@@ -426,7 +426,7 @@
     "dependeDe": [
       "D-39"
     ],
-    "destino": "docs/03-tecnico/D-40-reporte-de-ejecucion/"
+    "destino": "entregables/D-40-reporte-de-ejecucion/"
   },
   {
     "id": "D-41",
@@ -441,7 +441,7 @@
     "dependeDe": [
       "D-36"
     ],
-    "destino": "docs/03-tecnico/D-41-plan-de-integracion-continua/"
+    "destino": "entregables/D-41-plan-de-integracion-continua/"
   },
   {
     "id": "D-42",
@@ -456,7 +456,7 @@
     "dependeDe": [
       "D-30"
     ],
-    "destino": "docs/03-tecnico/D-42-documento-de-seguridad/"
+    "destino": "entregables/D-42-documento-de-seguridad/"
   },
   {
     "id": "D-50",
@@ -472,7 +472,7 @@
       "D-20",
       "D-34"
     ],
-    "destino": "docs/04-watson/D-50-diseno-del-asistente/"
+    "destino": "entregables/D-50-diseno-del-asistente/"
   },
   {
     "id": "D-51",
@@ -488,7 +488,7 @@
       "D-50",
       "D-34"
     ],
-    "destino": "docs/04-watson/D-51-integracion-con-la-api/"
+    "destino": "entregables/D-51-integracion-con-la-api/"
   },
   {
     "id": "D-52",
@@ -503,7 +503,7 @@
     "dependeDe": [
       "D-50"
     ],
-    "destino": "docs/04-watson/D-52-json-del-skill/"
+    "destino": "entregables/D-52-json-del-skill/"
   },
   {
     "id": "D-53",
@@ -518,7 +518,7 @@
     "dependeDe": [
       "D-51"
     ],
-    "destino": "docs/04-watson/D-53-evidencia-de-funcionamiento/"
+    "destino": "entregables/D-53-evidencia-de-funcionamiento/"
   },
   {
     "id": "D-54",
@@ -533,7 +533,7 @@
     "dependeDe": [
       "D-50"
     ],
-    "destino": "docs/04-watson/D-54-guion-y-pruebas-del-bot/"
+    "destino": "entregables/D-54-guion-y-pruebas-del-bot/"
   },
   {
     "id": "D-60",
@@ -549,7 +549,7 @@
       "D-70",
       "D-53"
     ],
-    "destino": "docs/05-exposicion/D-60-ppt-de-sustentacion/"
+    "destino": "entregables/D-60-ppt-de-sustentacion/"
   },
   {
     "id": "D-61",
@@ -564,7 +564,7 @@
     "dependeDe": [
       "D-60"
     ],
-    "destino": "docs/05-exposicion/D-61-guion-del-orador/"
+    "destino": "entregables/D-61-guion-del-orador/"
   },
   {
     "id": "D-62",
@@ -580,7 +580,7 @@
       "D-36",
       "D-63"
     ],
-    "destino": "docs/05-exposicion/D-62-video-de-respaldo/"
+    "destino": "entregables/D-62-video-de-respaldo/"
   },
   {
     "id": "D-63",
@@ -595,7 +595,7 @@
     "dependeDe": [
       "D-36"
     ],
-    "destino": "docs/05-exposicion/D-63-datos-de-demostracion/"
+    "destino": "entregables/D-63-datos-de-demostracion/"
   },
   {
     "id": "D-64",
@@ -612,7 +612,7 @@
       "D-61",
       "D-62"
     ],
-    "destino": "docs/05-exposicion/D-64-ensayo-cronometrado/"
+    "destino": "entregables/D-64-ensayo-cronometrado/"
   },
   {
     "id": "D-70",
@@ -628,7 +628,7 @@
       "D-10",
       "D-13"
     ],
-    "destino": "docs/06-entrega-final/D-70-informe-consolidado/"
+    "destino": "entregables/D-70-informe-consolidado/"
   },
   {
     "id": "D-71",
@@ -645,7 +645,7 @@
       "D-36",
       "D-60"
     ],
-    "destino": "docs/06-entrega-final/D-71-paquete-de-entrega/"
+    "destino": "entregables/D-71-paquete-de-entrega/"
   },
   {
     "id": "D-72",
@@ -660,6 +660,6 @@
     "dependeDe": [
       "D-70"
     ],
-    "destino": "docs/06-entrega-final/D-72-indice-de-anexos/"
+    "destino": "entregables/D-72-indice-de-anexos/"
   }
 ]

@@ -6,15 +6,16 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 > **Esto no reemplaza al inventario.** La fuente de verdad sigue siendo
 > [`../data-entregables.json`](../data-entregables.json) (regla «JSON primero»
-> del README raíz) y los documentos reales van en `../docs/` (ver el campo
-> «Carpeta del documento» de cada ficha). Estas fichas se generan desde el
+> del README raíz) y el documento real de cada entregable va en su propia carpeta
+> dentro de esta misma `entregables/` (ver «Carpeta del documento» de cada ficha).
+> Estas fichas se generan desde el
 > JSON y desde `../plan-de-accion.md` (responsables y notas).
 
 ## Cómo se lee el estado
 
 | JSON | En la ficha | Significado |
 | --- | --- | --- |
-| `hecho` | **Completado (terminado)** | El material existe y cumple el criterio; solo queda verificar el archivo en `docs/`. |
+| `hecho` | **Completado (terminado)** | El material existe y cumple el criterio; solo queda verificar el archivo en su carpeta `entregables/<id>/`. |
 | `parcial` | **Iniciado (parcial)** | Existe a medias: falta una cifra, una evidencia o un reencuadre. |
 | `falta` | **Pendiente (no iniciado)** | Hay que producirlo desde cero. |
 
@@ -22,9 +23,9 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 7 |
-| Iniciado (`parcial`) | 12 |
-| Pendiente (`falta`) | 25 |
+| Completado (`hecho`) | 9 |
+| Iniciado (`parcial`) | 11 |
+| Pendiente (`falta`) | 24 |
 | **Total** | **44** |
 
 - **Raíces** (sin dependencias, atacables de inmediato): [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md), [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md), [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md)
@@ -45,7 +46,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md) | Diagnóstico y análisis SEPTE | Completado (terminado) | 1 · Informe formal | AT1 | — (raíz) | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md), [D-20](D-20-product-backlog/D-20-product-backlog.md) |
 | [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) | Objetivos y justificación | Completado (terminado) | 1 · Informe formal | AT1 | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md) | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-20](D-20-product-backlog/D-20-product-backlog.md) |
 | [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | Conclusiones y aparato crítico | Iniciado (parcial) | 1 · Informe formal | Final | [D-40](D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) |
-| [D-20](D-20-product-backlog/D-20-product-backlog.md) | Product Backlog | Pendiente (no iniciado) | 2 · Artefactos Scrum | AT1 | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) | [D-21](D-21-release-plan/D-21-release-plan.md), [D-26](D-26-dor-y-dod/D-26-dor-y-dod.md), [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md), [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) |
+| [D-20](D-20-product-backlog/D-20-product-backlog.md) | Product Backlog | Completado (terminado) | 2 · Artefactos Scrum | AT1 | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) | [D-21](D-21-release-plan/D-21-release-plan.md), [D-26](D-26-dor-y-dod/D-26-dor-y-dod.md), [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md), [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) |
 | [D-21](D-21-release-plan/D-21-release-plan.md) | Release Plan | Pendiente (no iniciado) | 2 · Artefactos Scrum | AT2 | [D-20](D-20-product-backlog/D-20-product-backlog.md) | [D-22](D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) |
 | [D-22](D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) | Sprint Backlog 1 | Pendiente (no iniciado) | 2 · Artefactos Scrum | AT2 | [D-21](D-21-release-plan/D-21-release-plan.md) | [D-23](D-23-sprint-backlog-2/D-23-sprint-backlog-2.md), [D-27](D-27-informes-de-avance/D-27-informes-de-avance.md), [D-28](D-28-evidencia-de-ceremonias/D-28-evidencia-de-ceremonias.md) |
 | [D-23](D-23-sprint-backlog-2/D-23-sprint-backlog-2.md) | Sprint Backlog 2 | Pendiente (no iniciado) | 2 · Artefactos Scrum | AT2 | [D-22](D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) | [D-24](D-24-sprint-backlog-3/D-24-sprint-backlog-3.md) |
@@ -58,7 +59,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md) | Modelo de datos | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) |
 | [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) | Diccionario de datos | Pendiente (no iniciado) | 3 · Entregables técnicos | AT2 | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | — |
 | [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | Scripts de base de datos | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md), [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) |
-| [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | Especificación de API | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md), [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md), [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) |
+| [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | Especificación de API | Completado (terminado) | 3 · Entregables técnicos | AT2 | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md), [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md), [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) |
 | [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md) | Prototipos de interfaz | Completado (terminado) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md) |
 | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | Aplicación desarrollada | Completado (terminado) | 3 · Entregables técnicos | Final | — (raíz) | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md), [D-41](D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md), [D-62](D-62-video-de-respaldo/D-62-video-de-respaldo.md), [D-63](D-63-datos-de-demostracion/D-63-datos-de-demostracion.md), [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) |
 | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md) | Manual de usuario | Pendiente (no iniciado) | 3 · Entregables técnicos | Final | [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | — |
@@ -83,9 +84,11 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 ## Cómo actualizar
 
-1. Se edita el estado (y lo que falte) en `../data-entregables.json` — nunca a mano en estas fichas.
-2. Se regenera: `python entregables/generar-entregables.py` (desde la raíz de `ServitecPI/`).
-3. Se regenera también el inventario HTML: `python build.py`.
+1. Se deposita el documento y/o sus datos en la carpeta del entregable (`entregables/<id>/`,
+   nombre con el identificador; subcarpetas `_fuentes/`/`_evidencias/` si hacen falta).
+2. Se edita el estado (y lo que falte) en `../data-entregables.json` — nunca a mano en estas fichas.
+3. Se regenera: `python entregables/generar-entregables.py` (desde la raíz de `ServitecPI/`).
+4. Se regenera también el inventario HTML: `python build.py`.
 
 Un entregable solo pasa a `hecho` cuando su archivo final está en su carpeta
-`docs/` (ver «Carpeta del documento» en cada ficha).
+`entregables/<id>/` (ver «Carpeta del documento» en cada ficha).

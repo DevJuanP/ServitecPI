@@ -12,7 +12,7 @@
 | Depende de | — (raíz) |
 | Desbloquea a | D-10, D-12, D-20 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/01-informe/D-11-diagnostico-y-analisis-septe/` |
+| Carpeta del documento | `entregables/D-11-diagnostico-y-analisis-septe/` |
 
 ## Nota del plan de acción
 
@@ -28,7 +28,15 @@ Capítulo 1 completo con las cinco variables y sus implicancias.
 
 ## Qué falta para cerrarlo
 
-Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su carpeta `docs/`.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-11-diagnostico-y-analisis-septe/`), con un nombre que repita el identificador
+(ej. `D-11-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -38,13 +46,13 @@ Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su c
 
 - [D-10 — Informe del proyecto](../D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) — **Iniciado (parcial)** · JSON: `parcial`
 - [D-12 — Objetivos y justificación](../D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
 - [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
 - [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/01-informe/D-11-diagnostico-y-analisis-septe/`.
+- [ ] Archivo final depositado en `entregables/D-11-diagnostico-y-analisis-septe/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

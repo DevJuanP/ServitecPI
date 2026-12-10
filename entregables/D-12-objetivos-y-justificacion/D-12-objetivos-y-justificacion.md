@@ -12,7 +12,7 @@
 | Depende de | D-11 |
 | Desbloquea a | D-10, D-20 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/01-informe/D-12-objetivos-y-justificacion/` |
+| Carpeta del documento | `entregables/D-12-objetivos-y-justificacion/` |
 
 ## Qué debe contener
 
@@ -20,11 +20,19 @@ Objetivos SMART con indicador y fórmula; justificación con beneficiarios.
 
 ## Dónde está hoy
 
-Objetivo general, tres específicos SMART con fórmula y matriz de verificación.
+Objetivo general, tres específicos SMART con fórmula y matriz de verificación, extraídos literalmente de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx y depositados en D-12-objetivos-justificacion.md (transcripción en _fuentes/D-12-extraccion-objetivos-justificacion.md).
 
 ## Qué falta para cerrarlo
 
-Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su carpeta `docs/`.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-12-objetivos-y-justificacion/`), con un nombre que repita el identificador
+(ej. `D-12-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -33,13 +41,13 @@ Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su c
 ## Qué desbloquea al cerrarse
 
 - [D-10 — Informe del proyecto](../D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) — **Iniciado (parcial)** · JSON: `parcial`
-- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
 - [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
 - [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/01-informe/D-12-objetivos-y-justificacion/`.
+- [ ] Archivo final depositado en `entregables/D-12-objetivos-y-justificacion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

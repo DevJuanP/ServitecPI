@@ -10,7 +10,7 @@
 | Depende de | — (raíz) |
 | Desbloquea a | D-37, D-41, D-62, D-63, D-71 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-36-aplicacion-desarrollada/` |
+| Carpeta del documento | `entregables/D-36-aplicacion-desarrollada/` |
 
 ## Nota del plan de acción
 
@@ -22,11 +22,19 @@ Código fuente en repositorio con historial de commits y rama estable.
 
 ## Dónde está hoy
 
-Tres aplicaciones operativas en el monorepo.
+Aplicación identificada en el repositorio externo https://github.com/DevJuanP/SERVITEC-Monorepo, rama auditada feat/paul-cambios, HEAD 824491c8c928f526c32a1a9c910139a267b8b7b9, depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto _fuentes/D-36-manifiesto-monorepo.md; sin código copiado porque el código vive en ../SERVITEC-Monorepo (AGENTS.md).
 
 ## Qué falta para cerrarlo
 
-Enlazar la URL del repositorio y ordenar el historial de commits.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-36-aplicacion-desarrollada/`), con un nombre que repita el identificador
+(ej. `D-36-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -42,9 +50,9 @@ Enlazar la URL del repositorio y ordenar el historial de commits.
 
 ## Checklist de cierre
 
-- [x] Enlazar la URL del repositorio y ordenar el historial de commits.
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
 - [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-36-aplicacion-desarrollada/`.
+- [ ] Archivo final depositado en `entregables/D-36-aplicacion-desarrollada/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

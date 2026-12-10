@@ -12,7 +12,7 @@
 | Depende de | D-39 |
 | Desbloquea a | D-13 |
 | ¿Dependencias cerradas? | No — faltan: D-39 |
-| Carpeta del documento | `docs/03-tecnico/D-40-reporte-de-ejecucion/` |
+| Carpeta del documento | `entregables/D-40-reporte-de-ejecucion/` |
 
 ## Nota del plan de acción
 
@@ -30,6 +30,14 @@ Ningún caso ejecutado con evidencia.
 
 Ejecutar los siete casos y capturar cada resultado.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-40-reporte-de-ejecucion/`), con un nombre que repita el identificador
+(ej. `D-40-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Iniciado (parcial)** · JSON: `parcial`
@@ -42,7 +50,7 @@ Ejecutar los siete casos y capturar cada resultado.
 
 - [ ] Ejecutar los siete casos y capturar cada resultado.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-40-reporte-de-ejecucion/`.
+- [ ] Archivo final depositado en `entregables/D-40-reporte-de-ejecucion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

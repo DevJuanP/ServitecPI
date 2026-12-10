@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 2 · Artefactos Scrum |
 | Momento | AT1 |
 | Nivel en la cadena | 2 |
@@ -12,7 +12,7 @@
 | Depende de | D-11, D-12 |
 | Desbloquea a | D-21, D-26, D-39, D-50 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/02-scrum/D-20-product-backlog/` |
+| Carpeta del documento | `entregables/D-20-product-backlog/` |
 
 ## Qué debe contener
 
@@ -20,11 +20,19 @@ Cuarenta historias o más con identificador, prioridad, puntos y criterios de ac
 
 ## Dónde está hoy
 
-Existen solo siete historias (HU-01 a HU-07) en la Tabla 16.
+45 historias (HU-01 a HU-45) en D-20-product-backlog.xlsx, con prioridad, puntos Fibonacci y criterios de aceptación; auditoría de código: 44 hechas, HU-45 parcial.
 
 ## Qué falta para cerrarlo
 
-Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-20-product-backlog/`), con un nombre que repita el identificador
+(ej. `D-20-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -40,9 +48,9 @@ Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notif
 
 ## Checklist de cierre
 
-- [ ] Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/02-scrum/D-20-product-backlog/`.
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [ ] Archivo final depositado en `entregables/D-20-product-backlog/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 
