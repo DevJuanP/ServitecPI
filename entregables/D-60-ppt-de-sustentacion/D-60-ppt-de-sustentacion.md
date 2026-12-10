@@ -12,7 +12,7 @@
 | Depende de | D-70, D-53 |
 | Desbloquea a | D-61, D-64, D-71 |
 | ¿Dependencias cerradas? | No — faltan: D-70, D-53 |
-| Carpeta del documento | `docs/05-exposicion/D-60-ppt-de-sustentacion/` |
+| Carpeta del documento | `entregables/D-60-ppt-de-sustentacion/` |
 
 ## Qué debe contener
 
@@ -25,6 +25,14 @@ No existe presentación para este curso.
 ## Qué falta para cerrarlo
 
 Construir el PPT siguiendo el guion del documento 01.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-60-ppt-de-sustentacion/`), con un nombre que repita el identificador
+(ej. `D-60-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -41,7 +49,7 @@ Construir el PPT siguiendo el guion del documento 01.
 
 - [ ] Construir el PPT siguiendo el guion del documento 01.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/05-exposicion/D-60-ppt-de-sustentacion/`.
+- [ ] Archivo final depositado en `entregables/D-60-ppt-de-sustentacion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

@@ -12,7 +12,7 @@
 | Depende de | D-60, D-61, D-62 |
 | Desbloquea a | — |
 | ¿Dependencias cerradas? | No — faltan: D-60, D-61, D-62 |
-| Carpeta del documento | `docs/05-exposicion/D-64-ensayo-cronometrado/` |
+| Carpeta del documento | `entregables/D-64-ensayo-cronometrado/` |
 
 ## Qué debe contener
 
@@ -25,6 +25,14 @@ No se ha ensayado.
 ## Qué falta para cerrarlo
 
 Ensayar en las semanas 7 y 8.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-64-ensayo-cronometrado/`), con un nombre que repita el identificador
+(ej. `D-64-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -40,7 +48,7 @@ Ensayar en las semanas 7 y 8.
 
 - [ ] Ensayar en las semanas 7 y 8.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/05-exposicion/D-64-ensayo-cronometrado/`.
+- [ ] Archivo final depositado en `entregables/D-64-ensayo-cronometrado/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

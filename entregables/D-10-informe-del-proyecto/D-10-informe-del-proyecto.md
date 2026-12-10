@@ -12,7 +12,7 @@
 | Depende de | D-11, D-12, D-13 |
 | Desbloquea a | D-70 |
 | ¿Dependencias cerradas? | No — faltan: D-13 |
-| Carpeta del documento | `docs/01-informe/D-10-informe-del-proyecto/` |
+| Carpeta del documento | `entregables/D-10-informe-del-proyecto/` |
 
 ## Qué debe contener
 
@@ -25,6 +25,14 @@ Informe Grupo 10 con estructura correcta en tres capítulos.
 ## Qué falta para cerrarlo
 
 Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-10-informe-del-proyecto/`), con un nombre que repita el identificador
+(ej. `D-10-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -40,7 +48,7 @@ Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.
 
 - [ ] Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/01-informe/D-10-informe-del-proyecto/`.
+- [ ] Archivo final depositado en `entregables/D-10-informe-del-proyecto/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

@@ -10,7 +10,7 @@
 | Depende de | D-01 |
 | Desbloquea a | D-03 |
 | ¿Dependencias cerradas? | No — faltan: D-01 |
-| Carpeta del documento | `docs/00-gestion/D-02-acta-de-constitucion/` |
+| Carpeta del documento | `entregables/D-02-acta-de-constitucion/` |
 
 ## Qué debe contener
 
@@ -24,6 +24,14 @@ El informe no incluye acta de constitución.
 
 Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-02-acta-de-constitucion/`), con un nombre que repita el identificador
+(ej. `D-02-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-01 — Ficha de propuesta](../D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) — **Iniciado (parcial)** · JSON: `parcial`
@@ -36,7 +44,7 @@ Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.
 
 - [ ] Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/00-gestion/D-02-acta-de-constitucion/`.
+- [ ] Archivo final depositado en `entregables/D-02-acta-de-constitucion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

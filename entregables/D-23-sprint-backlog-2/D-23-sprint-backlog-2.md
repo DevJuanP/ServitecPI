@@ -10,7 +10,7 @@
 | Depende de | D-22 |
 | Desbloquea a | D-24 |
 | ¿Dependencias cerradas? | No — faltan: D-22 |
-| Carpeta del documento | `docs/02-scrum/D-23-sprint-backlog-2/` |
+| Carpeta del documento | `entregables/D-23-sprint-backlog-2/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ No existe tablero.
 
 Mover y añadir tarjetas al cierre del sprint 1.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-23-sprint-backlog-2/`), con un nombre que repita el identificador
+(ej. `D-23-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-22 — Sprint Backlog 1](../D-22-sprint-backlog-1/D-22-sprint-backlog-1.md) — **Pendiente (no iniciado)** · JSON: `falta`
@@ -40,7 +48,7 @@ Mover y añadir tarjetas al cierre del sprint 1.
 
 - [ ] Mover y añadir tarjetas al cierre del sprint 1.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/02-scrum/D-23-sprint-backlog-2/`.
+- [ ] Archivo final depositado en `entregables/D-23-sprint-backlog-2/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

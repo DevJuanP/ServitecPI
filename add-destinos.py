@@ -1,22 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Añade el campo destino (ruta en docs/) a cada entregable.
+"""Añade el campo destino (ruta en entregables/) a cada entregable.
 
 Uso:  python add-destinos.py
 """
 import json
 import re
 import unicodedata
-
-BLOQUES = {
-    0: "00-gestion",
-    1: "01-informe",
-    2: "02-scrum",
-    3: "03-tecnico",
-    4: "04-watson",
-    5: "05-exposicion",
-    6: "06-entrega-final",
-}
-
 
 def slug(texto):
     t = unicodedata.normalize("NFD", texto.lower())
@@ -30,7 +19,7 @@ def main():
 
     for e in E:
         carpeta = f"{e['id']}-{slug(e['nombre'])}"
-        e["destino"] = f"docs/{BLOQUES[e['bloque']]}/{carpeta}/"
+        e["destino"] = f"entregables/{carpeta}/"
 
     json.dump(E, open("data-entregables.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)

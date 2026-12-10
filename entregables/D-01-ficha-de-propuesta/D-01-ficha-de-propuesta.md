@@ -10,7 +10,7 @@
 | Depende de | — (raíz) |
 | Desbloquea a | D-02, D-04, D-05 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/00-gestion/D-01-ficha-de-propuesta/` |
+| Carpeta del documento | `entregables/D-01-ficha-de-propuesta/` |
 
 ## Qué debe contener
 
@@ -23,6 +23,14 @@ Diagnóstico del informe Grupo 10, capítulo 1.
 ## Qué falta para cerrarlo
 
 Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-01-ficha-de-propuesta/`), con un nombre que repita el identificador
+(ej. `D-01-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -38,7 +46,7 @@ Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo
 
 - [ ] Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/00-gestion/D-01-ficha-de-propuesta/`.
+- [ ] Archivo final depositado en `entregables/D-01-ficha-de-propuesta/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

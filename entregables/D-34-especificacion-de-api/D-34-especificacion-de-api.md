@@ -10,7 +10,7 @@
 | Depende de | D-30 |
 | Desbloquea a | D-39, D-50, D-51 |
 | ¿Dependencias cerradas? | Sí |
-| Carpeta del documento | `docs/03-tecnico/D-34-especificacion-de-api/` |
+| Carpeta del documento | `entregables/D-34-especificacion-de-api/` |
 
 ## Nota del plan de acción
 
@@ -28,6 +28,14 @@ Endpoints de autenticación documentados en la guía de instalación.
 
 Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
 
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/D-34-especificacion-de-api/`), con un nombre que repita el identificador
+(ej. `D-34-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
+
 ## De qué depende
 
 - [D-30 — Documento de arquitectura](../D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) — **Completado (terminado)** · JSON: `hecho`
@@ -42,7 +50,7 @@ Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
 
 - [ ] Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
-- [ ] Archivo final depositado en `docs/03-tecnico/D-34-especificacion-de-api/`.
+- [ ] Archivo final depositado en `entregables/D-34-especificacion-de-api/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
 

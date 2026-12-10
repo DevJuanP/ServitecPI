@@ -204,7 +204,15 @@ def ficha(d):
 
 ## Qué falta para cerrarlo
 
-{falta if falta else 'Nada. No requiere trabajo adicional; solo verificar que el archivo esté en su carpeta `docs/`.'}
+{falta if falta else 'Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.'}
+
+## Archivos de trabajo
+
+El documento real y los datos/evidencia que necesita van en **esta misma carpeta**
+(`entregables/{carpeta(d)}/`), con un nombre que repita el identificador
+(ej. `{i}-product-backlog.xlsx` si fuera el D-20). Si reúne insumos y evidencias de distinto
+tipo, se crean aquí las subcarpetas `_fuentes/` (insumos) y `_evidencias/` (capturas/resultados).
+Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a mano.
 
 ## De qué depende
 
@@ -250,15 +258,16 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 > **Esto no reemplaza al inventario.** La fuente de verdad sigue siendo
 > [`../data-entregables.json`](../data-entregables.json) (regla «JSON primero»
-> del README raíz) y los documentos reales van en `../docs/` (ver el campo
-> «Carpeta del documento» de cada ficha). Estas fichas se generan desde el
+> del README raíz) y el documento real de cada entregable va en su propia carpeta
+> dentro de esta misma `entregables/` (ver «Carpeta del documento» de cada ficha).
+> Estas fichas se generan desde el
 > JSON y desde `../plan-de-accion.md` (responsables y notas).
 
 ## Cómo se lee el estado
 
 | JSON | En la ficha | Significado |
 | --- | --- | --- |
-| `hecho` | **Completado (terminado)** | El material existe y cumple el criterio; solo queda verificar el archivo en `docs/`. |
+| `hecho` | **Completado (terminado)** | El material existe y cumple el criterio; solo queda verificar el archivo en su carpeta `entregables/<id>/`. |
 | `parcial` | **Iniciado (parcial)** | Existe a medias: falta una cifra, una evidencia o un reencuadre. |
 | `falta` | **Pendiente (no iniciado)** | Hay que producirlo desde cero. |
 
@@ -284,12 +293,14 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 ## Cómo actualizar
 
-1. Se edita el estado (y lo que falte) en `../data-entregables.json` — nunca a mano en estas fichas.
-2. Se regenera: `python entregables/generar-entregables.py` (desde la raíz de `ServitecPI/`).
-3. Se regenera también el inventario HTML: `python build.py`.
+1. Se deposita el documento y/o sus datos en la carpeta del entregable (`entregables/<id>/`,
+   nombre con el identificador; subcarpetas `_fuentes/`/`_evidencias/` si hacen falta).
+2. Se edita el estado (y lo que falte) en `../data-entregables.json` — nunca a mano en estas fichas.
+3. Se regenera: `python entregables/generar-entregables.py` (desde la raíz de `ServitecPI/`).
+4. Se regenera también el inventario HTML: `python build.py`.
 
 Un entregable solo pasa a `hecho` cuando su archivo final está en su carpeta
-`docs/` (ver «Carpeta del documento» en cada ficha).
+`entregables/<id>/` (ver «Carpeta del documento» en cada ficha).
 """
 
 
