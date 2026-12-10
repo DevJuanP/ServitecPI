@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-32 — Diccionario de datos](../D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-32 — Diccionario de datos](../D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
