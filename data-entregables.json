@@ -197,11 +197,11 @@
     "id": "D-24",
     "nombre": "Sprint Backlog 3",
     "bloque": 2,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "AT2",
     "contenido": "Mismo tablero, tercer sprint.",
-    "donde": "No existe tablero.",
-    "falta": "Idem, con foco en la integración de Watson.",
+    "donde": "Sprint Backlog 3 depositado en D-24-sprint-backlog-3.xlsx (13 HU: HU-06, HU-17, HU-18, HU-21, HU-22, HU-23, HU-26, HU-29, HU-31, HU-32, HU-33, HU-34 y HU-35; 29 puntos por fórmula SUM; objetivo D-21 de semanas relativas 5-6), con criterio de aceptación y respaldo literales de tarjeta/D-20, tareas Sprint 3 y responsable titular/apoyo por carril en cada fila; el XLSX es el Sprint Backlog 3 auditable y el volcado a Trello se ejecutó sobre el tablero existente [resultados reales verificados por relectura: lote Sprint 2 (9 HU + Goal Sprint 2 https://trello.com/c/wF3ZVt7O) en «En revisión (Review)» —no en Terminado: DoD formal D-26 pendiente, cierre revisado D-27/D-28—, 13 HU en «Sprint en curso» con checklist «Tareas Sprint 3» de 3 ítems sin marcar y responsable por comentario según DEC-027 (nunca miembro de tarjeta ni de ítem vía MCP: trelloWriteCard sin add_member y memberId de trelloWriteChecklist rechazado en D-23, sin reintento), tarjeta Goal Sprint 3 en https://trello.com/c/oLjnB6az]; estado del tablero verificado según _fuentes/D-24-verificacion-trello.md (conteos post: Product Backlog 12, DoR 0, Sprint en curso 14, En revisión 22, Terminado 0; total 48); extracción en _fuentes/D-24-extraccion-sprint3-D21-D20.md.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-23"
