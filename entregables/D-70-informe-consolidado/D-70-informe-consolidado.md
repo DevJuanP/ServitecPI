@@ -20,11 +20,11 @@ Todas las secciones, figuras con pie y anexos, editable y PDF.
 
 ## Dónde está hoy
 
-Material completo en el informe Grupo 10.
+Fuente MD consolidada desde D-10 (371 líneas) con actualización quirúrgica de §§2.5/3.4/anexos para D-50…D-54/D-62/D-63, 6 figuras incrustadas con pie (procedencias en _fuentes/D-70-manifiesto-fuentes-inventario.md) y las 9 referencias APA de D-13 sin añadir: depositados D-70-informe-consolidado-fuente.md (64 422 bytes) y D-70-informe-consolidado.docx editable verificado por reapertura (183 párrafos, 9 tablas, 6 imágenes; 3 215 592 bytes). PDF pendiente de generación con causa literal en el manifiesto (pandoc/soffice no existen en la máquina vía subprocess; weasyprint/reportlab/fpdf no importan; python-docx 1.2.0 sí).
 
 ## Qué falta para cerrarlo
 
-Consolidar con la nomenclatura del curso y las secciones nuevas.
+Generar D-70-informe-consolidado.pdf desde D-70-informe-consolidado-fuente.md con los comandos del manifiesto _fuentes/D-70-manifiesto-fuentes-inventario.md §2 (motivo literal: FileNotFoundError pandoc y soffice vía python -c + subprocess; ModuleNotFoundError reportlab/fpdf/weasyprint/markdown; import docx = 1.2.0).
 
 ## Archivos de trabajo
 
@@ -47,7 +47,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Consolidar con la nomenclatura del curso y las secciones nuevas.
+- [ ] Generar D-70-informe-consolidado.pdf desde D-70-informe-consolidado-fuente.md con los comandos del manifiesto _fuentes/D-70-manifiesto-fuentes-inventario.md §2 (motivo literal: FileNotFoundError pandoc y soffice vía python -c + subprocess; ModuleNotFoundError reportlab/fpdf/weasyprint/markdown; import docx = 1.2.0).
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-70-informe-consolidado/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
