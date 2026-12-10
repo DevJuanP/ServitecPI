@@ -714,3 +714,58 @@ todos los campos:
 - **Motivo / fuente:** Falta de D-32 (migraciones SQL); DDL V1-V4 completo, con la ausencia de COMMENT/regex/reglas de rol verificada campo a campo; DEC-052/053 de D-31 con la misma cautela (el DDL no impone el rol en citas); teoría web de componentes (Decube/datos.gob.es: valores y reglas) limitada por la jerarquía del curso, con el desvío declarado.
 - **Impacto:** Columna H del XLSX y su homóloga del MD, y el §4 de ambos; reversible: si se pidieran reglas de aplicación, se anexarían en una sección/declaración separada con una DEC de reemplazo, sin reescribir la columna solo-DDL.
 
+## DEC-059 — El manual se deposita en Markdown con slug reducido, 10 capturas con prefijo D-37 y manifiesto de saneamiento en _fuentes/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-37 — Manual de usuario
+- **Decidió:** planificador
+- **Contexto:** El contenido de D-37 («Recorrido por rol con capturas reales del sistema.») no fija extensión y la ficha generada ocupa `D-37-manual-de-usuario.md`. La investigación web (Diátaxis, Mintlify/HelpDocs) describe manuales en plataforma online o Word, pero los precedentes del repo son narrativos `.md` (D-03, D-26, D-28, D-31, D-35) e imagen por referencia relativa (D-30/D-35).
+- **Decisión:** Único documento real `D-37-manual-usuario.md` (slug reducido, sin colisión con la ficha), 10 capturas de D-35 copiadas a `_evidencias/` conservando el `nn-slug` tras el prefijo `D-37-` (9 byte-idénticas y 1 saneada, DEC-060) y manifiesto auditable en `_fuentes/D-37-manifiesto-capturas.md`; sin DOCX/PDF/XLSX.
+- **Alternativas descartadas:** (a) Word/PDF o plataforma web — rompe la línea `.md` del bloque 3 y la trazabilidad por hash de las imágenes. (b) `.md` con el slug completo de la carpeta — colisiona con la ficha generada. (c) Renumerar las copias 01-10 en orden del manual — rompe el mapa directo contra los hash del manifiesto de D-35.
+- **Motivo / fuente:** Jerarquía JSON sin extensión → `AGENTS.md` y precedentes D-30/D-35 → fuente D-35; las referencias web (Diátaxis/Mintlify/HelpDocs) citadas en la spec se desvían a favor del `.md` del repo.
+- **Impacto:** 12 archivos nuevos en la carpeta de D-37; reversible convirtiendo a un DOCX/PDF consolidado en D-70/D-71 si se exigiera.
+
+## DEC-060 — La captura de usuarios se incluye saneada solo en la celda de correo personal real; el resto de copias queda byte-idéntico y los datos demo visibles
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-37 — Manual de usuario
+- **Decidió:** planificador
+- **Contexto:** La falta pide «capturas saneadas», pero `AGENTS.md` manda mantener visibles los datos demo (`@servitec.pe`) sin difuminar y retirar solo datos personales reales ajenos al demo. D-35 depositó tal cual la captura de usuarios (P-05), con una fila («oscar») cuyo correo es un dato personal real clasificado en D-35 §5, su manifiesto §5 y el plan (líneas 58-64); es la única evidencia visual del módulo de usuarios.
+- **Decisión:** Incluir una copia saneada: rectángulo opaco sólido con Pillow (relleno blanco) exclusivamente sobre la celda CORREO de la fila «oscar», localizado visualmente, con las mismas dimensiones que la fuente, verificado por relectura visual y por diferencia de píxeles contenida en el rectángulo (SHA-256 antes/después y rectángulo en el manifiesto, sin reproducir el correo). Las otras 9 copias quedan byte-idénticas, incluidos los datos demo. El original de D-35 no se toca. Contingencia prevista: si Pillow no estuviera disponible, se excluiría la captura y el paso de usuarios pasaría a texto con la nota «captura excluida por contener un dato personal real pendiente de saneamiento en D-63» (no fue necesaria: Pillow estaba disponible).
+- **Alternativas descartadas:** (a) Incluirla tal cual — difundiría un dato personal real en un documento nuevo contra `AGENTS.md`. (b) Difuminar o pixelar todo lo parecido a un correo — vulnera el «no difuminar» del demo y el blur es semirreversible. (c) Recortar la imagen — pierde el contexto de menú y encabezados y la trazabilidad dimensional. (d) Excluirla sin más — deja sin evidencia visual el flujo de usuarios pudiendo sanearse con un cambio mínimo y auditable.
+- **Motivo / fuente:** `AGENTS.md` (datos demo visibles; retirar solo datos personales reales); plan de acción (excepción remitida a D-63); D-35 §5 y su manifiesto §5 (excepción única); método `ImageDraw.rectangle` de Pillow.
+- **Impacto:** `_evidencias/D-37-04-usuarios-roles.png` con hash distinto de D-35 por diseño, registrado en el manifiesto de D-37; reversible solo por DEC de reemplazo: D-63 podrá recapturar una pantalla limpia, pero la copia histórica de la versión auditada se mantiene.
+
+## DEC-061 — Alcance por rol anclado en evidencia: lo sin captura se rotula y se respalda solo en HU-01..45 y D-34; error/carga quedan fuera por falta de evidencia visual
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-37 — Manual de usuario
+- **Decidió:** planificador
+- **Contexto:** D-35 evidencia 10 pantallas con cobertura parcial de estados (vacío solo en P-07; sin error ni carga) y declara que no existe captura de la vista propia del asesor. Faltan el registro/login de cliente, la lista poblada de «Mis citas», la cancelación, las notificaciones, el chat, los formularios de alta/edición de producto y asesor, el detalle de producto y el checkout. Además, acciones visibles como «rechazar» en la agenda o el control por fila en usuarios no tienen contrato en D-34.
+- **Decisión:** Cada tarea del manual lleva su línea de evidencia («Captura P-xx» o «Sin captura depositada» + HU/D-34); la sección de asesor declara no tener captura propia y no reutiliza pantallas del administrador como suyas; error y carga quedan como «sin evidencia visual en capturas depositadas», sin inventar mensajes ni indicadores, y lo instalable se remite a D-38 §7. No se documentan un rechazo de cita ni un borrado de usuarios ausentes del contrato D-34.
+- **Alternativas descartadas:** (a) Narrar todos los flujos como capturados — falsearía la fidelidad de D-35. (b) Omitir lo no capturado — incumpliría el recorrido por rol del contenido. (c) Recapturar pantallas nuevas en esta corrida — excede el alcance: las capturas canónicas son las de D-35/`assets/servitec`; recapturar corresponde a D-63/D-40 si procede.
+- **Motivo / fuente:** D-35 §§2-4 y su manifiesto §§2/4; HU-01..45 (D-20); las 29 operaciones de D-34 (§§6.4-6.7 y 7.3); criterio NN/g de estados vacíos de la spec (no confundir vacío con error/carga).
+- **Impacto:** Estructura y rótulos de todo el manual y el texto de cierre en el JSON; reversible si se depositan capturas de esos flujos: se anexa una DEC de reemplazo y se re-incrustan las figuras.
+
+## DEC-062 — La credencial demo del login no se transcribe en los textos del manual; consta solo dentro de la captura P-01
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-37 — Manual de usuario
+- **Decidió:** planificador
+- **Contexto:** `AGENTS.md` y el plan declaran la credencial demo del login como un dato visible a propósito para la sustentación, y P-01 la muestra precargada en la imagen. D-35 §5, D-36 §5 y D-38 fijaron la regla de no transcribir contraseñas en los textos, solo en las imágenes.
+- **Decisión:** El manual remite a la «credencial demo visible en figura P-01, declarada en AGENTS.md» sin escribir el valor de la contraseña (tampoco en manifiesto, DEC ni JSON) y no difumina la captura P-01. Para cliente y asesor se indica «con la cuenta creada o dada de alta» (HU-08/HU-15), sin listar credenciales de cuentas demo.
+- **Alternativas descartadas:** (a) Escribir la credencial demo en el texto por comodidad para la sustentación — el valor ya es legible en la figura y transcribirlo rompería la regla fijada en tres entregables previos. (b) Difuminar P-01 — está prohibido por `AGENTS.md` (dato demo visible a propósito) y destruiría la evidencia de acceso.
+- **Motivo / fuente:** `AGENTS.md` (datos demo visibles a propósito); plan de acción (intencionalidad demo); regla de no transcripción de D-35 §5, repetida en D-36 y D-38.
+- **Impacto:** Solo los textos de acceso del manual y los anexos de cierre; reversible por DEC de reemplazo si el equipo decide publicar la credencial demo en texto.
+
+## DEC-063 — El asistente se documenta con sus límites HU-44/HU-45 y sin prometer recomendación garantizada dentro del presupuesto
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-37 — Manual de usuario
+- **Decidió:** planificador
+- **Contexto:** No hay captura del chat. La auditoría de D-20 registra HU-44 como implementada con filo (si ningún producto cabe en el presupuesto, recomienda igual fuera de él) y HU-45 como parcial (el fallback declara el límite, pero la derivación a asesoría/cita no ocurre en todos los temas). D-34 §9.1 fijó el proveedor efectivo (DeepSeek con clave o modo local sobre el catálogo) y que la lista de recomendaciones puede ir vacía.
+- **Decisión:** La sección de chat del cliente es textual (HU-39..45 / D-34 §9) e incluye una caja de límites con las dos salvedades de sustancia («verifica siempre el precio antes de decidir; no se garantiza la derivación a asesoría/cita en todos los temas») y la nota del proveedor efectivo sin Watson ni Gemini (D-36). Ningún paso promete una recomendación siempre dentro del presupuesto.
+- **Alternativas descartadas:** (a) Presentar HU-44/HU-45 como cumplidas sin matiz — contradice la auditoría vigente de D-20. (b) Omitir el chat por falta de captura — el recorrido por rol lo exige, respaldado en HU/D-34. (c) Tomar el diseño del asistente de D-50/D-53/D-54 — aún están en falta; no se les puede atribuir contenido.
+- **Motivo / fuente:** Auditoría HU-44/HU-45 de D-20; D-34 §§9.1/10; D-36 (DeepSeek como único proveedor tras el refactor auditado); `AGENTS.md` (no IBM Watson).
+- **Impacto:** Sección 4.6 del manual y su remisión desde asesor y administrador; reversible por DEC de reemplazo cuando la implementación o corrección de HU-44/HU-45 esté verificada y D-53 aporte evidencia visual.
+

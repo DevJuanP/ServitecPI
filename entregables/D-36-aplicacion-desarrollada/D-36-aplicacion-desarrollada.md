@@ -42,7 +42,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-37 — Manual de usuario](../D-37-manual-de-usuario/D-37-manual-de-usuario.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-37 — Manual de usuario](../D-37-manual-de-usuario/D-37-manual-de-usuario.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-41 — Plan de integración continua](../D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md) — **Pendiente (no iniciado)** · JSON: `falta`
 - [D-62 — Video de respaldo](../D-62-video-de-respaldo/D-62-video-de-respaldo.md) — **Pendiente (no iniciado)** · JSON: `falta`
 - [D-63 — Datos de demostración](../D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) — **Pendiente (no iniciado)** · JSON: `falta`
