@@ -349,7 +349,7 @@
     "estado": "hecho",
     "momento": "AT2",
     "contenido": "Pantallas del alcance con estados vacío, error y carga.",
-    "donde": "Diecisiete capturas del sistema construido, superiores a cualquier mockup.",
+    "donde": "Diez capturas de interfaz del sistema construido (archivos 02–11 de assets/servitec/; el 01-arquitectura-monorepo.png pertenece a D-30 y se excluye), depositadas como copias byte-idénticas en _evidencias/D-35-<nn>-<slug>.png bajo el prefijo D-35, incorporadas en D-35-prototipos-interfaz.md (orden por rol/flujo P-01…P-10) y con inventario, clasificación visual y SHA-256 en _fuentes/D-35-manifiesto-capturas.md. Conteo real verificado: 11 PNG en assets/servitec/ (corrige el «17» previo). Cobertura parcial de estados: vacío solo evidenciado en 08-formulario-cita.png; sin evidencia visual de error ni de carga en la fuente. Excepción de datos: 04-usuarios-roles.png va tal cual (Gmail personal real de la fila «oscar» visible), pendiente de saneamiento en D-63 sin difuminar; el resto de datos demo se mantiene visible a propósito.",
     "falta": "",
     "peso": "",
     "dependeDe": [],
