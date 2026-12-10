@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram id="d31-er" name="Modelo de datos">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1750" pageHeight="1150">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h_seguridad" value="Seguridad y usuarios — V1 (+ contacto V4)" style="text;html=1;align=left;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="360" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="h_catalogo" value="Catálogo — V2" style="text;html=1;align=left;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="24" width="900" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="h_citas" value="Citas — V3 (+ contacto V4)" style="text;html=1;align=left;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="680" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="h_notificaciones" value="Notificaciones — V4" style="text;html=1;align=left;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="430" width="360" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="t_roles" value="&lt;b&gt;roles&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;nombre · UQ · NN&lt;br/&gt;descripcion · NULL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="250" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="t_usuarios" value="&lt;b&gt;usuarios&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;nombre · NN&lt;br/&gt;correo · UQ · NN&lt;br/&gt;password · NN&lt;br/&gt;rol_id · FK→roles.id · NN&lt;br/&gt;activo · NN&lt;br/&gt;fecha_registro · NN&lt;br/&gt;apellido · NULL&lt;br/&gt;telefono · NULL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="166" width="320" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="t_categorias" value="&lt;b&gt;categorias&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;name · UQ · NN" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="400" y="54" width="250" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="t_subcategorias" value="&lt;b&gt;subcategorias&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;name · NN&lt;br/&gt;categoria_id · FK→categorias.id · NN&lt;br/&gt;&lt;i&gt;UQ (categoria_id, name)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="700" y="54" width="280" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="t_productos" value="&lt;b&gt;productos&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;name · NN&lt;br/&gt;price · NN&lt;br/&gt;stock · NN&lt;br/&gt;img · NULL&lt;br/&gt;subcategoria_id · FK→subcategorias.id · NN" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="54" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="t_caracteristicas" value="&lt;b&gt;caracteristicas&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;producto_id · FK→productos.id · NN · CASCADE&lt;br/&gt;descripcion · NN&lt;br/&gt;orden · NN&lt;br/&gt;&lt;i&gt;UQ (producto_id, orden)&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="54" width="300" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="t_tipos_cita" value="&lt;b&gt;tipos_cita&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;nombre · UQ · NN" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="462" width="250" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="t_citas" value="&lt;b&gt;citas&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;cliente_id · FK→usuarios.id · NN&lt;br/&gt;asesor_id · FK→usuarios.id · NN&lt;br/&gt;tipo_cita_id · FK→tipos_cita.id · NN&lt;br/&gt;estado · NN&lt;br/&gt;fecha_creacion · NN&lt;br/&gt;fecha_cita · NN&lt;br/&gt;descripcion · NULL&lt;br/&gt;observacion · NULL&lt;br/&gt;contacto_nombre · NULL&lt;br/&gt;contacto_apellido · NULL&lt;br/&gt;contacto_correo · NULL&lt;br/&gt;contacto_telefono · NULL&lt;br/&gt;&lt;i&gt;UQ parcial (asesor_id, fecha_cita) WHERE estado&lt;&gt;'Cancelada'&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="340" y="462" width="320" height="308" as="geometry" />
+        </mxCell>
+        <mxCell id="t_notificaciones" value="&lt;b&gt;notificaciones&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;usuario_id · FK→usuarios.id · NN · CASCADE&lt;br/&gt;cita_id · FK→citas.id · NULL · CASCADE&lt;br/&gt;tipo · NN&lt;br/&gt;mensaje · NN&lt;br/&gt;leida · NN&lt;br/&gt;fecha · NN" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="790" y="462" width="300" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda" value="Cardinalidad (mín,máx) junto a cada extremo, leída en la tabla que toca: (1,1) exactamente uno · (0,N) cero o varios · (0,1) cero o uno (solo notificaciones.cita_id).&lt;br/&gt;Líneas continuas = FK reales del DDL V1-V4 (D-33). Sin líneas punteadas: toda relación derivada se explica en el .md.&lt;br/&gt;PK clave primaria · FK clave foránea · UQ único · NN NOT NULL · NULL nulo permitido." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="1150" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r01" value="usuarios.rol_id → roles.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_roles" target="t_usuarios">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r01_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r01">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r01_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r01">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r02" value="subcategorias.categoria_id → categorias.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_categorias" target="t_subcategorias">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r02_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r02">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r02_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r02">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r03" value="productos.subcategoria_id → subcategorias.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_subcategorias" target="t_productos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r03_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r03">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r03_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r03">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r04" value="caracteristicas.producto_id → productos.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_productos" target="t_caracteristicas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r04_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r04">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r04_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r04">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r05" value="citas.cliente_id → usuarios.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_usuarios" target="t_citas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r05_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r05">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r05_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r05">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r06" value="citas.asesor_id → usuarios.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_usuarios" target="t_citas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r06_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r06">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r06_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r06">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r07" value="citas.tipo_cita_id → tipos_cita.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_tipos_cita" target="t_citas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r07_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r07">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r07_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r07">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r08" value="notificaciones.usuario_id → usuarios.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_usuarios" target="t_notificaciones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r08_src" value="(1,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r08">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r08_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r08">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r09" value="notificaciones.cita_id → citas.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_citas" target="t_notificaciones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r09_src" value="(0,1)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r09">
+          <mxGeometry x="-0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r09_tgt" value="(0,N)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" parent="e_r09">
+          <mxGeometry x="0.85" y="-14" width="90" height="20" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

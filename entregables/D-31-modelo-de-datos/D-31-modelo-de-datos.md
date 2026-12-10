@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 3 · Entregables técnicos |
 | Momento | AT2 |
 | Nivel en la cadena | 1 |
@@ -18,11 +18,11 @@ Diagrama entidad-relación con cardinalidades y claves.
 
 ## Dónde está hoy
 
-Nueve entidades identificadas en el inventario del monorepo.
+Diagrama entidad-relación físico depositado en D-31-modelo-datos.drawio (fuente editable draw.io, XML plano mxfile: 9 tablas, 9 relaciones FK reales con cardinalidades (mín,máx) y claves PK/FK/UQ) y explicado/auditable en D-31-modelo-datos.md (inventario por tabla desde V1-V4 de D-33, tabla R-01..R-09 con evidencia DDL línea a línea y bloque Mermaid de lectura); sin PNG/SVG exportado en esta corrida (no se rotula un dibujo manual como draw.io).
 
 ## Qué falta para cerrarlo
 
-Dibujar el diagrama entidad-relación en draw.io con cardinalidades y claves.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -42,8 +42,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Dibujar el diagrama entidad-relación en draw.io con cardinalidades y claves.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-31-modelo-de-datos/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
