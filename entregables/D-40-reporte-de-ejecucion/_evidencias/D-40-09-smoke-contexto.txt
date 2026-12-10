@@ -1,0 +1,36 @@
+D-40 — Evidencia de prechequeo: smoke BootstrapContextTest (dos intentos, 2026-12-10)
+Extracto sanitizado de la consola capturada (logs temporales fuera del repo). Sin tokens, sin contraseñas, sin rutas absolutas de usuario (cwd relativizado a apps/api). No se imprimieron SPRING_DATASOURCE_USERNAME/PASSWORD: el subprocess heredó el entorno y solo se fijó SPRING_DATASOURCE_URL en el 2.º intento.
+
+COMPUERTAS QUE SÍ FUNCIONARON VÍA python -c + subprocess (corrida 2, mismo día):
+- java -version → openjdk version "25.0.4.1" 2026-08-18 LTS / OpenJDK Runtime Environment Temurin-25.0.4.1+1 / RC 0
+- ["cmd","/c",".\\mvnw.cmd","-version"] (cwd apps/api; el intento sin cmd /c falló con FileNotFoundError WinError 2) → Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5), Java version: 25.0.4.1 vendor: Eclipse Adoptium, RC 0
+- HEAD real (lectura .git): feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9
+
+INTENTO 1 (sin fijar la URL; entorno heredado tal cual):
+Comando: cmd /c .\mvnw.cmd test -Dtest=BootstrapContextTest — cwd apps/api — RC 1, BUILD FAILURE
+  2026-12-10T10:02:39.230-05:00 ... The following 1 profile is active: "test"
+  HikariPool-1 - Start completed.
+  org.flywaydb.core.FlywayExecutor : Database: jdbc:postgresql://localhost:5432/servitec (PostgreSQL 17.10)     <-- BD PRINCIPAL, no servitec_test
+  o.f.core.internal.command.DbValidate : Successfully validated 8 migrations
+  o.f.core.internal.command.DbMigrate : Current version of schema "public": 4
+  o.f.core.internal.command.DbMigrate : Schema "public" is up to date. No migration necessary.
+  ERROR ... Schema validation: missing table [chat_messages]
+  [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 4.808 s <<< FAILURE! -- in com.servitec.BootstrapContextTest
+Nota: en este intento solo hubo validación Flyway "up to date" (sin aplicar migraciones) y el validate de Hibernate; el test de contexto no llegó a ejecutarse (error al cargar el ApplicationContext). No se modificaron datos: no se aplicó ninguna migración ni corrió ningún test de negocio.
+
+INTENTO 2 (URL explícita en el env del subprocess):
+Comando: python -c con subprocess.run(['cmd','/c',r'.\mvnw.cmd','test','-Dtest=BootstrapContextTest'], cwd=apps/api, env={...heredado..., SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/servitec_test}) — timeout 900000 ms — RC 1, BUILD FAILURE
+  2026-12-10T10:03:41.311-05:00 ... Starting BootstrapContextTest using Java 25.0.4.1 ... (started by ... in apps/api)   [ruta relativizada]
+  2026-12-10T10:03:41.312-05:00 ... The following 1 profile is active: "test"
+  HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@<sanitizado>
+  HikariPool-1 - Start completed.
+  2026-12-10T10:03:42.702-05:00 org.flywaydb.core.FlywayExecutor : Database: jdbc:postgresql://localhost:5432/servitec_test (PostgreSQL 17.10)   <-- BD CORRECTA esta vez
+  o.f.core.internal.command.DbValidate : Successfully validated 8 migrations (execution time 00:00.048s)
+  o.f.core.internal.command.DbMigrate : Current version of schema "public": 4
+  o.f.core.internal.command.DbMigrate : Schema "public" is up to date. No migration necessary.
+  Database JDBC URL [jdbc:postgresql://localhost:5432/servitec_test] / Default catalog/schema: servitec_test/public
+  2026-12-10T10:03:44.169-05:00 ERROR ... j.LocalContainerEntityManagerFactoryBean : Failed to initialize JPA EntityManagerFactory: Unable to build Hibernate SessionFactory [persistence unit: default] ; nested exception is org.hibernate.tool.schema.spi.SchemaManagementException: Schema validation: missing table [chat_messages]
+  [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.585 s <<< FAILURE! -- in com.servitec.BootstrapContextTest
+  [INFO] BUILD FAILURE
+
+CONCLUSIÓN DEL PRECHEQUEO: el smoke E6/E2 falla también contra servitec_test. Flyway declara el esquema en v4 "up to date" (8 migraciones validadas, ninguna nueva aplicada en esta corrida) pero Hibernate validate (ddl-auto: validate del perfil test) exige la tabla chat_messages, ausente en ese esquema. Conforme a D-39 §8 (suspensión si fallan E2/E3/E6), la batería NO se ejecutó: P01-P07 quedan Bloqueado por este motivo preciso. No se ejecutó db:migrate ni db:reset, no se detuvo PostgreSQL y no se tocó código del monorepo (su target/ de compilación quedó fuera de este repo, sin versionar).
