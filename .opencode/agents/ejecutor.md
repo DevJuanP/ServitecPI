@@ -2,6 +2,7 @@
 description: Ejecuta la spec del planificador y deposita el entregable en su rama; es el único agente que puede modificar archivos
 mode: subagent
 model: deploy/deepseek-ai/deepseek-v4.1-flash-1017#xhigh
+color: "#229954"
 permissions:
   - action: subagent
     resource: "*"

@@ -2,6 +2,7 @@
 description: Revisa el entregable depositado en la rama contra la spec, la fuente original y la ficha del JSON; emite PASS o FAIL sin modificar nada
 mode: subagent
 model: opencode/muse-ember-1.1-free#xhigh
+color: "#F39C12"
 permissions:
   - action: edit
     resource: "*"
@@ -23,6 +24,9 @@ permissions:
     effect: allow
   - action: shell
     resource: "git show*"
+    effect: allow
+  - action: shell
+    resource: "python -c *"
     effect: allow
   - action: read
     resource: "**"
@@ -47,7 +51,7 @@ Revisa, en este orden:
 
 1. **Alcance del diff** (`git diff main...HEAD --stat` y el detalle): solo deben aparecer `entregables/D-xx/**`, `data-entregables.json` si el estado cambió según la spec, y las salidas regeneradas (`index.html`, fichas). Cualquier otro archivo es FAIL.
 2. **Depósito y nombres**: el archivo final existe en `entregables/D-xx-<slug>/`, se llama `D-xx-<slug>.ext` y no reemplazó a la ficha generada. Si la spec pidió `_fuentes/`/`_evidencias/`, verifica su contenido.
-3. **Fidelidad a la fuente**: abre (o inspecciona) la fuente citada por la spec — capítulo/tabla del DOCX en `servitec - docs/`, PNG en `assets/servitec/`, rutas del monorepo — y confirma que el contenido depositado coincide: secciones completas, tablas con sus filas, cifras y notas al pie, sin recortes silenciosos ni material inventado o "mejorado" por el ejecutor.
+3. **Fidelidad a la fuente**: abre (o inspecciona) la fuente citada por la spec — capítulo/tabla del DOCX en `servitec - docs/`, PNG en `assets/servitec/`, rutas del monorepo — y confirma que el contenido depositado coincide: secciones completas, tablas con sus filas, cifras y notas al pie, sin recortes silenciosos ni material inventado o "mejorado" por el ejecutor. Para inspeccionar un DOCX sin modificarlo puedes correr lecturas puntuales con `python -c` (p. ej. `python-docx` o `zipfile` sobre `word/document.xml` y `word/footnotes.xml`, contando `footnoteReference`/`endnoteReference` y comparando bloques normalizados); nunca escribas sobre la fuente. Si pese a ello un control del lado fuente no puedes ejecutarlo, decláralo en tu veredicto en vez de darlo por bueno.
 4. **Cumplimiento de la ficha**: `contenido` cubierto, `falta` atendido según la spec, formato final igual al decidido por el planificador. Marca como FAIL cualquier dato nuevo que no esté en la fuente y no haya sido declarado como redacción mínima en la spec.
 5. **Reglas del repo**: nada editado a mano en fichas ni `index.html` (deben ser salida de `python build.py` y `python entregables/generar-entregables.py`); datos demo visibles intactos salvo retiro expreso de datos personales reales ordenado por la spec; JSON válido y consistente.
 
