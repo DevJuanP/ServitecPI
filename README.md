@@ -11,6 +11,7 @@ Doble clic en `index.html`. No necesita servidor ni dependencias: las páginas a
 | --- | --- |
 | `index.html` | Todo el proyecto: resumen, línea de tiempo, detalle y mapa de dependencias. |
 | `plan-de-accion.md` | Plan por fases del equipo: carriles por persona, paralelismo y ruta crítica. |
+| `AGENTS.md` | Instrucciones para agentes: dónde va cada entregable (`entregables/<id>/`) y la regla «JSON primero». |
 | `entregables/` | **Los entregables.** Una carpeta por entregable con su ficha `.md` (qué debe contener, estado, dependencias; se genera desde el JSON con `entregables/generar-entregables.py`) y, en la misma carpeta, el documento real y sus datos/evidencia. Ver su `README.md`. |
 | `data-entregables.json` | Fuente de verdad. Aquí se editan los datos. |
 | `build.py` | Genera el HTML desde el JSON. |
