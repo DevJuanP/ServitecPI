@@ -24,11 +24,11 @@ Tres conclusiones, tres recomendaciones, glosario y bibliografía APA 7.
 
 ## Dónde está hoy
 
-Conclusiones, recomendaciones y glosario ya redactados.
+Documento en variante B (DEC-090) en D-13-conclusiones-aparato-critico.md: extracción directa del DOCX Grupo 10 (SHA-256 22d9a31f…a68) halló 0 conclusiones y 0 recomendaciones finales (solo índice P[35]-P[36]), 0 términos de glosario y 0 entradas de bibliografía actual; transcrito literal el conjunto distinto de §4.8 (P[233]-P[237], 5 viñetas) con notas de estado D-27/D-40/D-28, ampliaciones de glosario §4.2 y bibliografía rehecha APA 7 con 9 referencias y correspondencia §6.2; volcado completo en _fuentes/D-13-extraccion-conclusiones-glosario-bibliografia.md. No 3+3: ver falta.
 
 ## Qué falta para cerrarlo
 
-Rehacer la bibliografía en APA 7 con fuentes académicas, no solo documentación de librerías.
+La fuente contiene 0 conclusiones y 0 recomendaciones finales, no 3+3: pendiente de decisión sobre el desvío frente a contenido
 
 ## Archivos de trabajo
 
@@ -49,7 +49,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Rehacer la bibliografía en APA 7 con fuentes académicas, no solo documentación de librerías.
+- [ ] La fuente contiene 0 conclusiones y 0 recomendaciones finales, no 3+3: pendiente de decisión sobre el desvío frente a contenido
 - [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-13-conclusiones-y-aparato-critico/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
