@@ -2,14 +2,14 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 0 · Gestión del proyecto |
 | Momento | AT1 |
 | Nivel en la cadena | 1 |
 | Responsable (plan de acción) | Oscar Eduardo Carrillo Bautista |
 | Depende de | D-01 |
 | Desbloquea a | D-03 |
-| ¿Dependencias cerradas? | No — faltan: D-01 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-02-acta-de-constitucion/` |
 
 ## Qué debe contener
@@ -18,11 +18,11 @@ Objetivo, patrocinador, equipo, hitos, restricciones y criterios de aceptación.
 
 ## Dónde está hoy
 
-El informe no incluye acta de constitución.
+Acta de constitución depositada en D-02-acta-de-constitucion.docx (4 páginas, A4), con objetivo, patrocinador declarado como rol supuesto del caso, equipo, alcance, hitos, restricciones, riesgos, criterios de aceptación y tabla de aprobación.
 
 ## Qué falta para cerrarlo
 
-Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-01 — Ficha de propuesta](../D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-01 — Ficha de propuesta](../D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
@@ -42,8 +42,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Redactar desde cero, con el patrocinador declarado como rol supuesto del caso.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-02-acta-de-constitucion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

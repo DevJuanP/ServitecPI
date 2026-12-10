@@ -23,13 +23,13 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 9 |
-| Iniciado (`parcial`) | 11 |
-| Pendiente (`falta`) | 24 |
+| Completado (`hecho`) | 11 |
+| Iniciado (`parcial`) | 10 |
+| Pendiente (`falta`) | 23 |
 | **Total** | **44** |
 
 - **Raíces** (sin dependencias, atacables de inmediato): [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md), [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md), [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md)
-- **Raíces aún no cerradas** — conviene cerrarlas primero porque desbloquean el resto: D-01, D-33
+- **Raíces aún no cerradas** — conviene cerrarlas primero porque desbloquean el resto: D-33
 - **Ruta crítica** (11 eslabones, fija el plazo mínimo): D-11 → D-12 → D-20 → D-39 → D-40 → D-13 → D-10 → D-70 → D-60 → D-61 → D-64
 - **Los que más desbloquean**: D-36 (5); D-20 (4); D-01 (3); D-11 (3); D-22 (3); D-34 (3)
 
@@ -37,8 +37,8 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | ID | Entregable | Estado | Bloque | Momento | Depende de | Desbloquea a |
 | --- | --- | --- | --- | --- | --- | --- |
-| [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | Ficha de propuesta | Iniciado (parcial) | 0 · Gestión del proyecto | AT1 | — (raíz) | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md), [D-04](D-04-registro-de-interesados/D-04-registro-de-interesados.md), [D-05](D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) |
-| [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | Acta de constitución | Pendiente (no iniciado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) |
+| [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | Ficha de propuesta | Completado (terminado) | 0 · Gestión del proyecto | AT1 | — (raíz) | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md), [D-04](D-04-registro-de-interesados/D-04-registro-de-interesados.md), [D-05](D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) |
+| [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | Acta de constitución | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) |
 | [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) | Informe de viabilidad | Iniciado (parcial) | 0 · Gestión del proyecto | AT1 | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | — |
 | [D-04](D-04-registro-de-interesados/D-04-registro-de-interesados.md) | Registro de interesados | Iniciado (parcial) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | — |
 | [D-05](D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) | Registro de riesgos | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | — |

@@ -1205,8 +1205,8 @@ components:
             $ref: '#/components/schemas/Recomendacion'
         proveedor:
           type: string
-          description: Proveedor que respondió según la configuración del servidor.
-          enum: [gemini, deepseek, local, watson]
+          description: Proveedor que respondió. DeepSeek si hay API key; local si no la hay.
+          enum: [deepseek, local]
         usuarioId: {type: integer, format: int64}
     ChatHistorialBorradoResponse:
       type: object

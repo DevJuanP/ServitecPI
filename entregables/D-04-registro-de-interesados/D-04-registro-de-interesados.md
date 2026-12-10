@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Oscar Eduardo Carrillo Bautista |
 | Depende de | D-01 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-01 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-04-registro-de-interesados/` |
 
 ## Qué debe contener
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-01 — Ficha de propuesta](../D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-01 — Ficha de propuesta](../D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

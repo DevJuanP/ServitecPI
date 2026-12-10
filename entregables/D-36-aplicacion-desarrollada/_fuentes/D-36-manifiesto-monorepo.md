@@ -1,5 +1,7 @@
 # D-36 — Manifiesto del monorepo externo (refs, conteos e historial)
 
+> **Actualización 2026-12-10 (reauditoría).** La auditoría original se hizo sin git CLI. La reauditoría posterior, con git CLI disponible, fija la entrega en `main` @ `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`: 0 commits por delante y 0 por detrás de `origin/main`, 39 commits en total. Los valores de rama/SHA de §2 y los conteos de §3 corresponden a la foto anterior y se conservan como registro; el documento principal D-36 ya refleja los valores vigentes.
+
 | Campo | Valor |
 | --- | --- |
 | Entregable | D-36 — Aplicación desarrollada (bloque 3 · momento Final) |

@@ -22,7 +22,7 @@ Endpoints, método, contrato de entrada y salida, códigos de error.
 
 ## Dónde está hoy
 
-Especificación de las 29 operaciones REST en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con evidencias Swagger en _evidencias/; auditado contra los controladores del monorepo (commit 824491c).
+Especificación de las 29 operaciones REST en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con evidencias Swagger en _evidencias/; auditado contra los controladores del monorepo (main@33a17d8); el asistente IA aparece con DeepSeek como único proveedor.
 
 ## Qué falta para cerrarlo
 

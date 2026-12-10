@@ -7,15 +7,15 @@
 | Proyecto / curso | SERVITEC · Proyecto Integrador 02423 |
 | Contenido (JSON) | Requisitos, configuración, despliegue y solución de problemas |
 | Artefacto instalado | Monorepo `SERVITEC-Monorepo` — `https://github.com/DevJuanP/SERVITEC-Monorepo` |
-| Rama auditada | `feat/paul-cambios` |
-| HEAD auditado | `824491c8c928f526c32a1a9c910139a267b8b7b9` |
-| Versión exacta en el navegador | `https://github.com/DevJuanP/SERVITEC-Monorepo/tree/824491c8c928f526c32a1a9c910139a267b8b7b9` |
+| Rama de entrega | `main` |
+| HEAD auditado | `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` |
+| Versión exacta en el navegador | `https://github.com/DevJuanP/SERVITEC-Monorepo/tree/33a17d8fdd0e31fd5b47170ec436b8665210bcb3` |
 | Identificación completa | **D-36** → [`D-36-aplicacion-desarrollada-identificacion.md`](../D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada-identificacion.md) |
 | Fuentes de esta guía | `README.md` y `tools/db-setup/README.md` del monorepo en ese HEAD |
 | Remisiones | **D-30** (arquitectura y puertos) · **D-34** (contrato API) · **D-36** (identificación) |
 | Trazabilidad de fuentes | [`_fuentes/D-38-manifiesto-fuentes.md`](_fuentes/D-38-manifiesto-fuentes.md) |
 
-> **Advertencia de secretos.** Esta guía **no contiene** valores de contraseñas, de `JWT_SECRET` ni de API keys. El `README.md` del monorepo advierte que su `.env` versionado contiene credenciales de desarrollo —incluida la API key de Gemini— que **no deben reutilizarse en producción**. No copies ese `.env` como tu configuración: define tus propios valores en tu copia local y en el dashboard de Render. Del bloque-ejemplo del README solo se reproducen aquí puertos y URLs `localhost`, que son públicos.
+> **Advertencia de secretos.** Esta guía **no contiene** valores de contraseñas, de `JWT_SECRET` ni de API keys. El `README.md` del monorepo advierte que su `.env` versionado contiene credenciales de desarrollo —incluida la API key de DeepSeek— que **no deben reutilizarse en producción**. No copies ese `.env` como tu configuración: define tus propios valores en tu copia local y en el dashboard de Render. Del bloque-ejemplo del README solo se reproducen aquí puertos y URLs `localhost`, que son públicos.
 
 Los comandos se transcriben **tal como constan** en la fuente (PowerShell, salvo donde se indique bash), con la sección citada al pie de cada bloque. Esta guía no aporta capturas ni evidencia de ejecución: describe el procedimiento documentado, no una instalación realizada por el autor.
 
@@ -54,13 +54,13 @@ Esta guía está fijada al commit que identifica **D-36**; **no** describe la pu
 ```bash
 git clone https://github.com/DevJuanP/SERVITEC-Monorepo.git
 cd SERVITEC-Monorepo
-git checkout 824491c8c928f526c32a1a9c910139a267b8b7b9
+git checkout 33a17d8fdd0e31fd5b47170ec436b8665210bcb3
 git rev-parse HEAD
 ```
 
-> **Fuente:** D-36 §5, comprobación 2 (clonación, checkout del SHA y `git rev-parse HEAD`); URL de clonación de la tabla inicial de D-36. Alternativa admitida por esa misma comprobación: `git checkout feat/paul-cambios` y verificar después el SHA.
+> **Fuente:** D-36 §5, comprobación 2 (clonación, checkout del SHA y `git rev-parse HEAD`); URL de clonación de la tabla inicial de D-36. Alternativa admitida por esa misma comprobación: `git checkout main` y verificar después el SHA.
 
-El último comando **debe devolver exactamente** `824491c8c928f526c32a1a9c910139a267b8b7b9`.
+El último comando **debe devolver exactamente** `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`.
 
 > **Si el HEAD clonado difiere del auditado:** detente y contrasta con D-36 §5. La identidad del artefacto no coincide y este documento queda desactualizado; **no** «actualices» la guía a otro commit por tu cuenta.
 
@@ -92,7 +92,7 @@ Dos precisiones de la fuente:
 | `SPRING_DATASOURCE_URL` | URL JDBC del backend | `.env` raíz y `dev-env.*` | Patrón `jdbc:postgresql://localhost:5432/servitec` — sin credenciales (`application.yml` l.13; `README.md` l.101) |
 | `DB_HOST`, `DB_PORT`, `DB_NAME` | Host, puerto y nombre de la BD cuando no existe `SPRING_DATASOURCE_URL` | Entorno del servicio en Render; si no, defectos de `application.yml` | `localhost` / `5432` / `servitec` (`application.yml` l.13) |
 | `SPRING_FLYWAY_LOCATIONS` | Ruta de las migraciones que aplica Flyway | Entorno del servicio en Render (definido en el `Dockerfile`); en local, `dev-env.*` | `filesystem:/app/db/migrations` en Render/Docker (`README.md` l.215; `apps/api/Dockerfile` l.21); en local, `filesystem:../../db/migrations` (`application.yml` l.22) |
-| `CHAT_PROVIDER` | Proveedor del asistente de IA | `.env` / entorno del servicio | Acepta `gemini`, `deepseek`, `local` o `watson` (`README.md` l.233); por defecto `gemini` (`application.yml` l.28) |
+| `DEEPSEEK_API_KEY` | API key del asistente IA (único proveedor) | `.env` / entorno del servicio | Sin clave, el backend responde en modo local con datos del catálogo (`application.yml` l.26–29; `README.md` l.206) |
 | `DEEPSEEK_MODEL` | Modelo a usar si el proveedor es DeepSeek | `.env` / entorno del servicio | `deepseek-chat` (`README.md` l.240) |
 | `DEEPSEEK_URL` | Endpoint de DeepSeek | `.env` / entorno del servicio | `https://api.deepseek.com/chat/completions` (`README.md` l.241) |
 
@@ -104,8 +104,7 @@ Dos precisiones de la fuente:
 | `SPRING_DATASOURCE_PASSWORD` | Contraseña de ese usuario | `.env` raíz / `dev-env.*` (lo escribe `npm run setup`); en Render, desde `servitec-db` (`DB_PASSWORD`) | **Definir en tu `.env` / secreto del servicio** |
 | `JWT_SECRET` | Firma de los JWT (HS256) | `.env` raíz / `dev-env.*`; en Render **lo genera el blueprint** (`generateValue`) | **Definir en tu `.env` / generado por Render** |
 | `DB_USER`, `DB_PASSWORD` | Credenciales de la BD inyectadas por Render | `.env` del servicio en Render (propiedades de `servitec-db`) | **Secreto del servicio** |
-| `GEMINI_API_KEY` | API key del proveedor Gemini | Se escribe en el dashboard de Render, servicio `servitec-api`, como secreto (`sync: false`) | **Secreto del servicio** |
-| `DEEPSEEK_API_KEY` | API key de DeepSeek, si se cambia de proveedor | `.env` / entorno del servicio | **Secreto del servicio** |
+| `DEEPSEEK_API_KEY` | API key de DeepSeek (obligatoria para respuestas con IA; sin ella, el backend responde en modo local) | Se escribe en el dashboard de Render, servicio `servitec-api`, como secreto (`sync: false`) | **Secreto del servicio** |
 | `PGSUPERPASSWORD` | Contraseña del superusuario de PostgreSQL de tu máquina | `tools/db-setup/.env` | **Obligatoria** para los pasos 1 y 4 del script (`db-setup` l.135) |
 | `APP_DB_PASSWORD` | Contraseña que tendrá el rol `servitec` (el script la aplica con `ALTER ROLE`) | `tools/db-setup/.env` | **Definir en tu `.env`** (`db-setup` l.138) |
 
@@ -303,8 +302,8 @@ El monorepo se despliega como **4 recursos independientes** definidos en `render
 
 ### 6.2 Pasos
 
-1. `Render Dashboard → New → Blueprint` → conecta el repo y la rama (`main` o `feat/paul-cambios`). Render lee `render.yaml` y crea todo (`README.md` l.204–205).
-2. En el servicio `servitec-api` → **Environment**, escribe `GEMINI_API_KEY`; queda como secreto y no se versiona (`README.md` l.206–207).
+1. `Render Dashboard → New → Blueprint` → conecta el repo y la rama `main`. Render lee `render.yaml` y crea todo (`README.md` l.204–205).
+2. En el servicio `servitec-api` → **Environment**, escribe `DEEPSEEK_API_KEY`; queda como secreto y no se versiona (`README.md` l.206–207).
 3. Cuando termine el primer deploy, **copia las URLs reales que asigna Render en tu despliegue** y ajústalas (`README.md` l.208–213):
    - `CORS_ALLOWED_ORIGINS` de la API = URL del front + URL del admin.
    - `VITE_API_URL` de ambos fronts = URL de la API (y `VITE_ADMIN_URL` del front = URL del admin).
@@ -321,7 +320,7 @@ Solo nombres y origen (`README.md` §«Variables que inyecta el blueprint», l.2
 | --- | --- |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Propiedades de `servitec-db` |
 | `JWT_SECRET` | **Generado por Render** (`generateValue`) |
-| `GEMINI_API_KEY` | Se pide en el dashboard (`sync: false`) |
+| `DEEPSEEK_API_KEY` | Se pide en el dashboard (`sync: false`) |
 | `CORS_ALLOWED_ORIGINS` | Valor fijo; actualizar con las URLs reales |
 | `VITE_API_URL`, `VITE_ADMIN_URL` | Valor fijo; actualizar con las URLs reales |
 | `NODE_VERSION` | Fijado en `render.yaml` para los dos static sites (por contraste con el requisito del README; ver §8) |
@@ -340,7 +339,7 @@ Tal como las declara el README (`README.md` §«Limitaciones del plan gratuito»
 
 ### Nota de rama
 
-El README admite desplegar `main` **o** `feat/paul-cambios` (l.204–205). Esta guía está fijada a `feat/paul-cambios` @ `824491c8c928f526c32a1a9c910139a267b8b7b9` según **D-36**; desplegar otra rama queda **fuera de lo auditado** aquí.
+La rama de entrega es `main` @ `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`, según **D-36**; desplegar otra rama queda **fuera de lo auditado** aquí.
 
 ---
 
@@ -406,7 +405,7 @@ No se documentan otros problemas: el README raíz no trae una sección de troubl
 
 ### 9.2 Referencias del proyecto
 
-- `README.md` del monorepo (`SERVITEC-Monorepo`, `feat/paul-cambios` @ `824491c…`) — fuente principal.
+- `README.md` del monorepo (`SERVITEC-Monorepo`, `main` @ `33a17d8…`) — fuente principal.
 - `tools/db-setup/README.md` del monorepo — fuente del flujo de base de datos.
 - `render.yaml` del monorepo — blueprint de despliegue (**citado por nombres**, sin URLs ni valores).
 - **D-30** — [`D-30-arquitectura-monorepo.md`](../D-30-documento-de-arquitectura/D-30-arquitectura-monorepo.md): arquitectura, vistas, puertos (tabla 4.1) y despliegue (4.2).

@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Oscar Eduardo Carrillo Bautista |
 | Depende de | D-02 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-02 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-03-informe-de-viabilidad/` |
 
 ## Qué debe contener
@@ -34,7 +34,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-02 — Acta de constitución](../D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-02 — Acta de constitución](../D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

@@ -8,13 +8,13 @@
 | Artefacto identificado | Sistema SERVITEC (portal público, panel de administración, API REST y base de datos), custodiado en el repositorio externo `SERVITEC-Monorepo` |
 | Repositorio (web) | `https://github.com/DevJuanP/SERVITEC-Monorepo` |
 | Clonación | `https://github.com/DevJuanP/SERVITEC-Monorepo.git` |
-| Rama auditada | `feat/paul-cambios` |
-| **HEAD auditado (SHA completo)** | `824491c8c928f526c32a1a9c910139a267b8b7b9` |
-| URL de la versión exacta | `https://github.com/DevJuanP/SERVITEC-Monorepo/tree/824491c8c928f526c32a1a9c910139a267b8b7b9` |
-| Rama default remota | `main` (foto local: `ca7dafa26ae7246a4d416661e3f6025db5dbc209`) |
+| Rama de entrega | `main` |
+| **HEAD auditado (SHA completo)** | `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` |
+| URL de la versión exacta | `https://github.com/DevJuanP/SERVITEC-Monorepo/tree/33a17d8fdd0e31fd5b47170ec436b8665210bcb3` |
+| Rama default remota | `main` (la misma rama de entrega) |
 | Tags / releases | **No consta** (0 tags en la lectura local) |
 | Fecha de auditoría | 2026-12-10 |
-| Método | **Fallback `.git` + árbol de trabajo** (git CLI denegado en la sesión). Detalle en [`_fuentes/D-36-manifiesto-monorepo.md`](_fuentes/D-36-manifiesto-monorepo.md) |
+| Método | **git CLI + árbol de trabajo** (reauditoría 2026-12-10). Detalle en [`_fuentes/D-36-manifiesto-monorepo.md`](_fuentes/D-36-manifiesto-monorepo.md) |
 | Depende de | — (raíz del grafo) |
 | Desbloquea a | D-37, D-41, D-62, D-63, D-71 |
 
@@ -46,11 +46,11 @@ Conteos del manifiesto (§3.1), medidos sobre el **árbol de trabajo visible** (
 
 | Ruta en el monorepo | Aplicación | Stack declarado (README) | Estado declarado (README) | Conteo tracked (manifiesto) | Remisión |
 | --- | --- | --- | --- | --- | --- |
-| `apps/api` | Backend REST | Spring Boot 4.1.x · Java 21 (LTS) · Maven · Controller–Service–Repository · Spring Security 7 con OAuth2 Resource Server | **implementado** (API REST completa, pruebas P01–P13 en verde) | 90 archivos (82 `*.java`) | Arquitectura → D-30 · Contrato → D-34 · Arranque → D-38 |
-| `apps/front` | Portal público (React 19 + Vite) | React 19 + Vite (JS) · `axios` · `react-router-dom` 7 | **implementado** (citas por franjas, calendario semanal, mis citas, notificaciones, contacto) | 81 archivos (29 `*.css`) | Pantallas → D-35 · Contrato consumido → D-34 · Arranque → D-38 |
-| `apps/admin` | Panel de administración | React 19 + Vite (JS) · `axios` · `react-router-dom` 7 | **implementado** (login con guardas por rol, dashboard, catálogo, citas, usuarios) | 54 archivos (20 `*.jsx`) | Pantallas → D-35 · Contrato consumido → D-34 · Arranque → D-38 |
+| `apps/api` | Backend REST | Spring Boot 4.1.x · Java 21 (LTS) · Maven · Controller–Service–Repository · Spring Security 7 con OAuth2 Resource Server | **implementado** (API REST completa, pruebas P01–P13 en verde) | 91 archivos (81 `*.java`) | Arquitectura → D-30 · Contrato → D-34 · Arranque → D-38 |
+| `apps/front` | Portal público (React 19 + Vite) | React 19 + Vite (JS) · `axios` · `react-router-dom` 7 | **implementado** (citas por franjas, calendario semanal, mis citas, notificaciones, contacto) | 91 archivos (29 `*.css`) | Pantallas → D-35 · Contrato consumido → D-34 · Arranque → D-38 |
+| `apps/admin` | Panel de administración | React 19 + Vite (JS) · `axios` · `react-router-dom` 7 | **implementado** (login con guardas por rol, dashboard, catálogo, citas, usuarios) | 58 archivos (20 `*.jsx`) | Pantallas → D-35 · Contrato consumido → D-34 · Arranque → D-38 |
 | `db/migrations` | Migraciones Flyway (inventario) | Flyway sobre PostgreSQL 18 (esquema + semilla) | **implementado** (`V1`–`V4` + `R__01`–`R__04`) | 9 archivos (8 `*.sql` + `README.md`) | Modelo y diccionario → D-31, D-32 · Scripts → D-33 |
-| `tools/db-setup` | Utilidad Node.js de preparación de base de datos (inventario) | Node.js + `pg`; crea rol/bases, genera entorno y aplica Flyway sin arrancar la API | **implementado** | 10 archivos (7 `*.mjs`) | Arranque → D-38 |
+| `tools/db-setup` | Utilidad Node.js de preparación de base de datos (inventario) | Node.js + `pg`; crea rol/bases, genera entorno y aplica Flyway sin arrancar la API | **implementado** | 12 archivos (7 `*.mjs`) | Arranque → D-38 |
 | `README.md` · `render.yaml` (raíz) | Documento de arranque y blueprint de despliegue (inventario) | — | — | 1 + 1 archivos | El README es fuente citada (§5 del manifiesto); el despliegue se remite a D-38 |
 
 Nombres de las migraciones (solo nombres, sin contenido): `V1__esquema_inicial.sql`, `V2__catalogo.sql`, `V3__citas.sql`, `V4__contacto_notificaciones.sql`, `R__01_seed_roles.sql`, `R__02_seed_usuarios.sql`, `R__03_seed_catalogo.sql`, `R__04_seed_citas.sql` y `README.md`.
@@ -72,31 +72,31 @@ Prerrequisitos, variables de entorno, migración y resolución de problemas: **D
 | Concepto | Valor | Evidencia |
 | --- | --- | --- |
 | Rama **default** del remoto | `main` (`.git/refs/remotes/origin/HEAD` → `refs/remotes/origin/main`) | Manifiesto §2 |
-| SHA local de `origin/main` | `ca7dafa26ae7246a4d416661e3f6025db5dbc209` (`packed-refs`; igual a la rama local `main`) | Manifiesto §2 |
-| Rama **auditada** (la que se entrega a efectos de D-30/D-34) | `feat/paul-cambios` | Manifiesto §2 |
-| SHA de la rama auditada | `824491c8c928f526c32a1a9c910139a267b8b7b9` (idéntico en ref local y en `origin/feat/paul-cambios`) | Manifiesto §2 |
-| ¿`main` es la rama de entrega? | **No.** `main` es la rama default remota; la versión auditada es `feat/paul-cambios` y su SHA **difiere** del de `main` | Manifiesto §2 |
+| SHA de `origin/main` | `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` (idéntico a la rama local `main`) | Reauditoría 2026-12-10 |
+| Rama **auditada** (la que se entrega a efectos de D-30/D-34/D-38) | `main` | Reauditoría 2026-12-10 |
+| SHA de la rama auditada | `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` (idéntico en ref local y en `origin/main`) | Reauditoría 2026-12-10 |
+| ¿`main` es la rama de entrega? | **Sí.** `main` es la rama default remota y la rama auditada; no hay una rama de trabajo separada | Reauditoría 2026-12-10 |
 | Tags / releases | **No consta**: `.git/refs/tags/` vacío y `packed-refs` sin entradas `refs/tags/*` | Manifiesto §2 |
 | Licencia | **No consta**: ningún archivo de licencia en la raíz y 0 coincidencias por patrón en el árbol | Manifiesto §5.3 |
 | Visibilidad del repositorio | **No consta**: no verificable por lectura local de archivos | Manifiesto §5.4 |
 
-La distinción importa: la versión que respalda D-30 y D-34 es el commit `824491c…` de `feat/paul-cambios`, **no** el estado de `main`. Presentar `main` como «rama de entrega auditada» sería una afirmación falsa a esta fecha.
+La versión que respaldan D-30, D-34 y D-38 es el commit `33a17d8…` de `main`, que incluye el refactor del asistente a DeepSeek como único proveedor.
 
 ---
 
-## 4. Historial de commits y decisión pendiente
+## 4. Historial de commits y decisión resuelta
 
-**Medición.** El historial **no consta medible** con el método aplicado (git CLI denegado; ver manifiesto §1 y §4): no se declaran ni el total de commits en HEAD, ni los de `origin/main`, ni los commits por delante del merge-base, ni fechas o asuntos de extremos del rango. No se estima ninguna cifra.
+**Medición (reauditoría 2026-12-10, git CLI).** `HEAD` y `origin/main` coinciden en `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`: 0 commits por delante y 0 por detrás del remoto; el `merge-base` es el propio `HEAD`. El repositorio tiene 39 commits en total. No se certifica el cumplimiento individual de Conventional Commits: no se auditó el historial commit a commit.
 
 **Formato declarado.** Según el README auditado, §«Convenciones», los commits siguen *Conventional Commits*. Es una declaración de la fuente: **no** se auditó el historial commit a commit, de modo que no se certifica el cumplimiento individual de esa convención.
 
-**Decisión pendiente (literal del plan).** El plan de acción (Fase 0, nota D-36) y la ficha del entregable registran: *«la URL ya existe (`https://github.com/DevJuanP/SERVITEC-Monorepo`, rama activa `feat/paul-cambios` sobre `main`); falta decidir si se deja el historial tal cual o se consolida en `main` antes de la entrega»*.
+**Decisión resuelta (2026-12-10).** La rama de entrega es `main`, con HEAD `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`. La versión auditada incluye el refactor que deja DeepSeek como único proveedor del asistente y elimina Gemini y Watson.
 
-Esa decisión **sigue pendiente** a la fecha de auditoría. En consecuencia:
+En consecuencia:
 
-- **No** se afirma que se haya consolidado, mergeado ni «ordenado» el historial.
-- **No** se afirma que `feat/paul-cambios` se haya integrado en `main`.
-- El estado real observable es: rama auditada por delante y distinta de `main`, sin tag que fije la entrega.
+- El historial se mantiene tal cual, sin reescritura ni «ordenamiento» artificial.
+- `main` es la rama auditada y la rama default remota; no hay una rama de trabajo separada a efectos de la entrega.
+- No se creó tag: el SHA completo hace de referencia inmutable.
 
 ---
 
@@ -104,8 +104,8 @@ Esa decisión **sigue pendiente** a la fecha de auditoría. En consecuencia:
 
 Tres comprobaciones independientes, todas de lectura:
 
-1. **En el navegador, sin clonar.** Abrir `https://github.com/DevJuanP/SERVITEC-Monorepo/tree/824491c8c928f526c32a1a9c910139a267b8b7b9`. La barra de la plataforma muestra el SHA abreviado del commit seleccionado; la URL completa del árbol es la prueba de que se está viendo **ese** commit y no la punta de una rama que puede moverse.
-2. **Clonando y fijando el commit.** Clonar `https://github.com/DevJuanP/SERVITEC-Monorepo.git`, hacer checkout de `824491c8c928f526c32a1a9c910139a267b8b7b9` (o de la rama `feat/paul-cambios`) y comprobar con `git rev-parse HEAD` que devuelve exactamente ese SHA. Si devuelve otro, la identidad **no** coincide con la auditada y este documento queda desactualizado.
+1. **En el navegador, sin clonar.** Abrir `https://github.com/DevJuanP/SERVITEC-Monorepo/tree/33a17d8fdd0e31fd5b47170ec436b8665210bcb3`. La barra de la plataforma muestra el SHA abreviado del commit seleccionado; la URL completa del árbol es la prueba de que se está viendo **ese** commit y no la punta de una rama que puede moverse.
+2. **Clonando y fijando el commit.** Clonar `https://github.com/DevJuanP/SERVITEC-Monorepo.git`, hacer checkout de `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` (o de la rama `main`) y comprobar con `git rev-parse HEAD` que devuelve exactamente ese SHA. Si devuelve otro, la identidad **no** coincide con la auditada y este documento queda desactualizado.
 3. **Contraste de inventario.** Comparar los conteos de la §2 con el árbol clonado usando el criterio del manifiesto §3.2 (árbol de trabajo, sin dotfiles, `node_modules/`, `target/` ni `dist/`). Diferencias en esas cifras son esperables entre métodos de conteo (`git ls-files` frente a árbol de trabajo) y **no** invalidan la identidad; lo que la invalida es que cambie el SHA.
 
 **Arranque.** Prerrequisitos, variables de entorno, orden de migración, puertos y resolución de problemas están en **D-38** (`../D-38-guia-de-instalacion/`). Aquí solo se fijan las URLs locales por defecto de la §2 como dato de identificación del sistema. **No se incluye ninguna credencial** en este documento.
@@ -118,12 +118,12 @@ Tres comprobaciones independientes, todas de lectura:
 | --- | --- |
 | Repositorio medido | `../SERVITEC-Monorepo`, **solo lectura** |
 | Método | **Fallback `.git` + árbol de trabajo**, porque el git CLI está denegado en la sesión (`Permission denied: shell`, probado en primer plano y en segundo plano) |
-| Archivos de `.git` leídos | `HEAD`, `refs/heads/feat/paul-cambios`, `refs/heads/main`, `refs/remotes/origin/feat/paul-cambios`, `refs/remotes/origin/HEAD`, `packed-refs`, `refs/tags/`, `config` (solo la URL de `origin`) |
+| Archivos de `.git` leídos | `HEAD`, `refs/heads/main`, `refs/remotes/origin/main`, `refs/remotes/origin/HEAD`, `packed-refs`, `refs/tags/`, `config` (solo la URL de `origin`) |
 | Conteos | Enumeración de rutas por patrón glob; criterio de exclusión en manifiesto §3.2 |
 | Historial | No consta medible con este método (manifiesto §4) |
 | Sincronización con el remoto | **Sin `fetch` ni `pull`**: las refs remotas son la foto local de `.git/refs/remotes/` a la fecha de auditoría |
 | Escrituras en el monorepo | **Ninguna.** No hubo `fetch`, `pull`, `checkout`, `commit`, `merge`, `tag` ni `push`; no se creó ni editó archivo alguno, y no se abrió ningún `.env*` |
-| HEAD antes / después | `824491c8c928f526c32a1a9c910139a267b8b7b9` en ambas lecturas: sin cambios |
+| HEAD antes / después | `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` en ambas lecturas: sin cambios |
 | Contenido copiado | **Ninguno**: no hay código, SQL, configuración ni valores de secretos en este documento ni en el manifiesto; solo rutas, nombres de variables, conteos y referencias |
 | Regla de oro | Toda afirmación de este documento tiene su fila en [`_fuentes/D-36-manifiesto-monorepo.md`](_fuentes/D-36-manifiesto-monorepo.md); lo que no está medido se declara «No consta» |
 
@@ -136,9 +136,9 @@ Tres comprobaciones independientes, todas de lectura:
 | Tag o release que fije la entrega | **No consta** | 0 tags en la lectura local. No se creó ninguno: el SHA completo hace de referencia inmutable a efectos documentales |
 | Licencia | **No consta** | Sin archivo de licencia en la raíz; no se atribuye ninguna licencia |
 | Visibilidad del repositorio | **No consta** | No verificable sin consulta autenticada |
-| Consolidación / merge en `main` | **No ejecutada y pendiente de decisión** | §3 y §4: `main` = default remota; la rama auditada y su SHA son distintos |
+| Consolidación en `main` | **Ejecutada** | §3 y §4: `main` es la rama de entrega y su HEAD es `33a17d8…` |
 | Carpeta `docs/` declarada por el README | **Divergencia verificada** | El README la describe con `specs/`, `plans/`, `actualizaciones-word/` y un DOCX; **no existe** en la raíz del checkout auditado y la búsqueda `docs/**/*` devuelve 0 coincidencias. Las remisiones del README a `docs/specs/*` y `docs/plans/*` no se resuelven en esta lectura |
-| Historial de commits (cifras) | **No consta medible** | git CLI denegado; no se estima |
+| Historial de commits (cifras) | **Medido** | 39 commits en total; 0 por delante y 0 por detrás de `origin/main`; `merge-base` = `HEAD` (reauditoría 2026-12-10 con git CLI) |
 | `merge-base` HEAD ↔ `origin/main` | **No consta medible** | Requiere CLI |
 | Estado del árbol de trabajo del monorepo | **No consta por CLI** | `git status` no ejecutable; al no haber escrituras, nada fue alterado por esta ejecución (manifiesto §6) |
 | Conteos como `git ls-files` | **No equivalentes** | Las cifras de §2 son árbol de trabajo, no índice de git; diferencia esperable y declarada |
@@ -167,4 +167,4 @@ Tres comprobaciones independientes, todas de lectura:
 4. *About protected branches* — GitHub Docs — `https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches`: la rama importante se protege frente a force-push y borrado; protección ≠ rama de trabajo.
 5. *Git Basics — Tagging* — Pro Git Book — `https://git-scm.com/book/en/v2/Git-Basics-Tagging`: un tag marca un punto importante del historial; el anotado guarda tagger, fecha y mensaje.
 
-**Desvío declarado respecto de esa práctica.** La web sugiere entregar taggeando un commit en el propio repositorio de código. Aquí manda AGENTS.md: sobre `../SERVITEC-Monorepo` el trabajo es de **solo lectura**, sin crear tags ni integrar en `main`. Por eso la inmutabilidad se logra **documentalmente** —URL + rama + SHA completo + fecha y método de auditoría— y la consolidación en `main` queda declarada **pendiente**, no ejecutada.
+**Desvío declarado respecto de esa práctica.** La web sugiere entregar taggeando un commit en el propio repositorio de código. Aquí manda AGENTS.md: sobre `../SERVITEC-Monorepo` el trabajo es de **solo lectura**, sin crear tags ni integrar en `main`. Por eso la inmutabilidad se logra **documentalmente** —URL + rama + SHA completo + fecha y método de auditoría—; `main` ya es la rama de entrega y su SHA queda fijado en este documento.

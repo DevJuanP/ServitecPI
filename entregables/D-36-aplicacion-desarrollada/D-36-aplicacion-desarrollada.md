@@ -22,7 +22,7 @@ Código fuente en repositorio con historial de commits y rama estable.
 
 ## Dónde está hoy
 
-Aplicación identificada en el repositorio externo https://github.com/DevJuanP/SERVITEC-Monorepo, rama auditada feat/paul-cambios, HEAD 824491c8c928f526c32a1a9c910139a267b8b7b9, depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto _fuentes/D-36-manifiesto-monorepo.md; sin código copiado porque el código vive en ../SERVITEC-Monorepo (AGENTS.md).
+Aplicación identificada en el repositorio externo https://github.com/DevJuanP/SERVITEC-Monorepo, rama auditada main, HEAD 33a17d8fdd0e31fd5b47170ec436b8665210bcb3, depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto _fuentes/D-36-manifiesto-monorepo.md; sin código copiado porque el código vive en ../SERVITEC-Monorepo (AGENTS.md).
 
 ## Qué falta para cerrarlo
 

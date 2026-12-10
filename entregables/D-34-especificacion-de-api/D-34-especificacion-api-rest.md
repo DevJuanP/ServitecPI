@@ -7,8 +7,8 @@
 > (`_evidencias/`). D-34 consta como `hecho` en `data-entregables.json`.
 >
 > Fuente auditada (solo lectura): repositorio `SERVITEC-Monorepo`, rama
-> `feat/paul-cambios`, commit `824491c8c928f526c32a1a9c910139a267b8b7b9`
-> («feat: agrega DeepSeek como proveedor del chatbot», 2026-12-09). Cada ruta,
+> `main`, commit `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`
+> («refactor(chat): deja DeepSeek como único proveedor y elimina Gemini/Watson», 2026-12-10). Cada ruta,
 > parámetro y código de error de este documento se contrastó contra los
 > controladores, DTOs, `SecurityConfig` y `GlobalExceptionHandler` de esa versión.
 
@@ -365,13 +365,14 @@ Ejemplo de entrada (§6.5):
     {"id": 12, "nombre": "Procesador …", "precio": 649.00, "stock": 8,
      "categoria": "Procesadores", "motivo": "Dentro de tu presupuesto"}
   ],
-  "proveedor": "gemini",
+  "proveedor": "deepseek",
   "usuarioId": 5
 }
 ```
 
-  `proveedor` refleja la configuración del servidor (`gemini` por defecto;
-  también puede ser `deepseek`, `local` o `watson` según el entorno). Las
+  `proveedor` refleja el proveedor efectivo: `deepseek` cuando hay
+  `DEEPSEEK_API_KEY` configurada; `local` cuando no la hay y el backend responde
+  con el catálogo real. Gemini y Watson ya no existen en el código. Las
   recomendaciones son productos reales del catálogo; puede venir la lista vacía.
 - **Errores:** `401` · `403`.
 

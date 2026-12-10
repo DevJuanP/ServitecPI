@@ -1,12 +1,14 @@
 # D-38 — Manifiesto de fuentes de la guía de instalación
 
+> **Actualización 2026-12-10 (reauditoría).** La rama de entrega es `main` @ `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` y el asistente usa DeepSeek como único proveedor (se eliminaron Gemini y Watson). Las listas de variables y las referencias de línea del cuerpo de este manifiesto corresponden a la auditoría anterior y se conservan como registro; la guía D-38 ya refleja la configuración vigente.
+
 | Objeto medido | Valor |
 | --- | --- |
 | Repositorio medido | `../SERVITEC-Monorepo` (repo hermano, **solo lectura**) |
-| Rama medida | `feat/paul-cambios` |
-| HEAD medido | `824491c8c928f526c32a1a9c910139a267b8b7b9` |
+| Rama medida | `main` |
+| HEAD medido | `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` |
 | Fecha de medición | 2026-12-10 |
-| Método | Lectura directa de archivos + **fallback `.git`** para el HEAD (git CLI no disponible; ver §1) |
+| Método | Lectura directa de archivos + git CLI (reauditoría 2026-12-10) |
 | Documento que sustenta | [`../D-38-guia-instalacion.md`](../D-38-guia-instalacion.md) |
 | Identificación del artefacto | **D-36** → [`../../D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada-identificacion.md`](../../D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada-identificacion.md) |
 

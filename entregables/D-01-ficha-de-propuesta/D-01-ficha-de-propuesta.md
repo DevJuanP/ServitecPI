@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 0 · Gestión del proyecto |
 | Momento | AT1 |
 | Nivel en la cadena | 0 |
@@ -18,11 +18,11 @@ Problema, solución, alcance, equipo y enfoque en una página.
 
 ## Dónde está hoy
 
-Diagnóstico del informe Grupo 10, capítulo 1.
+Ficha de propuesta de una página depositada en D-01-ficha-propuesta.md, reencuadrada al curso Proyecto Integrador 02423: problema, solución, alcance del ciclo, equipo, enfoque Scrum y resultado esperado.
 
 ## Qué falta para cerrarlo
 
-Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -38,14 +38,14 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-02 — Acta de constitución](../D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-02 — Acta de constitución](../D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-04 — Registro de interesados](../D-04-registro-de-interesados/D-04-registro-de-interesados.md) — **Iniciado (parcial)** · JSON: `parcial`
 - [D-05 — Registro de riesgos](../D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
-- [ ] Reencuadrar al curso 02423: nombrar el curso, el caso y el alcance de este ciclo.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-01-ficha-de-propuesta/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
