@@ -651,11 +651,11 @@
     "id": "D-72",
     "nombre": "Índice de anexos",
     "bloque": 6,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "Final",
     "contenido": "Glosario, diagramas y especificaciones con numeración correlativa.",
-    "donde": "Quince evidencias listadas en el informe.",
-    "falta": "Renumerar todo de forma correlativa y añadir remisiones.",
+    "donde": "Índice de anexos definitorio autónomo depositado en D-72-indice-anexos.md: numeración correlativa formal Anexo 1-18 por categoría (glosario operativo D-13 §4.2 remitido; diagramas y especificaciones D-30 a D-34; evidencias y capturas —bloque fuente Grupo 10 Evidencia 1-15 con P[] de barrido y pies no transcritos declarados, capturas D-35, copia saneada D-37 de usuarios y roles, ceremonias D-28, intento D-40—; documentación nueva D-50 a D-54, D-62 y D-63), cada fila con primera mención en D-70, ubicación exacta en el repo, procedencia y estado en el paquete D-71; tablas aparte para los anexos estructurales A-D y para las Figuras 1-6 del cuerpo, ambas sin renumerar; supersede la nota preliminar del Anexo B de D-10/D-70 sin modificar la fuente MD, los binarios de D-70 ni el zip de D-71 (hashes intactos verificados en _fuentes/D-72-manifiesto-fuentes-inventario.md).",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-70"
