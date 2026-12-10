@@ -23,9 +23,9 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 34 |
+| Completado (`hecho`) | 35 |
 | Iniciado (`parcial`) | 2 |
-| Pendiente (`falta`) | 8 |
+| Pendiente (`falta`) | 7 |
 | **Total** | **44** |
 
 - **Raíces** (sin dependencias, atacables de inmediato): [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md), [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md), [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md)
@@ -71,7 +71,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) | Diseño del asistente | Completado (terminado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-20](D-20-product-backlog/D-20-product-backlog.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md), [D-52](D-52-json-del-skill/D-52-json-del-skill.md), [D-54](D-54-guion-y-pruebas-del-bot/D-54-guion-y-pruebas-del-bot.md) |
 | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) | Integración con la API | Completado (terminado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md), [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | [D-53](D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) |
 | [D-52](D-52-json-del-skill/D-52-json-del-skill.md) | JSON del skill | Completado (terminado) | 4 · Watson Assistant (asistente IA) | Final | [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) | — |
-| [D-53](D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) | Evidencia de funcionamiento | Pendiente (no iniciado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) |
+| [D-53](D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) | Evidencia de funcionamiento | Completado (terminado) | 4 · Watson Assistant (asistente IA) | AT3 | [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) |
 | [D-54](D-54-guion-y-pruebas-del-bot/D-54-guion-y-pruebas-del-bot.md) | Guión y pruebas del bot | Pendiente (no iniciado) | 4 · Watson Assistant (asistente IA) | Final | [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) | — |
 | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) | PPT de sustentación | Pendiente (no iniciado) | 5 · Exposición | Final | [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md), [D-53](D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) | [D-61](D-61-guion-del-orador/D-61-guion-del-orador.md), [D-64](D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md), [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) |
 | [D-61](D-61-guion-del-orador/D-61-guion-del-orador.md) | Guión del orador | Pendiente (no iniciado) | 5 · Exposición | Final | [D-60](D-60-ppt-de-sustentacion/D-60-ppt-de-sustentacion.md) | [D-64](D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md) |

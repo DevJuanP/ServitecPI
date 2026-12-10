@@ -11,7 +11,7 @@
 | Responsable (plan de acción) | Oscar Eduardo Carrillo Bautista (titular) |
 | Depende de | D-70, D-53 |
 | Desbloquea a | D-61, D-64, D-71 |
-| ¿Dependencias cerradas? | No — faltan: D-70, D-53 |
+| ¿Dependencias cerradas? | No — faltan: D-70 |
 | Carpeta del documento | `entregables/D-60-ppt-de-sustentacion/` |
 
 ## Qué debe contener
@@ -37,7 +37,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## De qué depende
 
 - [D-70 — Informe consolidado](../D-70-informe-consolidado/D-70-informe-consolidado.md) — **Iniciado (parcial)** · JSON: `parcial`
-- [D-53 — Evidencia de funcionamiento](../D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-53 — Evidencia de funcionamiento](../D-53-evidencia-de-funcionamiento/D-53-evidencia-de-funcionamiento.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
