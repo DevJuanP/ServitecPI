@@ -1,0 +1,50 @@
+# D-20 — Product Backlog
+
+> **Ruta crítica** del proyecto (D-11 → D-12 → D-20 → D-39 → D-40 → D-13 → D-10 → D-70 → D-60 → D-61 → D-64).
+
+| Campo | Valor |
+| --- | --- |
+| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| Bloque | 2 · Artefactos Scrum |
+| Momento | AT1 |
+| Nivel en la cadena | 2 |
+| Responsable (plan de acción) | Sebastian Francisco Egusquiza Jimenez |
+| Depende de | D-11, D-12 |
+| Desbloquea a | D-21, D-26, D-39, D-50 |
+| ¿Dependencias cerradas? | Sí |
+| Carpeta del documento | `docs/02-scrum/D-20-product-backlog/` |
+
+## Qué debe contener
+
+Cuarenta historias o más con identificador, prioridad, puntos y criterios de aceptación.
+
+## Dónde está hoy
+
+Existen solo siete historias (HU-01 a HU-07) en la Tabla 16.
+
+## Qué falta para cerrarlo
+
+Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.
+
+## De qué depende
+
+- [D-11 — Diagnóstico y análisis SEPTE](../D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md) — **Completado (terminado)** · JSON: `hecho`
+- [D-12 — Objetivos y justificación](../D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) — **Completado (terminado)** · JSON: `hecho`
+
+## Qué desbloquea al cerrarse
+
+- [D-21 — Release Plan](../D-21-release-plan/D-21-release-plan.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-26 — DoR y DoD](../D-26-dor-y-dod/D-26-dor-y-dod.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
+
+## Checklist de cierre
+
+- [ ] Expandir de siete a cuarenta y más, cubriendo catálogo, citas, usuarios, notificaciones y asistente.
+- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [ ] Archivo final depositado en `docs/02-scrum/D-20-product-backlog/`.
+- [ ] Revisión cruzada por alguien que no lo redactó.
+- [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
+
+---
+← Volver al [índice de entregables](../README.md) · Fuente de verdad: `../data-entregables.json`

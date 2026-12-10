@@ -1,0 +1,50 @@
+# D-34 — Especificación de API
+
+| Campo | Valor |
+| --- | --- |
+| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| Bloque | 3 · Entregables técnicos |
+| Momento | AT2 |
+| Nivel en la cadena | 1 |
+| Responsable (plan de acción) | Juan Alonso Esteban Pajuelo Chipana |
+| Depende de | D-30 |
+| Desbloquea a | D-39, D-50, D-51 |
+| ¿Dependencias cerradas? | Sí |
+| Carpeta del documento | `docs/03-tecnico/D-34-especificacion-de-api/` |
+
+## Nota del plan de acción
+
+Sebastian A. apoya a Juan: los 5 controladores REST ya existen en el monorepo; falta documentarlos.
+
+## Qué debe contener
+
+Endpoints, método, contrato de entrada y salida, códigos de error.
+
+## Dónde está hoy
+
+Endpoints de autenticación documentados en la guía de instalación.
+
+## Qué falta para cerrarlo
+
+Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
+
+## De qué depende
+
+- [D-30 — Documento de arquitectura](../D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) — **Completado (terminado)** · JSON: `hecho`
+
+## Qué desbloquea al cerrarse
+
+- [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-50 — Diseño del asistente](../D-50-diseno-del-asistente/D-50-diseno-del-asistente.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Pendiente (no iniciado)** · JSON: `falta`
+
+## Checklist de cierre
+
+- [ ] Documentar catálogo, citas, usuarios y notificaciones con sus contratos.
+- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [ ] Archivo final depositado en `docs/03-tecnico/D-34-especificacion-de-api/`.
+- [ ] Revisión cruzada por alguien que no lo redactó.
+- [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
+
+---
+← Volver al [índice de entregables](../README.md) · Fuente de verdad: `../data-entregables.json`

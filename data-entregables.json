@@ -97,7 +97,7 @@
     "momento": "AT1",
     "contenido": "Diagnóstico situacional, adversidades y cinco variables con dato y nota al pie.",
     "donde": "Capítulo 1 completo con las cinco variables y sus implicancias.",
-    "falta": "Añadir cifra, gráfico y fuente primaria en las variables social, económica y ecológica.",
+    "falta": "",
     "peso": "",
     "dependeDe": [],
     "destino": "docs/01-informe/D-11-diagnostico-y-analisis-septe/"
