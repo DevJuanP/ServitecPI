@@ -1541,3 +1541,47 @@ todos los campos:
 - **Motivo / fuente:** `contenido` del JSON («editable y PDF»); cadena (b) de la spec y DEC-130; manifiesto `_fuentes/D-70-manifiesto-fuentes-inventario.md` (sección Continuación PDF de esta corrida, con literales de instalación y verificación).
 - **Impacto:** PDF depositado y D-70 `hecho`; cola desbloqueada hacia D-60. Reversible retirando el PDF y restaurando `parcial` con una DEC nueva.
 
+## DEC-137 — El D-60 se deposita como .pptx de 15 diapositivas 16:9 generado con python-pptx; sin PDF extra ni _evidencias/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-60 — PPT de sustentación
+- **Decidió:** planificador
+- **Contexto:** El `contenido` pide «Quince diapositivas con el guion de diez minutos» sin fijar extensión; la web entrega este artefacto en `.pptx` editable 16:9 (a veces con PDF de respaldo) y el repo no tenía precedente `.pptx`. En la sesión del planificador la sonda `import pptx` fue denegada (`Permission denied: shell`), literal que no prueba ausencia en la máquina.
+- **Decisión:** Depositar como único documento real `D-60-ppt-de-sustentacion.pptx` de **exactamente 15 diapositivas en total** (portada y cierre incluidos), 16:9 (13,333″×7,5″), título 28 pt, cuerpo 20 pt (mínimo verificable 18 pt), ≤5 bullets cortos por lámina, generado con `python-pptx` (con instalación vía `python -c`+subprocess sobre `sys.executable -m pip` si la importación directa falla, precedente DEC-136) y verificado por reapertura (conteo, tamaños, imágenes, títulos, notas) con literales en `_fuentes/D-60-manifiesto-fuentes-inventario.md`. Sin PDF de la presentación y sin `_evidencias/`.
+- **Alternativas descartadas:** (a) PDF además del PPTX — la web lo sugiere como respaldo, pero el `contenido` no lo pide y duplicaría la fuente; D-71 empaquetará el `.pptx` depositado. (b) MD como artefacto principal — no es una presentación proyectable; solo procede como contingencia honesta (DEC-141). (c) Copiar las imágenes a `_evidencias/` — precedente D-70: se incrusta desde origen sin copiar binarios. (d) Más de 15 láminas de respaldo — rompería el conteo total exigido por `contenido`.
+- **Motivo / fuente:** `data-entregables.json:544` (`contenido`); `AGENTS.md:7-13` (carpeta, nombre con identificador, `_fuentes/`); precedentes D-70 (DEC-130/132/136) y manifiestos D-70/D-53; investigación web citada en la spec (Tesify y Data Académique: `.pptx` 16:9, 6×6, una idea por lámina; desvío del PDF declarado).
+- **Impacto:** `D-60-ppt-de-sustentacion.pptx` y el manifiesto en `entregables/D-60-ppt-de-sustentacion/`; desbloquea D-61/D-64/D-71. Reversible regenerando el `.pptx` desde el manifiesto con una DEC de reemplazo.
+
+## DEC-138 — No existe guion cerrado de 15 diapositivas («documento 01» sin referente): la estructura se deriva de D-70 con tiempos que suman 600 s
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-60 — PPT de sustentación
+- **Decidió:** planificador
+- **Contexto:** El `falta` manda «Construir el PPT siguiendo el guion del documento 01», pero la búsqueda en todo el repo (`documento 01`, `sustentación`, `15 diapositivas`, `guion de diez`) solo halla esa frase en el JSON/ficha generada; D-01 es una ficha de propuesta sin láminas ni tiempos (`D-01-ficha-propuesta.md:12-49`), el plan solo ordena D-70→D-60 (`plan-de-accion.md:116`) y D-70/D-62 no contienen lista de 15.
+- **Decisión:** Declarar la inexistencia del guion cerrado y derivar las 15 láminas del informe consolidado D-70 (fuente normativa por dependencia), con el mapa lámina→sección/líneas D-70→segundos de la spec, sumando exactamente **600 s** (20/50/40/40/50/40/45/50/40/40/45/50/40/30/20), sin atribuir la estructura a ningún «documento 01» inexistente y sin transcribir el guion de video D-62 (solo se toma su ventana de 10:00).
+- **Alternativas descartadas:** (a) Seguir literalmente un «documento 01» — no existe en el repo; inventarlo falsearía la trazabilidad. (b) Usar la estructura de D-01 como guion — D-01 no tiene diapositivas ni tiempos y su equipo de 4 está superado. (c) Importar la estructura plano a plano de D-62 — es un guion de grabación por rol, no de sustentación, e invadiría D-62.
+- **Motivo / fuente:** Búsqueda literal citada en la spec §1.3 (JSON `:544-546`; ficha D-60; D-01; `plan-de-accion.md:116`; D-62 `:22`; D-61 `:23`); `contenido` «Quince diapositivas…» como exigencia vigente; D-70 como dependencia directa cerrada.
+- **Impacto:** Mapa de 15 láminas y reparto de 600 s en el `.pptx`, sus notas y el manifiesto; `donde` al cerrar declara la derivación. Reversible reasignando segundos/láminas con una DEC nueva antes de D-61/D-64.
+
+## DEC-139 — Notas del orador embebidas breves en el .pptx (tiempo, fuente D-70 y transición), sin invadir D-61 ni asignar oradores
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-60 — PPT de sustentación
+- **Decidió:** planificador
+- **Contexto:** D-61 exige después «Notas por diapositiva, transiciones y responsable de cada tramo» (`contenido`, JSON `:560`; ficha D-61 `:23`) y el reparto entre los 5 integrantes (corrige el «cuatro» del JSON, `plan-de-accion.md:14`). Incluir ya el guion completo en D-60 lo vaciaría y fijaría un reparto sin evidencia de ensayo (D-64).
+- **Decisión:** Cada lámina del `.pptx` lleva una nota embebida breve con el formato `Tiempo: {s} s (inicio acum. {m:ss}) | Fuente: D-70 {§} (líneas {…}) | Transición: {una frase} | Cautela: {una frase o —}` (máx. ~50 palabras), escrita vía `notes_slide.notes_text_frame`. Sin texto corrido de orador, sin responsable por tramo y sin cronometraje de ensayos. La portada nombra al equipo de 5 literal de D-70 `:11` sin asignar roles de exposición.
+- **Alternativas descartadas:** (a) Sin notas — el presupuesto de 600 s no quedaría verificable dentro del artefacto y D-61 partiría de cero sin anclas de fuente. (b) Guion completo ya en D-60 — invade D-61 y contradice su dependencia. (c) Asignar oradores por carril en D-60 — esa decisión es de D-61/D-64; el plan solo fija carriles de trabajo (`plan-de-accion.md:30-36`), no turnos de sustentación.
+- **Motivo / fuente:** `dependeDe` D-61 ← D-60 (JSON `:564-566`); ficha D-61 `:19,23-31`; documentación python-pptx de notas verificada en la spec; práctica web de Vista del moderador (Tesify/Data Académique).
+- **Impacto:** Notas de las 15 láminas y su verificación por reapertura; D-61 las desarrolla sin contradecir tiempos/fuentes. Reversible editando las notas del `.pptx` con una DEC nueva.
+
+## DEC-140 — Tres imágenes incrustadas desde su origen D-30/D-37 (Fig. 1 y Figs. 2/5 de D-70), sin copiar binarios; asistente sin imagen de chat
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-60 — PPT de sustentación
+- **Decidió:** planificador
+- **Contexto:** D-70 incrustó 6 figuras con pie desde origen y sin copiar binarios (DEC-132; manifiesto D-70 `:67-80`). Para 15 láminas de 10 minutos, una visual por lámina solo donde aporta; el asistente no tiene captura alguna en el repo (D-53 `:29,42`) y la P-05 original de D-35 contiene un correo personal real (solo cabe la copia saneada de D-37).
+- **Decisión:** Incrustar exactamente 3 imágenes desde su ruta de origen, con pie y cautela en la lámina: lámina 5, Figura 1 (`D-30…/_evidencias/D-30-arquitectura-monorepo.png`, 2 537 756 bytes, `21b1959a…`); lámina 9, Figura 2 (`D-37…/_evidencias/D-37-07-catalogo-combos.png`, 340 996, `95da06a8…`); lámina 10, Figura 5 (`D-37…/_evidencias/D-37-03-catalogo-inventario.png`, 98 775, `7636b438…`). Sin `_evidencias/` en D-60 y sin copiar PNG a la carpeta. La lámina del asistente (11) va **sin imagen de chat**, como diseño/integración documentados D-50/D-51/D-52 con sus límites (HU-44 No Done, HU-45 Parcial, E-03, `chat_messages`). P-05 (original y saneada) queda excluida de esta selección.
+- **Alternativas descartadas:** (a) Incrustar las 6 figuras de D-70 — saturaría láminas sin tiempo para leerlas y duplicaría sin criterio de una-imagen-por-lámina. (b) Copiar los PNG a `_evidencias/` de D-60 — binarios duplicados contra el precedente D-70. (c) Adjuntar captura/generación de chat — no existe captura del bot (D-53) y fabricarla afirmaría un vivo inexistente. (d) Usar P-05 de D-35 — arrastraría el correo personal real ya saneado solo en la copia D-37.
+- **Motivo / fuente:** Manifiesto D-70 `:73-80` y D-37 `:20,23,31-40` (tamaños/hash y saneamiento); D-53 `:13-21` (sin capturas del bot y regla expresa para D-60); `AGENTS.md:36-37` (demo visible sin difuminar, personales reales fuera).
+- **Impacto:** Tres imágenes dentro del `.pptx` con procedencia re-hasheada en el manifiesto D-60; ningún binario nuevo en el repo. Reversible sustituyendo una incrustación por remisión con una DEC nueva.
+
