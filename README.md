@@ -10,6 +10,7 @@ Doble clic en `index.html`. No necesita servidor ni dependencias: las páginas a
 | Archivo | Qué es |
 | --- | --- |
 | `index.html` | Todo el proyecto: resumen, línea de tiempo, detalle y mapa de dependencias. |
+| `plan-de-accion.md` | Plan por fases para el equipo de 4: carriles, paralelismo y ruta crítica. |
 | `docs/` | **Los documentos de los entregables.** Aquí van los archivos reales, por bloque. |
 | `data-entregables.json` | Fuente de verdad. Aquí se editan los datos. |
 | `build.py` | Genera el HTML desde el JSON. |
