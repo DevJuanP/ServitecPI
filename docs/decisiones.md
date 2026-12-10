@@ -502,3 +502,48 @@ todos los campos:
 - **Motivo / fuente:** relecturas Trello spec (conteos, descripción literal, búsquedas 0, custom fields 0); schemas MCP y precedentes runtime D-22..25 (create/comentarios probados; DEC-027/034); DEC-013/017/030 (condensada sin falsear cierres/despliegue).
 - **Impacto:** descripción board y si se crea tarjeta nueva total50; manifiesto _fuentes y variante A/B donde; reversible Sebastian F. retira/ajusta anexo o tarjeta con DEC nueva; documento depositado permanece acuerdo.
 - **Resultado de la ejecución (2026-12-10):** Op1 descripción del board «No ejecutada» —`Invalid arguments for tool "trello_trelloWriteBoard": action: Expected "create"` (update no habilitado; no se creó segundo tablero)—; Op2 tarjeta-documento creada https://trello.com/c/D8IPAasg/50-d-26-acuerdo-dor-y-dod-vigente-documento-no-es-hu verificada por relectura; conteos reales 0/1/13/36/0, total 50 (variante A en el `donde`).
+
+## DEC-040 — Informes de avance en Excel único de 6 hojas con dos fuentes en _fuentes/ y sin evidencias ni compañero
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-27 — Informes de avance
+- **Decidió:** planificador
+- **Contexto:** contenido exige informe/sprint planificado vs ejecutado y puntos entregados sobre comprometidos por fórmula sin extensión; web sprint report Markdown/wiki/tracker; curso registros .xlsx D-20/D-21/D-22..25 y .md slug completo colisiona ficha.
+- **Decisión:** único documento real D-27-informes-de-avance.xlsx 6 hojas (Resumen; Informe_S1..S4 tabla HU fórmulas SUM/IF bloques desviaciones/limitaciones/siguiente; Metodologia 8 apartados) + _fuentes extracción estados y verificación Trello; sin _evidencias (capturas/actas D-28), sin DOCX/PDF/MD.
+- **Alternativas descartadas:** (a) Markdown único web — colisión y pierde fórmulas. (b) Cuatro XLSX separados — TOTALes divergibles sin consolidado. (c) XLSX+MD duplicado — dos fuentes cifras. (d) DOCX D-02 — acta no registro avance.
+- **Motivo / fuente:** jerarquía contenido tabular JSON → AGENTS.md/precedentes .xlsx DEC-007/011/015/020/026/033 → D-21/D-20/tarjetas; web Scrum Guide/Gitmore/SWEBook/Asana/Scrum.org con desvío declarado manda .xlsx curso.
+- **Impacto:** tres archivos nuevos; reversible conversión/exportación sin tocar tablero.
+
+## DEC-041 — Regla de conteo conservadora: Done estricto 0; 106 pts Hecha-pendiente-HD2; HU-44 No Done y HU-45 Parcial fuera de entregados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-27 — Informes de avance
+- **Decidió:** planificador
+- **Contexto:** D-26 ID2 manda entregados solo Done pero HD2 exige verificación registrada por historia inexistente: D-39 parcial sin matriz, D-40 ningún caso ejecutado; HD6/D-28 pendiente; sí existe auditoría código D-20 y criterio/respaldo verificados en tarjeta D-22..25.
+- **Decisión:** cuatro categorías cerradas igual 4 sprints: DONE ninguna (0pts), HECHA-PENDIENTE-HD2 43HU/106pts (28/27/29/22, incluye HU-18* con nota sin excepción retroactiva), NO-DONE-EXCEPCION-HU44 3pts, PARCIAL-HU45 2pts. Se reportan siempre juntos %Done/comprometido (0%) y %ejecutado código/comprometido (95,5%) con limitación HD2/D-40/HD6 declarada condición cierre release R1/R2 en cada informe.
+- **Alternativas descartadas:** (a) entregado condicionado=106 solo Hecha código — violaría D-26 ID2 y afirmaría HD2/HD6 sin evidencia. (b) crédito parcial HU-45 o HU-44 — prohibido DEC-037 y solo-Done-suma (Scrum Guide/Asana/Scrum.org). (c) omitir HU-44/45 tabla — ocultaría desviación Sprint4.
+- **Motivo / fuente:** D-26 §§5.1-5.3 y 8-9; DEC-036/037/038; estados D-39/D-40 JSON; Scrum Guide 2020 sin DoD no Incremento.
+- **Impacto:** cols F-I por sprint, Bloque A Resumen, donde JSON; reversible con D-40 ejecutado y D-28 evidenciado DEC nueva reclasifica por historia con evidencia.
+
+## DEC-042 — No se nombra velocidad observada: ritmo de código auditado 26,50 pts/sprint frente a la referencia supuesta 27,75
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-27 — Informes de avance
+- **Decidió:** planificador
+- **Contexto:** D-21 referencia 27,75 supuesta derivada 111/4 no observada DEC-012 y D-26 §9 anticipa velocidad observada nace en D-27; pero Done estricto=0 no existe velocidad Scrum observable y llamarla así sobre código falsearía pronóstico.
+- **Decisión:** reportar «velocidad observada Scrum (Done)=0,00» nota no utilizable pronóstico, y «ritmo de código auditado sin excepción» por sprint 28/27/29/22 media AVERAGE=26,50, 1,25pts (-4,5%) bajo referencia 27,75; si HD2/HD6 cierran sin defectos críticos velocidad observada condicionada sería 26,50 y se recalculará entonces (D-28/D-40), no se afirma ahora.
+- **Alternativas descartadas:** (a) llamar velocidad observada a 26,50 — contradice definición solo-Done (Asana/Scrum.org) y DEC-012. (b) mantener 27,75 vigente sin contraste — ignoraría único dato derivado disponible. (c) omitir métrica — web y D-26 §9 la esperan en informe sprint.
+- **Motivo / fuente:** DEC-012; DEC-041 Done=0; Asana solo completas cuentan y Scrum.org velocity=points completed (met DoD) fuentes spec.
+- **Impacto:** Bloque B Resumen y Metodologia §6; reversible al cerrar D-40/D-28 con DEC nueva velocidad real.
+
+## DEC-043 — El lote Sprint 4 (12 HU + Goal) pasa a «En revisión (Review)» al cierre documental de D-27, no a Terminado
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-27 — Informes de avance
+- **Decidió:** planificador
+- **Contexto:** relectura PB0/DoR1/Sprint13/Review36/Term0 total50; en D-23/24/25 lote anterior pasó a Review al abrir sprint siguiente DEC-018/024/031 pero no hay Sprint5 que dispare movimiento lote Sprint4; D-27 es su cierre formal documental y D-28 capturará evidencia después.
+- **Decisión:** 13 movimientos move (12HU+Goal4) Sprint en curso→En revisión (Review), un intento/tarjeta relectura posterior obligatoria; esperado todo Sí PB0/DoR1/Sprint0/Review49/Term0 total50. Mover a Review no afirma Review celebrada ni Done; HU-44/45 se mueven con lote pero quedan No Done/Parcial en informe, retorno PB/reformulación gestión pendiente registrada (ejecución tras D-28/D-40 con DEC nueva). Fallback total/puntual precedentes.
+- **Alternativas descartadas:** (a) no mover nada — tablero mostraría Sprint4 «en curso» tras informar cierre rompiendo patrón lotes. (b) mover a Terminado — afirmaría DoD/HD6 sin D-28 ni D-40 (DEC-017/018). (c) partir lote HU-44/45 a PB ahora — contradice patrón lote y anticipa gestión que D-26 §5.2 manda registrar en D-27 no ejecutar en D-26; se difiere con registro expreso.
+- **Motivo / fuente:** DEC-018/024/031 y patrón verificaciones D-23..25; D-26 §5.2 ID3-ID4 y §7 cláusula condensada; relectura Trello planificador 2026-12-10.
+- **Impacto:** fase Trello, Bloque C Resumen, _fuentes verificación, variante donde; reversible devolviendo tarjetas con DEC nueva.
+- **Resultado de la ejecución (2026-12-10):** 13/13 movimientos «Sí ejecutada» (12 HU Sprint 4 + Goal Sprint 4 0Wxhyk2k) de «Sprint en curso» a «En revisión (Review)», un intento por tarjeta sin reintentos ni fallos; relectura posterior verificada: conteos reales antes 0/1/13/36/0, después 0/1/0/49/0, total 50→50 (variante A en el `donde`).

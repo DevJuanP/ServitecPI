@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 2 · Artefactos Scrum |
 | Momento | AT3 |
 | Nivel en la cadena | 8 |
@@ -22,11 +22,11 @@ Uno por sprint: planificado contra ejecutado y puntos entregados sobre compromet
 
 ## Dónde está hoy
 
-No existen informes de sprint.
+Cuatro informes de avance depositados en D-27-informes-de-avance.xlsx (hojas Resumen, Informe_S1…S4 y Metodologia): comprometido 45 HU/111 pts (28/27/29/27 por fórmula SUM); ejecutado en código sin excepción 106 pts (28/27/29/22) y 109 incl. HU-44 con observación; entregado (Done estricto HD1-HD6) 0 pts por fórmula — HD2 sin resultados por historia (D-39 sin matriz, D-40 no ejecutado) y HD6/D-28 pendiente, declarado como condición de cierre de release (R1/R2); HU-44 (3 pts) No Done por excepción y HU-45 (2 pts) Parcial, sin contar como entregadas (DEC-041); ritmo de código auditado 26,50 pts/sprint frente a la referencia supuesta 27,75 de D-21 (no observada); lote Sprint 4 (12 HU + Goal4) en «En revisión (Review)» verificado por relectura según _fuentes/D-27-verificacion-trello.md [conteos reales antes/después: PB 0→0, DoR 1→1, Sprint en curso 13→0, En revisión 36→49, Terminado 0→0; total 50→50]; extracción de estados en _fuentes/D-27-extraccion-estados-D20-D21.md.
 
 ## Qué falta para cerrarlo
 
-Producir los cuatro informes al cierre de cada sprint.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -47,8 +47,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Producir los cuatro informes al cierre de cada sprint.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-27-informes-de-avance/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
