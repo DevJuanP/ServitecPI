@@ -1374,3 +1374,57 @@ todos los campos:
 - **Motivo / fuente:** D-51 §§6-8 y 11; D-53 §§3-5; D-50 §§8, 9.2 y 10; DEC-113/115; Crosscheck y Conversational AI Design sobre oráculos, transcripciones completas y separación esperado/observado.
 - **Impacto:** Caja de salvedades, columnas por turno, G-03/G-10 y sección de ejecución futura; reversible solo al depositar una corrida real con manifiesto y DEC de reemplazo.
 
+## DEC-120 — D-63 se deposita como relato Markdown + SQL autoral + manifiesto, sin XLSX ni `_evidencias/`
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-63 — Datos de demostración · **Decidió:** planificador
+- **Contexto:** El `contenido` pide un «conjunto coherente» sin fijar extensión; la práctica habitual es script de seed versionado con su documentación, mientras que este repo deposita documentos y artefactos canónicos en Markdown —D-31, D-34, D-53— y la carpeta ya tiene la ficha generada homónima.
+- **Decisión:** Tres archivos: `D-63-relato-demo.md` —slug reducido—, `D-63-carga-demo.sql` como artefacto aplicable y `_fuentes/D-63-manifiesto-fuentes-inventario.md`; sin XLSX/DOCX/PDF/JSON y sin `_evidencias/`.
+- **Alternativas descartadas:** (a) Solo MD — el carril backend tendría que transcribir la carga a mano, con ambigüedad. (b) Solo SQL — sin relato, trazabilidad ni recorrido para D-62. (c) XLSX — duplicaría MD/SQL sin fórmulas que lo justifiquen, a diferencia del registro canónico de D-32. (d) `_evidencias/` — no hay capturas nuevas; P-04/P-05 se remiten por ruta, DEC-114.
+- **Motivo / fuente:** `contenido`/`falta` del JSON; `AGENTS.md:7-16,39-42`; precedentes D-31/D-33/D-50…D-54; investigación web —Flyway repetible idempotente, dataset demo determinista documentado— con el desvío declarado de no depositar el SQL como migración del monorepo.
+- **Impacto:** Tres archivos nuevos en `entregables/D-63-datos-de-demostracion/`; reversible fusionando el manifiesto en el MD con una DEC de reemplazo.
+
+## DEC-121 — Alcance honesto: relato y SQL depositados, aplicación a la BD real fuera de esta corrida
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-63 — Datos de demostración · **Decidió:** planificador
+- **Contexto:** La `falta` dice «Limpiar la base y cargar un relato…», pero la BD vive en el entorno del monorepo y este circuito solo deposita documentos en ServitecPI —precedentes D-40 bloqueado en solo lectura, D-51/D-53 sin corrida en vivo—.
+- **Decisión:** Cerrar D-63 como hecho documental tipo D-40/D-53: manifiesto constatado, relato trazable y SQL autoral idempotente depositado **sin ejecutar**; la aplicación al entorno demo del monorepo queda especificada paso a paso para el carril backend/datos, y D-62 grabará después. Prohibido afirmar base limpia, demo funcionando o video.
+- **Alternativas descartadas:** (a) Ejecutar contra una BD en esta corrida — fuera del circuito y sin evidencia de entorno. (b) Solo documento sin SQL — deja la «carga» ambigua al backend. (c) Dejar D-63 en falta sin depositar — no mejora la verdad y bloquea a D-62.
+- **Motivo / fuente:** `AGENTS.md:20-25,39-42`; `plan-de-accion.md:78,92,117`; D-53 §§1,4 —«BD con seed» y D-63 pendiente—; DEC-103/113 de alcance honesto.
+- **Impacto:** Caja de salvedades, §de procedimiento y `donde` del JSON; reversible solo anexando la constancia de aplicación real con una DEC de reemplazo.
+
+## DEC-122 — Se remiten los seeds vigentes de D-33 y se cita el pin normativo N1 con divergencia local declarada
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-63 — Datos de demostración · **Decidió:** planificador
+- **Contexto:** R__01–R__03 ya cargan el relato base —roles, usuarios, catálogo— y D-33 los exportó desde el clon local L1, mientras D-36/D-51 fijan como normativo el remoto N1 `33a17d8…`.
+- **Decisión:** No duplicar en D-63 ningún usuario, producto ni rol: se remiten a D-33 por línea. Se adopta N1 `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` como pin normativo y se declaran L1 `824491c…` y L2 `ca7dafa…` como divergencias no normativas, sin checkout ni fetch en esta corrida.
+- **Alternativas descartadas:** (a) Re-depositar los 60 productos o los 5 usuarios — duplicar la evidencia con riesgo de divergencia. (b) Fijar el HEAD local como vigente — contradice D-36/D-51/DEC-102. (c) Hacer checkout del pin — innecesario para leer y toca un clon ajeno.
+- **Motivo / fuente:** `D-33-manifiesto…:8-9,37-53,64`; `D-36…identificacion.md:11-13,75-83`; `D-51-integracion-api.md:6`; DEC-048..050 y DEC-102.
+- **Impacto:** Tablas remitidas del MD, manifiesto §pin y encabezado del SQL; reversible con DEC de reemplazo si el remoto avanza y se re-fija el pin.
+
+## DEC-123 — Agenda rehecha con fechas relativas al día de aplicación y estados del dominio real
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-63 — Datos de demostración · **Decidió:** planificador
+- **Contexto:** R__04 fija las `fecha_cita` en julio de 2026; a diciembre y en cualquier sustentación posterior, sus Pendiente/Aprobada serían pasadas. El DDL solo admite cuatro estados.
+- **Decisión:** Conservar de R__04 textos, tipos, asignaciones y estados de C-01…C-05 y N-01, y sustituir solo la fecha por `CURRENT_DATE ±días` con las horas originales: Pendiente hoy+1, Aprobada hoy+2, Pendiente hoy+3, Realizada y Cancelada hoy−7. Ningún estado fuera de `Pendiente|Aprobada|Realizada|Cancelada`.
+- **Alternativas descartadas:** (a) Copiar las fechas fijas de R__04 — relato incoherente al grabar. (b) Fijar un día concreto nuevo — volvería a caducar. (c) Inventar estados intermedios — violaría el CHECK de V3:11-12.
+- **Motivo / fuente:** `R__04:1-60`; `V3__citas.sql:11-12,23-25`; `D-32…:138,140`; teoría web de tiempo anclado a referencia —AppMaster—.
+- **Impacto:** Tabla de agenda del MD y expresiones del SQL; reversible cambiando solo los offsets con una DEC de reemplazo antes de aplicar.
+
+## DEC-124 — Limpieza acotada solo en `citas`: literales basura exactos y refresco de las cinco descripciones demo
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-63 — Datos de demostración · **Decidió:** planificador
+- **Contexto:** La basura `holaaa/aaaaa/asdasd` consta en la agenda —JSON, plan, D-35:242— pero sin ids, conteo ni columna; borrar a ciegas por estado o por usuario destruiría datos demo válidos.
+- **Decisión:** El SQL borra en `citas` —previa baja de sus notificaciones— solo por coincidencia exacta: los tres literales en `descripcion|contacto_nombre|contacto_apellido`, más las citas del cliente demo con las cinco descripciones del relato para refrescar fechas. Jamás `usuarios` ni catálogo. El correo personal real de P-05 no entra en el SQL —reproducirlo lo perpetuaría—: su retirada en el entorno la ejecuta el carril backend sin transcribirlo, y D-37 ya saneó su copia histórica.
+- **Alternativas descartadas:** (a) `DELETE` por estado o `TRUNCATE` — borra demo válido. (b) Borrar también usuarios «de prueba» sin criterio — puede eliminar cuentas demo del seed. (c) Incluir el correo personal como literal de borrado — reproduce el dato prohibido. (d) Omitir la limpieza por no constar la columna — incumpliría la `falta` habiendo criterio exacto y verificable en el entorno.
+- **Motivo / fuente:** JSON D-63; `plan-de-accion.md:58-64,78`; `D-35…:127,240-244`; `D-33-manifiesto…:64`; V4:17-18; `AGENTS.md:36-37` —demo visible, fuera solo dato personal real—; DEC-060/114.
+- **Impacto:** Bloques de limpieza del SQL, §limpieza del MD y verificación previa en el procedimiento; reversible re-aplicando los seeds en el monorepo.
+
+## DEC-125 — El SQL no toca `usuarios`: credencial demo referida y jamás hash, contraseña ni secreto en texto
+
+- **Fecha:** 2026-12-10 · **Entregable:** D-63 — Datos de demostración · **Decidió:** planificador
+- **Contexto:** `usuarios.password varchar(100) NOT NULL` —V1:11, D-32:62— y R__02 trae el hash de la credencial demo; cualquier «nuevo usuario» exigiría inventar un valor, prohibido por DEC-050/062/105/110.
+- **Decisión:** El SQL solo lee `usuarios` por correo para resolver ids —patrón R__04— y no inserta usuarios ni valores de `password`. MD y manifiesto refieren la credencial como «la documentada en D-37/D-38», sin transcribir valor ni hash; barrido con ambos patrones antes de cerrar.
+- **Alternativas descartadas:** (a) Copiar el hash de R__02 al nuevo SQL — duplica un secreto débil y crea dos fuentes. (b) Generar una contraseña demo nueva en texto plano — sería un secreto nuevo inventado en el repo. (c) Omitir los usuarios del relato — sin ellos no hay recorrido por rol para D-62.
+- **Motivo / fuente:** `V1:11`; `R__02:1-13` sin reproducir su hash; `D-33-manifiesto…:62`; `D-37…:19`; DEC-050, DEC-062, DEC-105/110.
+- **Impacto:** Alcance del SQL, tabla de usuarios del MD y barridos del cierre; reversible solo si el mecanismo de provisión del monorepo cambia, con DEC de reemplazo.
+

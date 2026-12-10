@@ -45,7 +45,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 - [D-37 — Manual de usuario](../D-37-manual-de-usuario/D-37-manual-de-usuario.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-41 — Plan de integración continua](../D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-62 — Video de respaldo](../D-62-video-de-respaldo/D-62-video-de-respaldo.md) — **Pendiente (no iniciado)** · JSON: `falta`
-- [D-63 — Datos de demostración](../D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-63 — Datos de demostración](../D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-71 — Paquete de entrega](../D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) — **Pendiente (no iniciado)** · JSON: `falta`
 
 ## Checklist de cierre

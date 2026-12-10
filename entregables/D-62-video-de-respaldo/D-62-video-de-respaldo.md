@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Sebastian Alejandro Alegria Quispe |
 | Depende de | D-36, D-63 |
 | Desbloquea a | D-64 |
-| ¿Dependencias cerradas? | No — faltan: D-63 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-62-video-de-respaldo/` |
 
 ## Qué debe contener
@@ -35,7 +35,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## De qué depende
 
 - [D-36 — Aplicación desarrollada](../D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-63 — Datos de demostración](../D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-63 — Datos de demostración](../D-63-datos-de-demostracion/D-63-datos-de-demostracion.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
