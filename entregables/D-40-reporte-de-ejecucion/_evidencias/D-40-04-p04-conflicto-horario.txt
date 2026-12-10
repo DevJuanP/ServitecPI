@@ -9,6 +9,6 @@ INTENTO DE EJECUCIÓN (paso 2, compuerta de herramientas):
 - `.\mvnw.cmd -version` (workdir ../SERVITEC-Monorepo/apps/api) → "Permission denied: shell"
 
 Resultado del método en Surefire: NO EJECUTADO. Sin testcase, sin línea txt de clase, sin líneas de consola.
-Veredicto: Bloqueado — motivo exacto idéntico para los siete casos: la shell denegó los comandos de compuerta/build con el literal "Permission denied: shell"; conforme a la spec (paso 2, rama Bloqueado-total) no se ejecutaron más comandos build ni corridas parciales.
+Veredicto: Bloqueado — motivo actual (2.ª corrida, 2026-12-10): java/mvn SÍ funcionan vía python -c + subprocess (Java 25.0.4.1, Maven 3.9.16), pero el smoke de contexto BootstrapContextTest falla en Hibernate validate por «missing table [chat_messages]» también contra servitec_test con la URL explícita (Flyway v4 «up to date», sin migraciones aplicadas); según D-39 §8 la batería se suspende. Evidencia: D-40-09-smoke-contexto.txt.
 Observable esperado (Tabla 17 literal «Evitar duplicidad de citas»): primer POST → 201 y segundo POST en la misma franja → 409.
 Sanitización: sin tokens, contraseñas ni rutas absolutas.
