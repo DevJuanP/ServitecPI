@@ -18,7 +18,7 @@ Diagramas de contexto, componentes y despliegue.
 
 ## Dónde está hoy
 
-Infografía del monorepo con las tres capas y tabla de rutas del capítulo 4.
+Infografía del monorepo con las tres capas en assets/servitec/01-arquitectura-monorepo.png, incorporada en D-30-arquitectura-monorepo.md con copia idéntica en _evidencias/D-30-arquitectura-monorepo.png, y tabla de rutas del capítulo 4 de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx, extraída literalmente en _fuentes/D-30-extraccion-capitulo-4.md.
 
 ## Qué falta para cerrarlo
 
