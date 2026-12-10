@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 2 · Artefactos Scrum |
 | Momento | AT2 |
 | Nivel en la cadena | 7 |
@@ -18,11 +18,11 @@ Mismo tablero, cuarto sprint, con tareas de cierre y despliegue.
 
 ## Dónde está hoy
 
-No existe tablero.
+Sprint Backlog 4 depositado en D-25-sprint-backlog-4.xlsx (12 HU: HU-13, HU-14, HU-36, HU-37, HU-38, HU-39, HU-40, HU-41, HU-42, HU-43, HU-44 y HU-45; 27 puntos por fórmula SUM; objetivo D-21 de semanas relativas 7-8), con criterio de aceptación y respaldo literales de tarjeta/D-20, tareas Sprint 4 literales y responsable titular/apoyo por carril en cada fila (Yaxon Paul Calle Castillo titular del bloque asistente HU-39..45 con Juan de apoyo, DEC-029); el XLSX es el Sprint Backlog 4 auditable y el volcado a Trello se ejecutó sobre el tablero existente [resultados reales verificados por relectura: lote Sprint 3 (13 HU + Goal Sprint 3 https://trello.com/c/oLjnB6az) en «En revisión (Review)» —no en Terminado: DoD formal D-26 pendiente, cierre revisado D-27/D-28—, 12 HU en «Sprint en curso» con checklist «Tareas Sprint 4» de 3 ítems sin marcar y responsable por comentario según DEC-029 (nunca miembro de tarjeta ni de ítem vía MCP: trelloWriteCard sin add_member y memberId de trelloWriteChecklist rechazado en D-23, sin reintento), tarjeta Goal Sprint 4 en https://trello.com/c/0Wxhyk2k]; estado del tablero verificado según _fuentes/D-25-verificacion-trello.md (conteos post: Product Backlog 0, DoR 0, Sprint en curso 13, En revisión 36, Terminado 0; total 49); extracción en _fuentes/D-25-extraccion-sprint4-D21-D20.md.
 
 ## Qué falta para cerrarlo
 
-Idem, con foco en pruebas y entrega.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -43,8 +43,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Idem, con foco en pruebas y entrega.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-25-sprint-backlog-4/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

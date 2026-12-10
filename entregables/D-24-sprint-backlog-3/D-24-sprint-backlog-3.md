@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-25 — Sprint Backlog 4](../D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-25 — Sprint Backlog 4](../D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
