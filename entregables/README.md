@@ -23,9 +23,9 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 19 |
+| Completado (`hecho`) | 20 |
 | Iniciado (`parcial`) | 8 |
-| Pendiente (`falta`) | 17 |
+| Pendiente (`falta`) | 16 |
 | **Total** | **44** |
 
 - **Raíces** (sin dependencias, atacables de inmediato): [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md), [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md), [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md)
@@ -53,7 +53,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-24](D-24-sprint-backlog-3/D-24-sprint-backlog-3.md) | Sprint Backlog 3 | Completado (terminado) | 2 · Artefactos Scrum | AT2 | [D-23](D-23-sprint-backlog-2/D-23-sprint-backlog-2.md) | [D-25](D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) |
 | [D-25](D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) | Sprint Backlog 4 | Completado (terminado) | 2 · Artefactos Scrum | AT2 | [D-24](D-24-sprint-backlog-3/D-24-sprint-backlog-3.md) | [D-27](D-27-informes-de-avance/D-27-informes-de-avance.md), [D-28](D-28-evidencia-de-ceremonias/D-28-evidencia-de-ceremonias.md) |
 | [D-26](D-26-dor-y-dod/D-26-dor-y-dod.md) | DoR y DoD | Completado (terminado) | 2 · Artefactos Scrum | AT2 | [D-20](D-20-product-backlog/D-20-product-backlog.md) | — |
-| [D-27](D-27-informes-de-avance/D-27-informes-de-avance.md) | Informes de avance | Pendiente (no iniciado) | 2 · Artefactos Scrum | AT3 | [D-22](D-22-sprint-backlog-1/D-22-sprint-backlog-1.md), [D-25](D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) | — |
+| [D-27](D-27-informes-de-avance/D-27-informes-de-avance.md) | Informes de avance | Completado (terminado) | 2 · Artefactos Scrum | AT3 | [D-22](D-22-sprint-backlog-1/D-22-sprint-backlog-1.md), [D-25](D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) | — |
 | [D-28](D-28-evidencia-de-ceremonias/D-28-evidencia-de-ceremonias.md) | Evidencia de ceremonias | Pendiente (no iniciado) | 2 · Artefactos Scrum | AT3 | [D-22](D-22-sprint-backlog-1/D-22-sprint-backlog-1.md), [D-25](D-25-sprint-backlog-4/D-25-sprint-backlog-4.md) | — |
 | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | Documento de arquitectura | Completado (terminado) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md), [D-42](D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) |
 | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md) | Modelo de datos | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) |
