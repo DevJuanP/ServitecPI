@@ -44,7 +44,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-10 — Informe del proyecto](../D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-10 — Informe del proyecto](../D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-12 — Objetivos y justificación](../D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-20 — Product Backlog](../D-20-product-backlog/D-20-product-backlog.md) — **Completado (terminado)** · JSON: `hecho`
 

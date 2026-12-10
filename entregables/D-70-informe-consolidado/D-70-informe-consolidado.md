@@ -11,7 +11,7 @@
 | Responsable (plan de acción) | Oscar Eduardo Carrillo Bautista |
 | Depende de | D-10, D-13 |
 | Desbloquea a | D-60, D-71, D-72 |
-| ¿Dependencias cerradas? | No — faltan: D-10 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-70-informe-consolidado/` |
 
 ## Qué debe contener
@@ -36,7 +36,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-10 — Informe del proyecto](../D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-10 — Informe del proyecto](../D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-13 — Conclusiones y aparato crítico](../D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
