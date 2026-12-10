@@ -12,7 +12,11 @@
 > - Prioridad (Alta/Media/Baja) y puntos (Fibonacci 1-2-3-5-8) son **propuesta** —
 >   a ajustar en la revisión.
 > - Sin asignación de sprint: eso es D-21 (Release Plan).
-> - HU-44 y HU-45 son del asistente IA nuevo (D-50/D-51), marcadas como pendientes.
+> - Auditoría de código (monorepo, rama `feat/paul-cambios`): 44 historias hechas,
+>   HU-45 parcial. HU-44 **sí está implementada** (`ChatService.recomendar()` ya
+>   recomienda desde el catálogo respetando el presupuesto cuando hay productos
+>   dentro de él; filo: si ninguno cabe, recomienda igual). De HU-45 falta la
+>   derivación genérica a asesoría/cita cuando no hay coincidencia.
 
 ## Resumen
 
@@ -73,13 +77,14 @@
 | HU-41 | Como usuario quiero recuperar mi historial de conversación para continuar donde quedó | Media | 2 | El historial propio se obtiene del usuario autenticado | `GET /api/chat/historial` (persistente) |
 | HU-42 | Como usuario quiero borrar mi propio historial de chat para empezar de cero | Baja | 1 | El historial propio queda vacío tras la limpieza | `DELETE /api/chat/historial` |
 | HU-43 | Como usuario quiero recibir recomendaciones de productos junto a la respuesta del asistente para explorar opciones afines | Media | 2 | La respuesta incluye una lista de recomendaciones (puede ir vacía) | Campo `recomendaciones` de `RespuestaChatDto` |
-| HU-44 | Como cliente quiero que el asistente me recomiende hardware según mi presupuesto usando datos del catálogo | Alta | 3 | **Pendiente (asistente IA, D-50/D-51):** la recomendación cita productos reales del catálogo dentro del presupuesto indicado | — (diseño D-50) |
-| HU-45 | Como cliente quiero que, si el asistente no encuentra coincidencias, me lo diga y me derive a asesoría para no quedarme sin respuesta | Media | 2 | **Pendiente (D-50/D-54):** sin coincidencia, el asistente lo declara y ofrece agendar una cita | — (guion D-54) |
+| HU-44 | Como cliente quiero que el asistente me recomiende hardware según mi presupuesto usando datos del catálogo | Alta | 3 | La recomendación cita productos reales del catálogo dentro del presupuesto indicado (observación: si ningún producto cabe en el presupuesto, hoy recomienda igual fuera de él) | `ChatService.recomendar()` + `extraerPresupuesto()` · prompt Gemini usa solo esas recomendaciones |
+| HU-45 | Como cliente quiero que, si el asistente no encuentra coincidencias, me lo diga y me derive a asesoría para no quedarme sin respuesta | Media | 2 | Sin coincidencia, el asistente declara que no tiene el dato y ofrece agendar una cita (parcial: el fallback local declara el límite, pero la derivación a cita no ocurre en todos los temas) | `ChatService.respuestaLocal()` (rama por defecto) · guion D-54 pendiente |
 
 ## Notas para la revisión
 
 - [ ] Confirmar escala de puntos (Fibonacci propuesta) y criterio de prioridad.
 - [ ] HU-38 se solapa con HU-04: ¿se mantiene como historia propia o se fusiona?
 - [ ] HU-09 (cerrar sesión) hoy es solo limpieza local en el front; ¿entra como historia o es tarea técnica?
-- [ ] HU-44/HU-45 dependen del alcance final del asistente IA (D-50): ajustar redacción cuando Yaxon cierre el diseño.
+- [x] HU-44/HU-45 auditadas contra código: HU-44 hecha (con filo de presupuesto), HU-45 parcial (falta derivación genérica a cita en el fallback).
+- [ ] Evidencia del asistente (no es código): D-50 diseño/equivalencia, D-52 JSON de configuración del proveedor, D-53 capturas/video, D-54 guion de pruebas.
 - [ ] Ordenar por prioridad dentro del tablero (lista *Product Backlog*) al cargarlas a Trello.
