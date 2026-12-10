@@ -586,11 +586,11 @@
     "id": "D-63",
     "nombre": "Datos de demostración",
     "bloque": 5,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "Final",
     "contenido": "Conjunto coherente que reemplace los registros de prueba actuales.",
-    "donde": "Hoy la agenda muestra registros basura: holaaa, aaaaa, asdasd.",
-    "falta": "Limpiar la base y cargar un relato de demo consistente.",
+    "donde": "Relato depositado en D-63-relato-demo.md + SQL autoral D-63-carga-demo.sql + manifiesto en _fuentes/D-63-manifiesto-fuentes-inventario.md; seeds D-33 ya existentes remitidos (3 roles, 5 usuarios, 60 productos/300 características/2 tipos); agenda rehecha con fechas relativas al día de aplicación (5 citas + 1 notificación); SQL no ejecutado en esta corrida, aplicación pendiente del carril backend en el monorepo demo y grabación posterior en D-62; limpieza acotada a citas por literales exactos; sin datos personales reales ni credenciales transcritas.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-36"

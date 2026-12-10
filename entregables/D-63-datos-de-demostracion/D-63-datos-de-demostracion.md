@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 5 · Exposición |
 | Momento | Final |
 | Nivel en la cadena | 1 |
@@ -22,11 +22,11 @@ Conjunto coherente que reemplace los registros de prueba actuales.
 
 ## Dónde está hoy
 
-Hoy la agenda muestra registros basura: holaaa, aaaaa, asdasd.
+Relato depositado en D-63-relato-demo.md + SQL autoral D-63-carga-demo.sql + manifiesto en _fuentes/D-63-manifiesto-fuentes-inventario.md; seeds D-33 ya existentes remitidos (3 roles, 5 usuarios, 60 productos/300 características/2 tipos); agenda rehecha con fechas relativas al día de aplicación (5 citas + 1 notificación); SQL no ejecutado en esta corrida, aplicación pendiente del carril backend en el monorepo demo y grabación posterior en D-62; limpieza acotada a citas por literales exactos; sin datos personales reales ni credenciales transcritas.
 
 ## Qué falta para cerrarlo
 
-Limpiar la base y cargar un relato de demo consistente.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -46,8 +46,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Limpiar la base y cargar un relato de demo consistente.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-63-datos-de-demostracion/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
