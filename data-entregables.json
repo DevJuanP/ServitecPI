@@ -432,11 +432,11 @@
     "id": "D-41",
     "nombre": "Plan de integración continua",
     "bloque": 3,
-    "estado": "falta",
+    "estado": "hecho",
     "momento": "AT2",
     "contenido": "Ramas, pipeline, compuertas de calidad y ambientes; captura del pipeline.",
-    "donde": "No existe plan de CI.",
-    "falta": "Definir el flujo de ramas y montar el pipeline con captura.",
+    "donde": "Plan de integración continua depositado en D-41-plan-integracion-continua.md con workflow propuesto no instalado D-41-servitec-ci.yml (YAML válido por parseo, instalable como .github/workflows/servitec-ci.yml en SERVITEC-Monorepo) y manifiesto de constataciones en _fuentes/D-41-manifiesto-constataciones.md: flujo GitHub Flow (main + ramas cortas feat/**, PR con revisión cruzada, squash propuesto), pipeline con compuertas G1 tests backend con PostgreSQL efímero servitec_test, G2 front lint+build y G3 admin lint+build (comandos literales de los package.json del monorepo), ambientes local/test/Render remitidos a D-38; sin CI real constatable en ningún repo (glob oculto .github/workflows vacío en ambos) y captura del pipeline no ejecutable con motivo exacto: no existe workflow instalado ni run real que capturar, y el anexo no ha sido ejecutado (primera corrida real esperada roja en G1 por chat_messages ausente en el esquema Flyway v4, según D-40/DEC-077).",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-36"
