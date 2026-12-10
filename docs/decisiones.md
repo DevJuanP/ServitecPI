@@ -968,3 +968,58 @@ todos los campos:
 - **Motivo / fuente:** Glob hidden `.github/**/*` vacío en ambos repos y webfetch a `https://github.com/DevJuanP/SERVITEC-Monorepo/actions` sin runs visibles (spec §1.2 y re-verificación en esta corrida); `AGENTS.md` (no mezclar repos); precedente de fallback documental sin fabricar evidencia en D-28 (DEC-045) y D-40 (DEC-076/077).
 - **Impacto:** §8 del plan, presencia/ausencia de `_evidencias/` y la variante del `donde`. Reversible: tras la instalación posterior del YAML en el monorepo y su primera corrida real, la captura se deposita y se anexa una DEC de reemplazo sin borrar esta entrada.
 
+## DEC-082 — El documento de seguridad se deposita en Markdown narrativo más matriz Excel, generados desde un único inventario, con precedencia declarada
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-42 — Documento de seguridad
+- **Decidió:** planificador
+- **Contexto:** El contenido no fija extensión y exige controles justificados más matriz; la web entrega documento Word/PDF y matriz/SoA Excel; el repo deposita narrativos `.md` en el bloque 3 y registros `.xlsx` (precedente D-05), y `D-42-documento-de-seguridad.md` colisionaría con la ficha generada de la carpeta.
+- **Decisión:** Dos archivos desde un único inventario codificado una vez en un script temporal no depositado: `D-42-documento-seguridad.md` (slug reducido; alcance solo-lectura, controles C-01…C-05, brechas y trazabilidad con D-05) y `D-42-matriz-riesgos-seguridad.xlsx` (hojas `Matriz_Riesgos`, `Resumen` con COUNTIF y `Metodologia`). Precedencia: el XLSX manda en matriz, niveles y conteos; el MD manda en controles, justificación y brechas; ante divergencia se regenera desde el inventario, nunca se edita un archivo contra el otro. Sin `_fuentes/` ni `_evidencias/` (las citas por clase y método bastan; no se copia código del monorepo).
+- **Alternativas descartadas:** (a) MD único — la matriz perdería la fórmula P×I auditable y el precedente de D-05. (b) XLSX único — se perdería la justificación riesgo→control que exige la falta. (c) Ambos redactados a mano por separado — dos fuentes divergibles sin control. (d) Word/PDF como sugiere la web — ajeno a los precedentes del bloque 3.
+- **Motivo / fuente:** Jerarquía contenido del JSON sin extensión → `AGENTS.md` y precedentes D-05/D-26/D-32/D-39 → código del monorepo → web (NexoDocs para la matriz Excel; desvío declarado frente a Word/PDF).
+- **Impacto:** Dos archivos nuevos en la carpeta del entregable y el texto de cierre en el JSON. Reversible: quedarse con un solo formato regenerando el otro desde el inventario, con una DEC de reemplazo.
+
+## DEC-083 — Los cinco controles son 8.5, 8.3, 8.24, 8.26 y 8.15 del Anexo A 2022, con estados honestos y los demás como brechas
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-42 — Documento de seguridad
+- **Decidió:** planificador
+- **Contexto:** El contenido pide exactamente cinco controles de ISO/IEC 27001:2022; la numeración debía verificarse (no de memoria) y solo caben controles con implementación constatada o parcial honesta en el código leído.
+- **Decisión:** C-01 8.5 *Secure authentication* (JWT HS256 + BCrypt, implementado con brechas: sin MFA ni rate limiting); C-02 8.3 *Information access restriction* (`requestMatchers` por rol más propiedad en servicios; implementado en código, sin corroboración por ejecución); C-03 8.24 *Use of cryptography* (HS256 + BCrypt constatados; parcial por el secreto por defecto hardcodeado, sin reproducir su valor); C-04 8.26 *Application security requirements* (bean validation, CORS por propiedad, errores sin detalle; parcial); C-05 8.15 *Logging* (solo registro de excepciones; parcial débil). Fuera de los cinco, como brechas: 5.15, 5.17, 5.18, 8.2, 8.13, 8.16 y 8.29, más MFA, rate limiting y WAF dentro de los propios controles.
+- **Alternativas descartadas:** (a) Elegir 5.15/5.17/5.18 por los ejemplos de la rúbrica — son controles de proceso/política sin documento que constatar, más débiles que los tecnológicos ya leídos en el código. (b) Declarar los cinco «cumplidos» — falso: 8.24 tiene una brecha crítica de gestión de clave y 8.15 no guarda, protege ni analiza registros. (c) Incluir 8.13 (backups) — sin evidencia de corridas.
+- **Motivo / fuente:** Numeración verificada en ISO (iso.org/standard/27001), en IseoBlue (iseoblue.com/iso-27001/annex-a/iso-27001-controls-list/) y en el texto de la norma contrastado; implementación en `SecurityConfig`, `TokenService`, `JwtAuthoritiesConverter`, `AuthService`, `UserService`, `CitaService`, `NotificacionService`, `CorsConfig`, `GlobalExceptionHandler` y los DTO del monorepo.
+- **Impacto:** §§2-3 del MD y la columna de controles de la matriz. Reversible solo con una DEC nueva si el código cambia (p. ej., si se retira el secreto por defecto o se añade auditoría).
+
+## DEC-084 — Relación con D-05: se hereda reclasificado 1 de 6 riesgos y los demás riesgos de seguridad son nuevos
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-42 — Documento de seguridad
+- **Decidió:** planificador
+- **Contexto:** El registro D-05 (Tabla 20) trae seis riesgos de proyecto con probabilidad, impacto y responsable; la matriz de D-42 es de seguridad y no debe duplicarla en silencio ni reescribirla.
+- **Decisión:** Solo «Credenciales expuestas en el repositorio» (Impacto Alto, Probabilidad Media, responsable backend) se hereda, reclasificado como RS-01, con evidencia nueva del código (secreto JWT por defecto en código/configuración) y control 8.24. Los otros cinco («Datos reales no disponibles», «Demora en la integración frontend–API», «Solapamiento de citas», «Entregas sin evidencias», «Cambios de alcance») quedan en D-05 sin cambios y se listan como no heredados con su motivo. RS-02…RS-08 son nuevos riesgos de seguridad derivados de la lectura del código (fuerza bruta sin rate limiting, acceso no corroborado por ejecución, replay de token, contraseña débil, CORS permisivo, token tras la desactivación y ausencia de auditoría).
+- **Alternativas descartadas:** (a) Copiar las seis filas a la matriz de seguridad — duplicaría riesgos de gestión, no escenarios de amenaza del código. (b) Ignorar D-05 — perdería el único riesgo ya registrado que la evidencia del código confirma y agrava. (c) Editar el XLSX de D-05 — fuera del diff de esta corrida.
+- **Motivo / fuente:** Tabla 20 en `_fuentes/D-05-tabla-20-extraida.md`; evidencia de RS-01 en `AppProperties`, `TokenService` y `application.yml` del monorepo, sin valores reproducidos.
+- **Impacto:** Columnas de origen e ID de la matriz y §6 del MD; D-05 queda intacto. Reversible con una DEC nueva si D-05 se actualiza.
+
+## DEC-085 — Alcance solo-lectura sin pruebas: ningún control se declara corroborado por ejecución y ninguna conformidad ISO se afirma
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-42 — Documento de seguridad
+- **Decidió:** planificador
+- **Contexto:** D-30 fijó la cautela P[217] («el funcionamiento efectivo de la seguridad debe corroborarse con pruebas de seguridad») y D-40 quedó bloqueado (0/7, DEC-077: smoke de contexto por `chat_messages` ausente); afirmar seguridad general o cumplimiento excede lo que cualquier entregable de esta corrida puede sostener.
+- **Decisión:** D-42 limita la constatación a la lectura del código (clases, métodos, propiedades por nombre y greps de ausencia), sin levantar el stack, sin leer `.env`, sin ejecutar pruebas de penetración ni la batería de D-39. Los estados residuales de la matriz quedan «abiertos», la corroboración de login y roles se remite a D-39/D-40 cuando exista, y el texto prohíbe las fórmulas «cumple ISO/IEC 27001» y «es seguro».
+- **Alternativas descartadas:** (a) Levantar el entorno y probar login/roles — fuera del alcance de solo lectura de esta corrida y bloqueado hoy por el esquema (D-40). (b) Declarar los controles «verificados» solo por la lectura — confunde inspección con prueba ejecutada. (c) Silenciar la brecha del secreto por defecto por pudor — es el hallazgo de seguridad central del código.
+- **Motivo / fuente:** P[217] vía D-30 §§5-6; DEC-077 de D-40; `AGENTS.md` (no mezclar repos; JSON primero); regla de no transcripción de secretos (patrón DEC-050).
+- **Impacto:** Nota de alcance, estados de C-02/C-03 y la columna residual de toda la matriz. Reversible: una corrida de pruebas real anexaría una DEC de reemplazo y actualizaría los residuales con evidencia.
+
+## DEC-086 — Escala de la matriz: probabilidad e impacto Bajo/Medio/Alto (1/2/3) con nivel = producto y bandas declaradas
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-42 — Documento de seguridad
+- **Decidió:** planificador
+- **Contexto:** D-05 usa las etiquetas Bajo/Medio/Alto sin escala numérica definida, y la guía habitual de NexoDocs usa 1-4/1-5 con bandas escritas. Hacía falta una regla reproducible sin romper el vocabulario del registro heredado.
+- **Decisión:** Probabilidad e Impacto en {Bajo=1, Medio=2, Alto=3}, por juicio declarado caso a caso (sin frecuencias medidas en ninguna fuente); Nivel = P×I (1-9) como fórmula viva en el XLSX; bandas Bajo ≤2, Medio 3-4, Alto ≥6. Los valores de RS-01…RS-08 quedan cerrados en la spec (6, 6, 3, 6, 4, 2, 2, 6) y solo cambian con una DEC nueva y evidencia.
+- **Alternativas descartadas:** (a) Escala 1-5 de la web con valores inventados — falsa precisión que rompe la trazabilidad léxica con D-05. (b) Etiquetas sin producto — el nivel no sería auditable por fórmula. (c) Repuntuar tras redactar — improvisación posterior prohibida por el método de inventario único.
+- **Motivo / fuente:** Etiquetas y Tabla 20 de D-05; método P×I y exigencia de escala definida de NexoDocs, adaptado al vocabulario del curso.
+- **Impacto:** Columnas P/I/Nivel en ambos archivos y la hoja `Metodologia`. Reversible recalibrando la escala con una DEC de reemplazo y regenerando desde el inventario.
+
