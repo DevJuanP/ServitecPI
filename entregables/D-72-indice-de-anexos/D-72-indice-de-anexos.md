@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 6 · Entrega final |
 | Momento | Final |
 | Nivel en la cadena | 8 |
@@ -18,11 +18,11 @@ Glosario, diagramas y especificaciones con numeración correlativa.
 
 ## Dónde está hoy
 
-Quince evidencias listadas en el informe.
+Índice de anexos definitorio autónomo depositado en D-72-indice-anexos.md: numeración correlativa formal Anexo 1-18 por categoría (glosario operativo D-13 §4.2 remitido; diagramas y especificaciones D-30 a D-34; evidencias y capturas —bloque fuente Grupo 10 Evidencia 1-15 con P[] de barrido y pies no transcritos declarados, capturas D-35, copia saneada D-37 de usuarios y roles, ceremonias D-28, intento D-40—; documentación nueva D-50 a D-54, D-62 y D-63), cada fila con primera mención en D-70, ubicación exacta en el repo, procedencia y estado en el paquete D-71; tablas aparte para los anexos estructurales A-D y para las Figuras 1-6 del cuerpo, ambas sin renumerar; supersede la nota preliminar del Anexo B de D-10/D-70 sin modificar la fuente MD, los binarios de D-70 ni el zip de D-71 (hashes intactos verificados en _fuentes/D-72-manifiesto-fuentes-inventario.md).
 
 ## Qué falta para cerrarlo
 
-Renumerar todo de forma correlativa y añadir remisiones.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -42,8 +42,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Renumerar todo de forma correlativa y añadir remisiones.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-72-indice-de-anexos/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

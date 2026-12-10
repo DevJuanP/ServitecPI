@@ -1750,3 +1750,58 @@ todos los campos:
 - **Motivo / fuente:** DEC-006, DEC-100, DEC-106, DEC-145, DEC-150.
 - **Impacto:** Constancia en manifiesto y aquí; ningún contenido se da por verificado sin literal.
 
+## DEC-157 — Índice definitorio autónomo en MD que supersede la nota preliminar, sin tocar D-70 ni D-71
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-72 — Índice de anexos
+- **Contexto:** `falta` manda renumerar y remitir, pero D-71 ya cerró con hashes de D-70 (`data-entregables.json:640`; manifiesto D-71 §§2/4) y DEC-152 dejó D-72 fuera del zip.
+- **Decisión:** D-72 es documento Markdown propio (`D-72-indice-anexos.md` + manifiesto en `_fuentes/`) que aplica los correlativos formales como capa sobre el consolidado; fuente MD, DOCX, PDF de D-70 y zip de D-71 intactos.
+- **Alternativas descartadas:** Reescribir la fuente de D-70 y regenerar binarios/zip (invalida hashes mergeados y toca carpetas ajenas).
+- **Motivo / fuente:** JSON D-72 líneas 651-664; nota obligada Anexo B D-70 línea 365; `AGENTS.md:7-25`.
+- **Impacto:** Dos archivos nuevos en `entregables/D-72-indice-de-anexos/` (`D-72-indice-anexos.md` y `_fuentes/D-72-manifiesto-fuentes-inventario.md`); hashes pre/post de D-70/D-71 idénticos en el manifiesto (`001222f7…acb0`, `dc485858…0b22`, `9b2fc957…7fc` blob HEAD, `94d83da1…33143`); regeneración con literal `OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)`. Reversible retirando el documento autónomo sin afectar la cadena D-70/D-71.
+
+## DEC-158 — Esquema correlativo Anexo 1-18 por categoría del `contenido`, con tablas aparte para letras A-D y Figuras 1-6
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-72 — Índice de anexos
+- **Contexto:** Coexistían preliminar 1-8 (D-10/D-70), letras A-D estructurales y Figuras 1-6 del cuerpo; la web sugiere primera mención/letras (desvío declarado en la spec §2).
+- **Decisión:** Un solo sistema arábigo 1-18 (glosario → diagramas → especificaciones → evidencias/capturas → documentación nueva), una fila por entregable dueño, subconjuntos agrupados con conteo verificado; A-D y Figuras 1-6 en tablas remitidas sin renumerar; `P[]`/`T[]` intactos.
+- **Alternativas descartadas:** Orden por primera mención (mezcla categorías y contradice el orden literal del `contenido`); fila por archivo (55+ filas, duplica la Figura 1 entre cuerpo y D-30).
+- **Motivo / fuente:** `contenido` JSON; Anexo B D-70 líneas 356-363; D-70 Anexo C línea 369.
+- **Impacto:** Tabla definitiva de 18 filas sin duplicados ni huecos, sub-enumeración de 15 evidencias en la fila 7, tablas aparte A-D y Figuras 1-6 sin renumerar; coincidencia Figura 1 ↔ fila 2 advertida. Reversible solo con DEC de reemplazo.
+
+## DEC-159 — Las 15 evidencias fuente se enumeran como bloque único con sub-enumeración `P[]`, sin pies inventados
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-72 — Índice de anexos
+- **Contexto:** La extracción D-10 §E (línea 92) constata Evidencia 1-15 con sus `P[]` de inicio pero no transcribe ningún pie; D-13 (línea 31) solo da rango.
+- **Decisión:** Fila 7 única con tabla interna Evidencia N ↔ `P[]` (barrido D-10) y límite declarado («pies no transcritos; no se describe ninguna imagen»); equivalencia −1 solo enunciada en bloque, sin convertir cifras.
+- **Alternativas descartadas:** Describir cada captura (inventar), omitir el bloque (deja sin cubrir el `donde` original).
+- **Motivo / fuente:** Extracción D-10 §E; instrucción de no afirmar contenidos no leídos.
+- **Impacto:** Sub-enumeración Evidencia 1-15 ↔ P[242], P[244], P[246], P[248], P[251], P[253], P[256], P[258], P[261], P[263], P[266], P[268], P[271], P[273], P[276] verificada contra la extracción; cero descripciones inventadas. Reversible solo leyendo pies de la fuente y con DEC de reemplazo.
+
+## DEC-160 — Separación de la copia saneada D-37 (fila 9) frente al original D-35, y exclusiones de alcance
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-72 — Índice de anexos
+- **Contexto:** D-70 incrusta la P-05 desde la copia saneada de D-37 (Figura 6, manifiesto D-70 §5 línea 78); el original D-35 contiene correo personal real; D-39/D-41/D-42/D-36/D-38 nunca fueron filas del Anexo B preliminar.
+- **Decisión:** Fila propia solo para `D-37-04-usuarios-roles.png` por ruta, sin incrustar ni citar el original; alcance correlativo limitado a la expansión fiel del Anexo B (1-8 → 1-18), con exclusiones declaradas en el documento.
+- **Alternativas descartadas:** Remitir «usuarios» a D-35 sin distinguir (riesgo de señalar la captura con dato personal); inventariar todo el repo como anexos (fuera del `contenido`).
+- **Motivo / fuente:** D-70 líneas 272-274 y 358; JSON D-35/D-37 (`donde`); regla de datos personales de `AGENTS.md:36-37`.
+- **Impacto:** Fila 9 remite solo a la ruta saneada D-37; ningún correo personal reproducido (barrido de direcciones sin coincidencias en ambos archivos nuevos); exclusiones D-39/D-41/D-42/D-36/D-38 declaradas. Reversible solo con DEC de reemplazo.
+
+## DEC-161 — (CONDICIONAL: anexar solo si hay denegación constatada literal) Denegación de shell en pasos mecánicos de D-72
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-72 — Índice de anexos
+- **Contexto:** En esta corrida, un comando simple de volcado del PDF por blob devolvió literalmente `Permission denied: shell`, consignado en el manifiesto §1 de D-72.
+- **Decisión:** Registrar el literal, aplicar la contingencia prevista (comando simple alternativo o `python -c`, en ese orden) y no afirmar como ejecutado lo denegado.
+- **Alternativas descartadas:** Repetir en bucle; afirmar pasos sin literal; detener el entregable cuando el resto sí es ejecutable.
+- **Motivo / fuente:** Spec D-72 §7 paso 0 y §8 DEC-161; precedente DEC-156.
+- **Impacto:** Constancia en manifiesto y aquí; el hash del PDF por blob de HEAD se obtuvo por la contingencia `python -c` y cuadra con `9b2fc957…7fc`; ningún contenido se da por verificado sin literal.
+
