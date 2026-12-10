@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 1 · Informe formal |
 | Momento | Final |
 | Nivel en la cadena | 5 |
@@ -24,11 +24,11 @@ Tres conclusiones, tres recomendaciones, glosario y bibliografía APA 7.
 
 ## Dónde está hoy
 
-Documento en variante B (DEC-090) en D-13-conclusiones-aparato-critico.md: extracción directa del DOCX Grupo 10 (SHA-256 22d9a31f…a68) halló 0 conclusiones y 0 recomendaciones finales (solo índice P[35]-P[36]), 0 términos de glosario y 0 entradas de bibliografía actual; transcrito literal el conjunto distinto de §4.8 (P[233]-P[237], 5 viñetas) con notas de estado D-27/D-40/D-28, ampliaciones de glosario §4.2 y bibliografía rehecha APA 7 con 9 referencias y correspondencia §6.2; volcado completo en _fuentes/D-13-extraccion-conclusiones-glosario-bibliografia.md. No 3+3: ver falta.
+Conclusiones y aparato crítico depositados en D-13-conclusiones-aparato-critico.md: la fuente Grupo 10 no contiene secciones finales de conclusiones, recomendaciones, glosario ni bibliografía en el cuerpo (solo índice P[35]–P[38]; extracción literal en _fuentes/D-13-extraccion-conclusiones-glosario-bibliografia.md), por lo que el entregable deposita tres conclusiones y tres recomendaciones de redacción nueva del curso 02423 derivadas de la evidencia (D-27: Done estricto 0, código sin excepción 106/111, ritmo 26,50 frente a la referencia supuesta 27,75; D-40: batería P01–P07 bloqueada 0/7 por smoke/schema chat_messages, sin resultados; D-28: actas como registro documental condensado; D-42/D-41: brechas de seguridad y CI propuesto no instalado), conservando las cinco recomendaciones de §4.8 del capítulo 4 como conjunto distinto de la fuente; glosario de la fuente inexistente (0 términos) con glosario operativo del curso de 8 ampliaciones rotuladas; bibliografía rehecha en APA 7 con 9 referencias académicas/estándares verificadas y correspondencia cita↔referencia en §6.2, sin referencias de librerías conservadas (la bibliografía actual relevada fue 0); sin afirmar pruebas aprobadas, Done > 0, metas medidas, ceremonias celebradas ni conformidad.
 
 ## Qué falta para cerrarlo
 
-La fuente contiene 0 conclusiones y 0 recomendaciones finales, no 3+3: pendiente de decisión sobre el desvío frente a contenido
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -49,8 +49,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] La fuente contiene 0 conclusiones y 0 recomendaciones finales, no 3+3: pendiente de decisión sobre el desvío frente a contenido
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-13-conclusiones-y-aparato-critico/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
