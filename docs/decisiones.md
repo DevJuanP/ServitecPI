@@ -592,3 +592,36 @@ todos los campos:
 - **Alternativas descartadas:** (a) actas en pasado como si ceremonias celebradas — fabricaría hecho que D-28 debe evidenciar. (b) listas nominales asistentes «presentes» — ninguna fuente constata asistencia. (c) fechas calendario por sprint desde inicio supuesto — DEC-013 prohíbe por falta fuente.
 - **Motivo / fuente:** DEC-013; plan carriles/Fase2-3; verificaciones D-22..27 y DEC-016/021/027/029/041/042; Atlassian/Scrum Guide vía spec solo estructura (bien/mejorar/acciones owner).
 - **Impacto:** encabezado y textos base actas; ninguna dependencia desbloquea con afirmaciones nuevas; reversible si equipo celebra/documenta ceremonias reales se anexan actas presenciales con DEC reemplazo.
+
+## DEC-048 — Los scripts SQL se exportan literales, con nombres Flyway originales en la raíz de D-33, y un manifiesto-índice
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-33 — Scripts de base de datos
+- **Decidió:** planificador
+- **Contexto:** contenido/falta no fijan disposición (único concatenado, .md incrustado, 8 literales raíz o _fuentes/); nombre Flyway porta orden y checksum, prefijo D-33- lo rompería; AGENTS.md pide identificador ya aportado por carpeta destino.
+- **Decisión:** exportar 8 .sql byte-idénticos nombres originales raíz entregables/D-33-scripts-de-base-de-datos/ sin _fuentes/ ni _evidencias/ ni duplicados, más D-33-manifiesto-scripts-sql.md único redactado (inventario, orden, hashes, verificación); db/migrations/README.md NO se copia, se resume en manifiesto.
+- **Alternativas descartadas:** (a) .sql único concatenado — destruye frontera checksum/orden por archivo e inventa script inexistente. (b) .md scripts incrustados — no ejecutable ni auditable por hash, duplica divergible. (c) .sql en _fuentes/ — los clasifica insumo intermedio siendo anexo final (precedente D-34 artefacto canónico raíz). (d) prefijo D-33- — inválidos Flyway.
+- **Motivo / fuente:** jerarquía contenido/falta JSON → AGENTS.md y precedente D-34 (.yaml canónico raíz) → fuente Flyway 8 archivos → web Flyway/académica spec (desvío: script único web cede ante estructura Flyway y «exportarlas» plural).
+- **Impacto:** 9 archivos nuevos carpeta D-33 (manifiesto+8sql) y cita en donde JSON; reversible reubicar/concatenar en D-70/D-72 con DEC reemplazo, hashes detectan copia.
+
+## DEC-049 — Inventario verificado de 8 scripts (9 tablas, sin procedimientos) y orden Flyway V1-V4 luego R__01-R__04
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-33 — Scripts de base de datos
+- **Decidió:** planificador
+- **Contexto:** donde/falta suponen V1-V4/R__01-R__04 y contenido menciona «procedimientos» sin verificar contenido archivo a archivo ni existencia procedimientos/funciones/triggers/vistas; planificador leyó 8 completos (V1 17, V2 31, V3 25, V4 26, R01 9, R02 13, R03 399, R04 60 líneas) y grep 0 procedimientos y 0 basura.
+- **Decisión:** cerrar sobre inventario real: V1 roles+usuarios; V2 categorias/subcategorias/productos/caracteristicas; V3 tipos_cita+citas índice único parcial anti-solape; V4 ALTERs contacto+notificaciones (9 tablas, 9 índices); R__01 3 roles, R__02 5 usuarios demo, R__03 3/12/60/300+2 tipos, R__04 5 citas+1 notificación, repetibles idempotentes ON CONFLICT DO UPDATE (NOT EXISTS R04; setval R01). Declarar no hay procedimientos/funciones/triggers/vistas y no inventar ninguno; orden Flyway V1→V4 una vez, repetibles después descripción 01→04 (roles→usuarios→catálogo→citas). Anexar tamaños/SHA-256 medidos por ejecutor (shell denegada planificador sin hashes afirmados sin medir).
+- **Alternativas descartadas:** (a) crear .sql procedimientos para cumplir palabra contenido — objetos inventados ausentes sistema real. (b) afirmar solo DDL+DML sin revisar procedimientos — contenido los nombra, se verificó ausencia con método. (c) concatenar todo ejecutable orden manual — perdería checksum/historia Flyway por archivo. (d) omitir conteos semillas — contenido exige datos prueba verificables no solo existencia archivos.
+- **Motivo / fuente:** lectura completa ../SERVITEC-Monorepo/db/migrations/*.sql y README 47 líneas planificador 2026-12-10; Flyway versionadas/repetibles y PostgreSQL ON CONFLICT investigación web spec; precedente manifiesto conteos D-30/D-36.
+- **Impacto:** tabla inventario y §§3-6 manifiesto, texto donde JSON; reversible si relectura hallara procedimiento/.sql nuevo corregir manifiesto y DEC reemplazo antes de marcar hecho.
+
+## DEC-050 — Datos demo se exportan sin difuminar, hash BCrypt solo dentro del .sql, y la identidad del monorepo se fija por el HEAD local constatado
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-33 — Scripts de base de datos
+- **Decidió:** planificador
+- **Contexto:** R__02 contiene hash BCrypt idéntico 5 filas de credencial demo documentada en db/migrations/README.md §Credenciales; sin secretos infraestructura en 8 .sql (lectura completa) ni basura/gmail seeds (grep 0) pese D-63 declara basura agenda; foto local .git (HEAD feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9; main y origin/main locales @ ca7dafa26ae7246a4d416661e3f6025db5dbc209) difiere main@33a17d8fdd0e31fd5b47170ec436b8665210bcb3 auditado D-36/D-34/D-38.
+- **Decisión:** exportar R__02 byte-idéntico (@servitec.pe demo no difuminar AGENTS.md), sin reproducir jamás en manifiesto/JSON/DEC hash ni texto plano; registrar no hallados secretos infraestructura en .sql y basura D-63 no está en seeds (D-33 no limpia nada). Fijar rama/HEAD monorepo por re-leído en ejecución desde .git/HEAD+refs (sin fetch/pull), declarando discrepancia con main@33a17d8 D-36 si persiste; verdad anexo son archivos y SHA-256 medidos. Si shell ejecutor deniega copia/hash/regeneración/commit, no inventar hashes ni reescribir .sql a mano: constancia literal manifiesto y pasos pendientes orquestador (patrón DEC-006), sin marcar hecho.
+- **Alternativas descartadas:** (a) redactar hash en copia exportada — rompería exportarlas fidelidad byte-idéntica y precedente no difuminar demo D-35. (b) excluir R__02 por hash — eliminaría octavo esquema prueba exigido y ocultaría credencial demo conocida curso. (c) copiar ciegamente main@33a17d8 D-36 como HEAD local — .git locales hoy no lo sostienen y no se ejecutó fetch. (d) limpiar seeds «por si acaso» — limpieza BD viva es D-63 y seeds ya limpios grep.
+- **Motivo / fuente:** AGENTS.md demo no difuminar/datos personales reales a D-63; lectura completa R__02 y README migraciones; grep db/=0; .git monorepo leído planificador y manifiesto D-36 §§1-3 reauditoría main@33a17d8; política no afirmar no medido DEC-006/033.
+- **Impacto:** §7-8 manifiesto, texto donde JSON, método hashes y contingencia shell; reversible rotar/sustituir credencial demo monorepo y re-exportar con DEC reemplazo; si HEAD local se re-fija tras fetch autorizado actualizar manifiesto manteniendo hashes archivos exportados.

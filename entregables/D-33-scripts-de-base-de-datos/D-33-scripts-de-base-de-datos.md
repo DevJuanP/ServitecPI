@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 3 · Entregables técnicos |
 | Momento | AT2 |
 | Nivel en la cadena | 0 |
@@ -18,11 +18,11 @@ Esquema, datos de prueba y procedimientos en SQL.
 
 ## Dónde está hoy
 
-Migraciones V1 a V4 y seeds R__01 a R__04 existen en db/migrations.
+Anexo SQL exportado byte-idéntico desde ../SERVITEC-Monorepo/db/migrations (Flyway, rama local feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9 constatados por .git; SHA-256 fuente=destino en el manifiesto), depositado en D-33-manifiesto-scripts-sql.md y los ocho scripts literales V1__esquema_inicial.sql, V2__catalogo.sql, V3__citas.sql, V4__contacto_notificaciones.sql, R__01_seed_roles.sql, R__02_seed_usuarios.sql, R__03_seed_catalogo.sql y R__04_seed_citas.sql en esta carpeta: V1–V4 definen el esquema de 9 tablas con sus índices y restricciones (incl. índice único parcial de agenda en V3) y R__01–R__04 cargan los datos de prueba (3 roles, 5 usuarios demo @servitec.pe, 60 productos, 300 características, 5 citas) con semillas repetibles idempotentes ON CONFLICT DO UPDATE / NOT EXISTS; sin procedimientos, funciones, triggers ni vistas en la fuente (verificado por lectura completa y grep); datos demo sin difuminar según AGENTS.md, sin secretos de infraestructura en los .sql (hash BCrypt demo solo dentro del script exportado, no reproducido en textos); sin ejecutar las migraciones en este entregable (aplicación por Flyway en D-38) y con la limpieza de datos de la BD viva remitida a D-63.
 
 ## Qué falta para cerrarlo
 
-Verificar el contenido de las migraciones y exportarlas al anexo.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -43,8 +43,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Verificar el contenido de las migraciones y exportarlas al anexo.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-33-scripts-de-base-de-datos/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Juan Alonso Esteban Pajuelo Chipana |
 | Depende de | D-31, D-33 |
 | Desbloquea a | — |
-| ¿Dependencias cerradas? | No — faltan: D-31, D-33 |
+| ¿Dependencias cerradas? | No — faltan: D-31 |
 | Carpeta del documento | `entregables/D-32-diccionario-de-datos/` |
 
 ## Qué debe contener
@@ -35,7 +35,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 ## De qué depende
 
 - [D-31 — Modelo de datos](../D-31-modelo-de-datos/D-31-modelo-de-datos.md) — **Iniciado (parcial)** · JSON: `parcial`
-- [D-33 — Scripts de base de datos](../D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-33 — Scripts de base de datos](../D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
