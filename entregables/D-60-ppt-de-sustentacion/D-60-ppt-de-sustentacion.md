@@ -43,7 +43,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 - [D-61 — Guión del orador](../D-61-guion-del-orador/D-61-guion-del-orador.md) — **Completado (terminado)** · JSON: `hecho`
 - [D-64 — Ensayo cronometrado](../D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md) — **Completado (terminado)** · JSON: `hecho`
-- [D-71 — Paquete de entrega](../D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-71 — Paquete de entrega](../D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
