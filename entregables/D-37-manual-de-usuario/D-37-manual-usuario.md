@@ -8,7 +8,7 @@ Recorrido por rol (cliente, asesor y administrador) del sistema SERVITEC, con la
 
 **Objetivo:** saber qué es SERVITEC, con qué rol va a trabajar y qué necesita para entrar.
 
-**Qué es SERVITEC.** Es la aplicación web de la tienda SERVITEC: un portal público/cliente con catálogo de productos y combos, información de locales, delivery y modelo de negocio, y un panel de administración para gestionar catálogo e inventario, usuarios, citas y el tablero general. El comportamiento descrito aquí corresponde a la **versión auditada en D-36** (aplicación identificada en el repositorio externo, rama `main`).
+**Qué es SERVITEC.** Es la aplicación web de la tienda SERVITEC: un portal público/cliente con catálogo de productos y combos, información de locales, delivery y modelo de negocio, y un panel de administración para gestionar catálogo e inventario, usuarios, citas y el tablero general. El comportamiento descrito aquí corresponde a la **versión auditada en D-36** (repositorio externo SERVITEC-Monorepo, rama `main@33a17d8fdd0e31fd5b47170ec436b8665210bcb3`, según D-36).
 
 **Roles (D-34 §2).** Hay tres roles con sesión: **ADMINISTRADOR**, **ASESOR** y **CLIENTE**. El panel de administración es solo para administradores y asesores; el portal es público en su parte informativa y de cliente en las funciones con cuenta.
 
@@ -200,7 +200,7 @@ Tabla sin imágenes incrustadas. «Sin captura» significa que D-35 no depositó
 **Pasos:**
 
 1. Abra el panel de sus citas: verá sus citas con su estado (pendiente, aprobada, cancelada o completada) según HU-30 / D-34 §7.1.
-2. Para cancelar una cita, use la acción de cancelación (HU-05 / D-34 §6.7): la cita cambia de estado a cancelada **sin borrarse** del registro, y se genera el aviso correspondiente para el asesor (HU-35).
+2. Para cancelar una cita, use la acción de cancelación (HU-05 / D-34 §6.7): la cita cambia de estado a cancelada **sin borrarse** del registro, y se genera la notificación correspondiente al cliente (HU-35; D-34 §6.7: cancelar «notifica al cliente» y pasa a `cancelada` sin borrar el registro).
 
 **Evidencia:** Sin captura depositada de la lista poblada ni del botón de cancelación — el panel de P-07 solo evidencia el estado vacío (§4.3). Respaldo textual: HU-30, HU-05, HU-35 y D-34 §§6.7/7.1.
 
@@ -230,7 +230,7 @@ Tabla sin imágenes incrustadas. «Sin captura» significa que D-35 no depositó
 
 1. Inicie sesión (§2) y abra el chat del asistente.
 2. Escriba su mensaje y envíelo.
-3. Lea la respuesta (HU-39). Si el asistente no reconoce el tema, responde con preguntas frecuentes — FAQ (HU-40) — sin inventar datos.
+3. Lea la respuesta (HU-39). Si el asistente no reconoce el tema, no inventa datos (HU-40).
 4. Consulte su historial de conversación (HU-41) y bórrelo cuando lo desee (HU-42).
 5. Si busca una recomendación por presupuesto, la ayuda de recomendación por presupuesto es HU-43/HU-44, **con el límite HU-44 declarado en la caja de arriba**.
 6. En temas sin coincidencia, la declaración del límite y la derivación a asesoría/cita puede no ocurrir (HU-45 parcial): en ese caso, pida asesoría directamente vía su cita (§4.3).
@@ -298,7 +298,7 @@ Tabla sin imágenes incrustadas. «Sin captura» significa que D-35 no depositó
 1. **Aprobar:** ante una cita solicitada, apruebe para pasarla a aprobada; el cliente recibe el aviso (HU-28 y HU-35).
 2. **Completar:** ante una cita aprobada, complétela registrando la observación, que es obligatoria (HU-29; obligatoriedad en D-34 §6.7).
 
-**Evidencia:** Sin captura depositada — respaldo HU-28, HU-29, HU-35 y D-34 §6.7. El acceso al catálogo como asesor y al chat según rol se documenta en §4.6 y D-34 §7.3, sin captura propia.
+**Evidencia:** Sin captura depositada — respaldo HU-28, HU-29, HU-35 y D-34 §6.7. El acceso al catálogo como asesor y al chat según rol se documenta en §4.6 y D-34 §§5.2/9.1, sin captura propia.
 
 ## 6. Administrador
 
@@ -380,7 +380,7 @@ Tabla sin imágenes incrustadas. «Sin captura» significa que D-35 no depositó
 4. **Alta de asesor:** pulse **+ Nuevo Asesor** (HU-15); el asesor creado puede iniciar sesión y ver su agenda (§5.1). *(Sin captura del formulario de alta.)*
 5. Al pie del menú lateral, **Cerrar sesión** (§2.6).
 
-**Límites (leer antes de actuar):** según D-34 §7.3 **no** existen endpoints de editar o eliminar usuarios ni de cambiar contraseñas. La gestión documentada es listar, buscar y crear asesores (HU-13..15); aunque la tabla muestra un control por fila en ACCIONES, este manual **no** presenta el borrado de usuarios como una operación soportada por el contrato.
+**Límites (leer antes de actuar):** según la observación de D-34 tras §7.5 (artículo REST de usuarios) **no** existen endpoints de editar o eliminar usuarios ni de cambiar contraseñas. La gestión documentada es listar, buscar y crear asesores (HU-13..15); aunque la tabla muestra un control por fila en ACCIONES, este manual **no** presenta el borrado de usuarios como una operación soportada por el contrato.
 
 **Evidencia:** Captura P-05 saneada (copia en `_evidencias/D-37-04-usuarios-roles.png`).
 
@@ -396,7 +396,7 @@ Tabla sin imágenes incrustadas. «Sin captura» significa que D-35 no depositó
 | Vacío | Solo P-07: «No tienes citas registradas» significa cliente aún sin citas y camino a la primera por el propio formulario; no es error ni carga (§4.3) | Solicitar la primera cita (§4.3) |
 | Error | Sin evidencia visual en las capturas depositadas (D-35 §4): ninguna captura muestra un mensaje de fallo | No hay pasos inventados; si el sistema no arranca o un puerto falla, remitirse a la guía instalable D-38 §7. Los códigos del contrato de errores de la API (D-34 §2.1) son contrato técnico, no textos de pantalla |
 | Carga | Sin evidencia visual en las capturas depositadas (D-35 §4): ninguna captura muestra un indicador de carga | Esperar a que la pantalla termine de responder; no se describen indicadores no capturados |
-| Inicio de sesión rechazado | Credenciales incorrectas denegadas (HU-01, §2.3) | Revise la cuenta con quien la creó; no existe recuperación de contraseña documentada (sin endpoint ni pantalla, D-34 §7.3) |
+| Inicio de sesión rechazado | Credenciales incorrectas denegadas (HU-01, §2.3) | Revise la cuenta con quien la creó; no existe recuperación de contraseña documentada (sin endpoint ni pantalla; observación de D-34 tras §7.5) |
 | Sesión expirada | Vuelve al inicio de sesión ante un 401 (HU-11, §2.5) | Volver a iniciar sesión según el rol (§2) |
 
 ## 8. Trazabilidad, glosario mínimo y referencias
