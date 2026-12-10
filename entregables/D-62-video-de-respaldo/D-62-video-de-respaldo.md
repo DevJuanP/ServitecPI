@@ -39,7 +39,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Qué desbloquea al cerrarse
 
-- [D-64 — Ensayo cronometrado](../D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-64 — Ensayo cronometrado](../D-64-ensayo-cronometrado/D-64-ensayo-cronometrado.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Checklist de cierre
 
