@@ -138,3 +138,47 @@ todos los campos:
 - **Alternativas descartadas:** (a) Detenerlo todo sin depositar nada — desperdicia el trabajo documental realizable y verificable contra D-12/D-30. (b) Afirmar en `_fuentes/` que el barrido Python de las 23 tablas se ejecutó — sería falso. (c) Editar a mano la ficha D-03 o `index.html` para simular la regeneración — prohibido por la spec y por `AGENTS.md`.
 - **Motivo / fuente:** Permiso de shell denegado por la sesión (mismo bloqueo ya registrado en D-30 §D); regla del ejecutor de ejecutar el resto, dejar constancia y no inventar el contenido faltante.
 - **Impacto:** Pendiente del orquestador antes del merge: (1) `git restore --source=HEAD --worktree -- entregables/D-02-acta-de-constitucion/D-02-acta-de-constitucion.docx`; (2) re-correr el barrido directo del DOCX si el revisor lo exige; (3) `python build.py` y `python entregables/generar-entregables.py`; (4) commit único `cierra D-03: informe de viabilidad` sin el DOCX de D-02 en el diff. Reversible: al completarse esos pasos, esta DEC queda como constancia histórica de la desviación.
+
+## DEC-007 — El registro de interesados se deposita en Excel con cuatro hojas y transcripción literal en _fuentes/
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-04 — Registro de interesados
+- **Decidió:** planificador
+- **Contexto:** El `contenido` del JSON no fija extensión. La web entrega este tipo de registro en Excel con cuadrante (VanillaPM, ProjectManager), mientras que los documentos narrativos del repo son .md (D-01, D-03, D-12) y los registros .xlsx (D-05, D-20); un .md compañero colisionaría con la ficha generada homónima.
+- **Decisión:** Depositar como único documento real `D-04-registro-de-interesados.xlsx` con cuatro hojas —Registro (8 filas IN-01..IN-08, cuadrante por fórmula), Matriz_PI 2×2, Comunicacion y Metodologia— más `_fuentes/D-04-extraccion-cap2-6-y-tabla4.md`; sin `_evidencias/`, sin DOCX/PDF/MD compañero.
+- **Alternativas descartadas:** (a) Markdown único — el registro tabular exige fórmula de cuadrante auditable y se perdería. (b) DOCX como D-02 — el acta formal no es un registro de interesados. (c) PDF solo — no editable ni auditable. (d) XLSX + MD duplicado — dos fuentes divergibles sin que el contenido lo pida.
+- **Motivo / fuente:** Jerarquía del curso: JSON sin extensión fijada → `AGENTS.md` y precedentes depositados (D-05/D-20 .xlsx) → fuente §2.6/Tabla 11 y Tabla 4 §1.4. Investigación web: VanillaPM y ProjectManager (Excel con cuadrante), Government Analysis Function y Nielsen Norman Group (definiciones poder/interés y cuadrantes de Mendelow).
+- **Impacto:** Dos archivos nuevos en `entregables/D-04-registro-de-interesados/`. Reversible: conversión de formato en D-70 si el consolidado lo exige.
+
+## DEC-008 — Universo cerrado de ocho interesados; equipo como grupo único y patrocinador como rol sin nombre verificado inicialmente
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-04 — Registro de interesados
+- **Decidió:** planificador
+- **Contexto:** §2.6/Tabla 11 aporta 3 directos + 3 indirectos; la Tabla 4 §1.4 incluye a Servitec (organización), ausente en la Tabla 11; D-02 declara al patrocinador como rol supuesto del caso. D-01 §4 lista 4 integrantes del caso Grupo 10, mientras que `plan-de-accion.md` lista 5 actuales prevalentes.
+- **Decisión:** Universo cerrado de 8 filas: 6 de la Tabla 11 + Servitec (organización) de la Tabla 4 (IN-04) + patrocinador como rol supuesto según D-02 (IN-05), sin nombre literal salvo extracción del DOCX de D-02; el equipo entra una sola vez como grupo IN-06; ambas listas literales van a `_fuentes/` con la discrepancia declarada, sin mapeo 1:1; excluidos reguladores, competidores y docente/evaluador por no constar en las fuentes.
+- **Alternativas descartadas:** (a) Solo los 6 de la Tabla 11 — pierde a Servitec (organización) y al patrocinador, que sí constan. (b) El equipo por persona (4 o 5 filas) — duplica IN-06 y fuerza a unificar o inventar entre dos listas discrepantes. (c) Añadir regulador/competidor/docente por plantilla web — serían actores inventados. (d) Omitir al patrocinador por no tener nombre verificado — el rol sí consta en D-02.
+- **Motivo / fuente:** DOCX §2.6 (P[159]/P[161]/P[165], Tabla 11 T10) y §1.4 Tabla 4 T03, vía D-12 Bloques B/C y D-03 Bloque A; JSON D-02 líneas 16-28; `D-01-ficha-propuesta.md` §4 líneas 32-41; `plan-de-accion.md` líneas 12-14 y 32. En la ejecución, el barrido directo del DOCX de D-02 sí extrajo la literalidad «Gerencia General de Servitec (rol supuesto del caso)» (tabla 1 fila 1), que quedó en `_fuentes/`; IN-05 mantiene el rótulo de rol sin atribuir una persona.
+- **Impacto:** Filas IN-01..IN-08 del Registro y bloques 1-4 de `_fuentes/`. Reversible: actualizando IN-05 con una DEC de reemplazo si se decide usar el literal completo como nombre visible.
+
+## DEC-009 — La clasificación poder/interés es juicio declarado del caso con regla binaria sobre escala Alto/Medio/Bajo
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-04 — Registro de interesados
+- **Decidió:** planificador
+- **Contexto:** La `falta` manda construir la matriz poder e interés, pero ninguna fuente puntúa poder ni interés de los actores. Las plantillas web usan escalas 1-5 o Alto/Bajo sin umbral declarado, lo que haría el cuadrante irreproducible.
+- **Decisión:** Clasificar Poder e Interés en Alto/Medio/Bajo (poder = aprobar/bloquear/habilitar; interés = afectación/implicación), con justificación de una oración por fila (columna L). El cuadrante se calcula por fórmula con regla binaria: Alto/Alto = Gestionar de cerca (IN-03, IN-04, IN-06); Alto/no-alto = Mantener satisfecho (IN-05, interés Medio episódico); no-alto/Alto = Mantener informado (IN-01, IN-02); no-alto/no-alto = Monitorear (IN-07, IN-08). «No alto» = Medio o Bajo, declarado en Metodologia.
+- **Alternativas descartadas:** (a) Escala numérica 1-5 poder×interés — falsa precisión sin medición en la fuente. (b) Solo Alto/Bajo — extremos menos defendibles para actores intermedios como asesores (poder Medio) o proveedores (interés Medio). (c) Presentar la clasificación como de la fuente — falso: es construcción exigida por la `falta`.
+- **Motivo / fuente:** Definiciones y cuadrantes de Mendelow según Government Analysis Function y Nielsen Norman Group (Gestionar de cerca alto/alto; Mantener satisfecho alto poder/bajo interés; Mantener informado bajo poder/alto interés; Monitorear bajo/bajo); roles y beneficios de §2.6, Tabla 4, D-01 §4 y D-02.
+- **Impacto:** Columnas G-L de Registro, hoja Matriz_PI y §§2-4 de Metodologia. Reversible: reclasificando con una DEC nueva si cambian los roles.
+
+## DEC-010 — Expectativas y estrategia de comunicación como redacción/propuesta del caso, sin actitud ni datos de contacto inventados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-04 — Registro de interesados
+- **Decidió:** planificador
+- **Contexto:** El `contenido` exige expectativas y estrategia de comunicación, pero la fuente solo aporta beneficios/aportes y mecanismos (portal público, panel administrativo, tablero Trello, ceremonias de sprint, hitos y tabla de aprobación). No constan actitud/compromiso ni datos de contacto, aunque las plantillas web los incluyen.
+- **Decisión:** La Expectativa principal se deriva del beneficio/aporte literal de cada interesado (IN-05 desde su rol en D-02, con beneficio «No consta en la fuente (§2.6)»). La hoja Comunicacion asigna por interesado mensaje, canal/mecanismo, frecuencia/momento concreto, responsable de seguimiento por rol y evidencia/artefacto, rotulada como propuesta del caso; para proveedores el canal es «a acordar con Servitec (organización); no consta canal en la fuente». Sin columnas de actitud ni de contacto.
+- **Alternativas descartadas:** (a) Copiar el beneficio como cita de expectativa — borra la frontera entre transcripción y redacción. (b) Inventar actitudes o correos de ejemplo — datos fabricados. (c) Cadencias vagas tipo «según necesidad» — incumpliría la estrategia de comunicación exigida.
+- **Motivo / fuente:** Beneficios de Tabla 11/Tabla 4 vía D-12/D-03; mecanismos de D-01 §§2/5 y D-02 (hitos y tabla de aprobación); Nielsen Norman Group (actitud como dimensión separada: no suponerla) y ProjectManager/VanillaPM (canal + frecuencia + responsable).
+- **Impacto:** Columna F de Registro, hoja Comunicacion completa y §§3/5 de Metodologia. Reversible: con canales o actitudes reales aportados por la organización y una DEC de reemplazo.

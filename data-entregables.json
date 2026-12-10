@@ -46,11 +46,11 @@
     "id": "D-04",
     "nombre": "Registro de interesados",
     "bloque": 0,
-    "estado": "parcial",
+    "estado": "hecho",
     "momento": "AT1",
     "contenido": "Matriz poder e interés, expectativas y estrategia de comunicación.",
-    "donde": "Beneficiarios directos e indirectos del capítulo 2.6.",
-    "falta": "Construir la matriz poder e interés con los actores ya identificados.",
+    "donde": "Registro de interesados depositado en D-04-registro-de-interesados.xlsx (8 interesados IN-01 a IN-08: los 6 beneficiarios de §2.6/Tabla 11 del informe Grupo 10 —3 directos y 3 indirectos—, Servitec (organización) de la Tabla 4 §1.4 y el patrocinador como rol supuesto según D-02; transcripción literal en _fuentes/D-04-extraccion-cap2-6-y-tabla4.md): matriz poder/interés de Mendelow construida como juicio declarado del caso (Gestionar de cerca: IN-03/IN-04/IN-06; Mantener satisfecho: IN-05; Mantener informado: IN-01/IN-02; Monitorear: IN-07/IN-08), con expectativas derivadas del beneficio de la fuente y estrategia de comunicación propuesta del caso por interesado.",
+    "falta": "",
     "peso": "",
     "dependeDe": [
       "D-01"
