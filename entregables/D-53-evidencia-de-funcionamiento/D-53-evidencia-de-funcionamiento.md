@@ -9,7 +9,7 @@
 | Responsable (plan de acción) | Yaxon Paul Calle Castillo |
 | Depende de | D-51 |
 | Desbloquea a | D-60 |
-| ¿Dependencias cerradas? | No — faltan: D-51 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-53-evidencia-de-funcionamiento/` |
 
 ## Nota del plan de acción
@@ -38,7 +38,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Pendiente (no iniciado)** · JSON: `falta`
+- [D-51 — Integración con la API](../D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 

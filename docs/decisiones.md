@@ -1177,5 +1177,71 @@ todos los campos:
 - **Motivo / fuente:** Spec §6 (comandos simples de uno en uno; declarar el error literal y seguir) y DEC-006.
 - **Impacto:** Constancia en manifiesto §5 y en este registro; pendiente para el orquestador: ninguno sobre el contenido de D-50, salvo que decida re-ejecutar `git rev-parse HEAD` por trazabilidad.
 
+## DEC-101 — Formato de D-51 en Markdown con slug reducido más manifiesto en `_fuentes/`, sin XLSX/JSON/`_evidencias/`
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-51 — Integración con la API
+- **Decidió:** planificador
+- **Contexto:** El JSON D-51 pide extensión que consulta el sistema, con autenticación y mapeo de respuesta; la carpeta ya contiene la ficha generada homónima `D-51-integracion-con-la-api.md`, y las capturas/video corresponden a D-53.
+- **Decisión:** Depositar `D-51-integracion-api.md` y `_fuentes/D-51-manifiesto-fuentes-inventario.md`; sin `_evidencias/`, sin XLSX, sin JSON separado, sin DOCX/PDF ni OpenAPI nuevo.
+- **Alternativas descartadas:** XLSX (sin fórmulas; duplicaría el mapeo y divergiría), JSON de ejemplos (el JSON exportable es D-52), capturas propias (son D-53 y no hubo corrida en vivo).
+- **Motivo / fuente:** `contenido`/`falta` del JSON, `AGENTS.md`, precedentes D-34/D-50 y DEC-096; investigación web de la spec (documentación de integración con ejemplos representativos).
+- **Impacto:** Archivos de `entregables/D-51-integracion-con-la-api/`; reversible renombrando la corrida si D-52/D-53 exigen otra forma.
+
+## DEC-102 — Pin normativo remoto `33a17d8…` con divergencias locales declaradas y lectura sin checkout
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-51 — Integración con la API
+- **Decidió:** planificador
+- **Contexto:** Los clones locales del monorepo están detrás del remoto: `main` local = `ca7dafa…` (2026-10-21, sin backend de chat) y el working tree `feat/paul-cambios` local = `824491c…` (multi-proveedor), mientras `origin` tiene `main` = `feat/paul-cambios` = `33a17d8…` (2026-12-10, DeepSeek único), verificado por GitHub API y contenido crudo en la planificación.
+- **Decisión:** Adoptar como normativo el pin remoto `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` «sin checkout» (lectura por `git show <pin>:<ruta>` o URL cruda de GitHub en ese SHA, registrando método y errores literales); declarar `824491c…` y `ca7dafa…` como divergencias locales no normativas, cada afirmación rotulada con su pin.
+- **Alternativas descartadas:** Documentar solo el working tree (fijaría un estado obsoleto multi-proveedor como vigente); hacer checkout/fetch de una rama ajena en este circuito (toca un clon de otro carril y no hace falta para leer).
+- **Motivo / fuente:** `AGENTS.md` (código en el repo hermano, sin mezclar commits), patrón de pin de D-36/D-50, evidencia de refs remotas y locales levantada en la planificación de D-51.
+- **Impacto:** §§1-2 y manifiesto de D-51; si el remoto avanza sobre `33a17d8…`, la deriva se registra sin re-escribir el pin del documento.
+
+## DEC-103 — Alcance documental de D-51: no «construye» el endpoint; brechas E-03/migración/admin remitidas al monorepo
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-51 — Integración con la API
+- **Decidió:** planificador
+- **Contexto:** El `falta` de D-51 dice «Construir el endpoint de recomendación y conectarlo a la extensión» y el `donde` dice «No existe integración», pero en N1 ya existen `POST /api/chat/mensaje` con `recomendaciones[]` y un front que lo llama; el código vive en el repo hermano y este circuito solo deposita documentos en ServitecPI.
+- **Decisión:** D-51 entrega el documento de integración/verificación por lectura (mapa extensión↔API, autenticación, mapeo, errores, historial, configuración), declara que no hay endpoint dedicado de recomendación en N1 (se resuelve vía `POST /mensaje` + `recomendar()`) y remite como brechas de código del monorepo: corrección E-03, migración `chat_messages`, adopción de `33a17d8…` en clones locales, alineación del componente admin y tests del chat. El `donde` del JSON refleja ese alcance sin atribuir construcción alguna.
+- **Alternativas descartadas:** Afirmar que D-51 construyó el endpoint (falso: preexiste en N1 y este circuito no toca el monorepo); declarar la integración funcionando en vivo (sin corrida ni captura: eso es D-53); omitir las brechas (ocultaría E-03 y la persistencia bloqueada).
+- **Motivo / fuente:** `AGENTS.md` (no mezclar repos), D-34 §9, D-50 §§6/8/9.2/10, D-40 (0/7) y DEC-098/DEC-099, que ya remitían migración y convergencia al carril de código.
+- **Impacto:** §§2, 9 y 11 del documento y el `donde` de cierre; cerrar las brechas exige commits del monorepo (Yaxon, con apoyo de Juan) y su evidencia propia.
+
+## DEC-104 — Ejemplos de payload como bloques ilustrativos anónimos en el Markdown; sin JSON separado ni capturas
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-51 — Integración con la API
+- **Decidió:** planificador
+- **Contexto:** El contrato necesita ejemplos request/response/errores, pero el JSON exportable es D-52 y las capturas/video de funcionamiento D-53; además en esta corrida no se levantan servicios.
+- **Decisión:** Incluir los payloads como bloques cercados dentro de `D-51-integracion-api.md`, rotulados «ejemplo ilustrativo anónimo — no es una captura ni una respuesta real», coherentes con los DTOs de D-34; sin archivo JSON separado, sin `_evidencias/` y sin afirmar captura alguna.
+- **Alternativas descartadas:** JSON de colección/ejemplos aparte (invade D-52 y duplica el contrato); capturas de una corrida improvisada (no autorizada en este circuito y propia de D-53); ejemplos sin rotular (se leerían como respuestas reales).
+- **Motivo / fuente:** D-34 §9.1 (ejemplo de contrato), D-50 §§2/6 (D-52 exporta el JSON), `data-entregables.json` D-53, y la guía web de documentar requests/respuestas representativos (Microsoft Learn, Postman).
+- **Impacto:** §5 y anexo de ejemplos del documento; D-52 y D-53 conservan su alcance intacto.
+
+## DEC-105 — Configuración solo por nombres del pin normativo, sin valores ni secreto JWT
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-51 — Integración con la API
+- **Decidió:** planificador
+- **Contexto:** La configuración del chat se lee de `application.yml` y de los `@Value` del servicio; en L1 persisten además variables Gemini/Watson/`CHAT_PROVIDER`, y D-42 (RS-01) exige no reproducir el secreto JWT por defecto presente en la configuración.
+- **Decisión:** Tabla de configuración solo con nombres del pin N1 (`DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `DEEPSEEK_URL`, propiedades `app.deepseek.*`, y `VITE_API_URL` del front) con su efecto declarado en D-34 §9.1; la divergencia de nombres de L1 se declara sin valores; el secreto JWT se menciona solo como residual RS-01 de D-42, sin nombre de variable con valor ni el valor.
+- **Alternativas descartadas:** Copiar las líneas de configuración tal cual (filtraría defaults sensibles); omitir la configuración (el `contenido` exige autenticación y la integración depende de esas variables); documentar solo L1 (fijaría el esquema multi-proveedor obsoleto como vigente).
+- **Motivo / fuente:** D-42:21 y matriz RS-01/RS-02/RS-08; D-34 §9.1; `AGENTS.md` (datos demo visibles ≠ secretos: las credenciales no se reproducen).
+- **Impacto:** §10 del documento y barrido de secretos del paso previo al JSON; reversible ampliando la tabla si el monorepo añade variables.
+
+## DEC-106 — Shell denegada en esta corrida: error literal consignado y variante de lectura aplicada
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-51 — Integración con la API
+- **Decidió:** ejecutor
+- **Contexto:** En esta corrida, los comandos simples `git ls-remote origin main feat/paul-cambios` y `git show 33a17d8fdd0e31fd5b47170ec436b8665210bcb3:apps/api/src/main/java/com/servitec/controller/ChatController.java` (este último también como `git -C ../SERVITEC-Monorepo show …` y con `workdir` en `../SERVITEC-Monorepo`) fueron denegados con el error literal `{"error":{"type":"permission.rejected","message":"Permission denied: shell"}}`. Comandos simples posteriores (`git status --porcelain`, `git diff --stat`, `python build.py`, `python entregables/generar-entregables.py`) sí se ejecutaron.
+- **Decisión:** Registrar el error literal en el manifiesto (§2) y en esta entrada; continuar con la variante de solo lectura aplicada (refs leídas en disco, GitHub API y URL cruda del pin N1; herramientas de lectura/grep) sin afirmar como ejecutado lo denegado.
+- **Alternativas descartadas:** Repetir el comando denegado en formas compuestas; afirmar su ejecución; detener el entregable cuando el resto de la lectura sí fue posible.
+- **Motivo / fuente:** DEC-100 y §8 de esta spec.
+- **Impacto:** Constancia en manifiesto y en este registro; sin efecto sobre el contenido verificado por las vías alternativas.
+
 
 
