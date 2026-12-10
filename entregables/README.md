@@ -23,8 +23,8 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 30 |
-| Iniciado (`parcial`) | 3 |
+| Completado (`hecho`) | 31 |
+| Iniciado (`parcial`) | 2 |
 | Pendiente (`falta`) | 11 |
 | **Total** | **44** |
 
@@ -42,7 +42,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-03](D-03-informe-de-viabilidad/D-03-informe-de-viabilidad.md) | Informe de viabilidad | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-02](D-02-acta-de-constitucion/D-02-acta-de-constitucion.md) | — |
 | [D-04](D-04-registro-de-interesados/D-04-registro-de-interesados.md) | Registro de interesados | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | — |
 | [D-05](D-05-registro-de-riesgos/D-05-registro-de-riesgos.md) | Registro de riesgos | Completado (terminado) | 0 · Gestión del proyecto | AT1 | [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md) | — |
-| [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) | Informe del proyecto | Iniciado (parcial) | 1 · Informe formal | Final | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md), [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) |
+| [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md) | Informe del proyecto | Completado (terminado) | 1 · Informe formal | Final | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md), [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) |
 | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md) | Diagnóstico y análisis SEPTE | Completado (terminado) | 1 · Informe formal | AT1 | — (raíz) | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md), [D-20](D-20-product-backlog/D-20-product-backlog.md) |
 | [D-12](D-12-objetivos-y-justificacion/D-12-objetivos-y-justificacion.md) | Objetivos y justificación | Completado (terminado) | 1 · Informe formal | AT1 | [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md) | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-20](D-20-product-backlog/D-20-product-backlog.md) |
 | [D-13](D-13-conclusiones-y-aparato-critico/D-13-conclusiones-y-aparato-critico.md) | Conclusiones y aparato crítico | Completado (terminado) | 1 · Informe formal | Final | [D-40](D-40-reporte-de-ejecucion/D-40-reporte-de-ejecucion.md) | [D-10](D-10-informe-del-proyecto/D-10-informe-del-proyecto.md), [D-70](D-70-informe-consolidado/D-70-informe-consolidado.md) |

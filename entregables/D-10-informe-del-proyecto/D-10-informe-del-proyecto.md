@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Iniciado (parcial) · JSON: `parcial` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 1 · Informe formal |
 | Momento | Final |
 | Nivel en la cadena | 6 |
@@ -20,11 +20,11 @@ Documento completo según plantilla Nivel 2: introducción, tres capítulos, cie
 
 ## Dónde está hoy
 
-Informe Grupo 10 con estructura correcta en tres capítulos.
+Informe del proyecto depositado en D-10-informe-proyecto.md: documento completo reencuadrado al curso 02423 según plantilla Nivel 2 (introducción, tres capítulos, cierre y anexos), con mapeo explícito a la estructura real del informe Grupo 10 (capítulos 1-4 y anexo complementario, no tres capítulos literales; extracción de headings/índice/tablas/figuras en _fuentes/D-10-extraccion-estructura-informe.md). Capítulo 1 desde D-11 y §1.4/D-12; Capítulo 2 desde D-12 objetivos/beneficiarios, D-20/D-21/D-26 y síntesis remitidas de D-30 a D-35/D-39; Capítulo 3 desde la fuente §§4.1-4.8 y la evidencia D-22 a D-42 con su estado real (D-27 Done estricto 0, código sin excepción 106/111; D-40 batería bloqueada 0/7; D-41 CI propuesto no instalado; D-42 seguridad por lectura con residuales abiertos, sin conformidad ni despliegue a producción afirmados). Cierre desde D-13: C1-C3/R1-R3 de redacción nueva del curso rotulados y SR-1-SR-5 de §4.8 conservados como conjunto distinto; referencias APA y glosario operativo desde D-13; anexos preliminares remitidos a D-72 con figuras enlazadas a D-30 sin duplicar binarios. Sin DOCX/PDF en esta corrida: D-70 consolidará editable y PDF.
 
 ## Qué falta para cerrarlo
 
-Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -46,8 +46,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Reencuadrar al curso 02423 y consolidar con la nomenclatura del curso.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-10-informe-del-proyecto/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).

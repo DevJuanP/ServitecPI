@@ -1078,3 +1078,49 @@ todos los campos:
 - **Motivo / fuente:** Conteo-compuerta de la extracción (ubicaciones P[35]–P[38]/P[45] y barrido completo en `_fuentes` §§A–G); DEC-088 (verbatim de la fuente más notas de estado, aquí sin texto final de la fuente que conservar en §§2–3.1); evidencia D-27 (Done estricto 0, código 106/111, ritmo 26,50 vs. 27,75 supuesta), D-40 (batería bloqueada 0/7), D-28 (registro documental condensado), D-42/D-41 (brechas de seguridad y CI no instalado).
 - **Impacto:** §§1–3 redactados de nuevo (C1–C3 y R1–R3 del curso, §4.8 conservado en §3.2), §4/§5/§6 actualizados, `donde` y `estado` del JSON de D-13 a hecho. DEC-087…DEC-090 quedan intactas: DEC-090 queda superseded por esta decisión, sin reescribirse. Reversible: si el equipo completa en el informe las secciones finales anunciadas, una DEC nueva con re-extracción repondría la transcripción literal sin borrar esta entrada.
 
+## DEC-092 — El informe D-10 se deposita en Markdown de slug reducido, con extracción de estructura en _fuentes/ y sin DOCX/PDF/XLSX/evidencias
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-10 — Informe del proyecto
+- **Decidió:** planificador
+- **Contexto:** El contenido del JSON no fija extensión y pide un documento completo según plantilla Nivel 2 (introducción, tres capítulos, cierre y anexos). La práctica académica entrega este tipo de informe en Word/PDF, pero los documentos narrativos ya depositados en el repositorio —D-11, D-12, D-13, D-26, D-30, D-37, D-38— están en Markdown auditable por línea, y un `.md` con el slug completo de la carpeta colisionaría con la ficha generada homónima.
+- **Decisión:** Único documento real `D-10-informe-proyecto.md` (slug reducido, patrón D-03/D-12/D-13) y el insumo auditable `_fuentes/D-10-extraccion-estructura-informe.md` (barrido directo de headings/índice/tablas/figuras del DOCX fuente, ejecutado en esta corrida); sin `_evidencias/`, sin DOCX/PDF/XLSX. El editable/PDF final del consolidado corresponde a D-70.
+- **Alternativas descartadas:** (a) DOCX/PDF estilo plantilla web — no auditable por línea y ajeno a los precedentes del bloque. (b) `.md` con el slug completo de la carpeta — colisiona con la ficha generada. (c) XLSX — el contenido es un informe narrativo, no un registro tabular. (d) Sin `_fuentes/` — la estructura, headings y conteos no serían cotejables con la fuente.
+- **Motivo / fuente:** Jerarquía del curso: JSON sin extensión fijada → `AGENTS.md` y precedentes D-11/D-12/D-13/D-26/D-30 → fuente. Investigación web de la planificación (Purdue OWL, *Report Sections* y *General Format* APA; Birkbeck *Report Structure* para software; FHSU *Report #3*): la web informa orden y contenido de las secciones, no impone la extensión del repositorio.
+- **Impacto:** Dos archivos nuevos en `entregables/D-10-informe-del-proyecto/` y el texto `donde` al cerrar. Reversible: conversión a DOCX/PDF en D-70.
+
+## DEC-093 — La plantilla Nivel 2 se cumple con tres macrocapítulos mapeados explícitamente a los cuatro capítulos reales de la fuente, sin renumerarla en silencio
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-10 — Informe del proyecto
+- **Decidió:** planificador
+- **Contexto:** El `contenido` del JSON pide introducción, tres capítulos, cierre y anexos, y su `donde` previo afirmaba «estructura correcta en tres capítulos». Pero el barrido directo ejecutado en esta corrida demuestra que la fuente real tiene **cuatro** capítulos —1 Diagnóstico (P[49]), 2 Descripción del proyecto (P[88]), 3 Desarrollo del proyecto (P[172]) y 4 Implementación técnica y estado actual del prototipo (P[212])— más anexo complementario (P[239]); su propia introducción afirma «tres capítulos» (P[46]) pero el cuerpo continúa con el capítulo 4, y el índice (P[19]–P[40]) no lo anuncia. Forzar tres capítulos borrando el cuarto falsearía la fuente; quedarse en cuatro incumpliría la macroestructura pedida sin explicarla.
+- **Decisión:** D-10 usa tres macrocapítulos —1 Diagnóstico y justificación = fuente Cap. 1; 2 Análisis, diseño y planificación = fuente Caps. 2 y 3; 3 Implementación, ejecución y estado actual = fuente Cap. 4 (§§4.1–4.8)— con tabla de mapeo en la Nota de alcance y procedencia capítulo/epígrafe fuente o entregable del curso en cada bloque (Anexo C). No se afirma que la fuente tenga tres capítulos literales y no se renumera la fuente en silencio.
+- **Alternativas descartadas:** (a) Repetir «tres capítulos» como descripción de la fuente — contradice el barrido directo y D-30 §B. (b) Renumerar la fuente 1–3 en silencio — pierde la trazabilidad P[212]–P[238] del capítulo 4. (c) Cuatro macrocapítulos sin mapeo — incumple el contenido sin justificar el desvío.
+- **Motivo / fuente:** `contenido`/`falta` del registro D-10 en `data-entregables.json` (con el `donde` previo corregido al cerrar); barrido directo depositado en `_fuentes/D-10-extraccion-estructura-informe.md` §§A–B; D-30 `_fuentes` §B.1 (capítulo 4); D-12 `_fuentes` (Caps. 1–2); D-39 `_fuentes` (§3.2.4); D-13 `_fuentes` §D.
+- **Impacto:** Nota de alcance, Anexo C y todas las remisiones `P[]`/`T[]` del informe. Reversible: D-70 puede reordenar la paginación formal conservando el mapeo declarado.
+
+## DEC-094 — «Completo» se cumple como informe consolidado legible con remisiones, integrando el cierre de D-13 y sin duplicar los cuerpos de D-20 a D-42
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-10 — Informe del proyecto
+- **Decidió:** planificador
+- **Contexto:** D-10 debe leerse completo y coherente, pero el detalle vive en entregables ya cerrados y auditables (backlog XLSX de D-20, release de D-21, acuerdo DoR/DoD de D-26, arquitectura de D-30, API de D-34, pruebas bloqueadas de D-40, seguridad de D-42, CI propuesto de D-41). Copiar esos cuerpos crearía un segundo repositorio divergible; transcribir íntegro el DOCX del Grupo 10 reproduciría además secciones finales inexistentes y estados superados por la evidencia posterior (D-27/D-40/D-28/D-42/D-41).
+- **Decisión:** D-10 integra de forma legible la macroestructura completa y remite por ruta exacta (carpeta/archivo) el detalle de cada pieza; incorpora íntegros solo el cierre nuclear de D-13 —C1–C3, R1–R3 y las nueve referencias— y en forma condensada el glosario operativo y las cinco viñetas de §4.8 conservadas como conjunto distinto. Sin copiar el DOCX fuente ni los cuerpos técnicos de D-20…D-42.
+- **Alternativas descartadas:** (a) Transcripción integral del DOCX — falsea el estado actual y duplica 276 párrafos/23 tablas ya extraídos por pieza. (b) Solo un índice de remisiones — no se leería como documento completo. (c) Pegar íntegros D-20…D-42 — dos fuentes divergibles y un diff incontrolable.
+- **Motivo / fuente:** Dependencias D-11/D-12/D-13 hechas; precedentes de consolidación con remisión (D-30, D-34, D-37); FHSU *Report #3* (informe autocontenido y trazable sin duplicar lo repetitivo, según la investigación de la planificación); DEC-091.
+- **Impacto:** Extensión y estructura de `D-10-informe-proyecto.md`, Anexo C de trazabilidad y el texto `donde` al cerrar. Reversible: D-70 puede expandir anexos con cuerpos completos si la rúbrica final lo exige, renumerando vía D-72.
+
+## DEC-095 — Las figuras se remiten por ruta a D-30/D-35 y no se duplican binarios en D-10
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-10 — Informe del proyecto
+- **Decidió:** planificador
+- **Contexto:** La Figura 1 de la arquitectura de la fuente (caption P[217] de este barrido, imagen P[216]) ya está depositada como imagen `assets/servitec/01-arquitectura-monorepo.png` y como copia en `entregables/D-30-documento-de-arquitectura/_evidencias/D-30-arquitectura-monorepo.png`; las capturas de prototipos y manual viven en D-35 y D-37. Copiarlas en D-10 crearía binarios duplicados sin procedencia nueva.
+- **Decisión:** D-10 no crea `_evidencias/` ni copia PNG alguno. La Figura 1 se enlaza por ruta relativa (`../D-30-documento-de-arquitectura/_evidencias/D-30-arquitectura-monorepo.png`) con su pie de procedencia (fuente Figura 1, `assets/servitec/01-arquitectura-monorepo.png`, copia en D-30); el resto de figuras se remite a las carpetas dueñas (D-35, D-37, D-28, D-40).
+- **Alternativas descartadas:** (a) Copiar la infografía y las capturas a un `_evidencias/` de D-10 — duplica binarios y rompe la trazabilidad de D-30/D-35. (b) No mostrar ninguna figura — pierde la legibilidad del Capítulo 3. (c) Redibujar un diagrama nuevo — introduciría elementos no constatados en las fuentes.
+- **Motivo / fuente:** Campo `donde` de D-30 en el JSON; D-30 `_fuentes` §C (lectura de la infografía) y `D-30-arquitectura-monorepo.md` (Figura 1); regla de destino de `AGENTS.md` (la evidencia vive en la carpeta del entregable dueño). Barrido de esta corrida (`_fuentes` §C): la Figura 1 es la única figura numerada de la fuente.
+- **Impacto:** Enlace Markdown en la sección 3.1 y fila 2 del Anexo B. Reversible: D-70 puede incorporar copias finales en el paquete impreso declarando su procedencia.
+
+
+
