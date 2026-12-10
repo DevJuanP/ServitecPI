@@ -1695,3 +1695,58 @@ todos los campos:
 - **Motivo / fuente:** Manifiesto `_fuentes/D-64-manifiesto-fuentes-inventario.md` §1; precedente DEC-145 (D-61).
 - **Impacto:** Constancia honesta en manifiesto y, si aplica, aquí. Reversible por naturaleza al no constarse nuevas denegaciones.
 
+## DEC-151 — D-71 se deposita como un único `.zip` con LEEME interno + manifiesto en `_fuentes/`, sin `_evidencias/`
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-71 — Paquete de entrega
+- **Contexto:** El `contenido` («Informe editable, desarrollos y presentación») y la `falta` («Armar la carpeta comprimida final») mandan carpeta comprimida sin fijar nombre ni estructura; la web entrega este paquete como directorio `submission` comprimido con reporte, código y README (IIT Bombay CS 748; GitHub Docs sobre archivos por commit).
+- **Decisión:** Artefacto único `D-71-paquete-de-entrega.zip` con estructura cerrada `00-LEEME.md`, `01-Informe/`, `02-Desarrollos/SERVITEC-Monorepo-33a17d8/`, `03-Presentacion/`; manifiesto `_fuentes/D-71-manifiesto-fuentes-inventario.md` con el SHA-256 del zip (no puede ir dentro). Sin `_evidencias/` ni copias sueltas.
+- **Alternativas descartadas:** (a) Zip anidado del código dentro del zip — opaco para el evaluador. (b) Solo referencia de clonación — no satisface «desarrollos» dentro de la carpeta comprimida. (c) Carpeta sin comprimir — contradice la `falta`.
+- **Motivo / fuente:** JSON D-71 líneas 639-648; `AGENTS.md:7-25`; precedentes DEC-137/DEC-141; investigación web citada en la spec §2.
+- **Impacto:** Dos archivos nuevos en `entregables/D-71-paquete-de-entrega/`. Reversible regenerando el zip desde el manifiesto.
+
+## DEC-152 — Lista cerrada del paquete: informe DOCX+PDF+MD, PPTX + guion D-61 de apoyo, snapshot del pin; fuera D-62/D-64/D-72 y el resto del repo
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-71 — Paquete de entrega
+- **Contexto:** «Desarrollos» no está definido en ninguna fuente (barrido literal en todo el repo = solo la ficha D-71 y el plan); había que decidir si entran PDF/MD del informe y documentos de apoyo de la presentación.
+- **Decisión:** Entran: D-70 en DOCX (editable), PDF (render) y MD fuente; D-60 PPTX más D-61 guion del orador como apoyo declarado de la presentación; snapshot de código del pin N1. Quedan fuera D-62, D-64, D-72, demás cuerpos D-xx, `index.html`/fichas y dump de BD, con los motivos de la spec §3.
+- **Alternativas descartadas:** (a) Solo DOCX — pierde el PDF de lectura que D-70 ya depositó y la fuente MD reproducible (DEC-130). (b) PPTX solo sin guion — el orador no tendría su texto en el paquete. (c) Todo el repo de inventario — duplicaría cuerpos ya remitidos en el informe.
+- **Motivo / fuente:** `contenido`/`dependeDe` de D-71 (D-70/D-36/D-60); DEC-130, DEC-136, DEC-137, DEC-141; JSON D-62/D-64/D-72 (alcances y estado).
+- **Impacto:** Miembros del zip según spec §1. Reversible con DEC de reemplazo antes de la entrega física.
+
+## DEC-153 — La fuente de «desarrollos» es el zipball del pin normativo N1 `33a17d8…`, re-empaquetado limpio; coinciden D-36 y DEC-102
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-71 — Paquete de entrega
+- **Contexto:** D-36 fijó `main@33a17d8fdd0e31fd5b47170ec436b8665210bcb3` (identificación líneas 11-13), idéntico al pin normativo N1 de DEC-102 auditado por D-34/D-51/D-52/D-53/D-70; el working tree local es L1 `824491c…` (divergente) y `main` local L2 `ca7dafa…` (sin chat). La API web de esta sesión confirmó el repo público, el commit y su árbol.
+- **Decisión:** Descargar el archivo del commit por HTTPS (URLs ordenadas de la spec §6 paso 3) a un temporal fuera de ambos repos, filtrarlo y re-empaquetarlo dentro del zip final bajo `SERVITEC-Monorepo-33a17d8/` con `PIN.txt`. Se declara que el zipball de GitHub no contiene historial (GitHub Docs) y que la identidad registrable es el SHA-256 de nuestro zip final.
+- **Alternativas descartadas:** (a) Snapshot del árbol local L1 como vía principal — fijaría código multi-proveedor no normativo. (b) Solo URL de clonación — insuficiente frente a la `falta`. (c) Checkout del pin en el clon ajeno — prohibido en este circuito e innecesario.
+- **Motivo / fuente:** D-36 líneas 9-13 y 75-83; DEC-102; GitHub Docs «Downloading source code archives»; API del repo/commit/árbol consultada en la planificación.
+- **Impacto:** Carpeta `02-Desarrollos/` y su procedencia en manifiesto/`donde`. Reversible cambiando la vía con DEC de reemplazo.
+
+## DEC-154 — Exclusión dura de todo `.env*` (están versionados en el pin) y redacción de secretos en la copia; seeds demo verbatim
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-71 — Paquete de entrega
+- **Contexto:** Contrariamente a lo supuesto, el zipball del pin **sí** trae `.env` reales versionados (árbol remoto del pin: `.env` raíz y `apps/admin/.env`; `.gitignore` del monorepo líneas 7-9). Además el código retiene un default de secreto JWT (residual D-42 RS-01).
+- **Decisión:** Excluir por nombre todo basename `.env*` (incl. `.env.example`), `.git`, `node_modules`, `dist`, `build`, `target` y patrones de la spec §4, registrando rutas excluidas sin valores. En texto retenido fuera de `db/migrations/`, vaciar valores no vacíos de `*_API_KEY=*`/`*_PASSWORD=*`/`JWT_SECRET=*` y el default `${JWT_SECRET:…}`, registrando archivo+patrón+conteo. Seeds `R__*.sql` verbatim (hash demo ya en D-33; ningún valor se transcribe en textos D-71).
+- **Alternativas descartadas:** (a) Incluir el zipball crudo — filtraría credenciales de desarrollo versionadas. (b) Excluir también los seeds — el snapshot no podría levantar la demo. (c) No redactar el default JWT — contradice la regla dura de secretos del paquete.
+- **Motivo / fuente:** Árbol/API del pin y `.gitignore:7-15` leídos en la planificación; D-42 RS-01; DEC-105/DEC-110 (solo nombres de variables); DEC-125 (hash demo no transcrito).
+- **Impacto:** El snapshot difiere del árbol del pin exactamente en las exclusiones/redacciones listadas en el manifiesto. Reversible solo con DEC de reemplazo y re-barrido completo.
+
+## DEC-156 — (CONDICIONAL: anexar solo si hay denegación constatada literal) Denegación de shell/red en los pasos mecánicos
+
+- **Fecha:** 2026-12-10
+- **Decidió:** planificador
+- **Entregable:** D-71 — Paquete de entrega
+- **Contexto:** En esta corrida, los comandos simples afectados devolvieron literalmente `Permission denied: shell` (o el error de red equivalente), consignado en el manifiesto §1.
+- **Decisión:** Registrar el literal, ejecutar la contingencia prevista de la spec (comando simple alternativo o `python -c`, en ese orden) y no afirmar como ejecutado lo denegado.
+- **Alternativas descartadas:** Repetir en bucle; afirmar pasos sin literal; detener el entregable cuando el resto sí es ejecutable.
+- **Motivo / fuente:** DEC-006, DEC-100, DEC-106, DEC-145, DEC-150.
+- **Impacto:** Constancia en manifiesto y aquí; ningún contenido se da por verificado sin literal.
+
