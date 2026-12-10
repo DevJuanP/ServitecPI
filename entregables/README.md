@@ -23,13 +23,13 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 
 | Estado | Cantidad |
 | --- | --- |
-| Completado (`hecho`) | 21 |
-| Iniciado (`parcial`) | 8 |
+| Completado (`hecho`) | 22 |
+| Iniciado (`parcial`) | 7 |
 | Pendiente (`falta`) | 15 |
 | **Total** | **44** |
 
 - **Raíces** (sin dependencias, atacables de inmediato): [D-01](D-01-ficha-de-propuesta/D-01-ficha-de-propuesta.md), [D-11](D-11-diagnostico-y-analisis-septe/D-11-diagnostico-y-analisis-septe.md), [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md), [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md), [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md), [D-38](D-38-guia-de-instalacion/D-38-guia-de-instalacion.md)
-- **Raíces aún no cerradas** — conviene cerrarlas primero porque desbloquean el resto: D-33
+- **Raíces aún no cerradas** — conviene cerrarlas primero porque desbloquean el resto: ninguna
 - **Ruta crítica** (11 eslabones, fija el plazo mínimo): D-11 → D-12 → D-20 → D-39 → D-40 → D-13 → D-10 → D-70 → D-60 → D-61 → D-64
 - **Los que más desbloquean**: D-36 (5); D-20 (4); D-01 (3); D-11 (3); D-22 (3); D-34 (3)
 
@@ -58,7 +58,7 @@ al cerrarse. Una carpeta por entregable, con un `.md` homónimo dentro.
 | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | Documento de arquitectura | Completado (terminado) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md), [D-42](D-42-documento-de-seguridad/D-42-documento-de-seguridad.md) |
 | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md) | Modelo de datos | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) |
 | [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) | Diccionario de datos | Pendiente (no iniciado) | 3 · Entregables técnicos | AT2 | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md), [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | — |
-| [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | Scripts de base de datos | Iniciado (parcial) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md), [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) |
+| [D-33](D-33-scripts-de-base-de-datos/D-33-scripts-de-base-de-datos.md) | Scripts de base de datos | Completado (terminado) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-31](D-31-modelo-de-datos/D-31-modelo-de-datos.md), [D-32](D-32-diccionario-de-datos/D-32-diccionario-de-datos.md) |
 | [D-34](D-34-especificacion-de-api/D-34-especificacion-de-api.md) | Especificación de API | Completado (terminado) | 3 · Entregables técnicos | AT2 | [D-30](D-30-documento-de-arquitectura/D-30-documento-de-arquitectura.md) | [D-39](D-39-plan-de-pruebas/D-39-plan-de-pruebas.md), [D-50](D-50-diseno-del-asistente/D-50-diseno-del-asistente.md), [D-51](D-51-integracion-con-la-api/D-51-integracion-con-la-api.md) |
 | [D-35](D-35-prototipos-de-interfaz/D-35-prototipos-de-interfaz.md) | Prototipos de interfaz | Completado (terminado) | 3 · Entregables técnicos | AT2 | — (raíz) | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md) |
 | [D-36](D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada.md) | Aplicación desarrollada | Completado (terminado) | 3 · Entregables técnicos | Final | — (raíz) | [D-37](D-37-manual-de-usuario/D-37-manual-de-usuario.md), [D-41](D-41-plan-de-integracion-continua/D-41-plan-de-integracion-continua.md), [D-62](D-62-video-de-respaldo/D-62-video-de-respaldo.md), [D-63](D-63-datos-de-demostracion/D-63-datos-de-demostracion.md), [D-71](D-71-paquete-de-entrega/D-71-paquete-de-entrega.md) |
