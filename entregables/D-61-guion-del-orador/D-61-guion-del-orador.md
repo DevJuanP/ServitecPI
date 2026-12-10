@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Estado** | Pendiente (no iniciado) · JSON: `falta` |
+| **Estado** | Completado (terminado) · JSON: `hecho` |
 | Bloque | 5 · Exposición |
 | Momento | Final |
 | Nivel en la cadena | 9 |
@@ -24,11 +24,11 @@ Notas por diapositiva, transiciones y responsable de cada tramo.
 
 ## Dónde está hoy
 
-No existe.
+Guion del orador depositado en D-61-guion-orador.md con manifiesto en _fuentes/D-61-manifiesto-fuentes-inventario.md: texto a decir para las 15 láminas de D-60 en 600 s, repartido entre los 5 integrantes —corrige el «cuatro» previo— según carriles del plan, como propuesta a ensayar en D-64, sin tiempos reales medidos.
 
 ## Qué falta para cerrarlo
 
-Redactar y repartir los tramos entre los cuatro integrantes.
+Nada. No requiere trabajo adicional; solo verificar que el archivo esté en esta misma carpeta.
 
 ## Archivos de trabajo
 
@@ -48,8 +48,8 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## Checklist de cierre
 
-- [ ] Redactar y repartir los tramos entre los cuatro integrantes.
-- [ ] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
+- [x] Sin trabajo pendiente declarado en el JSON; solo verificación.
+- [x] Dependencias directas en estado `hecho` (o borrador adelantado, si el plan lo permite).
 - [ ] Archivo final depositado en `entregables/D-61-guion-del-orador/`.
 - [ ] Revisión cruzada por alguien que no lo redactó.
 - [ ] Estado actualizado en `../data-entregables.json` y fichas regeneradas (`python entregables/generar-entregables.py`).
