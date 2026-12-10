@@ -1243,5 +1243,60 @@ todos los campos:
 - **Motivo / fuente:** DEC-100 y §8 de esta spec.
 - **Impacto:** Constancia en manifiesto y en este registro; sin efecto sobre el contenido verificado por las vías alternativas.
 
+## DEC-107 — D-52 es un JSON autoral con esquema propio `servitec.skill/v1`, construido desde D-50/D-34/D-51 y no exportado de ninguna consola
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-52 — JSON del skill
+- **Decidió:** planificador
+- **Contexto:** El `contenido` dice «Archivo exportado desde la herramienta», pero no se usa Watson (DEC-023), no hay consola Dialogflow/Watson en el repo ni en el pin N1, y el proveedor efectivo es un backend propio (DeepSeek por créditos + `local`).
+- **Decisión:** Depositar un JSON de configuración autoral y versionado en el repo, con esquema propio declarado `servitec.skill/v1`, construido desde D-50 (§§4–8), D-34 §9 y D-51 (pin N1); su procedencia se redacta honestamente como «construido en esta corrida», nunca como exportación de consola.
+- **Alternativas descartadas:** (a) Fingir una estructura de skill Watson/Dialogflow (workspaceId, ZIP Dialogflow CX): falsearía una exportación inexistente e importaría un formato de herramienta no usada. (b) No entregar JSON y declarar el punto imposible: el `contenido` y `AGENTS.md` lo exigen como JSON de configuración del asistente.
+- **Motivo / fuente:** `contenido`/`falta` de D-52 en `data-entregables.json`; `AGENTS.md` («D-52 = JSON de configuración del asistente exportado; D-50 documenta la equivalencia»); DEC-023; D-50 §2 (Mapa a D-52); investigación web W1–W4 de la spec.
+- **Impacto:** `D-52-skill-asistente.json` (raíz `schema: servitec.skill/v1`) y su manifiesto; reversible renombrando el esquema con una DEC de reemplazo.
+
+## DEC-108 — Nombre `D-52-skill-asistente.json` (slug reducido) más manifiesto en `_fuentes/`, sin `_evidencias/`
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-52 — JSON del skill
+- **Decidió:** planificador
+- **Contexto:** La carpeta ya contiene la ficha generada `D-52-json-del-skill.md`; un JSON con ese mismo slug sería ambiguo frente a la ficha, y el JSON no puede llevar procedencia ni correspondencia.
+- **Decisión:** Depositar `D-52-skill-asistente.json` en la raíz de la carpeta y `_fuentes/D-52-manifiesto-fuentes-inventario.md` con correspondencia, validación y salvedades; sin `_evidencias/` y sin segundo `.md` en la raíz.
+- **Alternativas descartadas:** (a) `D-52-json-del-skill.json`: colisión conceptual con la ficha homónima. (b) JSON solo: sin dónde declarar procedencia honesta ni trazabilidad auditable. (c) `.md` en la raíz: duplicaría al manifiesto y se confundiría con la ficha.
+- **Motivo / fuente:** `AGENTS.md` (nombre repitiendo el identificador; `_fuentes/` solo si hay manifiesto); precedentes D-50 (`D-50-diseno-asistente.md`) y D-51 (`D-51-integracion-api.md`) con manifiesto en `_fuentes/`.
+- **Impacto:** Dos archivos nuevos en `entregables/D-52-json-del-skill/`; reversible renombrando sin tocar el contenido.
+
+## DEC-109 — Enunciados literales de D-50 con anotación `{entidad:valor}` conservada y `parametros[]` derivados
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-52 — JSON del skill
+- **Decidió:** planificador
+- **Contexto:** D-50 §4 deposita los enunciados con la entidad anotada entre llaves junto a un valor de ejemplo; hay que elegir si el JSON los lleva literales, con `@entidad` al estilo Watson o separados en `ejemplos` + `parametros`.
+- **Decisión:** Cada ejemplo lleva `texto` literal de D-50 §4 con sus llaves `{entidad:valor}` intactas y `parametros[]` derivados mecánicamente de esas llaves (entidad y valor como cadena, en orden de aparición; `[]` si no hay llaves). Conteos cerrados: 8/12/8/8/8/8 = 52.
+- **Alternativas descartadas:** (a) Reescribir con `@entidad`: rompe la convención depositada y la consistencia que exige W2 para referencias directas. (b) Solo texto sin parámetros: pierde la extracción auditable de entidades por ejemplo. (c) Inventar enunciados nuevos: contradice «D-52 exporta, no redefine» (D-50 §9.2).
+- **Motivo / fuente:** D-50 §4 (`:36` convención de anotación; enunciados `:44-142`) y §9.2; W2 (consistencia de referencias a entidades).
+- **Impacto:** Campo `ejemplos[]` de cada intención en el JSON; reversible regenerando `parametros` desde `texto`, que es la fuente literal.
+
+## DEC-110 — Configuración solo por nombres de variable en el JSON, sin valores ni secretos
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-52 — JSON del skill
+- **Decidió:** planificador
+- **Contexto:** El bloque `proveedor` debe describir la configuración DeepSeek/`local`, pero el pin y D-42 (RS-01) prohíben reproducir valores de `.env`, claves de API o el secreto JWT.
+- **Decisión:** El JSON nombra solo `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `DEEPSEEK_URL` y las propiedades `app.deepseek.*` de N1, con su efecto (D-34 §9.1); ningún valor, modelo concreto, URL con credenciales ni secreto aparece en el JSON ni en el manifiesto.
+- **Alternativas descartadas:** (a) Copiar valores de configuración del monorepo: filtraría secretos. (b) Omitir la configuración: el `proveedor` quedaría sin trazabilidad al contrato.
+- **Motivo / fuente:** DEC-105; D-42 RS-01/RS-02/RS-08; D-51 §9 y manifiesto §5 (barrido de secretos).
+- **Impacto:** Bloque `proveedor` del JSON y barrido previo al cierre del JSON en `data-entregables.json`; reversible ampliando solo con nombres nuevos que añada el monorepo.
+
+## DEC-111 — (Condicional) Shell denegada en la validación: error literal consignado y validación pendiente declarada
+
+- **Fecha:** 2026-12-10
+- **Entregable:** D-52 — JSON del skill
+- **Decidió:** ejecutor
+- **Contexto:** El comando simple `python -m json.tool entregables/D-52-json-del-skill/D-52-skill-asistente.json` fue denegado con el error literal `{"error":{"type":"permission.rejected","message":"Permission denied: shell"},"content":[]}`.
+- **Decisión:** Registrar el error literal en el manifiesto (§5) y en esta entrada; declarar la validación mecánica como **no ejecutada** en esta corrida (sin afirmar lo denegado), quedando la re-ejecución del comando como verificación pendiente del revisor/orquestador con shell disponible. El resto de pasos realizables sin shell se ejecutó igualmente.
+- **Alternativas descartadas:** Repetir el comando denegado en formas compuestas; afirmar la validación como ejecutada; detener el entregable cuando el JSON es verificable por lectura y conteos.
+- **Motivo / fuente:** DEC-100 y DEC-106 (patrón de shell denegada) y §6 de esta spec.
+- **Impacto:** Constancia en manifiesto y en este registro; al ejecutarse la validación con shell, esta entrada queda como constancia histórica de la desviación.
+
 
 
