@@ -11,7 +11,7 @@
 | Responsable (plan de acción) | Sebastian Alejandro Alegria Quispe (titular) |
 | Depende de | D-39 |
 | Desbloquea a | D-13 |
-| ¿Dependencias cerradas? | No — faltan: D-39 |
+| ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-40-reporte-de-ejecucion/` |
 
 ## Nota del plan de acción
@@ -40,7 +40,7 @@ Esta ficha `.md` es solo seguimiento: se regenera desde el JSON, no se edita a m
 
 ## De qué depende
 
-- [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Iniciado (parcial)** · JSON: `parcial`
+- [D-39 — Plan de pruebas](../D-39-plan-de-pruebas/D-39-plan-de-pruebas.md) — **Completado (terminado)** · JSON: `hecho`
 
 ## Qué desbloquea al cerrarse
 
