@@ -20,7 +20,7 @@ Objetivos SMART con indicador y fórmula; justificación con beneficiarios.
 
 ## Dónde está hoy
 
-Objetivo general, tres específicos SMART con fórmula y matriz de verificación.
+Objetivo general, tres específicos SMART con fórmula y matriz de verificación, extraídos literalmente de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx y depositados en D-12-objetivos-justificacion.md (transcripción en _fuentes/D-12-extraccion-objetivos-justificacion.md).
 
 ## Qué falta para cerrarlo
 
