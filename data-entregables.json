@@ -139,7 +139,7 @@
     "estado": "hecho",
     "momento": "AT1",
     "contenido": "Cuarenta historias o más con identificador, prioridad, puntos y criterios de aceptación.",
-    "donde": "45 historias (HU-01 a HU-45) en D-20-product-backlog.xlsx, con prioridad, puntos Fibonacci y criterios de aceptación; auditoría de código: 44 hechas, HU-45 parcial.",
+    "donde": "45 historias (HU-01 a HU-45) en D-20-product-backlog.xlsx (hojas Carátula, Product Backlog, Resumen y Funciones fuera del backlog), con prioridad, puntos Fibonacci y criterios de aceptación; reauditoría de código 2026-12-15 contra los tres repositorios finales (rama main: Fron-Servitec @ 163cf4e9d0d055ffaa932dc70186d17554291760, Servitec-admin-front @ da7b5c28b94abc8a0e9afc4c48490ad95babf544, Servitec-api @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152): 44 hechas en código (42 exactas y 2 con observación: HU-18* sin endpoint dedicado y HU-44 con E-03 vigente —si ningún producto cabe en presupuesto recomienda igual fuera; DeepSeek + respaldo local—) y 1 parcial (HU-45: sin derivación automática a cita; escalamiento solo explícito en POST /api/chat/escalar); funciones nuevas fuera del backlog en hoja propia (escalamiento, feedback, analytics solo admin, rate limit 20/min y 300/día con 429, DeepSeek y respaldo local, persistencia chat_messages por Hibernate y V5); notas 1–8; borrador histórico conservado como procedencia; auditoría por lectura sin ejecutar pruebas ni smoke; sin manifiesto/hashes propios.",
     "falta": "",
     "peso": "",
     "dependeDe": [
