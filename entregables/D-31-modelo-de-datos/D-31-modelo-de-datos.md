@@ -18,7 +18,7 @@ Diagrama entidad-relación con cardinalidades y claves.
 
 ## Dónde está hoy
 
-Diagrama entidad-relación físico depositado en D-31-modelo-datos.drawio (fuente editable draw.io, XML plano mxfile: 9 tablas, 9 relaciones FK reales con cardinalidades (mín,máx) y claves PK/FK/UQ) y explicado/auditable en D-31-modelo-datos.md (inventario por tabla desde V1-V4 de D-33, tabla R-01..R-09 con evidencia DDL línea a línea y bloque Mermaid de lectura); sin PNG/SVG exportado en esta corrida (no se rotula un dibujo manual como draw.io).
+Diagrama entidad-relación físico depositado en D-31-modelo-datos.drawio (fuente editable draw.io, XML plano mxfile: 10 tablas en runtime —9 creadas por Flyway V1-V4— más chat_messages creada por Hibernate ddl-auto=update, 9 relaciones FK reales con cardinalidades (mín,máx) y claves PK/FK/UQ; chat_messages con 8 campos e índice idx_chat_messages_usuario, sin FK declarada) y explicado/auditable en D-31-modelo-datos.md (inventario por tabla desde V1-V4 de D-33 y V5__chat_feedback.sql, entidad ChatMessage de Servitec-api @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152 y aclaración Flyway vs Hibernate: V5 solo agrega feedback/feedback_comentario/feedback_en si la tabla existe; 10 tablas y 57 campos; tabla R-01..R-09 con evidencia DDL línea a línea y bloque Mermaid de lectura); sin PNG/SVG exportado (no se rotula un dibujo manual como draw.io).
 
 ## Qué falta para cerrarlo
 
