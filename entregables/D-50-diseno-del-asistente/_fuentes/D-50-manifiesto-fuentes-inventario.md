@@ -1,5 +1,7 @@
 # D-50 — Manifiesto de fuentes e inventario
 
+> **Actualización 2026-12-15.** Fuente actual: los tres repositorios finales (`Fron-Servitec @ 163cf4e9d0d055ffaa932dc70186d17554291760`, `Servitec-admin-front @ da7b5c28b94abc8a0e9afc4c48490ad95babf544`, `Servitec-api @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152`, rama `main`, `docs/repos-finales.md` §1–§3). Las secciones 1–7 se conservan íntegras como procedencia histórica del depósito 2026-12-10 sobre el monorepo legado y no describen el estado actual.
+
 ## 1. Pin del monorepo (re-fijado en esta corrida, solo lectura)
 
 - Repositorio: `https://github.com/DevJuanP/SERVITEC-Monorepo` (`../SERVITEC-Monorepo/`).
@@ -49,3 +51,38 @@ La baseline D-34 (main @33a17d8 en su auditoría) declara DeepSeek único (enum 
 - `python build.py` → «Generado: index.html» (ejecutado en el cierre, orden obligatorio).
 - `python entregables/generar-entregables.py` → «OK: 44 fichas + README.md (32 completados, 2 iniciados, 10 pendientes)» (ejecutado después de `build.py`).
 - Ficha `D-50-diseno-del-asistente.md` e `index.html` no se editan a mano; ambos se regeneraron con los comandos anteriores.
+
+## 8. Auditoría 2026-12-15 — fuentes por pieza (repos finales)
+
+| Pieza | Fuente exacta |
+|---|---|
+| API chat: controlador, rutas y 8 operaciones | `../repos-finales/Servitec-api/src/main/java/com/servitec/controller/ChatController.java:24,44-141` (`/@RequestMapping("/api/chat")` :24; `POST /mensaje` :44-64; `/escalar` :71-77; `/feedback` :80-91; `GET /analytics` :94-100; `GET`/`DELETE /historial` :103-118; legacy `/historial/{usuarioId}` y `/limpiar/{usuarioId}` :124-141) |
+| Identidad y rol desde JWT | `ChatController.java:49-51,143-157` (usuarioId del `sub`, nunca del cuerpo; rol normalizado a minúsculas, defecto `cliente`) |
+| Respuesta de cinco campos y DTOs | `ChatController.java:56-61`; `dto/chat/RespuestaChatDto.java:9-10` (4 campos del DTO, `usuarioId` lo añade el controlador); `dto/chat/RecomendacionDto.java:9-15` |
+| Lógica del asistente (prompt, contexto, respuestas locales, recomendaciones) | `service/ChatService.java:62-79,90-103,133-171,181-259,261-351,357-395,398-431,445-455,462-530,590-663,690-736,742-801,803-833,848-900,906-994,969-976` |
+| E-03 vigente | `ChatService.java:607-618`; `ChatService.java:718-732` (`extraerPresupuesto`) |
+| Rate limit | `service/ChatRateLimitService.java:16-23,27-28,35-40,43-71`; `src/main/resources/application.yml:24-28`; `ChatController.java:53` |
+| Escalamiento | `service/ChatEscalationService.java:25,35-61,64-70`; automático `ChatService.java:197-208,969-976`; `ChatController.java:71-77` |
+| Feedback | `ChatService.java:145-163`; `ChatController.java:80-91` |
+| Analytics | `service/ChatAnalyticsService.java:28-55`; `repository/ChatMessageRepository.java:25-49`; `ChatController.java:94-100` |
+| Seguridad | `config/SecurityConfig.java:56,71-72,73,99-116` |
+| Persistencia | `model/ChatMessage.java:11-40` (8 campos, índice `idx_chat_messages_usuario`); `repository/ChatMessageRepository.java:17-54`; `src/main/resources/application.yml:16-22`; `src/test/resources/application-test.yml:6-12`; `db/migrations/` V1–V5 + `R__01`–`R__04` + `README.md` |
+| V5 | `db/migrations/V5__chat_feedback.sql:1-8`; SHA-256 `c00db92d186d7acc3a84c2baf1924205d533a06c66e8b8a19cdb40ff3518dc76` (`docs/repos-finales.md` §2.3) |
+| DeepSeek: modelo y URL | `src/main/resources/application.yml:29-34`; `ChatService.java:96-103,250-258,357-395`; sin Watson ni Gemini en código (grep `Watson\|Gemini\|CHAT_PROVIDER` = 1 coincidencia, comentario obsoleto en `Servitec-admin-front/src/components/Chatbot.jsx:150`) |
+| Suite de pruebas | `src/test/java/com/servitec/**` (17 métodos en 4 clases; no ejecutados en la auditoría; `docs/repos-finales.md` §2.3) |
+| Build | `pom.xml:10,22,27-76` (Spring Boot 4.1.0, Java 17; sin Springdoc/OpenAPI) |
+| READMEs de la API | `Servitec-api/README.md:51,77`; `db/migrations/README.md:13-22` (listan V1–V4 + semillas; existe V5 en la carpeta) |
+| chat-eval | `tools/chat-eval/README.md:18-19,37-55` (7 casos; URL por defecto de Render no verificada viva) |
+| Chat público | `../repos-finales/Fron-Servitec/src/componentes/bot/chatBot.jsx:13-14,48-83,117-168,177-201,277-347` |
+| Chat admin | `../repos-finales/Servitec-admin-front/src/components/Chatbot.jsx:86-110,135-173` (historial `localStorage`; POST `/api/chat/mensaje` con `usuarioId` en el cuerpo, ignorado por la API que toma el JWT; comentario obsoleto «Gemini» en `:150`) |
+| Semillas y ejemplos | `db/migrations/R__03_seed_catalogo.sql:1-22,25,32,50,92-94` (idénticas al monorepo legado; `docs/repos-finales.md` §2.3) |
+
+Declaración de límites: esta auditoría se hizo por lectura de archivos y grep de solo lectura sobre los tres clones finales; no se ejecutaron pruebas, smoke, llamadas a la API ni consultas a base de datos; no se verificó que la URL de Render esté viva; no se leyeron `.env*` ni secretos (solo nombres de variables en `docs/repos-finales.md` §2.1–2.2); no se copió código de los repos finales a este repo.
+
+## 9. Regeneración de salidas (2026-12-15)
+
+- `python build.py` → «Generado: index.html» (ejecutado en el cierre, orden obligatorio).
+- `python entregables/generar-entregables.py` → «OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)» (ejecutado después de `build.py`).
+- Ficha `D-50-diseno-del-asistente.md`, `entregables/README.md` e `index.html` no se editan a mano; se regeneraron con los comandos anteriores.
+- Validaciones mecánicas: JSON (`json.load` sobre `data-entregables.json`) → `json ok 44`; sintaxis del generador (`ast.parse` sobre `entregables/generar-entregables.py`) → `syntax ok`.
+- Incidencia de shell: el comando simple `tail -n 80 docs/decisiones.md` devolvió literalmente `{"error":{"type":"permission.rejected","message":"Permission denied: shell"}}`; se aplicó la contingencia con `python -c` por separado (DEC-195). Los comandos de regeneración y validación anteriores sí se ejecutaron y su salida real queda consignada.
