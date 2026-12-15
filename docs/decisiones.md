@@ -1892,3 +1892,25 @@ todos los campos:
 - **Alternativas descartadas:** Reintentar en bucle; editar a mano los generados; inventar hashes o afirmar la regeneración/commit sin ejecutarlos.
 - **Motivo / fuente:** Precedentes DEC-145/DEC-150/DEC-156/DEC-161/DEC-164/DEC-165; `AGENTS.md` (JSON primero y regeneración obligatoria).
 - **Impacto:** Constancia en el manifiesto y en este registro. Si la contingencia funciona, se ejecutan y se consigna el resultado real; los generados no se editan a mano.
+
+## DEC-170 — D-33 incorpora V5__chat_feedback.sql y actualiza el manifiesto al estado de los repos finales (Hibernate vs Flyway)
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-33 — Scripts de base de datos
+- **Decidió:** planificador
+- **Contexto:** Al contrastar el depósito de D-33 (8 scripts exportados el 2026-12-10 desde el monorepo legado, fuente descrita como `feat/paul-cambios @ 824491c…`) con los repos finales, `../repos-finales/Servitec-api/db/migrations/` (`main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152`) contiene 9 `.sql`: los mismos `V1`–`V4` y `R__01`–`R__04` byte-idénticos más `V5__chat_feedback.sql`, que no existe en el monorepo legado. El campo `donde` y el manifiesto aún describen el monorepo como fuente actual y omiten V5; además, `chat_messages` no la crea Flyway sino Hibernate (`ddl-auto: update`).
+- **Decisión:** Mantener la disposición de DEC-048 (scripts literales con nombres Flyway en la raíz de D-33, sin `_fuentes/` ni `_evidencias/`, sin copiar el README de migraciones) y depositar `V5__chat_feedback.sql` byte-idéntico como noveno script, con SHA-256 fuente=destino medido (`c00db92d186d7acc3a84c2baf1924205d533a06c66e8b8a19cdb40ff3518dc76` según auditoría, confirmado por medición del ejecutor). Actualizar el manifiesto: fuente actual `Servitec-api @ 8366a31…` y procedencia histórica del monorepo legado; inventario/orden 1–9 (V1→V5 y R__01–R__04); §4 con 9 tablas de Flyway y 10 tablas/57 campos en runtime (`chat_messages` por Hibernate, entidad `ChatMessage` con 8 campos e índice `idx_chat_messages_usuario`); declarar divergencia documental de `Servitec-api/db/migrations/README.md:13-22` y `Servitec-api/README.md:51,77` (listan V1–V4) sin repetirla como estado actual. Actualizar solo `donde` de D-33 en `data-entregables.json` manteniendo `estado: hecho`, regenerar ficha e `index.html`. No se ejecutan migraciones ni se afirma el estado de ninguna BD.
+- **Alternativas descartadas:** Dejar los 8 scripts y solo citar V5 en el manifiesto (anexo incompleto frente a la fuente real); copiar V5 con prefijo `D-33-` (rompería validez/nombre Flyway); copiar también el README de migraciones o crear `_fuentes/` (contradice DEC-048 y duplicaría la fuente); seguir citando el monorepo como fuente actual (contradice `docs/repos-finales.md` §3–§4); crear `chat_messages` en un `.sql` nuevo (no existe en la fuente y Hibernate es quien la crea).
+- **Motivo / fuente:** `docs/repos-finales.md` §1–§3 (pines, 32 ops, V5, chat_messages Hibernate, 10 tablas/57 campos); `../repos-finales/Servitec-api/db/migrations/V5__chat_feedback.sql:1-8`, `db/migrations/README.md:13-22`, `README.md:51,77`, `src/main/resources/application.yml:16-22`, `src/test/resources/application-test.yml:6-12`, `src/main/java/com/servitec/model/ChatMessage.java:11-40`; `AGENTS.md`; DEC-048/049/050.
+- **Impacto:** Nuevo `V5__chat_feedback.sql`, `D-33-manifiesto-scripts-sql.md`, `data-entregables.json` (`donde`), ficha regenerada e `index.html`. Reversible revirtiendo el diff de la rama y eliminando V5 de la carpeta.
+
+## DEC-171 — Denegación de shell en pasos mecánicos de D-33
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-33 — Scripts de base de datos
+- **Decidió:** ejecutor
+- **Contexto:** Al ejecutar los pasos mecánicos de D-33 (copia binaria con `shutil.copyfile`, medición de bytes/SHA-256 con Python, validación del JSON, `python build.py`, `python entregables/generar-entregables.py` o commit), el shell devolvió literalmente `Permission denied: shell` en esta ejecución (2026-12-15).
+- **Decisión:** Consignar el literal exacto en el manifiesto D-33 y en el reporte, aplicar la contingencia de comando simple o `python -c` si funciona, no afirmar como ejecutado lo denegado, no escribir hashes o bytes inventados (usar «No calculado — Permission denied: shell» donde corresponda), no copiar V5 a mano desde un editor ni editar `index.html`/ficha, y dejar los pasos pendientes señalados al orquestador; mantener `estado: hecho` en el JSON solo si el estado del depósito permite sostenerlo, o reportar el bloqueo según el procedimiento general.
+- **Alternativas descartadas:** Reintentar en bucle; editar a mano los generados o el `.sql`; inventar hashes/tamaños o afirmar la regeneración/commit sin ejecutarlos.
+- **Motivo / fuente:** Precedentes DEC-145/DEC-150/DEC-156/DEC-161/DEC-164/DEC-165/DEC-169; `AGENTS.md` (JSON primero y regeneración obligatoria); DEC-050 (contingencia de shell en D-33).
+- **Impacto:** Constancia en el manifiesto y en este registro. Si la contingencia funciona, se ejecutan y se consigna el resultado real; los generados no se editan a mano.
