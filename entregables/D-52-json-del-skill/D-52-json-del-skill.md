@@ -14,7 +14,7 @@
 
 ## Nota del plan de acción
 
-Por la decisión IA, este entregable pasa a ser el «JSON de configuración del asistente exportado» (intenciones/prompt del proveedor elegido), no un skill exportado de Watson.
+Por la decisión IA, este entregable pasa a ser el «JSON de configuración del asistente exportado» (intenciones/prompt del proveedor elegido), no un skill exportado de Watson. Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md): DeepSeek + respaldo local (DEEPSEEK_API_KEY/MODEL/URL), 8 operaciones de chat (25-32), respuesta de cinco campos, feedback, escalamiento, rate limit 20/min y 300/día (429), historial y persistencia chat_messages por Hibernate con V5__chat_feedback.sql, E-03 vigente y HU-44/HU-45 reauditadas; sin Watson ni Gemini como estado actual.
 
 ## Qué debe contener
 
@@ -22,7 +22,7 @@ Archivo exportado desde la herramienta, requisito explícito del enunciado.
 
 ## Dónde está hoy
 
-JSON de configuración del asistente depositado en D-52-skill-asistente.json con esquema propio declarado servitec.skill/v1, construido desde D-50/D-34/D-51 (no exportado desde ninguna consola Watson/Dialogflow: DEC-023, proveedor DeepSeek por créditos con respaldo local según D-34 §9.1, pin normativo N1 33a17d8…): 6 intenciones I-01..I-06 con 52 enunciados literales de D-50 §4 (8/12/8/8/8/8) con parámetros anotados, 11 entidades D-50 §5, acciones a ops. 25–29 (sin ruta dedicada de recomendación vía POST /api/chat/mensaje, máx. 4), mensajes E-01..E-08 y reglas de contrato (JWT nunca del cuerpo, recomendaciones puede vacía, presupuesto_pen obligatoria, E-03 honesto); correspondencia, validación y salvedades (HU-44 No Done, HU-45 Parcial, chat_messages ausente) en _fuentes/D-52-manifiesto-fuentes-inventario.md.
+JSON de configuración del asistente actualizado contra los tres repositorios finales (auditoría 2026-12-15: Fron-Servitec main@163cf4e9…, Servitec-admin-front main@da7b5c28…, Servitec-api main@8366a31d…; monorepo legado 33a17d8… solo procedencia histórica) y depositado en D-52-skill-asistente.json con esquema servitec.skill/v1 (no exportado desde consola: DEC-023): proveedor DeepSeek único con respaldo local (DEEPSEEK_API_KEY/MODEL/URL; defaults deepseek-ai/deepseek-v4.1-flash-1017 y https://api-cdn.deploy.com/api/v1/chat/completions; sin Watson ni Gemini), 6 intenciones I-01..I-06 con 52 enunciados literales de D-50 §4 (8/12/8/8/8/8) y 11 entidades, 8 operaciones de chat (25–32: mensaje, escalar, feedback, analytics solo ADMIN, historial GET/DELETE y legacy solo dueño), contrato de cinco campos (respuesta, recomendaciones, proveedor, mensajeId, usuarioId), feedback solo dueño/rol model, escalamiento que notifica a admin/asesores, rate limit en memoria 20/min y 300/día → 429 solo en POST /api/chat/mensaje, historial persistente en chat_messages creada por Hibernate (V5 solo ALTER TABLE IF EXISTS; perfil test validate; D-40 3.ª pasada 0/7 bloqueada por autenticación PostgreSQL, DEC-184), E-03 vigente y HU-44 hecha en código con observación / HU-45 parcial (D-20 reauditado); correspondencia, validación y hashes en _fuentes/D-52-manifiesto-fuentes-inventario.md.
 
 ## Qué falta para cerrarlo
 

@@ -1,5 +1,7 @@
 # D-52 — Manifiesto de fuentes e inventario
 
+> **Actualización 2026-12-15.** Fuente actual: los tres repositorios finales (Fron-Servitec @ 163cf4e9…, Servitec-admin-front @ da7b5c28…, Servitec-api @ 8366a31d…; docs/repos-finales.md §1–§3). Las secciones 1–7 se conservan íntegras como procedencia histórica del depósito 2026-12-10 sobre el monorepo legado y no describen el estado actual. Las secciones 8–11 registran la actualización de 2026-12-15.
+
 ## 1. Pin y método de lectura
 
 - **Entregable:** D-52 — JSON del skill.
@@ -102,3 +104,70 @@ Ejecutados en esta corrida, en orden, uno por vez:
 2. `python entregables/generar-entregables.py` → salida literal: `OK: 44 fichas + README.md (34 completados, 2 iniciados, 8 pendientes)`
 
 La ficha `D-52-json-del-skill.md` y `index.html` nunca se editan a mano; solo se regeneran.
+
+## 8. Fuentes por pieza (auditoría 2026-12-15)
+
+Lectura de solo lectura de los tres repositorios finales en los HEADs de `docs/repos-finales.md` §1:
+
+- `Fron-Servitec` `main @ 163cf4e9d0d055ffaa932dc70186d17554291760`.
+- `Servitec-admin-front` `main @ da7b5c28b94abc8a0e9afc4c48490ad95babf544`.
+- `Servitec-api` `main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152`.
+
+| Pieza | Fuentes verificadas (ruta:líneas) |
+|---|---|
+| Operaciones de chat (25–32), identidad/rol JWT y acceso | `Servitec-api/src/main/java/com/servitec/controller/ChatController.java:24,44-141` (mensaje :44-64, escalar :71-77, feedback :80-91, analytics :94-100, historial GET :103-106, historial DELETE :109-118, legacy GET :124-131, legacy DELETE :133-141, usuario/rol :143-157); `D-34-especificacion-api-rest.md:135-142`; `D-34-openapi.yaml:633-853` |
+| Respuesta de cinco campos y DTOs | `ChatController.java:56-61` (`respuesta`, `recomendaciones`, `proveedor`, `mensajeId`, `usuarioId`); `dto/chat/RespuestaChatDto.java:9-10`; `dto/chat/RecomendacionDto.java:9-15`; `service/ChatService.java:69` (`MAX_RECOMENDACIONES = 4`) |
+| Proveedor DeepSeek, modelo, URL y respaldo local | `src/main/resources/application.yml:29-34` (solo nombres/defaults: `DEEPSEEK_API_KEY` sin valor; `DEEPSEEK_MODEL` defecto `deepseek-ai/deepseek-v4.1-flash-1017`; `DEEPSEEK_URL` defecto `https://api-cdn.deploy.com/api/v1/chat/completions`; línea 36 no transcrita); `ChatService.java:96-103,250-258,357-395`; `docs/repos-finales.md` §2.3; D-51 §9 |
+| Ausencia de Watson/Gemini | Lectura del código de `Servitec-api`: sin Watson ni Gemini; único match en comentario obsoleto `Servitec-admin-front/src/components/Chatbot.jsx:150` |
+| Heurísticas locales y prompt | `ChatService.java:742-801,906-994` (respuestaLocal/esFaq/esSaludo/esSolicitudAsesor/pideRecomendacion); `ChatService.java:261-351,361-395` (prompt/contexto real con clave DeepSeek) |
+| Rate limit | `service/ChatRateLimitService.java:16-71` (memoria local, ventana 60 s, tope diario Lima −05:00; literales 429 en :52-53 y :66-67); `ChatController.java:53`; `application.yml:25-28` (defaults 20/min y 300/día); `Fron-Servitec/src/componentes/bot/chatBot.jsx:150-157` (no distingue 429) |
+| Feedback | `ChatController.java:80-91`; `ChatService.java:145-163`; `chatBot.jsx:189-201,313-347` |
+| Escalamiento | `ChatController.java:71-77`; `service/ChatEscalationService.java:25,35-61`; automático en `ChatService.java:197-208,969-976`; sin consumidor en los fronts |
+| Analytics | `ChatController.java:94-100`; `service/ChatAnalyticsService.java:28-55`; `config/SecurityConfig.java:71-72,99-109`; sin consumidor en los fronts |
+| Persistencia `chat_messages` y E-07 | `model/ChatMessage.java:11-40` (8 campos, índice `idx_chat_messages_usuario`); `application.yml:16-18` (`ddl-auto: update`); `db/migrations/V5__chat_feedback.sql:1-8` (solo `ALTER TABLE IF EXISTS ... IF NOT EXISTS`); `src/test/resources/application-test.yml:6-12` (perfil `test` `validate`, Flyway `filesystem:db/migrations`); `ChatService.java:137-139,191-195,233-237`; D-40 (DEC-184); `docs/repos-finales.md` §2.3 (10 tablas/57 campos runtime) |
+| E-03, HU-44 y HU-45 | `ChatService.java:607-618` (E-03 vigente: si ningún producto cabe en el presupuesto, la base no se reemplaza y se recomienda fuera de presupuesto en :615-617); `ChatService.java:718-732` (`extraerPresupuesto()`); D-20 reauditado (DEC-180); D-50 §§8,10; D-51 §8 |
+| E-01, E-02, E-04 | `ChatService.java:181-187` (texto E-01 en :185; retorno sin guardar con `local`, `[]`, `null`); `ChatService.java:800` (fallback local con texto fijo); `ChatService.java:831` (patrón E-04) |
+| Front público | `Fron-Servitec/src/componentes/bot/chatBot.jsx:13-14,48-83,117-168,177-201,277-347` (historial, mensaje, feedback; 401 en :153-154; sin manejo de 429 en :150-157) |
+| Panel de administración | `Servitec-admin-front/src/components/Chatbot.jsx:86-110,135-173` (`localStorage` `servitec_chatbot_historial`, solo `POST /api/chat/mensaje`; no mapea `recomendaciones[]`, `mensajeId`, feedback, escalamiento ni analytics) |
+| `.env` de los fronts | No abiertos; solo se constata lo documentado en `docs/repos-finales.md` §2.1–§2.2 (`VITE_*`, sin secretos) |
+| Tests y chat-eval | `Servitec-api/src/test/java/com/servitec/**`: 17 métodos en 4 clases (`ApiIntegrationTest` 12, `BootstrapContextTest` 1, `P07DatabaseFailureTest` 1, `ChatRateLimitServiceTest` 3), **no ejecutados**; `tools/chat-eval/README.md:18-19,37-55` (7 casos, URL de Render no verificada viva) |
+| Documentos actualizados | D-50 (`D-50-diseno-asistente.md` §§4–10), D-34 (`D-34-especificacion-api-rest.md` §3 ops. 25–32 y §9; `D-34-openapi.yaml:633-853`), D-51 (`D-51-integracion-api.md` §§2–9, 13–14), D-20 reauditado |
+
+## 9. Salvedades actualizadas 2026-12-15
+
+- **Proveedor:** DeepSeek es el único proveedor externo (API compatible con OpenAI; créditos por DEC-023), con modelo y URL por `application.yml:33-34` (defaults `deepseek-ai/deepseek-v4.1-flash-1017` y `https://api-cdn.deploy.com/api/v1/chat/completions`; `DEEPSEEK_API_KEY` solo nombre, sin valor) y respaldo local sin clave, ante fallo HTTP/excepción o respuesta vacía (`proveedor=local`, `ChatService.java:250-258,357-395`). Sin Watson ni Gemini en los repos finales (solo comentario obsoleto en `Servitec-admin-front/src/components/Chatbot.jsx:150`).
+- **E-03 vigente:** en `ChatService.recomendar()` (`ChatService.java:607-618`) si ningún producto cabe en el presupuesto la base no se reemplaza y se recomienda fuera de presupuesto (`:615-617`). El texto E-03 del JSON es diseño objetivo no constatado en código; corregirlo es trabajo de código en `Servitec-api`, no de D-52.
+- **HU-44 / HU-45:** reauditoría D-20 (2026-12-15): HU-44 hecha en código con observación (E-03) y HU-45 parcial; las cifras históricas 106/111 de D-27 se conservan como registro y no se recalculan.
+- **`chat_messages`:** la crea Hibernate con `ddl-auto: update` (`application.yml:16-18`; `ChatMessage.java:11-40`, 8 campos, índice `idx_chat_messages_usuario`); `V5__chat_feedback.sql:1-8` solo hace `ALTER TABLE IF EXISTS chat_messages ADD COLUMN IF NOT EXISTS`; ninguna migración Flyway V1–V5 crea la tabla. Son 10 tablas / 57 campos en runtime (`docs/repos-finales.md` §2.3). El perfil `test` usa `validate` (`application-test.yml:8`) y en BD limpia falla por `missing table [chat_messages]` (por lectura). La 3.ª pasada de D-40 (2026-12-15) quedó bloqueada 0/7 por autenticación PostgreSQL (DEC-184). **Persistencia no verificada en ejecución.**
+- **Sin ejecución:** no se ejecutaron pruebas, smoke, llamadas a la API ni operaciones de BD; no se afirma que la URL de Render (`servitec-api-9ak9.onrender.com`) esté viva ni que haya despliegue o conformidad. `tools/chat-eval/README.md:18-19,37-55` describe 7 casos contra esa URL no verificada.
+- **Secretos:** no se leyeron ni transcribieron `.env`, `JWT_SECRET`, `DEEPSEEK_API_KEY`, tokens ni hashes BCrypt; solo se nombran variables y archivos. El JSON conserva solo nombres de variables.
+- **Datos demo:** `@servitec.pe` no se difumina (no aparece en este entregable; se mantiene intacto en los demás).
+- **Sin código copiado:** el JSON cita rutas, clases y líneas de los repos finales; no copia código.
+- **Dependientes:** la evidencia de funcionamiento con datos reales es D-53 y los diez diálogos de prueba son D-54; este entregable solo los referencia.
+
+## 10. Validación mecánica y hashes 2026-12-15
+
+Comandos ejecutados con `python -c` y salidas literales:
+
+1. Validación del JSON: `python -c "import json; d=json.load(open(r'entregables/D-52-json-del-skill/D-52-skill-asistente.json', encoding='utf-8')); print('json ok', len(d['intenciones']), sum(len(i['ejemplos']) for i in d['intenciones']), len(d['entidades']), len(d['operaciones_chat']), len(d['reglas']))"` → `json ok 6 52 11 8 18`
+2. Validación de `data-entregables.json` y sintaxis del generador: `python -c "import json,ast; d=json.load(open('data-entregables.json', encoding='utf-8')); ast.parse(open('entregables/generar-entregables.py', encoding='utf-8').read()); print('data json + syntax ok', len(d))"` → `data json + syntax ok 44`
+
+Hashes SHA-256 calculados con `python -c` + `hashlib` tras la regeneración final (2026-12-15):
+
+| Archivo | SHA-256 |
+|---|---|
+| `entregables/D-52-json-del-skill/D-52-skill-asistente.json` | `1dbe816e58dbb8da4948ef977f9050515e7fd1c374361c12a4d9950e951fab5e` |
+| `entregables/D-52-json-del-skill/D-52-json-del-skill.md` | `58e3f4be49f3927b874f767e1b52f900fb34ed120fd49e6e4a298baab9da2028` |
+
+Nota: el SHA-256 de este propio manifiesto no puede autoincrustarse; se calcula tras la edición final y se informa en la respuesta del ejecutor / PR.
+
+## 11. Regeneración salidas 2026-12-15
+
+Ejecutados en esta corrida, en orden, uno por vez:
+
+1. `python build.py` → salida literal: `Generado: index.html`
+2. `python entregables/generar-entregables.py` → salida literal: `OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)`
+
+La ficha `D-52-json-del-skill.md`, `entregables/README.md` e `index.html` no se editaron a mano; solo se regeneraron desde `data-entregables.json` y `entregables/generar-entregables.py`.
+
+Resumen de cambios en el JSON: metadatos con pines de los tres repos finales, fecha de actualización 2026-12-15, fuentes actualizadas y referencias de repos (monorepo solo procedencia histórica); `proveedor` con DeepSeek único, modelo/URL por defecto de `application.yml:33-34`, respaldo local, `gemini` no usado y variables de rate limit; nuevos bloques `operaciones_chat` (8 operaciones 25–32) y `contrato_mensaje` (cinco campos, recomendaciones máx. 4, errores); I-02 con E-03 vigente, I-03 (ops. 3–4), I-05 (ops. 29–32); `origen` de `presupuesto_pen` y `rol_usuario`; estados `estado_repos_finales` de E-01…E-08 (E-03 vigente, E-07 Hibernate/V5/test/D-40); 8 reglas nuevas sobre contrato, rate limit, feedback, escalamiento, analytics, historial, HU-44/HU-45 y DeepSeek. Sin pruebas ni smoke ejecutados; sin afirmar persistencia verificada ni despliegue.
