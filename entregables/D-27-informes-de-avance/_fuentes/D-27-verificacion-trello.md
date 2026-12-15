@@ -50,3 +50,5 @@ Manifiesto de la relectura previa, los 13 movimientos del lote Sprint 4 y la rel
 
 - Ningún fallo de escritura: no aplicó el fallback total (variante B) ni hubo fallos puntuales. Sin reintentos (no aplica `add_member` en esta corrida porque solo se hicieron moves). Ninguna HU a Terminado; ningún comentario, checklist, `mark_done`, archivado, due, etiqueta, miembro ni renombrado.
 - Shell de esta corrida: los comandos simples `git status`, spot-checks `python -c`/openpyxl y la construcción del XLSX vía `python -c` con `exec(...)` funcionaron; la ejecución directa de script `.py` y un `rm` simple fueron denegados con el error exacto `Permission denied: shell` (patrón DEC-006), sin simular su ejecución: el XLSX se construyó con el patrón `python -c exec(...)` de D-22..D-25 y el script temporal se borró con `python -c`/`os.remove` antes del commit, sin depositarlo.
+
+> **Actualización 2026-12-15:** sin operaciones Trello en esta corrida; las lecturas, movimientos y conteos del 2026-12-10 se conservan como evidencia histórica verificada y los conteos del Bloque C de D-27 no cambian.

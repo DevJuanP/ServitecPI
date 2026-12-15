@@ -74,3 +74,34 @@ Totales (por las reglas de conteo de DEC-041, a recomputar por fórmula en el XL
 - **HU-44:** «Hecha (con observación)» —si ningún producto cabe en el presupuesto hoy recomienda igual fuera de él—: falla HD1 en esa rama (DEC-037/D-26 §8); categoría única NO-DONE-EXCEPCION-HU44.
 - **HU-45:** «Parcial» —la derivación a cita no ocurre en todos los temas; guion D-54 pendiente—: categoría única PARCIAL-HU45.
 - Ninguna otra discrepancia entre el spot-check D-20/D-21 de esta corrida y la extracción depositada D-21 ni las extracciones D-22..D-25.
+
+## Actualización 2026-12-15 (repositorios finales y coherencia D-20/D-39/D-40)
+
+- **Fuente actual:** auditoría de solo lectura 2026-12-15 contra los tres repositorios finales
+  (`Fron-Servitec` main@163cf4e9d0d055ffaa932dc70186d17554291760,
+  `Servitec-admin-front` main@da7b5c28b94abc8a0e9afc4c48490ad95babf544,
+  `Servitec-api` main@8366a31d1f2f7a724b063dafbe0a296d41fbe152; `docs/repos-finales.md` §1–§5 fila 13).
+- **D-20 reauditado (2026-12-15, DEC-180):** `D-20-product-backlog.xlsx` hoja `Product Backlog`
+  filas 4-48 mantiene 45 HU y los estados: 42 `Hecha`, `HU-18` (`H17`) `Hecha*`, `HU-44` (`H47`)
+  `Hecha (con observación)`, `HU-45` (`H48`) `Parcial`; notas `A53:A59`. Categorías D-27 sin cambio:
+  `HECHA-PENDIENTE-HD2` 43 HU/106 pts (28/27/29/22), `NO-DONE-EXCEPCION-HU44` 3 pts,
+  `PARCIAL-HU45` 2 pts, `DONE` 0 pts; comprometido 111 pts; incl. observación 109 pts.
+- **D-39 actualizado 2026-12-15:** define la matriz HU↔caso (`Matriz_HU`, 45 HU; Directa 7 /
+  Parcial 6 / Sin caso directo 32), casos P01-P07 y suite real de 17 métodos en 4 clases
+  (`ApiIntegrationTest` 12, `BootstrapContextTest` 1, `P07DatabaseFailureTest` 1,
+  `ChatRateLimitServiceTest` 3); **no ejecutada** en la auditoría; sin resultados por HU.
+- **D-40 `hecho` (3.ª pasada 2026-12-15, DEC-184):** intento de ejecución bloqueado, **0/7**
+  casos con evidencia, P01–P07 Bloqueado; smoke `BootstrapContextTest` RC 1 por autenticación
+  PostgreSQL; perfil `test` con `ddl-auto: validate` frente a Flyway V1–V5 que no crea
+  `chat_messages` (la crea Hibernate con `ddl-auto: update`; V5 solo `ALTER TABLE IF EXISTS`).
+- **Código final verificado en `Servitec-api`:** 32 operaciones en 6 controladores (Chat 8:
+  mensaje, escalar, feedback, analytics solo ADMIN, historial y compatibilidad); rate limit
+  20/min y 300/día por usuario → 429; DeepSeek + respaldo local (sin Watson ni Gemini);
+  E-03 vigente en `ChatService.recomendar()` (`ChatService.java:590-663`, presupuesto `:606-618`:
+  si ningún producto cabe recomienda igual fuera de él); HU-45 sin derivación automática a cita
+  (escalamiento solo explícito `POST /api/chat/escalar`, `ChatController.java:71-77`);
+  `ChatMessage` 8 campos e índice `idx_chat_messages_usuario` (`ChatMessage.java:11-40`);
+  10 tablas/57 campos en runtime.
+- **Efecto en D-27:** no se alteran puntos, categorías, fórmulas ni conteos (111/106/109/0);
+  solo se actualizan textos de fuentes, limitaciones HD y remisiones D-28/D-39/D-40. Sin
+  operaciones Trello, sin pruebas ejecutadas y sin manifiesto/hashes propios.
