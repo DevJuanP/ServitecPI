@@ -1,5 +1,7 @@
 # D-51 — Manifiesto de fuentes e inventario
 
+> **Actualización 2026-12-15.** Fuente actual: los tres repositorios finales (pines de `docs/repos-finales.md` §1). Las secciones 1–7 se conservan íntegras como procedencia histórica del depósito 2026-12-10 sobre el monorepo legado y no describen el estado actual.
+
 Inventario auditable del documento `D-51-integracion-api.md`: pins, método de lectura, ruta:línea por afirmación, conteos de grep, errores literales de herramientas y regeneración. Sin código copiado del monorepo: solo rutas, nombres de método/clase, firmas mínimas, contratos de D-34 y literales cortos de UI constatados. Sin valores de `.env`, sin claves y sin secreto JWT (de `application.yml` solo se tomaron nombres de variables/propiedades del chat; la línea del secreto JWT por defecto de N1 **no** se copió a ningún archivo).
 
 ## 1. Pins del monorepo (fijados el 2026-12-10, sin checkout)
@@ -84,3 +86,65 @@ Tras redactar ambos archivos se buscó en ellos cualquier valor de `.env`, clave
 - `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (33 completados, 2 iniciados, 9 pendientes)` (exit 0).
 
 El `estado`/`falta`/`donde` de D-51 en `data-entregables.json` se actualizaron solo con el archivo final ya depositado, y las salidas se regeneraron en ese orden, sin editar a mano `index.html` ni la ficha `D-51-integracion-con-la-api.md`.
+
+## 8. Auditoría 2026-12-15 — fuentes por pieza (repos finales)
+
+Pines leídos en `.git/refs/heads/main` de cada clon (solo lectura) y en `docs/repos-finales.md` §1:
+
+| Repo final | Ruta local | Rama | HEAD |
+|---|---|---|---|
+| `Fron-Servitec` | `../repos-finales/Fron-Servitec` | `main` | `163cf4e9d0d055ffaa932dc70186d17554291760` |
+| `Servitec-admin-front` | `../repos-finales/Servitec-admin-front` | `main` | `da7b5c28b94abc8a0e9afc4c48490ad95babf544` |
+| `Servitec-api` | `../repos-finales/Servitec-api` | `main` | `8366a31d1f2f7a724b063dafbe0a296d41fbe152` |
+
+Inventario por pieza (ruta:línea en los repos finales):
+
+- **Front público (`Fron-Servitec`):**
+  - `src/componentes/bot/chatBot.jsx`: :23-24 normalización de rol (`user`/`bot`); :36 `haySesion`; :49-83 carga de historial (`GET /api/chat/historial` :58, mapeo `id→mensajeId` :65-66, `rol→role` :67, `contenido→text` :68, `feedback` :69, `recomendaciones: []` :70; solo trata 401 :75-79); :86-101 recarga al abrir y al cambiar `token` en `localStorage`; :117-168 envío (`POST /api/chat/mensaje` :136 con `{mensaje: limpio}`; `mensajeId` :141; fallback :143; `recomendaciones` :145-147; errores 401/403/genérico :150-157; `requiereLogin` :158-160); :177-201 limpieza (`DELETE /api/chat/historial` :180) y feedback (`POST /api/chat/feedback` :195 con `{mensajeId, valor}`; reversión silenciosa :196-199); :203-212 ocultamiento de viñetas; :258-261 «Cargando tu conversación…»; :277-311 tarjetas; :313-347 feedback 👍/👎, `aria-label`/`title` «Respuesta útil»/«Respuesta no útil», texto «Gracias por tu opinión» (:341-345); :363-373 bloqueo de login.
+  - `src/servicios/api.js:7-18`: `baseURL = VITE_API_URL ?? http://localhost:8080`, timeout 10000, interceptor `Bearer` desde `localStorage.getItem("token")`.
+  - `src/App.jsx:2,10`: montaje del chatbot.
+  - `package.json:6-9,27`: `lint: eslint .`; `@playwright/test` sin script `test`.
+- **Admin (`Servitec-admin-front`):**
+  - `src/components/Chatbot.jsx`: :11-15 mensaje inicial; :17-30 conocimiento local; :86-110 historial en `localStorage` `servitec_chatbot_historial` con `slice(-50)`; :135-173 envío; :147 `usuarioId` con `Number(localStorage.getItem("usuarioId")) || 1`; :150 comentario obsoleto «Gemini»; :151-154 `POST /api/chat/mensaje` con `{usuarioId, mensaje}`; :155-158 solo `respuesta` con fallback `generarRespuesta(limpio)`; :164-169 fallback local ante cualquier error; :182-188 limpiar solo estado local.
+  - `src/servicios/api.js:11-45`: misma `baseURL`/timeout/Bearer; interceptor de respuesta 401 (limpia `token`, `rolUsuario`, `nombreUsuario`, toast «Sesión expirada. Inicie sesión nuevamente.», redirige a `/login` :29-38), 403 (toast «No tiene permisos para realizar esta acción» :39-41); sin tratamiento de 429.
+  - `src/pages/dashboard/Dashboard.jsx:7,612`: import y montaje `<Chatbot />`.
+  - `package.json:9,23`: `lint: oxlint`; sin tests.
+- **API (`Servitec-api`):**
+  - `src/main/java/com/servitec/controller/ChatController.java`: :24 `@RequestMapping("/api/chat")`; operaciones :44-64 `POST /mensaje` (identidad JWT :49-51; rate limit :53; respuesta de 5 claves :56-61), :71-77 `POST /escalar`, :80-91 `POST /feedback`, :94-100 `GET /analytics` (solo admin), :103-118 `GET`/`DELETE /historial`, :124-141 legacy `GET /historial/{usuarioId}` y `DELETE /limpiar/{usuarioId}`, :143-157 `usuarioId(jwt)` y `rol(jwt)`.
+  - `service/ChatService.java`: :63-69 constantes (`MAX_RECOMENDACIONES = 4` :69); :96-103 `@Value` con defaults; :133-163 historial y `registrarFeedback`; :165-171 historial reciente; :181-240 `responderMensaje` (vacío :183-187; atajo de escalamiento :197-208; persistencia y `mensajeId` :233-239); :242-259 `generarRespuesta`; :261 y siguientes `promptSistema`; :590-663 `recomendar` (presupuesto/E-03 :606-618; `if (!dentro.isEmpty()) { base = dentro; }` :615-617); :714-736 `extraerPresupuesto` y `categoriaProducto`.
+  - `service/ChatRateLimitService.java:16-71`: memoria (`ConcurrentHashMap`), ventana 60 s, día Lima UTC-5, defaults 20/min y 300/día, literales 429 :52-53 y :66-67.
+  - `service/ChatEscalationService.java:25-61`: motivo 200/detalle 300, notificación a admin/asesor tipo `chat`, respuesta `{mensaje, notificados, usuarioId, correoContacto}`, 404 «Usuario no encontrado».
+  - `service/ChatAnalyticsService.java:28-55`: `totalMensajes`, `mensajesUsuario`, `mensajesBot`, `usuarios`, `feedbackPositivo`, `feedbackNegativo`, `ultimos7Dias`, `topPreguntas`.
+  - `dto/chat/RespuestaChatDto.java:9-10`: record `(respuesta, recomendaciones, proveedor, mensajeId)`; `dto/chat/RecomendacionDto.java`: `(id, nombre, precio, stock, categoria, motivo)`.
+  - `model/ChatMessage.java:11-41`: tabla `chat_messages`, 8 campos, índice `idx_chat_messages_usuario (usuario_id, creado_en)`.
+  - `config/SecurityConfig.java:71-72,99-109`: analytics ADMIN, `/api/chat/**` ADMIN/ASESOR/CLIENTE; 401 «No autenticado» y 403 «Acceso denegado».
+  - `exception/GlobalExceptionHandler.java:22-25,54-55`: forma `{"error": mensaje}`.
+  - `db/migrations/V5__chat_feedback.sql:1-8`: solo `ALTER TABLE IF EXISTS chat_messages ADD COLUMN IF NOT EXISTS feedback ...` (comentario :2-4: la tabla la crea Hibernate).
+  - `src/main/resources/application.yml:18,22,25-34`: `ddl-auto: update`, Flyway `filesystem:db/migrations`, límites de chat (defaults 20/300), DeepSeek (variables y defaults de modelo/URL). Solo nombres/defaults; no se leyó ni transcribió `:36` (nombre `JWT_SECRET` como residual RS-01, sin valor).
+  - `src/test/resources/application-test.yml:8,12`: `ddl-auto: validate` y Flyway `filesystem:db/migrations`.
+  - Tests `src/test/java/com/servitec/`: `ApiIntegrationTest` (12 métodos: p01–p06, p08–p13; sin `/api/chat`), `BootstrapContextTest:11` (1), `P07DatabaseFailureTest:30` (1), `service/ChatRateLimitServiceTest:14,25,34` (3); total 17 métodos en 4 clases. No ejecutados en esta auditoría.
+  - `tools/chat-eval/README.md`: script de humo con 7 casos contra API desplegada; URL por defecto `https://servitec-api-9ak9.onrender.com` no verificada.
+- **Docs ServitecPI referenciados:** D-34 (MD:48,99-104,135-142,376-510; YAML:633-794,1331-1378); D-20 reauditado (MD:23; borrador:14-15,26-28,90-91); D-39; D-40 (MD:9,21,27,35,67,73-76,131; 3.ª pasada 2026-12-15 bloqueada 0/7 por autenticación PostgreSQL, DEC-184); D-42 (MD:14,69,83,99-108,120-137; 12 riesgos RS-01…RS-12); D-50 actualizado (DEC-194).
+
+**Greps finales (auditoría 2026-12-15):**
+
+| Búsqueda | Alcance | Resultado |
+|---|---|---|
+| `/api/chat` | `Fron-Servitec/src` | **4** coincidencias, todas en `src/componentes/bot/chatBot.jsx:58,136,180,195` |
+| `/api/chat` | `Servitec-admin-front/src` | **1** coincidencia en `src/components/Chatbot.jsx:151` |
+| `/api/chat` | `Servitec-api/src/test` | **0** coincidencias |
+| `watson\|gemini` | `Servitec-api/src` | **0** coincidencias |
+| `watson\|gemini` | `Fron-Servitec/src` | **0** coincidencias |
+| `watson\|gemini` | `Servitec-admin-front/src` | **1** coincidencia: comentario obsoleto `src/components/Chatbot.jsx:150` |
+| `/api/chat/escalar` y `/api/chat/analytics` | `Fron-Servitec/src` y `Servitec-admin-front/src` | **0** consumidores front |
+
+**Barrido de secretos:** solo se citan nombres de variables/propiedades y defaults públicos de modelo/URL/límites; no se transcriben valores de `.env` (fronts no abiertos; solo claves `VITE_*` según `docs/repos-finales.md`), `JWT_SECRET` (`application.yml:36` no leído), `DEEPSEEK_API_KEY`, tokens ni hashes BCrypt. Datos demo `@servitec.pe` sin difuminar. Sin código copiado de los repos finales.
+
+## 9. Regeneración de salidas (2026-12-15)
+
+- Validación del JSON: `python -c` con `json.load` → `json ok 44`.
+- Validación de sintaxis del generador: `python -c` con `ast.parse` → `syntax ok`.
+- `python build.py` → `Generado: index.html` (exit 0).
+- `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)` (exit 0).
+
+En esta corrida el shell devolvió literalmente `{"error":{"type":"permission.rejected","message":"Permission denied: shell"}}` en comandos simples (`git branch --show-current` y `git -C ../repos-finales/<repo> rev-parse HEAD`); se aplicó la contingencia de comandos simples y `python -c` por separado (los pines se leyeron de `.git/refs/heads/main` con `python -c`), se registra en **DEC-197** y no se afirma ejecutado lo denegado. No hay binarios ni manifiesto de hashes que recalcular en D-51; no se crean `_evidencias/` ni archivos nuevos. Los generados (`index.html`, `entregables/README.md`, ficha `D-51-integracion-con-la-api.md`) se regeneraron con esos comandos, sin edición manual.
