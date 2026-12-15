@@ -85,6 +85,7 @@ RESPONSABLE = {
 
 # Decisiones/correcciones de plan-de-accion.md que el JSON aún no refleja.
 NOTAS = {
+    "D-01": "Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md, fila 20): §5 corregido para referenciar los tres repos en rama main, React 19 + Vite 7/8, Spring Boot 4.1.0 con java.version=17 en pom.xml y Dockerfile con Java 21, PostgreSQL sin versión verificable en los repos y Flyway V1–V5 con chat_messages creada por Hibernate; el monorepo legado SERVITEC-Monorepo queda solo como procedencia histórica; §§1–4 y 6 y fecha original se conservan sin cambios.",
     "D-11": "Cerrado por decisión del equipo (2026-12-09): el SEPTE queda tal como está.",
     "D-13": "Se puede adelantar el borrador (bibliografía APA 7) sin esperar a D-40; el cierre formal sí depende de D-40. Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md): conclusiones C1–C3 y recomendaciones R1–R3 corregidas al estado real (32 operaciones; chat con rate limit 20/min y 300/día→429 solo en /api/chat/mensaje; chat_messages creada por Hibernate y V5 solo ALTER TABLE; suite de 17 métodos/4 clases no ejecutada; D-40 0/7 bloqueado; CI ausente en los tres repos); monorepo legado solo como procedencia histórica.",
     "D-21": "Los «4 sprints × 2 semanas» son la planificación documentada: la evidencia en Trello se produce condensada en los días previos a la entrega, sprint a sprint.",

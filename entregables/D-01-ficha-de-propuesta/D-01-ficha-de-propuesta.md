@@ -12,13 +12,17 @@
 | ¿Dependencias cerradas? | Sí |
 | Carpeta del documento | `entregables/D-01-ficha-de-propuesta/` |
 
+## Nota del plan de acción
+
+Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md, fila 20): §5 corregido para referenciar los tres repos en rama main, React 19 + Vite 7/8, Spring Boot 4.1.0 con java.version=17 en pom.xml y Dockerfile con Java 21, PostgreSQL sin versión verificable en los repos y Flyway V1–V5 con chat_messages creada por Hibernate; el monorepo legado SERVITEC-Monorepo queda solo como procedencia histórica; §§1–4 y 6 y fecha original se conservan sin cambios.
+
 ## Qué debe contener
 
 Problema, solución, alcance, equipo y enfoque en una página.
 
 ## Dónde está hoy
 
-Ficha de propuesta de una página depositada en D-01-ficha-propuesta.md, reencuadrada al curso Proyecto Integrador 02423: problema, solución, alcance del ciclo, equipo, enfoque Scrum y resultado esperado.
+Ficha de propuesta de una página depositada en D-01-ficha-propuesta.md, reencuadrada al curso Proyecto Integrador 02423: problema, solución, alcance del ciclo, equipo, enfoque Scrum y resultado esperado; actualizada 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md, fila 20): §5 referencia los tres repositorios en rama main, React 19 + Vite 7/8, Spring Boot 4.1.0 con Java 17 en pom.xml y Dockerfile con Java 21, PostgreSQL y Flyway V1–V5 (versión de PostgreSQL no consta en los repos; chat_messages la crea Hibernate); monorepo legado solo como procedencia histórica; sin secretos ni código copiado.
 
 ## Qué falta para cerrarlo
 
