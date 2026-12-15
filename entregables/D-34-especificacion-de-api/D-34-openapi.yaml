@@ -1,8 +1,12 @@
 # SERVITEC — Especificación de API REST (D-34)
-# Fuente: controladores REST del monorepo SERVITEC-Monorepo (rama feat/paul-cambios,
-# commit 824491c8c928f526c32a1a9c910139a267b8b7b9), auditados el 2026-12-09.
+# Fuente actual: controladores REST de Servitec-api (main, commit
+# 8366a31d1f2f7a724b063dafbe0a296d41fbe152), auditados por lectura el 2026-12-15.
+# Procedencia histórica: controladores REST del monorepo SERVITEC-Monorepo (rama
+# feat/paul-cambios, commit 824491c8c928f526c32a1a9c910139a267b8b7b9, 29 operaciones),
+# auditados el 2026-12-09. El repo final no incluye Springdoc ni archivo OpenAPI.
 # Entrega final de D-34. Documento legible asociado: D-34-especificacion-api-rest.md
-# (mismo contenido en prosa); evidencias de renderizado en _evidencias/.
+# (mismo contenido en prosa); evidencias en _evidencias/ (3 capturas de la versión
+# anterior de 29 operaciones, no regeneradas).
 openapi: 3.1.0
 info:
   title: SERVITEC API
@@ -13,7 +17,10 @@ info:
     identifica desde el claim `sub` del token y el rol desde el claim `rol`, nunca
     desde el cuerpo de la petición. Roles: ADMIN, ASESOR, CLIENTE.
     Todos los errores devuelven un JSON con la forma `{"error": "<mensaje>"}`.
-  version: 1.0.0
+    El chat aplica un rate limit por usuario en memoria (20 mensajes/minuto y
+    300/día en hora de Lima) que responde 429; `GET /api/chat/analytics` es solo
+    para ADMIN.
+  version: 1.1.0
 servers:
   - url: http://localhost:8080
     description: Desarrollo local (puerto por defecto del backend)
@@ -31,9 +38,10 @@ tags:
   - name: Notificaciones
     description: Bandeja de notificaciones del usuario autenticado.
   - name: Asistente IA
-    description: Chat con el asistente, recomendaciones e historial. El diseño
-      funcional del asistente corresponde a D-50/D-51; aquí se documenta la
-      superficie HTTP ya implementada.
+    description: Chat con el asistente, recomendaciones, escalamiento a atención
+      humana, feedback de respuestas, analytics (solo ADMIN) e historial. El
+      diseño funcional del asistente corresponde a D-50/D-51; aquí se documenta
+      la superficie HTTP ya implementada.
 security:
   - bearerAuth: []
 paths:
@@ -629,7 +637,14 @@ paths:
       operationId: enviarMensajeChat
       description: |
         El usuario y el rol se toman del JWT, nunca del cuerpo. El cuerpo es
-        opcional: sin `mensaje` se trata como texto vacío.
+        opcional: si no hay body o `mensaje` no es string se trata como texto
+        vacío. Un mensaje vacío o en blanco devuelve una respuesta fija con
+        `recomendaciones: []`, `proveedor: local` y `mensajeId: null` sin
+        persistir, pero sí cuenta para el rate limit.
+        Rate limit por usuario en memoria (se reinicia si se reinicia la API):
+        20 mensajes/minuto en ventana deslizante de 60 s y 300/día según la fecha
+        en America/Lima (UTC-05); al exceder responde 429. Configurable con
+        CHAT_RATE_LIMIT_PER_MINUTE y CHAT_RATE_LIMIT_PER_DAY.
       requestBody:
         required: false
         content:
@@ -643,10 +658,107 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ChatResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /api/chat/escalar:
+    post:
+      tags: [Asistente IA]
+      summary: Escalar la conversación a atención humana
+      operationId: escalarChat
+      description: |
+        Body opcional `{"motivo": "texto"}` (si no es string o no viene, se usa
+        vacío). Crea una notificación de tipo `chat` para cada usuario ADMIN y
+        luego para cada ASESOR, con nombre, correo, rol y, si lo hay, el motivo
+        recortado a 200 caracteres; el detalle completo se recorta a 300.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatEscalarRequest'
+      responses:
+        '200':
+          description: Solicitud registrada y notificaciones creadas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatEscalarResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/chat/feedback:
+    post:
+      tags: [Asistente IA]
+      summary: Valorar una respuesta del asistente
+      operationId: enviarFeedbackChat
+      description: |
+        Body opcional `{"mensajeId": 123, "valor": 1, "comentario": "..."}`.
+        `mensajeId` es obligatorio (si falta: 400 «mensajeId es obligatorio»);
+        `valor` solo puede ser 1 o -1 (si no: 400 «El feedback debe ser 1 o -1»);
+        el mensaje debe existir y pertenecer al usuario del token (si no, incluido
+        si es de otro usuario: 404 «Mensaje no encontrado») y debe ser una
+        respuesta del bot con rol `model` (si no: 400 «Solo se puede valorar una
+        respuesta del asistente»). El comentario se recorta a 300 caracteres y
+        vacío se guarda como null.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatFeedbackRequest'
+      responses:
+        '200':
+          description: Feedback guardado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatFeedbackResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/chat/analytics:
+    get:
+      tags: [Asistente IA]
+      summary: Métricas del chat (solo ADMIN)
+      operationId: obtenerAnalyticsChat
+      description: |
+        Solo ADMIN; otro rol recibe 403 «Acceso denegado» (regla de SecurityConfig
+        y comprobación adicional en el controlador). Devuelve conteos totales,
+        feedback positivo/negativo, últimos 7 días por fecha en America/Lima y
+        hasta 10 preguntas más frecuentes (rol user, longitud >= 5).
+      responses:
+        '200':
+          description: Resumen de métricas del chat.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatAnalyticsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Acceso denegado (solo ADMIN).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error: Acceso denegado
   /api/chat/historial:
     get:
       tags: [Asistente IA]
@@ -712,7 +824,10 @@ paths:
       tags: [Asistente IA]
       summary: Borrar historial por usuario — compatibilidad con clientes anteriores
       operationId: limpiarHistorialLegacy
-      description: Solo se autoriza si el usuario del token es el dueño del historial.
+      description: |
+        Solo se autoriza si el usuario del token es el dueño del historial
+        (también ADMIN recibe 403 si no coincide). La respuesta heredada no
+        incluye `usuarioId`.
       parameters:
         - $ref: '#/components/parameters/UsuarioId'
       responses:
@@ -721,7 +836,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MensajeResponse'
+                type: object
+                properties:
+                  mensaje: {type: string, example: 'Historial limpiado correctamente'}
+              example:
+                mensaje: Historial limpiado correctamente
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -796,8 +915,22 @@ components:
             $ref: '#/components/schemas/Error'
           example:
             error: Acceso denegado
+    TooManyRequests:
+      description: |
+        Límite de uso del chat superado por el usuario: más de 20 mensajes en
+        una ventana deslizante de 60 s o más de 300 en el día según la fecha en
+        America/Lima. Los contadores viven en memoria y se reinician si se
+        reinicia la API. Mensajes exactos: «Has enviado demasiados mensajes.
+        Espera un minuto y vuelve a intentarlo.» (por minuto) y «Alcanzaste el
+        límite diario de mensajes del asistente. Inténtalo mañana.» (diario).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: Has enviado demasiados mensajes. Espera un minuto y vuelve a intentarlo.
     NotFound:
-      description: Recurso inexistente (producto, cita, usuario, asesor, cliente, tipo de cita o notificación según la operación).
+      description: Recurso inexistente (producto, cita, usuario, asesor, cliente, tipo de cita, notificación o mensaje de chat según la operación; el feedback de un mensaje inexistente o ajeno devuelve «Mensaje no encontrado»).
       content:
         application/json:
           schema:
@@ -846,7 +979,7 @@ components:
     RegisterResponse:
       type: object
       properties:
-        mensaje: {type: string, example: 'Usuario registrado correctamente'}
+        mensaje: {type: string, example: 'Usuario registrado con éxito'}
         usuario:
           $ref: '#/components/schemas/UsuarioRegistrado'
     LoginRequest:
@@ -863,7 +996,7 @@ components:
     LoginResponse:
       type: object
       properties:
-        mensaje: {type: string, example: 'Inicio de sesión correcto'}
+        mensaje: {type: string, example: 'Login exitoso'}
         token: {type: string, example: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.…'}
         usuario:
           $ref: '#/components/schemas/UsuarioAutenticado'
@@ -1205,8 +1338,15 @@ components:
             $ref: '#/components/schemas/Recomendacion'
         proveedor:
           type: string
-          description: Proveedor que respondió. DeepSeek si hay API key; local si no la hay.
+          description: |
+            Proveedor que respondió efectivamente. `deepseek` solo cuando hay
+            DEEPSEEK_API_KEY y la llamada devuelve texto útil; `local` en
+            respuestas fijas/exactas, sin clave, ante fallo o respuesta vacía.
           enum: [deepseek, local]
+        mensajeId:
+          type: [integer, "null"]
+          format: int64
+          description: Id del mensaje del bot persistido; null cuando la entrada está vacía y no se guarda.
         usuarioId: {type: integer, format: int64}
     ChatHistorialBorradoResponse:
       type: object
@@ -1215,10 +1355,78 @@ components:
         usuarioId: {type: integer, format: int64}
     ChatMessage:
       type: object
-      description: Mensaje persistido del historial (entidad del backend tal cual se serializa).
+      description: Mensaje persistido del historial (entidad chat_messages tal cual se serializa).
       properties:
         id: {type: integer, format: int64}
         usuarioId: {type: integer, format: int64}
-        rol: {type: string}
+        rol:
+          type: string
+          description: Autor del mensaje; valores `user` o `model`.
+          enum: [user, model]
         contenido: {type: string}
         creadoEn: {type: string, format: date-time}
+        feedback:
+          type: [integer, "null"]
+          description: Valoración de una respuesta del bot; 1 (positivo) o -1 (negativo); null si no tiene feedback.
+          enum: [1, -1, null]
+        feedbackComentario:
+          type: [string, "null"]
+          description: Comentario opcional recortado a 300 caracteres; null si vacío.
+        feedbackEn:
+          type: [string, "null"]
+          format: date-time
+          description: Instante en que se registró el feedback; null si no tiene.
+    ChatEscalarRequest:
+      type: object
+      properties:
+        motivo:
+          type: string
+          description: Motivo opcional; se recorta a 200 caracteres dentro del detalle de la notificación (detalle total recortado a 300).
+    ChatEscalarResponse:
+      type: object
+      required: [mensaje, notificados, usuarioId, correoContacto]
+      properties:
+        mensaje: {type: string, example: 'Solicitud enviada. Un asesor de SERVITEC te contactará pronto.'}
+        notificados: {type: integer, example: 3}
+        usuarioId: {type: integer, format: int64}
+        correoContacto: {type: string, format: email}
+    ChatFeedbackRequest:
+      type: object
+      required: [mensajeId, valor]
+      properties:
+        mensajeId: {type: integer, format: int64}
+        valor: {type: integer, enum: [1, -1]}
+        comentario:
+          type: string
+          description: Comentario opcional; se recorta a 300 caracteres; vacío o en blanco se guarda como null.
+    ChatFeedbackResponse:
+      type: object
+      properties:
+        mensaje: {type: string, example: 'Gracias por tu opinión'}
+    ChatAnalyticsDia:
+      type: object
+      properties:
+        fecha: {type: string, example: '2026-12-15'}
+        mensajes: {type: integer, format: int64}
+    ChatAnalyticsPregunta:
+      type: object
+      properties:
+        pregunta: {type: string}
+        veces: {type: integer, format: int64}
+    ChatAnalyticsResponse:
+      type: object
+      properties:
+        totalMensajes: {type: integer, format: int64}
+        mensajesUsuario: {type: integer, format: int64}
+        mensajesBot: {type: integer, format: int64}
+        usuarios: {type: integer, format: int64}
+        feedbackPositivo: {type: integer, format: int64}
+        feedbackNegativo: {type: integer, format: int64}
+        ultimos7Dias:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatAnalyticsDia'
+        topPreguntas:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatAnalyticsPregunta'
