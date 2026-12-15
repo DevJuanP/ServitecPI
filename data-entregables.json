@@ -391,7 +391,7 @@
     "estado": "hecho",
     "momento": "Final",
     "contenido": "Requisitos, configuración, despliegue y solución de problemas.",
-    "donde": "Guía de instalación local y despliegue de SERVITEC en D-38-guia-instalacion.md, redactada desde README.md y tools/db-setup/README.md del monorepo (main@33a17d8fdd0e31fd5b47170ec436b8665210bcb3, según D-36), con manifiesto de fuentes en _fuentes/D-38-manifiesto-fuentes.md; sin valores de secretos ni código copiado; remite a D-30 (arquitectura/puertos), D-34 (29 operaciones/API) y D-36 (identificación URL/rama/HEAD).",
+    "donde": "Guía de instalación local y despliegue de SERVITEC para los tres repositorios finales (Fron-Servitec main@163cf4e9d0d055ffaa932dc70186d17554291760, Servitec-admin-front main@da7b5c28b94abc8a0e9afc4c48490ad95babf544 y Servitec-api main@8366a31d1f2f7a724b063dafbe0a296d41fbe152, auditoría 2026-12-15) en D-38-guia-instalacion.md: requisitos Java 17+ (Dockerfile con Java 21), Maven wrapper, PostgreSQL y Flyway V1–V5 + R__01–R__04, chat_messages creada por Hibernate (ddl-auto=update), variables de API y claves VITE_* de fronts (sin valores de `.env`), arranque local en puertos 8080/5173/5174, Docker/Render de la API y solución de problemas; manifiesto actualizado en _fuentes/D-38-manifiesto-fuentes.md con anexo histórico del monorepo legado; sin secretos ni código copiado; remite a D-30 (arquitectura/puertos), D-34 (32 operaciones/API) y D-36 (identificación URL/rama/HEAD).",
     "falta": "",
     "peso": "",
     "dependeDe": [],
