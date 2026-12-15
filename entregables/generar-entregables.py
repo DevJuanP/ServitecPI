@@ -95,7 +95,7 @@ NOTAS = {
     "D-34": "Sebastian A. apoya a Juan: los 6 controladores REST (32 operaciones) existen en el repositorio final Servitec-api; la nota anterior sobre los 5 controladores y el monorepo queda como procedencia histórica.",
     "D-36": "Actualizado 2026-12-15: la aplicación se identifica en tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api), rama main, un commit cada uno; el monorepo DevJuanP/SERVITEC-Monorepo y la rama feat/paul-cambios citados en la nota anterior quedan como procedencia histórica.",
     "D-37": "No está bloqueado en la práctica (D-35 y D-36 ya están hechos): se puede adelantar el borrador por rol y completarlo tras sanear los datos de demo (D-63).",
-    "D-39": "Sebastian F. es el titular y Juan aporta los casos técnicos (matriz de trazabilidad HU↔caso).",
+    "D-39": "Sebastian F. es el titular y Juan aporta los casos técnicos (matriz de trazabilidad HU↔caso). Actualizado 2026-12-15 contra los tres repositorios finales (Servitec-api: 32 operaciones; suite real de 17 métodos en 4 clases, no ejecutada en la auditoría; sin resultados afirmados; monorepo legado solo como procedencia histórica).",
     "D-40": "Sebastian A. ejecuta los casos P01–P07 con evidencia; Juan corrige los defectos que aparezcan.",
     "D-42": "No está bloqueado (depende solo de D-30, ya hecho): tarea flexible para absorber esperas.",
     "D-50": "Decisión IA (2026-12-09): no se usará IBM Watson (servicio de pago). Yaxon configura un proveedor de IA por créditos; D-50 debe documentar esa equivalencia (el nombre «Watson» se conserva solo por la rúbrica).",
