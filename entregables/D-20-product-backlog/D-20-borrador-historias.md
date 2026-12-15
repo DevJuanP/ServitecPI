@@ -1,8 +1,18 @@
 # D-20 — Product Backlog (BORRADOR para revisión)
 
-> **Estado: borrador sencillo, pendiente de revisión del equipo.** Todavía no es el
-> entregable final: cuando esté aprobado se pasa a `D-20-product-backlog.xlsx` y
-> recién ahí se marca `hecho` en el JSON.
+> **Estado: borrador histórico de trabajo.** Se conserva como procedencia del texto de
+> las historias; el entregable final es `D-20-product-backlog.xlsx` (reauditado contra
+> los tres repositorios finales el 2026-12-15).
+>
+> **Nota de actualización (2026-12-15):** este borrador se conserva como procedencia
+> histórica (derivación de HU-08 a HU-45 desde el monorepo legado
+> `SERVITEC-Monorepo`, rama `feat/paul-cambios`). El estado vigente está en
+> `D-20-product-backlog.xlsx`, reauditado contra los tres repositorios finales
+> (`Fron-Servitec @ 163cf4e9d0d055ffaa932dc70186d17554291760`,
+> `Servitec-admin-front @ da7b5c28b94abc8a0e9afc4c48490ad95babf544`,
+> `Servitec-api @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152`, rama `main`):
+> 44 HU hechas en código (2 con observación: HU-18* y HU-44 con E-03 vigente) y
+> HU-45 parcial. El proveedor vigente es DeepSeek con respaldo local, no Gemini.
 >
 > - HU-01 a HU-07 son **textuales de la Tabla 16** del Informe Grupo 10 (se conservan
 >   porque D-39/P01–P07 se referencian a esos IDs).
@@ -12,7 +22,7 @@
 > - Prioridad (Alta/Media/Baja) y puntos (Fibonacci 1-2-3-5-8) son **propuesta** —
 >   a ajustar en la revisión.
 > - Sin asignación de sprint: eso es D-21 (Release Plan).
-> - Auditoría de código (monorepo, rama `feat/paul-cambios`): 44 historias hechas,
+> - Auditoría histórica de código (monorepo legado, rama `feat/paul-cambios`): 44 historias hechas,
 >   HU-45 parcial. HU-44 **sí está implementada** (`ChatService.recomendar()` ya
 >   recomienda desde el catálogo respetando el presupuesto cuando hay productos
 >   dentro de él; filo: si ninguno cabe, recomienda igual). De HU-45 falta la
@@ -77,8 +87,8 @@
 | HU-41 | Como usuario quiero recuperar mi historial de conversación para continuar donde quedó | Media | 2 | El historial propio se obtiene del usuario autenticado | `GET /api/chat/historial` (persistente) |
 | HU-42 | Como usuario quiero borrar mi propio historial de chat para empezar de cero | Baja | 1 | El historial propio queda vacío tras la limpieza | `DELETE /api/chat/historial` |
 | HU-43 | Como usuario quiero recibir recomendaciones de productos junto a la respuesta del asistente para explorar opciones afines | Media | 2 | La respuesta incluye una lista de recomendaciones (puede ir vacía) | Campo `recomendaciones` de `RespuestaChatDto` |
-| HU-44 | Como cliente quiero que el asistente me recomiende hardware según mi presupuesto usando datos del catálogo | Alta | 3 | La recomendación cita productos reales del catálogo dentro del presupuesto indicado (observación: si ningún producto cabe en el presupuesto, hoy recomienda igual fuera de él) | `ChatService.recomendar()` + `extraerPresupuesto()` · prompt Gemini usa solo esas recomendaciones |
-| HU-45 | Como cliente quiero que, si el asistente no encuentra coincidencias, me lo diga y me derive a asesoría para no quedarme sin respuesta | Media | 2 | Sin coincidencia, el asistente declara que no tiene el dato y ofrece agendar una cita (parcial: el fallback local declara el límite, pero la derivación a cita no ocurre en todos los temas) | `ChatService.respuestaLocal()` (rama por defecto) · guion D-54 pendiente |
+| HU-44 | Como cliente quiero que el asistente me recomiende hardware según mi presupuesto usando datos del catálogo | Alta | 3 | La recomendación cita productos reales del catálogo dentro del presupuesto indicado (observación: si ningún producto cabe en el presupuesto, hoy recomienda igual fuera de él) | `ChatService.recomendar()` + `extraerPresupuesto()` · prompt DeepSeek usa solo esas recomendaciones (respaldo local si falla) |
+| HU-45 | Como cliente quiero que, si el asistente no encuentra coincidencias, me lo diga y me derive a asesoría para no quedarme sin respuesta | Media | 2 | Sin coincidencia, el asistente declara que no tiene el dato y ofrece agendar una cita (parcial: el fallback local declara el límite, pero la derivación a cita no ocurre en todos los temas) | `ChatService.respuestaLocal()` (rama por defecto) · escalamiento explícito `POST /api/chat/escalar` · guion D-54 pendiente |
 
 ## Notas para la revisión
 
