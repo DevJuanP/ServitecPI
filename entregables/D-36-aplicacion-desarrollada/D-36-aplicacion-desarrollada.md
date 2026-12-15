@@ -14,7 +14,7 @@
 
 ## Nota del plan de acción
 
-La URL ya existe (https://github.com/DevJuanP/SERVITEC-Monorepo, rama activa `feat/paul-cambios` sobre `main`); queda pendiente decidir si se deja el historial tal cual o se consolida en `main` antes de la entrega. El campo `falta` del JSON («enlazar la URL…») quedó parcialmente desactualizado.
+Actualizado 2026-12-15: la aplicación se identifica en tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api), rama main, un commit cada uno; el monorepo DevJuanP/SERVITEC-Monorepo y la rama feat/paul-cambios citados en la nota anterior quedan como procedencia histórica.
 
 ## Qué debe contener
 
@@ -22,7 +22,7 @@ Código fuente en repositorio con historial de commits y rama estable.
 
 ## Dónde está hoy
 
-Aplicación identificada en el repositorio externo https://github.com/DevJuanP/SERVITEC-Monorepo, rama auditada main, HEAD 33a17d8fdd0e31fd5b47170ec436b8665210bcb3, depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto _fuentes/D-36-manifiesto-monorepo.md; sin código copiado porque el código vive en ../SERVITEC-Monorepo (AGENTS.md).
+Identificación de la aplicación en los tres repositorios finales: https://github.com/Yax-CalleCas/Fron-Servitec (main @ 163cf4e9d0d055ffaa932dc70186d17554291760, 84 archivos tracked, 1 commit), https://github.com/Yax-CalleCas/Servitec-admin-front (main @ da7b5c28b94abc8a0e9afc4c48490ad95babf544, 58 archivos tracked, 1 commit) y https://github.com/Yax-CalleCas/Servitec-api (main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152, 109 archivos tracked, 1 commit), depositada en D-36-aplicacion-desarrollada-identificacion.md con manifiesto nuevo _fuentes/D-36-manifiesto-repos-finales.md (auditoría 2026-12-15); el monorepo legado ../SERVITEC-Monorepo (main @ 33a17d8fdd0e31fd5b47170ec436b8665210bcb3) y _fuentes/D-36-manifiesto-monorepo.md se conservan solo como procedencia histórica; sin código copiado porque el código vive en ../repos-finales/ (AGENTS.md).
 
 ## Qué falta para cerrarlo
 

@@ -93,7 +93,7 @@ NOTAS = {
     "D-27": "Los borradores por sprint se preparan en la Fase 2; el cierre formal es al terminar el cuarto sprint (D-25).",
     "D-28": "Ídem D-27: las actas/capturas por sprint se preparan en la Fase 2 y se cierran formalmente tras D-25.",
     "D-34": "Sebastian A. apoya a Juan: los 5 controladores REST ya existen en el monorepo; falta documentarlos.",
-    "D-36": "La URL ya existe (https://github.com/DevJuanP/SERVITEC-Monorepo, rama activa `feat/paul-cambios` sobre `main`); queda pendiente decidir si se deja el historial tal cual o se consolida en `main` antes de la entrega. El campo `falta` del JSON («enlazar la URL…») quedó parcialmente desactualizado.",
+    "D-36": "Actualizado 2026-12-15: la aplicación se identifica en tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api), rama main, un commit cada uno; el monorepo DevJuanP/SERVITEC-Monorepo y la rama feat/paul-cambios citados en la nota anterior quedan como procedencia histórica.",
     "D-37": "No está bloqueado en la práctica (D-35 y D-36 ya están hechos): se puede adelantar el borrador por rol y completarlo tras sanear los datos de demo (D-63).",
     "D-39": "Sebastian F. es el titular y Juan aporta los casos técnicos (matriz de trazabilidad HU↔caso).",
     "D-40": "Sebastian A. ejecuta los casos P01–P07 con evidencia; Juan corrige los defectos que aparezcan.",

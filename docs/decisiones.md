@@ -1805,3 +1805,47 @@ todos los campos:
 - **Motivo / fuente:** Spec D-72 §7 paso 0 y §8 DEC-161; precedente DEC-156.
 - **Impacto:** Constancia en manifiesto y aquí; el hash del PDF por blob de HEAD se obtuvo por la contingencia `python -c` y cuadra con `9b2fc957…7fc`; ningún contenido se da por verificado sin literal.
 
+## DEC-162 — D-36 identifica los tres repositorios finales y conserva el monorepo como procedencia histórica
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-36 — Aplicación desarrollada
+- **Decidió:** planificador
+- **Contexto:** La auditoría 2026-12-15 (`docs/repos-finales.md` §1–§3) fija el estado actual en tres repositorios independientes; D-36 y su manifiesto describían como estado actual el monorepo legado `DevJuanP/SERVITEC-Monorepo` (`main @ 33a17d8…`).
+- **Decisión:** Actualizar en sitio `D-36-aplicacion-desarrollada-identificacion.md` para describir los tres repositorios finales (`Fron-Servitec`, `Servitec-admin-front`, `Servitec-api`: URLs, `main`, HEADs, 1 commit, 84/58/109 tracked, fechas y mensajes) y conservar el monorepo, su pin y `_fuentes/D-36-manifiesto-monorepo.md` solo como procedencia histórica; crear `_fuentes/D-36-manifiesto-repos-finales.md`; insertar aviso histórico en el manifiesto previo sin borrar su cuerpo; actualizar `donde` en el JSON manteniendo `estado: hecho`.
+- **Alternativas descartadas:** Borrar o sustituir el manifiesto previo (perdería la trazabilidad histórica exigida); dejar el documento con el pin viejo (contradice `AGENTS.md` y la auditoría).
+- **Motivo / fuente:** `docs/repos-finales.md` §1, §3, §4 y §5 (fila 1); `AGENTS.md` §«Código de la aplicación»; `data-entregables.json` D-36.
+- **Impacto:** `entregables/D-36-aplicacion-desarrollada/D-36-aplicacion-desarrollada-identificacion.md`, `_fuentes/D-36-manifiesto-repos-finales.md`, `_fuentes/D-36-manifiesto-monorepo.md` (solo aviso), `data-entregables.json` (solo `donde` de D-36), ficha regenerada e `index.html`. Reversible revirtiendo el diff de la rama.
+
+## DEC-163 — La nota de la ficha D-36 se corrige en el generador y no editando la ficha a mano
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-36 — Aplicación desarrollada
+- **Decidió:** planificador
+- **Contexto:** `entregables/generar-entregables.py:96` contiene `NOTAS["D-36"]` con la URL del monorepo y `feat/paul-cambios`; la ficha se regenera desde el JSON y conservaría esa nota obsoleta si no se actualiza la fuente de la nota.
+- **Decisión:** Reemplazar solo la cadena `NOTAS["D-36"]` por la nota actualizada y regenerar con `python entregables/generar-entregables.py`; no editar la ficha a mano.
+- **Alternativas descartadas:** Dejar la nota vieja (referencia actual obsoleta en la ficha); eliminar la nota (pierde la remisión histórica); editar la ficha a mano (viola `AGENTS.md`).
+- **Motivo / fuente:** `AGENTS.md` («JSON primero», no editar fichas a mano); `entregables/generar-entregables.py:87-107,179-180`; `docs/repos-finales.md` §4.
+- **Impacto:** `entregables/generar-entregables.py` (solo el valor `NOTAS["D-36"]`) y la ficha `D-36-aplicacion-desarrollada.md` regenerada. Reversible restaurando la cadena original.
+
+## DEC-164 — Verificación de D-36 sin shell: refs leídas de `.git` y cifras de la auditoría congelada
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-36 — Aplicación desarrollada
+- **Decidió:** planificador
+- **Contexto:** En la sesión de planificación, el uso de shell devolvió literalmente `Permission denied: shell`; no se pudieron ejecutar `git ls-files`/`git log` ni calcular hashes por comando.
+- **Decisión:** Verificar URLs, ramas y HEADs leyendo `.git/config`, `.git/refs/heads/main`, `.git/packed-refs`, `.git/logs/refs/heads/main` y `.git/refs/tags` de los tres clones; tomar fechas de commit, mensajes, 1 commit y conteos tracked (84/58/109) de `docs/repos-finales.md` §1 (auditoría 2026-12-15), declarando esa procedencia en el manifiesto; registrar el SHA-256 de `V5__chat_feedback.sql` desde `docs/repos-finales.md` §2.3 si no se recalcula por comando, y recalcularlo solo si hay Python disponible, reportando cualquier discrepancia sin reemplazarlo en silencio.
+- **Alternativas descartadas:** Inventar conteos, fechas o hashes; omitir la procedencia; afirmar comandos no ejecutados.
+- **Motivo / fuente:** Regla de no inventar y declarar lo no verificado (`AGENTS.md`, `docs/repos-finales.md` §4); precedentes DEC-156/DEC-161.
+- **Impacto:** `_fuentes/D-36-manifiesto-repos-finales.md` §1–§3; ningún dato de los repos modificado. Reversible con una corrida CLI posterior que confirme los mismos valores.
+
+## DEC-165 — Denegación de shell en pasos mecánicos de D-36
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-36 — Aplicación desarrollada
+- **Decidió:** planificador
+- **Contexto:** Al ejecutar los pasos mecánicos de D-36 (verificación con `git status`, validación del JSON, cálculo de hash, `python build.py`, `python entregables/generar-entregables.py` y commit) el shell devolvió literalmente `Permission denied: shell` en esta ejecución (2026-12-15).
+- **Decisión:** Consignar el literal exacto en el manifiesto/reporte, no afirmar como ejecutado lo denegado y dejar los pasos pendientes señalados al orquestador; no editar a mano `index.html` ni la ficha.
+- **Alternativas descartadas:** Reintentar en bucle; editar a mano los generados; afirmar la regeneración o el commit sin ejecutarlos.
+- **Motivo / fuente:** Precedentes DEC-145/DEC-150/DEC-156/DEC-161; `AGENTS.md` (JSON primero y regeneración obligatoria).
+- **Impacto:** Constancia en `_fuentes/D-36-manifiesto-repos-finales.md` §1/§5 y en este registro. Al reintentar por indicación del orquestador con comandos simples, se ejecutaron satisfactoriamente `python build.py`, `python entregables/generar-entregables.py` y la validación del JSON con Python; el hash de V5 se recalculó y coincide con `c00db92d…`. Los generados no se editaron a mano.
+
