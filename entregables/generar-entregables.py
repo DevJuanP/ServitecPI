@@ -86,7 +86,7 @@ RESPONSABLE = {
 # Decisiones/correcciones de plan-de-accion.md que el JSON aún no refleja.
 NOTAS = {
     "D-11": "Cerrado por decisión del equipo (2026-12-09): el SEPTE queda tal como está.",
-    "D-13": "Se puede adelantar el borrador (bibliografía APA 7) sin esperar a D-40; el cierre formal sí depende de D-40.",
+    "D-13": "Se puede adelantar el borrador (bibliografía APA 7) sin esperar a D-40; el cierre formal sí depende de D-40. Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md): conclusiones C1–C3 y recomendaciones R1–R3 corregidas al estado real (32 operaciones; chat con rate limit 20/min y 300/día→429 solo en /api/chat/mensaje; chat_messages creada por Hibernate y V5 solo ALTER TABLE; suite de 17 métodos/4 clases no ejecutada; D-40 0/7 bloqueado; CI ausente en los tres repos); monorepo legado solo como procedencia histórica.",
     "D-21": "Los «4 sprints × 2 semanas» son la planificación documentada: la evidencia en Trello se produce condensada en los días previos a la entrega, sprint a sprint.",
     "D-22": "El tablero Trello ya fue creado (2026-12-09): https://trello.com/b/3WLNFOm8/servitec-proyecto-integrador-02423 — listas Product Backlog → DoR – Listo para Sprint → Sprint en curso → En revisión (Review) → Terminado (DoD). El JSON («No existe tablero») quedó desactualizado en ese punto; falta poblarlo sprint a sprint.",
     "D-23": "Las tarjetas de los 4 sprints se precargan juntas en la Fase 2; moverlas sprint a sprint después es trabajo mecánico (la cadena D-22→D-25 no se puede paralelizar).",
