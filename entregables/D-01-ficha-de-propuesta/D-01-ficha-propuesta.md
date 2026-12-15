@@ -8,6 +8,7 @@
 | Grupo | N.° 10 |
 | Proyecto | SERVITEC — Plataforma web de comercio y asesoría técnica |
 | Fecha | 10 de diciembre de 2026 |
+| Actualización | 15 de diciembre de 2026 — contraste con los tres repositorios finales (`docs/repos-finales.md`) |
 
 ## 1. Problema
 
@@ -42,7 +43,7 @@ La seguridad, el control de versiones y las pruebas de integración son responsa
 
 ## 5. Enfoque de trabajo
 
-Desarrollo ágil con Scrum en cuatro sprints, tablero Trello y entregables por bloque. Stack: React 19 + Vite en los dos frontends, Spring Boot (Java 21) con arquitectura Controller–Service–Repository, PostgreSQL 18 y migraciones Flyway. El código vive en el repositorio hermano `SERVITEC-Monorepo`; este repositorio guarda el inventario y los documentos del curso.
+Desarrollo ágil con Scrum en cuatro sprints, tablero Trello y entregables por bloque. Stack: React 19 + Vite 7 en el portal público y Vite 8 en el panel de administración, Spring Boot 4.1.0 (Java 17 declarado en `pom.xml`; el `Dockerfile` compila y ejecuta con Java 21) con arquitectura Controller–Service–Repository, PostgreSQL (versión no consta en los repos finales) y migraciones Flyway (`V1`–`V5` + semillas `R__01`–`R__04`; `chat_messages` la crea Hibernate). El código vive en tres repositorios finales —`Fron-Servitec` (portal público), `Servitec-admin-front` (panel de administración) y `Servitec-api` (API REST, migraciones y despliegue), todos en rama `main`— bajo `https://github.com/Yax-CalleCas/`; el monorepo legado `SERVITEC-Monorepo` se conserva solo como procedencia histórica. Este repositorio guarda el inventario y los documentos del curso.
 
 ## 6. Resultado esperado
 
@@ -54,4 +55,4 @@ Un prototipo funcional en entorno de pruebas que permita registrar usuarios, con
 - Diagnóstico y análisis SEPTE: **D-11**.
 - Acta de constitución: **D-02**.
 - Registro de interesados: **D-04**.
-- Arquitectura y aplicación: **D-30** y **D-36**.
+- Arquitectura y aplicación: **D-30** y **D-36** (en D-36 constan URL, rama y HEAD auditado de los tres repositorios).
