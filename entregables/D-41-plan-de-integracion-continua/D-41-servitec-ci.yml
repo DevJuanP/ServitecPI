@@ -1,4 +1,6 @@
-# PROPUESTO — NO INSTALADO. Copiar como .github/workflows/servitec-ci.yml en SERVITEC-Monorepo.
+# PROPUESTO — NO INSTALADO. Copiar tal cual como .github/workflows/servitec-ci.yml
+# en cada repositorio final: Servitec-api, Fron-Servitec y Servitec-admin-front.
+# Cada job se activa solo en su repositorio (if: github.repository == ...).
 name: SERVITEC CI (propuesto)
 on:
   push:
@@ -14,13 +16,14 @@ concurrency:
 jobs:
   backend-test:
     name: Backend tests
+    if: github.repository == 'Yax-CalleCas/Servitec-api'
     runs-on: ubuntu-latest
     services:
       postgres:
         image: postgres:17
         env:
           POSTGRES_USER: servitec
-          POSTGRES_PASSWORD: servitec # solo runner efímero; coincide con defaults de test
+          POSTGRES_PASSWORD: servitec # credencial efímera del runner; coincide con el default de test (no es secreto de producción)
           POSTGRES_DB: servitec_test
         ports: ["5432:5432"]
         options: >-
@@ -31,53 +34,46 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "17"
           cache: maven
-          cache-dependency-path: apps/api/pom.xml
-      - name: Backend tests (./mvnw -B test)
-        working-directory: apps/api
+          cache-dependency-path: pom.xml
+      - name: Backend tests (bash ./mvnw -B test)
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/servitec_test
           SPRING_DATASOURCE_USERNAME: servitec
           SPRING_DATASOURCE_PASSWORD: servitec
-        run: ./mvnw -B test
+        run: bash ./mvnw -B test
   front-build:
     name: Front lint+build
-    needs: backend-test
+    if: github.repository == 'Yax-CalleCas/Fron-Servitec'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22.12.0"
+          node-version: "22"
           cache: npm
-          cache-dependency-path: apps/front/package-lock.json
-      - name: Install (apps/front)
-        working-directory: apps/front
+          cache-dependency-path: package-lock.json
+      - name: Install (Fron-Servitec)
         run: npm ci
-      - name: Lint (apps/front)
-        working-directory: apps/front
+      - name: Lint (Fron-Servitec, eslint)
         run: npm run lint
-      - name: Build (apps/front)
-        working-directory: apps/front
+      - name: Build (Fron-Servitec)
         run: npm run build
   admin-build:
     name: Admin lint+build
-    needs: backend-test
+    if: github.repository == 'Yax-CalleCas/Servitec-admin-front'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22.12.0"
+          node-version: "22"
           cache: npm
-          cache-dependency-path: apps/admin/package-lock.json
-      - name: Install (apps/admin)
-        working-directory: apps/admin
+          cache-dependency-path: package-lock.json
+      - name: Install (Servitec-admin-front)
         run: npm ci
-      - name: Lint (apps/admin)
-        working-directory: apps/admin
+      - name: Lint (Servitec-admin-front, oxlint)
         run: npm run lint
-      - name: Build (apps/admin)
-        working-directory: apps/admin
+      - name: Build (Servitec-admin-front)
         run: npm run build
