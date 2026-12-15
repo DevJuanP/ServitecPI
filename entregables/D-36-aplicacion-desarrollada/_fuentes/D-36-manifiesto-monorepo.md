@@ -2,6 +2,8 @@
 
 > **Actualización 2026-12-10 (reauditoría).** La auditoría original se hizo sin git CLI. La reauditoría posterior, con git CLI disponible, fija la entrega en `main` @ `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`: 0 commits por delante y 0 por detrás de `origin/main`, 39 commits en total. Los valores de rama/SHA de §2 y los conteos de §3 corresponden a la foto anterior y se conservan como registro; el documento principal D-36 ya refleja los valores vigentes.
 
+> **Antecedente histórico (nota 2026-12-15).** Este manifiesto documenta la auditoría del monorepo legado `../SERVITEC-Monorepo` del 2026-12-10 y se conserva como procedencia histórica; **no describe el estado actual**. La identificación vigente está en [`../D-36-aplicacion-desarrollada-identificacion.md`](../D-36-aplicacion-desarrollada-identificacion.md) y su manifiesto en [`D-36-manifiesto-repos-finales.md`](D-36-manifiesto-repos-finales.md).
+
 | Campo | Valor |
 | --- | --- |
 | Entregable | D-36 — Aplicación desarrollada (bloque 3 · momento Final) |
