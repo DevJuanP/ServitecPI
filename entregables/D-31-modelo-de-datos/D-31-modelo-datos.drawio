@@ -17,6 +17,9 @@
         <mxCell id="h_notificaciones" value="Notificaciones — V4" style="text;html=1;align=left;fontSize=13;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="790" y="430" width="360" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="h_chat" value="Chat — Hibernate (ddl-auto=update) + V5" style="text;html=1;align=left;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="430" width="360" height="22" as="geometry" />
+        </mxCell>
         <mxCell id="t_roles" value="&lt;b&gt;roles&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;nombre · UQ · NN&lt;br/&gt;descripcion · NULL" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="40" y="54" width="250" height="92" as="geometry" />
         </mxCell>
@@ -44,8 +47,11 @@
         <mxCell id="t_notificaciones" value="&lt;b&gt;notificaciones&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;usuario_id · FK→usuarios.id · NN · CASCADE&lt;br/&gt;cita_id · FK→citas.id · NULL · CASCADE&lt;br/&gt;tipo · NN&lt;br/&gt;mensaje · NN&lt;br/&gt;leida · NN&lt;br/&gt;fecha · NN" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="790" y="462" width="300" height="164" as="geometry" />
         </mxCell>
-        <mxCell id="leyenda" value="Cardinalidad (mín,máx) junto a cada extremo, leída en la tabla que toca: (1,1) exactamente uno · (0,N) cero o varios · (0,1) cero o uno (solo notificaciones.cita_id).&lt;br/&gt;Líneas continuas = FK reales del DDL V1-V4 (D-33). Sin líneas punteadas: toda relación derivada se explica en el .md.&lt;br/&gt;PK clave primaria · FK clave foránea · UQ único · NN NOT NULL · NULL nulo permitido." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
-          <mxGeometry x="40" y="800" width="1150" height="110" as="geometry" />
+        <mxCell id="t_chat_messages" value="&lt;b&gt;chat_messages&lt;/b&gt;&lt;br/&gt;id · PK&lt;br/&gt;usuario_id · NN&lt;br/&gt;rol · NN&lt;br/&gt;contenido · TEXT · NULL&lt;br/&gt;creado_en · NN&lt;br/&gt;feedback · NULL&lt;br/&gt;feedback_comentario · NULL&lt;br/&gt;feedback_en · NULL&lt;br/&gt;&lt;i&gt;índice idx_chat_messages_usuario(usuario_id, creado_en)&lt;/i&gt;&lt;br/&gt;&lt;i&gt;sin FK declarada (usuario_id es Long, sin JoinColumn)&lt;/i&gt;&lt;br/&gt;&lt;i&gt;creada por Hibernate (ddl-auto=update); V5:5-8 agrega feedback* si existe&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#ffffff;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="462" width="360" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda" value="Cardinalidad (mín,máx) junto a cada extremo, leída en la tabla que toca: (1,1) exactamente uno · (0,N) cero o varios · (0,1) cero o uno (solo notificaciones.cita_id).&lt;br/&gt;Líneas continuas = FK reales del DDL V1-V4 (D-33); chat_messages la crea Hibernate (ddl-auto=update), V5 solo agrega feedback/feedback_comentario/feedback_en si existe y no tiene FK declarada, por eso no lleva arista. Sin líneas punteadas: toda relación derivada se explica en el .md.&lt;br/&gt;PK clave primaria · FK clave foránea · UQ único · NN NOT NULL · NULL nulo permitido." style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontSize=11;fillColor=#f5f5f5;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="1150" height="126" as="geometry" />
         </mxCell>
         <mxCell id="e_r01" value="usuarios.rol_id → roles.id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;endArrow=none;" edge="1" parent="1" source="t_roles" target="t_usuarios">
           <mxGeometry relative="1" as="geometry" />
