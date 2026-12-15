@@ -1,14 +1,19 @@
--- D-63 — Datos de demostración: carga demo autoral (NO es migración del monorepo)
--- Pin normativo del monorepo: N1 33a17d8fdd0e31fd5b47170ec436b8665210bcb3 (main).
--- Origen de los seeds remitidos: D-33, exportados desde el clon local L1
---   824491c8c928f526c32a1a9c910139a267b8b7b9 (feat/paul-cambios); L2 local
---   ca7dafa26ae7246a4d416661e3f6025db5dbc209 declarado, no adoptado.
+-- D-63 — Datos de demostración: carga demo autoral (NO es migración Flyway de Servitec-api)
+-- Fuente actual (auditoría 2026-12-15): ../repos-finales/Servitec-api
+--   (main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152), db/migrations/.
+-- Procedencia histórica: export 2026-12-10 del monorepo legado (main @
+--   33a17d8fdd0e31fd5b47170ec436b8665210bcb3, feat/paul-cambios @
+--   824491c8c928f526c32a1a9c910139a267b8b7b9). Los seeds R__01-R__04 son
+--   byte-idénticos en Servitec-api (D-33 manifiesto §2, §8).
+-- Esquema: Flyway V1-V5 + R__01-R__04; V5__chat_feedback.sql solo altera
+--   chat_messages (creada por Hibernate ddl-auto=update) y no modifica
+--   usuarios, citas ni notificaciones.
 -- Propósito: limpieza acotada de la agenda + carga idempotente del relato demo
 --   (5 citas con fechas relativas al día de aplicación + 1 notificación).
--- ADVERTENCIA: este SQL NO se ha ejecutado en la corrida que lo deposita.
---   Aplicarlo solo en el entorno demo del monorepo, con Flyway V1-V4 y los
---   seeds R__01-R__04 ya aplicados según D-38. No toca la tabla de identidad
---   (solo la lee por correo para resolver ids) ni el catálogo.
+-- ADVERTENCIA: este SQL NO se ha ejecutado contra ninguna BD (auditoría 2026-12-15).
+--   Aplicarlo solo en el entorno demo de Servitec-api, con Flyway V1-V5 + R__01-R__04
+--   según D-38. No toca la tabla de identidad (solo la lee por correo para resolver
+--   ids) ni el catálogo.
 -- Precedencia: este archivo es la fuente ejecutable de las filas;
 --   D-63-relato-demo.md copia C-01..C-05/N-01 fila a fila desde aquí.
 

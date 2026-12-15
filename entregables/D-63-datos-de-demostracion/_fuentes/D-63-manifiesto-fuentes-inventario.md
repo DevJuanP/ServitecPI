@@ -1,5 +1,7 @@
 # D-63 — Datos de demostración: manifiesto de fuentes e inventario
 
+> **Vigencia (actualización 2026-12-15).** La fuente actual del sistema son los tres repositorios finales (`../repos-finales/Fron-Servitec`, `../repos-finales/Servitec-admin-front` y `../repos-finales/Servitec-api`; `docs/repos-finales.md` §1). Las secciones §§1–8 de este manifiesto son el registro histórico del depósito 2026-12-10 (pines N1/L1/L2, lecturas y salvedades de entonces) y **no describen el estado actual**; se conservan sin reescribir. El estado actual está en §§9–12, con las salvedades actualizadas.
+
 - **Entregable:** D-63 — Datos de demostración.
 - **Destino:** `entregables/D-63-datos-de-demostracion/`.
 - **Rama de esta corrida:** `entregable/D-63-datos-de-demostracion` (confirmada leyendo `.git/HEAD` de este repo: `ref: refs/heads/entregable/D-63-datos-de-demostracion`; sin crear ni cambiar de rama).
@@ -106,3 +108,51 @@ Nota de método del barrido 3: el valor de la credencial demo no se escribió en
 - `entregables/D-63-datos-de-demostracion/_fuentes/D-63-manifiesto-fuentes-inventario.md` (nuevo, este archivo).
 - Ficha generada `D-63-datos-de-demostracion.md`: no editada a mano; solo cambia por regeneración.
 - Sin `_evidencias/`, sin XLSX/DOCX/PDF/JSON nuevos. Sin archivos copiados desde `../SERVITEC-Monorepo`.
+
+## 9. Pines y fuentes actuales (auditoría 2026-12-15)
+
+Pines leídos de `.git/refs/heads/main` de cada clon final (solo lectura; sin fetch/pull/checkout), coincidentes con `docs/repos-finales.md` §1:
+
+| Repositorio | Ruta local | Rama | HEAD |
+|---|---|---|---|
+| `Fron-Servitec` | `../repos-finales/Fron-Servitec` | `main` | `163cf4e9d0d055ffaa932dc70186d17554291760` |
+| `Servitec-admin-front` | `../repos-finales/Servitec-admin-front` | `main` | `da7b5c28b94abc8a0e9afc4c48490ad95babf544` |
+| `Servitec-api` | `../repos-finales/Servitec-api` | `main` | `8366a31d1f2f7a724b063dafbe0a296d41fbe152` |
+
+- **Migraciones reales:** `../repos-finales/Servitec-api/db/migrations/` contiene 9 archivos `.sql` (`V1__esquema_inicial.sql`, `V2__catalogo.sql`, `V3__citas.sql`, `V4__contacto_notificaciones.sql`, `V5__chat_feedback.sql`, `R__01_seed_roles.sql`, `R__02_seed_usuarios.sql`, `R__03_seed_catalogo.sql`, `R__04_seed_citas.sql`) más `README.md`. El `README.md:13-22` aún lista `V1`–`V4` sin `V5` (divergencia documental declarada en D-33 manifiesto `:27,87` y D-38 `:173`); prevalece la carpeta.
+- **`V5__chat_feedback.sql:1-8`:** solo ejecuta `ALTER TABLE IF EXISTS chat_messages ADD COLUMN IF NOT EXISTS feedback INTEGER, feedback_comentario VARCHAR(300), feedback_en TIMESTAMPTZ`; no crea tabla ni toca `usuarios`, `citas` ni `notificaciones`.
+- **`chat_messages`:** la crea Hibernate con `ddl-auto=update` (`src/main/resources/application.yml:16-22`, línea 18); la entidad `src/main/java/com/servitec/model/ChatMessage.java:11-40` declara 8 campos (`id`, `usuarioId`, `rol`, `contenido`, `creadoEn`, `feedback`, `feedbackComentario`, `feedbackEn`) e índice `idx_chat_messages_usuario (usuario_id, creado_en)` (`:12-14`), sin FK declarada. Perfil test con `validate` (`src/test/resources/application-test.yml:6-12`, línea 8). En runtime: 10 tablas / 57 campos (9 de Flyway + `chat_messages`) (`D-33-manifiesto-scripts-sql.md:15-27,38`; `D-32-diccionario-datos.md:5,30-31,165-181`; `docs/repos-finales.md` §2.3).
+- **Seeds R__01–R__04:** sin cambios y byte-idénticos al export previo (`D-33-manifiesto-scripts-sql.md:15-27,72-86`; `docs/repos-finales.md` §2.3/§3). Líneas verificadas: `R__01_seed_roles.sql:1-9` (3 roles); `R__02_seed_usuarios.sql:2-6` (5 usuarios demo `@servitec.pe`, sin leer ni transcribir su hash); `R__03_seed_catalogo.sql:25` (`Alienware m16 R2`, 1800, stock 5), `:32` (`Acer Aspire 5`, 700, stock 12), `:92-95` (tipos de cita `Presencial`/`Virtual`); `R__04_seed_citas.sql:1-60` (5 citas + 1 notificación, fechas fijas en `:2,12,22,32,42`).
+- **Esquema citas/notificaciones:** `V3__citas.sql:6-25` (`estado varchar(20) NOT NULL DEFAULT 'Pendiente' CHECK (...)`, índices y `uq_citas_agenda` parcial `WHERE estado <> 'Cancelada'`); `V4__contacto_notificaciones.sql:5-26` (contacto snapshot en `citas` `:9-12`; `notificaciones` con FK `ON DELETE CASCADE` `:17-18`, `tipo varchar(30)` `:19`, `mensaje varchar(300)` `:20`, `leida boolean DEFAULT false` `:21`, `fecha timestamptz DEFAULT now()` `:22`).
+- **Monorepo legado:** `../SERVITEC-Monorepo` (`main @ 33a17d8fdd0e31fd5b47170ec436b8665210bcb3`; `feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9`; `main` local `ca7dafa26ae7246a4d416661e3f6025db5dbc209`) queda solo como procedencia histórica; no se usa para describir la versión actual y no se modificó.
+
+## 10. Contraste del SQL y compatibilidad
+
+- `D-63-carga-demo.sql` conserva **intacto el cuerpo** (líneas 15–144 previas; ahora 20–149 tras ampliar la cabecera de comentarios: `BEGIN`/`COMMIT`, limpieza 1a/1b/2a/2b, cargas C-01…C-05, N-01 y comentarios de verificación final). Verificado por comparación de líneas contra `HEAD`: `body_identical True`.
+- La cabecera 1–13 previa se sustituyó por comentarios: «NO es migración Flyway de Servitec-api», fuente actual `Servitec-api` (`main @ 8366a31d…`), `db/migrations/`, procedencia histórica del monorepo legado, seeds byte-idénticos, esquema Flyway V1–V5 + R__01–R__04, `V5` solo altera `chat_messages` y advertencia de que **no se ejecutó contra ninguna BD** (auditoría 2026-12-15). No cambiaron nombres de tablas/columnas, literales de estado, correos `@servitec.pe`, descripciones ni expresiones de fecha.
+- **Contraste por lectura (no ejecución):** las columnas usadas en `INSERT`/`DELETE` de `citas` y `notificaciones` existen en `V3:6-25` y `V4:5-26`; los 4 estados usados (`Pendiente`, `Aprobada`, `Realizada`, `Cancelada`) coinciden con el dominio de `V3:11-12`; la FK `notificaciones.cita_id ON DELETE CASCADE` (`V4:18`) y `usuario_id ON DELETE CASCADE` (`V4:17`) respaldan el orden hijo→padre; `tipo`/`mensaje`/`leida`/`fecha` caben en `V4:19-22`; las columnas de contacto snapshot de `V4:9-12` se omiten (quedan `NULL`). Las fechas relativas no dependen de las fechas fijas de `R__04:2,12,22,32,42`.
+- **Limpieza acotada:** solo `citas` y `notificaciones` por coincidencia exacta (`holaaa`, `aaaaa`, `asdasd` en tres columnas; y las cinco descripciones del relato para el cliente demo). No hay `INSERT INTO` en `usuarios`, `roles`, `productos`, `caracteristicas`, `categorias`, `subcategorias` ni `tipos_cita` (conteo real 0); los únicos `INSERT INTO` son `citas` y `notificaciones` (y los únicos `DELETE FROM`, `citas` y `notificaciones`).
+- **V5 no afecta:** `V5__chat_feedback.sql:1-8` solo altera `chat_messages`; no modifica `usuarios`, `citas` ni `notificaciones`. Por lectura, el cuerpo del SQL de D-63 no requiere cambios y **no se ejecutó** contra ninguna BD.
+- **P-05/P-04:** son capturas históricas del depósito 2026-12-10 (D-35 `:13,133,136-151,264-270`; copia saneada de D-37 `:21,408,438`), no recapturadas ni editadas; el saneamiento definitivo en BD se remite al carril backend y el correo personal real de P-05 no se transcribe ni entra en el SQL. Datos demo `@servitec.pe` sin difuminar.
+
+## 11. Barridos, secretos y límites
+
+Barridos reales ejecutados con `python -c` sobre los cuatro archivos de D-63 (`D-63-relato-demo.md`, `D-63-carga-demo.sql`, este manifiesto y la ficha generada `D-63-datos-de-demostracion.md`):
+
+| # | Patrón / verificación | Resultado real |
+|---|---|---|
+| 1 | Hash BCrypt `\$2[aby]\$` | 0 coincidencias en los 4 archivos. |
+| 2 | Correo con dominio personal habitual (`@` seguido de `gmail`, contiguo) | 0 coincidencias en relato, SQL y ficha; este manifiesto solo contiene la descripción del patrón en esta fila (el correo de P-05 no se transcribe). |
+| 3 | Credencial demo transcripta | 0 por construcción: su valor no se escribió en ningún comando ni archivo; en los textos solo se refiere como «credencial demo documentada en D-37/D-38». |
+| 4 | `INSERT INTO` en tablas de identidad/catálogo en el SQL de D-63: `(usuarios\|roles\|productos\|caracteristicas\|categorias\|subcategorias\|tipos_cita)` | 0 coincidencias; `INSERT INTO` solo en `citas` y `notificaciones`; `DELETE FROM` solo en `citas` y `notificaciones`. |
+| 5 | Estados de cita fuera del dominio de 4: literales distintos de `Pendiente`, `Aprobada`, `Realizada`, `Cancelada` | 0; en el SQL los literales de estado son exactamente esos cuatro (`other_states` = 0). |
+| 6 | Referencias obsoletas como estado actual: `monorepo`, `33a17d8`, `V1–V4`, `9 tablas`, `49 campos` | Relato: `monorepo`=5, `33a17d8`=2, `V1–V4`=1, `9 tablas`=1, `49 campos`=0; todas las apariciones están rotuladas como procedencia histórica o describen Flyway (9 tablas V1–V4 + V5 + runtime 10 tablas/57 campos). SQL: `monorepo`=1 y `33a17d8`=1 solo en la cabecera de procedencia histórica. Ficha generada: `monorepo`=2, ambos como «monorepo legado solo como procedencia histórica» en `NOTAS` y `donde`. Este manifiesto contiene las menciones históricas de §§1–8 bajo el blockquote de vigencia, las de §§9–10 rotuladas, y los patrones de este propio barrido. |
+
+No se leyeron ni transcribieron `.env`, `JWT_SECRET`, `DEEPSEEK_API_KEY`, tokens, hashes BCrypt ni la contraseña demo; tampoco el correo personal real de P-05. No se copió código de los repositorios finales. **Límites:** no se ejecutó SQL, migración, prueba ni smoke; no se consultó ninguna BD; no se crearon capturas, binarios ni `_evidencias/`; no se modificó `../repos-finales/` ni el monorepo legado; no se afirmó demo funcionando, persistencia, despliegue ni BD viva.
+
+## 12. Regeneración y no ejecución
+
+- **Validación:** `data-entregables.json` con `json.load`: `44 D-63 hecho '' ['D-36'] entregables/D-63-datos-de-demostracion/`; sintaxis de `entregables/generar-entregables.py` con `ast.parse`: `syntax ok`.
+- **Regeneración (en orden):** `python build.py` → `Generado: index.html`; `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)`. Ficha, `entregables/README.md` e `index.html` regenerados por los scripts, nunca a mano.
+- **Denegación de shell:** en esta ejecución (2026-12-15) varios comandos devolvieron literalmente `{"error":{"type":"permission.rejected","message":"Permission denied: shell"}}` en comandos simples (`ls ../repos-finales/Servitec-api/db/migrations`, `python --version`, `git branch --show-current`, entre otros); la contingencia de `python -c` y comandos simples por separado permitió completar lecturas, validación, barridos y regeneración con salidas reales. Constancia en DEC-213.
+- **No ejecución:** sin pruebas, sin SQL contra BD, sin capturas; sin hashes nuevos que recalcular (no hay binarios ni manifiestos con tabla de hashes en D-63). Constancia en DEC-212 (y DEC-213 por la denegación de shell).
