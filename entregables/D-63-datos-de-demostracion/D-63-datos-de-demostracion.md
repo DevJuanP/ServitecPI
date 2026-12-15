@@ -14,7 +14,7 @@
 
 ## Nota del plan de acción
 
-Criterio corregido tras revisar las capturas reales: los datos demo (`@servitec.pe`, credencial demo del login) se mantienen visibles a propósito para exponer el sistema. Solo se retiran el Gmail personal real que aparece en `04-usuarios-roles.png` y los registros basura de la agenda.
+Criterio corregido tras revisar las capturas reales: los datos demo (@servitec.pe, credencial demo del login) se mantienen visibles a propósito para exponer el sistema. Solo se retiran el Gmail personal real que aparece en 04-usuarios-roles.png y los registros basura de la agenda. Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md, fila 24): el relato y el manifiesto describen la fuente actual Servitec-api (main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152), Flyway V1–V5 + R__01–R__04 con seeds confirmados sin cambios y chat_messages creada por Hibernate (10 tablas/57 campos; V5 solo ALTER TABLE IF EXISTS); el SQL autoral conserva su cuerpo y solo actualiza la cabecera (monorepo legado solo como procedencia histórica); la captura P-05 se declara histórica sin recapturar y el saneamiento en BD sigue remitido al carril backend, sin afirmar ejecución, demo en vivo ni capturas nuevas; datos demo sin difuminar y sin transcribir contraseña ni correo personal.
 
 ## Qué debe contener
 
@@ -22,7 +22,7 @@ Conjunto coherente que reemplace los registros de prueba actuales.
 
 ## Dónde está hoy
 
-Relato depositado en D-63-relato-demo.md + SQL autoral D-63-carga-demo.sql + manifiesto en _fuentes/D-63-manifiesto-fuentes-inventario.md; seeds D-33 ya existentes remitidos (3 roles, 5 usuarios, 60 productos/300 características/2 tipos); agenda rehecha con fechas relativas al día de aplicación (5 citas + 1 notificación); SQL no ejecutado en esta corrida, aplicación pendiente del carril backend en el monorepo demo y grabación posterior en D-62; limpieza acotada a citas por literales exactos; sin datos personales reales ni credenciales transcritas.
+Actualizado 2026-12-15 contra los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api; docs/repos-finales.md, fila 24): relato depositado en D-63-relato-demo.md + SQL autoral D-63-carga-demo.sql (solo cabecera actualizada; cuerpo de limpieza/carga intacto) + manifiesto en _fuentes/D-63-manifiesto-fuentes-inventario.md; seeds D-33 remitidos y confirmados sin cambios (R__01–R__04 byte-idénticos, 3 roles, 5 usuarios demo @servitec.pe, 60 productos/300 características/2 tipos de cita; V1–V5 en Servitec-api/db/migrations; chat_messages creada por Hibernate, 10 tablas/57 campos en runtime; V5 no altera citas ni notificaciones); agenda rehecha con fechas relativas al día de aplicación (5 citas + 1 notificación) y limpieza acotada a citas/notificaciones por literales exactos; SQL no ejecutado contra ninguna BD en esta auditoría, aplicación pendiente del carril backend en el entorno demo de Servitec-api y grabación posterior en D-62; excepción P-05 (captura histórica) y dato personal real ajeno al demo descritos sin transcribir; credencial demo referida, no transcripta; monorepo legado solo como procedencia histórica.
 
 ## Qué falta para cerrarlo
 
