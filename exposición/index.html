@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>SERVITEC — Cómo se desarrolló · Exposición 02423</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --font-display: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
+  --font-body: "Aptos", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  --paper: #e8eef3;
+  --surface: #fcfdfb;
+  --surface-2: #f4f7f9;
+  --ink: #11212d;
+  --ink-2: #2c4254;
+  --ink-3: #567083;
+  --line: #c7d3de;
+  --line-soft: #e0e8ee;
+  --blue: #2356d8;
+  --blue-deep: #163a9c;
+  --blue-soft: #e3ebff;
+  --amber: #d48a00;
+  --amber-ink: #805000;
+  --amber-soft: #fff1d6;
+  --teal: #0c7a84;
+  --teal-soft: #dff3f4;
+  --violet: #5b4ac7;
+  --violet-soft: #ece9ff;
+  --rose: #aa3d70;
+  --rose-soft: #fce7f0;
+  --slate: #53687b;
+  --slate-soft: #e7edf2;
+  --red: #b23a3a;
+  --red-soft: #fde8e8;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --shadow: 0 18px 44px rgba(17, 33, 45, 0.16);
+  --focus: 0 0 0 3px rgba(35, 86, 216, 0.38);
+}
+html { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(17, 33, 45, 0.09) 1px, transparent 1.3px) 0 0 / 22px 22px,
+    var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; }
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  line-height: 1;
+  padding: 0.24em 0.42em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: var(--r-sm);
+  background: #fff;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.skip-link {
+  position: fixed; left: 12px; top: -80px; z-index: 100;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  background: var(--ink); color: #fff; font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.app { min-height: 100dvh; display: flex; flex-direction: column; }
+
+/* Barra superior */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: grid; grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+  align-items: center; gap: 18px;
+  padding: 10px 24px;
+  background: rgba(238, 243, 247, 0.93);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-mark {
+  width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+  background: var(--ink); color: #fff; border-radius: 3px;
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  border-bottom: 4px solid var(--blue);
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.brand-text strong { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.04em; }
+.brand-text span { color: var(--ink-3); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs { display: flex; align-items: stretch; gap: 4px; }
+.tab {
+  position: relative; border: 0; background: transparent; cursor: pointer;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  color: var(--ink-3); font-weight: 600; font-size: 14px;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink); background: rgba(17, 33, 45, 0.05); }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after {
+  content: ""; position: absolute; inset: auto 8px 0; border-bottom: 3px solid var(--blue);
+}
+.top-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 13px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink); font-weight: 600; font-size: 13px;
+  cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.btn:hover { border-color: var(--ink-3); background: #fff; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn-quiet { background: transparent; }
+.btn-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-active kbd { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+.main { flex: 1; min-height: 0; }
+.view { padding: 18px 24px 26px; }
+.view-slides { max-width: 1780px; margin: 0 auto; }
+
+/* Escenario de diapositivas */
+.deck-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: start;
+}
+.deck-layout.notes-hidden { grid-template-columns: minmax(0, 1fr); }
+.deck-layout.notes-hidden .notes { display: none; }
+.deck-main { min-width: 0; }
+.stage-shell {
+  background: #0d1b26; padding: 9px; border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--surface); border-radius: 5px;
+  container-type: inline-size;
+}
+.slide { position: absolute; inset: 0; display: none; container-type: inline-size; }
+.slide.is-active { display: block; }
+.slide-inner {
+  width: 100%; height: 100%;
+  padding: 4.2cqw 5.2cqw 5.2cqw;
+  display: flex; flex-direction: column;
+  font-size: 1.42cqw; line-height: 1.38; color: var(--ink);
+  background: var(--surface);
+}
+.slide[data-theme="dark"] .slide-inner { background: var(--ink); color: #f4f7fa; }
+.slide-inner > * { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide.is-active .slide-inner { animation: slide-enter 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+  @keyframes slide-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+/* Riel de actos dentro de la lámina */
+.stage-rail {
+  position: absolute; left: 5.2cqw; right: 5.2cqw; bottom: 2.35cqw; z-index: 6;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35cqw;
+  font-family: var(--font-display); font-size: 0.86cqw; letter-spacing: 0.03em;
+}
+.stage-rail button {
+  border: 0; background: transparent; cursor: pointer; padding: 0.45cqw 0 0;
+  border-top: 2px solid var(--line); color: var(--ink-3);
+  text-align: left; white-space: nowrap; transition: color .16s ease, border-color .16s ease;
+}
+.stage-rail button:hover { color: var(--ink); border-top-color: var(--ink-3); }
+.stage-rail button.is-current { color: var(--blue); border-top-color: var(--blue); font-weight: 700; }
+.stage-rail button.is-done { border-top-color: var(--ink-3); }
+.stage[data-theme="dark"] .stage-rail button { color: rgba(240, 246, 251, 0.5); border-top-color: rgba(240, 246, 251, 0.22); }
+.stage[data-theme="dark"] .stage-rail button.is-current { color: #fff; border-top-color: #f2b233; }
+.stage[data-theme="dark"] .stage-rail button.is-done { border-top-color: rgba(240, 246, 251, 0.55); }
+
+/* Navegación bajo el escenario */
+.deck-nav {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  padding: 12px 2px 0;
+}
+.deck-nav-left { display: flex; gap: 8px; }
+.deck-nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.keys-hint { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
+.deck-counter { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.deck-counter strong { font-family: var(--font-mono); font-size: 14px; }
+.deck-counter span { color: var(--ink-3); font-size: 11px; }
+
+/* Panel de guion */
+.notes {
+  position: sticky; top: 76px;
+  max-height: calc(100dvh - 96px); overflow: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(17, 33, 45, 0.07);
+}
+.notes-head { padding: 16px 18px 13px; border-bottom: 1px solid var(--line-soft); }
+.notes-overline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.notes-overline span:first-child { font-family: var(--font-mono); font-size: 11px; color: var(--blue); letter-spacing: 0.04em; }
+.speaker-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: var(--blue-soft); color: var(--blue-deep);
+}
+.notes h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 21px; line-height: 1.08; letter-spacing: -0.01em; }
+.notes-meta { margin: 0; color: var(--ink-3); font-size: 12px; }
+.notes-body { padding: 15px 18px 18px; }
+.notes-label { margin: 0 0 6px; font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.04em; }
+.notes-script { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.notes-transition {
+  margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--blue);
+  background: var(--blue-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13px; line-height: 1.45; color: var(--ink-2);
+}
+.notes-transition strong { display: block; color: var(--blue-deep); font-size: 11px; margin-bottom: 2px; }
+.notes-cue {
+  margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--amber);
+  background: var(--amber-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 12.5px; line-height: 1.45; color: var(--ink-2);
+}
+.notes-cue strong { color: var(--amber-ink); }
+.notes-artifacts { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line-soft); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface-2); font-family: var(--font-mono); font-size: 11px;
+  cursor: pointer; transition: border-color .15s ease, background-color .15s ease;
+}
+.chip:hover { border-color: var(--blue); background: var(--blue-soft); }
+/* Piezas comunes de lámina */
+.slide-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1em; margin-bottom: 0.7em; }
+.slide-tag {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-family: var(--font-mono); font-size: 0.78em; color: var(--blue-deep); letter-spacing: 0.01em;
+}
+.slide[data-theme="dark"] .slide-tag { color: #a9c3ff; }
+.tag-dot { width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--blue); display: inline-block; }
+.slide-num { font-family: var(--font-mono); font-size: 0.78em; color: var(--ink-3); }
+.slide[data-theme="dark"] .slide-num { color: rgba(240, 246, 251, 0.6); }
+.slide-title {
+  margin: 0 0 0.32em; font-family: var(--font-display); font-weight: 700;
+  font-size: 3.15em; line-height: 1.02; letter-spacing: -0.022em; color: var(--ink);
+}
+.slide[data-theme="dark"] .slide-title { color: #fff; }
+.slide-lead { margin: 0 0 1.1em; max-width: 46em; font-size: 1.12em; color: var(--ink-2); }
+.mono { font-family: var(--font-mono); font-size: 0.86em; letter-spacing: -0.01em; }
+.d-id { font-family: var(--font-mono); font-size: 0.78em; white-space: nowrap; }
+.note-line { margin: auto 0 0; padding-top: 0.75em; border-top: 1px solid var(--line-soft); font-size: 0.86em; color: var(--ink-3); }
+.note-line strong { color: var(--ink-2); }
+.callout { margin: 0.9em 0 0; padding: 0.75em 1em; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 0.92em; color: var(--ink-2); }
+.callout strong { color: var(--amber-ink); }
+
+/* 01 Portada */
+.s-cover {
+  display: grid !important; grid-template-columns: 1.45fr 0.55fr; grid-template-rows: auto 1fr auto;
+  column-gap: 3.5em; background: var(--ink) !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px) !important;
+  background-size: 3.2cqw 3.2cqw !important;
+  color: #f4f7fa;
+}
+.cover-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding-bottom: 1.2em; border-bottom: 1px solid rgba(255,255,255,0.16); }
+.cover-mark { font-family: var(--font-display); font-weight: 700; font-size: 1.3em; letter-spacing: 0.08em; }
+.cover-meta { font-family: var(--font-mono); font-size: 0.78em; color: rgba(240,246,251,0.62); }
+.cover-body { align-self: center; padding: 1.6em 0 1.4em; }
+.cover-kicker { margin: 0 0 0.6em; color: #f2b233; font-family: var(--font-mono); font-size: 0.86em; }
+.cover-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 6.1em; line-height: 0.9; letter-spacing: -0.035em; color: #fff; }
+.cover-title span { color: #9bb8ff; }
+.cover-sub { margin: 1.2em 0 0; max-width: 29em; font-size: 1.08em; line-height: 1.45; color: rgba(240,246,251,0.78); }
+.cover-index { align-self: center; padding-left: 1.4em; border-left: 1px solid rgba(255,255,255,0.18); }
+.cover-index-label { display: block; margin-bottom: 0.8em; font-family: var(--font-mono); font-size: 0.78em; color: rgba(240,246,251,0.55); }
+.cover-index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55em; }
+.cover-index li { display: flex; align-items: baseline; gap: 0.7em; font-family: var(--font-display); font-size: 1.08em; color: #eef4fa; }
+.cover-index li span { font-family: var(--font-mono); font-size: 0.72em; color: #f2b233; }
+.cover-team { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.45em 1.5em; padding-top: 1em; border-top: 1px solid rgba(255,255,255,0.16); font-size: 0.82em; color: rgba(240,246,251,0.72); }
+.cover-team b { color: #fff; font-weight: 600; }
+
+/* 02 Mapa del proceso */
+.process-line { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.7em; margin: 0.6em 0 1.25em; padding-top: 1.5em; }
+.process-line::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55em; height: 2px; background: var(--line); }
+.process-step { position: relative; padding-right: 0.4em; }
+.process-step::before { content: ""; position: absolute; left: 0; top: -1.22em; width: 0.72em; height: 0.72em; border-radius: 50%; background: var(--surface); border: 0.2em solid var(--blue); }
+.process-step .p-num { display: block; font-family: var(--font-mono); font-size: 0.74em; color: var(--blue); margin-bottom: 0.2em; }
+.process-step h3 { margin: 0 0 0.25em; font-family: var(--font-display); font-size: 1.25em; line-height: 1.05; letter-spacing: -0.01em; }
+.process-step p { margin: 0 0 0.4em; font-size: 0.82em; line-height: 1.35; color: var(--ink-3); }
+.process-step .p-ids { display: block; font-family: var(--font-mono); font-size: 0.68em; line-height: 1.4; color: var(--ink-2); }
+.process-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: auto; border-top: 1px solid var(--line); }
+.process-facts div { padding: 0.9em 1em 0.2em 0; border-right: 1px solid var(--line-soft); }
+.process-facts div + div { padding-left: 1em; }
+.process-facts div:last-child { border-right: 0; }
+.process-facts strong { display: block; font-family: var(--font-display); font-size: 2.1em; line-height: 1; letter-spacing: -0.02em; color: var(--blue-deep); }
+.process-facts span { display: block; margin-top: 0.3em; font-size: 0.8em; color: var(--ink-3); line-height: 1.3; }
+
+/* 03 Diagnóstico */
+.s3-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 1.5em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.s3-lead { margin: 0 0 1em; font-size: 1.12em; line-height: 1.45; color: var(--ink-2); }
+.adv-box { border-left: 3px solid var(--red); padding-left: 0.9em; }
+.adv-box h3 { margin: 0 0 0.5em; font-family: var(--font-display); font-size: 1.04em; }
+.adv-box ol { list-style: none; counter-reset: adv; margin: 0; padding: 0; display: grid; gap: 0.55em; }
+.adv-box li { counter-increment: adv; position: relative; padding-left: 1.8em; font-size: 0.9em; color: var(--ink-2); line-height: 1.35; }
+.adv-box li::before { content: counter(adv); position: absolute; left: 0; top: 0.1em; width: 1.25em; height: 1.25em; border-radius: 50%; display: grid; place-items: center; background: var(--red-soft); color: var(--red); font-family: var(--font-mono); font-size: 0.78em; font-weight: 700; }
+.adv-box li span { display: block; color: var(--red); font-size: 0.88em; }
+.compare { border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; align-self: start; }
+.compare-head, .compare-row { display: grid; grid-template-columns: 17% 41.5% 41.5%; gap: 0; }
+.compare-head { background: var(--ink); color: #fff; font-family: var(--font-display); font-size: 0.9em; letter-spacing: 0.01em; }
+.compare-head span, .compare-row span { padding: 0.62em 0.7em; }
+.compare-head span:first-child { color: rgba(255,255,255,0.55); }
+.compare-head span:last-child { background: var(--blue); }
+.compare-row { border-top: 1px solid var(--line-soft); font-size: 0.82em; line-height: 1.32; color: var(--ink-2); }
+.compare-row .dim { font-family: var(--font-mono); font-size: 0.88em; color: var(--ink); background: var(--surface-2); }
+.compare-row span:nth-child(3) { background: #f3f6ff; color: var(--ink); }
+
+/* 04 SEPTE y objetivos */
+.s4-grid { display: grid; grid-template-columns: 0.9fr 1.15fr 0.72fr; gap: 1.15em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.s4-grid h3 { margin: 0 0 0.55em; font-family: var(--font-display); font-size: 1.02em; color: var(--ink); }
+.septe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.38em; }
+.septe li { padding: 0.42em 0.58em; border-left: 2px solid var(--teal); background: var(--teal-soft); font-size: 0.78em; line-height: 1.3; color: var(--ink-2); }
+.septe li b { display: block; font-size: 1.02em; color: var(--ink); }
+.obj { padding: 0.55em 0.72em; border: 1px solid var(--line-soft); border-radius: var(--r-sm); background: var(--surface-2); display: grid; grid-template-columns: 3.2em 1fr; gap: 0.6em; align-items: start; }
+.obj + .obj { margin-top: 0.45em; }
+.obj-tag { font-family: var(--font-mono); font-size: 0.72em; font-weight: 700; color: var(--blue-deep); background: var(--blue-soft); padding: 0.25em 0.4em; border-radius: 3px; text-align: center; }
+.obj strong { display: block; font-size: 0.88em; line-height: 1.28; }
+.obj p { margin: 0.22em 0 0; font-size: 0.72em; color: var(--ink-3); line-height: 1.28; }
+.scope { padding: 0.8em; border: 1px dashed var(--line); border-radius: var(--r-sm); background: #fff; }
+.scope-main { margin: 0 0 0.5em; font-family: var(--font-display); font-size: 1.55em; line-height: 1; color: var(--blue-deep); }
+.scope ul { margin: 0; padding-left: 1em; font-size: 0.8em; line-height: 1.42; color: var(--ink-2); }
+.scope-out { margin: 0.7em 0 0; padding-top: 0.5em; border-top: 1px solid var(--line-soft); font-size: 0.72em; color: var(--ink-3); }
+
+/* 05 Gestión */
+.s5-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.5em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.s5-grid h3 { margin: 0 0 0.55em; font-family: var(--font-display); font-size: 1.02em; }
+.matrix { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border: 1px solid var(--line); margin-left: 1.4em; }
+.quad { min-height: 5.9em; padding: 0.65em 0.75em; background: var(--surface-2); display: flex; flex-direction: column; justify-content: space-between; gap: 0.35em; }
+.quad span { font-size: 0.74em; color: var(--ink-3); line-height: 1.25; }
+.quad b { font-family: var(--font-mono); font-size: 0.74em; font-weight: 600; color: var(--ink); }
+.q-tl { background: #f7f9fb; } .q-tr { background: var(--blue-soft); } .q-bl { background: #f7f9fb; } .q-br { background: #eef2fb; }
+.matrix-axis-y { position: absolute; left: -1.45em; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+.matrix-axis-y span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
+.matrix-axis-x { margin: 0.4em 0 0 1.4em; text-align: right; font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
+.matrix-note { margin: 0.6em 0 0 1.4em; font-size: 0.82em; color: var(--ink-3); }
+.governance { display: flex; flex-direction: column; gap: 0.6em; }
+.doc-row { display: grid; grid-template-columns: 3.4em 1fr; gap: 0.7em; align-items: baseline; padding-bottom: 0.55em; border-bottom: 1px solid var(--line-soft); }
+.doc-id { font-family: var(--font-mono); font-size: 0.76em; font-weight: 700; color: var(--blue-deep); }
+.doc-row strong { font-size: 0.9em; }
+.doc-row p { margin: 0.12em 0 0; font-size: 0.77em; color: var(--ink-3); line-height: 1.3; }
+.viability { margin-top: 0.5em; display: grid; grid-template-columns: 3.4em 1fr auto; gap: 0.7em; align-items: center; background: var(--ink); color: #fff; padding: 0.9em 1.05em; border-radius: var(--r-sm); }
+.viability .doc-id { color: #f2b233; }
+.viability h3 { margin: 0 0 0.15em; font-size: 0.95em; color: #fff; }
+.viability p { margin: 0; font-size: 0.74em; color: rgba(255,255,255,0.68); }
+.viability-num { text-align: right; }
+.viability-num strong { display: block; font-family: var(--font-display); font-size: 1.9em; line-height: 1; color: #fff; }
+.viability-num span { display: block; margin-top: 0.25em; font-size: 0.66em; color: rgba(255,255,255,0.64); }
+
+/* 06 Planificación */
+.s6-top { display: grid; grid-template-columns: 0.62fr 0.62fr 1.5fr; gap: 1em; align-items: stretch; margin-bottom: 0.9em; }
+.backlog-stat { display: flex; align-items: center; gap: 0.6em; padding: 0.7em 0.75em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.backlog-stat .big { font-family: var(--font-display); font-size: 3.6em; line-height: 0.85; color: var(--blue-deep); letter-spacing: -0.03em; }
+.backlog-stat strong { display: block; font-family: var(--font-display); font-size: 1.02em; }
+.backlog-stat p { margin: 0.2em 0 0; font-size: 0.7em; line-height: 1.3; color: var(--ink-3); }
+.release { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35em; padding: 0.55em 0.6em; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
+.rel-block { padding: 0.45em 0.5em; background: #fff; border-top: 3px solid var(--blue); display: flex; flex-direction: column; justify-content: space-between; gap: 0.25em; }
+.rel-block b { font-family: var(--font-display); font-size: 0.95em; }
+.rel-block span { font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
+.rel-block strong { font-family: var(--font-display); font-size: 1.2em; color: var(--blue-deep); }
+.rel-block small { font-size: 0.62em; color: var(--ink-3); line-height: 1.2; }
+.s6-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 0.9em; }
+.moscow { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0.4em 0 0.2em; }
+.moscow-head { display: flex; justify-content: space-between; gap: 1em; margin-bottom: 0.42em; font-family: var(--font-display); font-size: 0.9em; color: var(--ink-2); }
+.moscow-bar { display: flex; height: 1.65em; border-radius: 3px; overflow: hidden; background: var(--line-soft); font-family: var(--font-mono); font-size: 0.74em; color: #fff; }
+.moscow-bar span { display: flex; align-items: center; padding-left: 0.7em; white-space: nowrap; }
+.moscow-bar span + span { border-left: 2px solid var(--surface); }
+.moscow-legend { display: flex; flex-wrap: wrap; gap: 0.4em 1.3em; margin-top: 0.45em; font-size: 0.76em; color: var(--ink-3); }
+.rule-box { padding: 0.75em 0.9em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.rule-box h3 { margin: 0 0 0.25em; font-family: var(--font-display); font-size: 1.02em; }
+.rule-box p { margin: 0; font-size: 0.8em; line-height: 1.38; color: var(--ink-2); }
+.rule-tags { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.45em; }
+.rule-tags span { font-family: var(--font-mono); font-size: 0.66em; padding: 0.2em 0.38em; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 3px; color: var(--ink-2); }
+/* 07 Arquitectura */
+.arch { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; min-height: 0; padding-right: 19%; }
+.arch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; width: 100%; }
+.arch-box { padding: 0.65em 0.8em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.arch-box strong { display: block; font-family: var(--font-display); font-size: 0.98em; line-height: 1.15; }
+.arch-box p { margin: 0.2em 0 0; font-size: 0.74em; line-height: 1.3; color: var(--ink-3); }
+.arch-repo { display: inline-block; margin-bottom: 0.25em; font-family: var(--font-mono); font-size: 0.68em; color: var(--blue-deep); }
+.arch-box.api { width: 72%; border-color: var(--blue); background: var(--blue-soft); }
+.arch-box.api .arch-repo { color: var(--blue-deep); }
+.arch-box.db { width: 72%; border-color: var(--teal); background: var(--teal-soft); }
+.arch-box.db .arch-repo { color: var(--teal); }
+.arch-link { display: flex; align-items: center; justify-content: center; gap: 0.5em; height: 1.55em; font-family: var(--font-mono); font-size: 0.66em; color: var(--ink-3); }
+.arch-link::before { content: ""; width: 1px; height: 1.15em; background: var(--ink-3); }
+.arch-link span { padding: 0.12em 0.4em; border: 1px solid var(--line-soft); background: var(--surface); border-radius: 999px; }
+.arch-side { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 17%; padding: 0.7em; border: 1px dashed var(--amber); border-radius: var(--r-sm); background: var(--amber-soft); }
+.arch-side::before { content: ""; position: absolute; left: -3.6em; top: 50%; width: 3.6em; border-top: 1px dashed var(--amber); }
+.arch-side .arch-repo { color: var(--amber-ink); }
+.arch-side strong { display: block; font-family: var(--font-display); font-size: 0.98em; }
+.arch-side p { margin: 0.2em 0 0; font-size: 0.7em; line-height: 1.3; color: var(--ink-2); }
+
+/* 08 Datos, contrato, prototipos */
+.s8-grid { display: grid; grid-template-columns: 1.2fr 1fr 0.56fr; gap: 1.1em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.s8-grid h3 { margin: 0 0 0.55em; font-family: var(--font-display); font-size: 1.02em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45em; }
+.s8-grid h3 .mono { color: var(--ink-3); font-weight: 400; }
+.table-pills { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.table-pills span { font-family: var(--font-mono); font-size: 0.7em; padding: 0.28em 0.45em; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink-2); }
+.table-pills .pill-hib { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-ink); }
+.table-pills .pill-hib em { font-style: normal; opacity: 0.75; }
+.data-facts { margin-top: 0.8em; padding-top: 0.65em; border-top: 1px solid var(--line-soft); font-size: 0.78em; line-height: 1.45; color: var(--ink-3); }
+.data-facts strong { font-family: var(--font-display); font-size: 1.45em; color: var(--blue-deep); margin-right: 0.1em; }
+.data-facts span { display: block; color: var(--ink-3); }
+.api-row { display: grid; grid-template-columns: 5.8em 1fr 2.2em; gap: 0.5em; align-items: center; margin-bottom: 0.34em; font-size: 0.76em; }
+.api-row span:first-child { color: var(--ink-2); }
+.api-row .bar { height: 0.55em; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.api-row .bar i { display: block; height: 100%; background: var(--blue); }
+.api-row b { text-align: right; font-family: var(--font-mono); font-size: 0.92em; }
+.api-total { margin-top: 0.55em; padding-top: 0.5em; border-top: 1px solid var(--line-soft); display: flex; align-items: baseline; justify-content: space-between; gap: 0.5em; }
+.api-total strong { font-family: var(--font-display); font-size: 1.35em; color: var(--blue-deep); white-space: nowrap; }
+.api-total span { font-size: 0.68em; color: var(--ink-3); text-align: right; line-height: 1.25; }
+.proto-card { padding: 0.8em; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: var(--r-sm); background: #fff; display: flex; flex-direction: column; }
+.proto-card .mono { color: var(--teal); margin-bottom: 0.3em; }
+.proto-card strong { font-family: var(--font-display); font-size: 2.8em; line-height: 0.92; color: var(--teal); }
+.proto-card > span:not(.mono) { font-family: var(--font-display); font-size: 0.95em; margin-top: 0.15em; }
+.proto-card p { margin: 0.55em 0 0; font-size: 0.73em; line-height: 1.35; color: var(--ink-3); }
+
+/* 09 Sprints */
+.sprints { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85em; flex: 1; min-height: 0; margin-top: 0.5em; }
+.sprints::before { content: ""; position: absolute; left: 0; right: 0; top: 0.58em; height: 2px; background: var(--line); }
+.sprint { position: relative; padding: 1.65em 0.85em 0.8em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; display: flex; flex-direction: column; }
+.sprint::before { content: ""; position: absolute; top: 0.28em; left: 0.85em; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--blue); border: 0.16em solid var(--surface); }
+.sprint-num { font-family: var(--font-display); font-weight: 700; font-size: 2.2em; line-height: 1; color: var(--blue-deep); }
+.sprint-when { margin: 0.15em 0 0.55em; font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
+.sprint h3 { margin: 0 0 0.3em; font-family: var(--font-display); font-size: 1.05em; line-height: 1.1; }
+.sprint p { margin: 0; font-size: 0.8em; line-height: 1.38; color: var(--ink-2); }
+.sprint-points { margin: 0.55em 0 0; padding-left: 1em; font-size: 0.76em; line-height: 1.4; color: var(--ink-2); }
+.sprint-points li + li { margin-top: 0.18em; }
+.sprint-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5em; margin-top: auto; padding-top: 0.6em; border-top: 1px solid var(--line-soft); }
+.sprint-meta b { font-family: var(--font-mono); font-size: 0.74em; color: var(--ink); }
+.sprint-meta span { font-family: var(--font-display); font-size: 1.15em; font-weight: 700; color: var(--blue-deep); }
+.sprint-exc { margin-top: 0.45em; display: flex; flex-wrap: wrap; gap: 0.25em; }
+.sprint-exc span { font-family: var(--font-mono); font-size: 0.62em; padding: 0.2em 0.32em; background: var(--amber-soft); color: var(--amber-ink); border-radius: 3px; }
+
+/* 10 Ceremonias y avance */
+.s10-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.5em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.s10-grid h3 { margin: 0 0 0.55em; font-family: var(--font-display); font-size: 1.02em; }
+.ceremonies ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4em; }
+.ceremonies li { display: grid; grid-template-columns: 5.6em 1fr; gap: 0.7em; align-items: baseline; padding-bottom: 0.5em; border-bottom: 1px solid var(--line-soft); }
+.ceremonies li strong { font-family: var(--font-display); font-size: 0.86em; color: var(--blue-deep); }
+.ceremonies li span { font-size: 0.76em; line-height: 1.3; color: var(--ink-2); }
+.advance { padding: 0.75em 0.9em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.advance-row { display: grid; grid-template-columns: 9.5em 4.2em 1fr; gap: 0.5em; align-items: baseline; padding: 0.52em 0; border-bottom: 1px solid var(--line-soft); font-size: 0.8em; }
+.advance-row span { color: var(--ink-2); }
+.advance-row b { font-family: var(--font-mono); font-size: 0.92em; text-align: right; }
+.advance-row em { font-style: normal; font-size: 0.86em; color: var(--ink-3); line-height: 1.25; }
+.advance-row.muted b { color: var(--amber-ink); }
+.advance-row.muted em { color: var(--amber-ink); }
+.board-line { margin: 0.6em 0 0; font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
+.s10-grid + .callout { margin-top: 0.75em; }
+
+/* 11 Calidad, CI y seguridad */
+.s11-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.95em; flex: 1; min-height: 0; align-content: center; align-items: stretch; }
+.q-col { padding: 0.75em 0.85em; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: var(--r-sm); background: #fff; display: flex; flex-direction: column; }
+.q-col:nth-child(2) { border-top-color: var(--violet); }
+.q-col:nth-child(3) { border-top-color: var(--amber); }
+.q-col h3 { margin: 0 0 0.1em; font-family: var(--font-display); font-size: 1.05em; }
+.q-col .q-sub { margin: 0 0 0.5em; font-family: var(--font-mono); font-size: 0.66em; color: var(--ink-3); }
+.q-col ul { margin: 0; padding-left: 1em; font-size: 0.76em; line-height: 1.42; color: var(--ink-2); }
+.q-col li + li { margin-top: 0.25em; }
+.q-stat { margin-top: auto; padding-top: 0.55em; border-top: 1px solid var(--line-soft); font-size: 0.72em; line-height: 1.35; color: var(--ink-3); }
+.q-stat strong { color: var(--ink); }
+.q-flag { display: inline-block; margin-top: 0.35em; padding: 0.2em 0.45em; background: var(--amber-soft); color: var(--amber-ink); border-radius: 3px; font-family: var(--font-mono); font-size: 0.82em; }
+.q-flag.ok { background: var(--teal-soft); color: var(--teal); }
+
+/* 12 Asistente */
+.flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35em; margin: 0.5em 0 0.9em; }
+.flow-step { position: relative; padding: 0.55em 0.5em 0.55em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; font-size: 0.72em; line-height: 1.3; color: var(--ink-2); }
+.flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -0.72em; top: 50%; transform: translateY(-50%); z-index: 1; color: var(--rose); font-family: var(--font-mono); font-size: 0.85em; background: var(--surface); padding: 0 0.12em; }
+.flow-step b { display: block; font-family: var(--font-mono); font-size: 0.9em; color: var(--rose); margin-bottom: 0.15em; }
+.s12-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.3em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.s12-grid h3 { margin: 0 0 0.5em; font-family: var(--font-display); font-size: 1em; }
+.metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4em; margin-bottom: 0.65em; }
+.metric { padding: 0.5em 0.55em; border: 1px solid var(--line-soft); border-radius: var(--r-sm); background: var(--surface-2); }
+.metric b { display: block; font-family: var(--font-display); font-size: 1.85em; line-height: 1; color: var(--rose); }
+.metric span { display: block; margin-top: 0.2em; font-size: 0.68em; line-height: 1.25; color: var(--ink-3); }
+.chat-ops { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.chat-ops span { font-family: var(--font-mono); font-size: 0.66em; padding: 0.25em 0.4em; border: 1px solid var(--line-soft); background: #fff; border-radius: 3px; color: var(--ink-2); }
+.s12-limits { padding: 0.75em 0.85em; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.s12-limits h3 { color: var(--amber-ink); }
+.s12-limits p { margin: 0; font-size: 0.78em; line-height: 1.42; color: var(--ink-2); }
+.s12-limits p + p { margin-top: 0.35em; }
+
+/* 13 Estado, conclusiones y recomendaciones */
+.s13-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.4em; flex: 1; min-height: 0; align-content: center; align-items: start; }
+.status-block h3, .closing-block h3 { margin: 0 0 0.5em; font-family: var(--font-display); font-size: 1em; }
+.status-item { display: grid; grid-template-columns: 0.55em 1fr; gap: 0.65em; padding: 0.72em 0; border-bottom: 1px solid var(--line-soft); }
+.status-item::before { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--blue); margin-top: 0.4em; }
+.status-item:nth-child(2)::before { background: var(--amber); }
+.status-item:nth-child(3)::before { background: var(--red); }
+.status-item strong { display: block; font-size: 0.92em; }
+.status-item p { margin: 0.15em 0 0; font-size: 0.82em; line-height: 1.38; color: var(--ink-2); }
+.list-num { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55em; }
+.list-num li { display: grid; grid-template-columns: 2.4em 1fr; gap: 0.55em; font-size: 0.86em; line-height: 1.38; color: var(--ink-2); }
+.list-num li b { font-family: var(--font-mono); font-size: 0.9em; color: var(--blue-deep); }
+.rec-list { margin-top: 1em; padding-top: 0.8em; border-top: 1px solid var(--line); }
+.scroll-hint { margin: 0 0 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); }
+.rec-list li b { color: var(--amber-ink); }
+
+/* 14 Cierre */
+.s-closing { display: flex; flex-direction: column; justify-content: center; background: var(--ink) !important; color: #fff; }
+.s-closing .closing-quote { margin: 0; max-width: 25em; font-family: var(--font-display); font-size: 2.9em; line-height: 1.04; letter-spacing: -0.02em; }
+.s-closing .closing-quote span { color: #9bb8ff; }
+.s-closing .closing-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em 1.4em; margin-top: 1.3em; padding-top: 0.9em; border-top: 1px solid rgba(255,255,255,0.18); }
+.s-closing .closing-foot strong { font-family: var(--font-display); font-size: 2em; color: #fff; }
+.s-closing .closing-foot span { font-size: 0.85em; color: rgba(255,255,255,0.68); }
+.s-closing .closing-team { margin-top: 1.4em; font-size: 0.8em; color: rgba(255,255,255,0.62); }
+
+/* Anexos */
+.anexo .slide-inner { padding-bottom: 4.2cqw; }
+.cov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.22em 1.1em; flex: 1; align-content: start; margin-top: 0.5em; }
+.cov-row { display: grid; grid-template-columns: 1fr 3.4em; gap: 0.4em; align-items: baseline; padding: 0.27em 0; border-bottom: 1px solid var(--line-soft); font-size: 0.72em; }
+.cov-row span:first-child { color: var(--ink-2); }
+.cov-row span:last-child { font-family: var(--font-mono); font-size: 0.9em; color: var(--blue-deep); text-align: right; }
+.qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em 1em; flex: 1; align-content: start; margin-top: 0.4em; }
+.qa-item { padding: 0.55em 0.7em; border-left: 2px solid var(--line); background: var(--surface-2); }
+.qa-item strong { display: block; font-size: 0.82em; margin-bottom: 0.15em; color: var(--ink); }
+.qa-item p { margin: 0; font-size: 0.74em; line-height: 1.36; color: var(--ink-2); }
+/* Vista línea de tiempo */
+.view-timeline, .view-guion { max-width: 1780px; margin: 0 auto; }
+.timeline-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+.timeline-head h1, .guion-head h1 { margin: 0; font-family: var(--font-display); font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; }
+.timeline-head p, .guion-head p { margin: 6px 0 0; color: var(--ink-3); font-size: 14px; max-width: 64ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.cat-gestion { --cat: var(--blue); --cat-soft: var(--blue-soft); }
+.cat-scrum { --cat: var(--violet); --cat-soft: var(--violet-soft); }
+.cat-tecnico { --cat: var(--teal); --cat-soft: var(--teal-soft); }
+.cat-calidad { --cat: var(--amber); --cat-soft: var(--amber-soft); }
+.cat-ia { --cat: var(--rose); --cat-soft: var(--rose-soft); }
+.cat-cierre { --cat: var(--slate); --cat-soft: var(--slate-soft); }
+.cat-expo { --cat: #7a8796; --cat-soft: #edf0f3; }
+.timeline-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+.timeline-board {
+  overflow-x: auto; padding: 2px 2px 14px; scroll-snap-type: x proximity;
+  scrollbar-color: var(--ink-3) transparent;
+}
+.phase-strip { display: grid; grid-template-columns: repeat(8, minmax(196px, 1fr)); gap: 12px; min-width: 1640px; align-items: stretch; }
+.phase-col { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--cat); border-radius: var(--r-md); padding: 14px 12px 12px; scroll-snap-align: start; }
+.phase-head .phase-num { font-family: var(--font-mono); font-size: 11px; color: var(--cat); }
+.phase-head h2 { margin: 2px 0 0; font-family: var(--font-display); font-size: 20px; line-height: 1.05; letter-spacing: -0.01em; }
+.phase-when { margin: 5px 0 0; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+.phase-blurb { margin: 8px 0 12px; font-size: 12px; line-height: 1.4; color: var(--ink-3); min-height: 4.6em; }
+.phase-list { display: flex; flex-direction: column; gap: 6px; }
+.artifact-chip {
+  display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: baseline;
+  width: 100%; text-align: left; padding: 8px 9px 8px 11px;
+  border: 1px solid var(--line-soft); border-left: 3px solid var(--cat); border-radius: var(--r-sm);
+  background: #fff; cursor: pointer; position: relative;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.artifact-chip:hover { border-color: var(--cat); background: var(--cat-soft); }
+.artifact-chip[aria-pressed="true"] { border-color: var(--cat); background: var(--cat-soft); box-shadow: inset 0 0 0 1px var(--cat); }
+.artifact-chip .a-id { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--cat); white-space: nowrap; }
+.artifact-chip .a-name { font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.artifact-chip .a-sub { grid-column: 2; font-size: 10.5px; color: var(--ink-3); line-height: 1.25; }
+.expo-lane { margin-top: 12px; min-width: 1640px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-md); }
+.expo-lane .expo-label { flex: none; max-width: 230px; }
+.expo-lane .expo-label strong { display: block; font-family: var(--font-display); font-size: 15px; }
+.expo-lane .expo-label span { display: block; font-size: 11.5px; color: var(--ink-3); line-height: 1.3; margin-top: 2px; }
+.expo-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.expo-chips .artifact-chip { width: auto; min-width: 180px; flex: 1; }
+.artifact-detail {
+  position: sticky; top: 76px; overflow: auto; max-height: calc(100dvh - 96px);
+  background: var(--ink); color: #eef4fa; border-radius: 10px; padding: 18px;
+  border-top: 4px solid var(--cat, var(--blue));
+}
+.detail-empty .detail-big { font-family: var(--font-display); font-size: 42px; line-height: 0.95; margin: 10px 0 8px; color: #fff; }
+.detail-empty p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: rgba(238,244,250,0.72); }
+.detail-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.detail-stats div { padding: 9px 10px; border: 1px solid rgba(255,255,255,0.14); border-radius: var(--r-sm); }
+.detail-stats b { display: block; font-family: var(--font-display); font-size: 24px; line-height: 1; color: #fff; }
+.detail-stats span { display: block; margin-top: 3px; font-size: 11px; color: rgba(238,244,250,0.6); line-height: 1.25; }
+.detail-kicker { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; color: var(--cat, #9bb8ff); }
+.detail-kicker i { width: 9px; height: 9px; background: var(--cat, #9bb8ff); border-radius: 2px; display: inline-block; }
+.detail-id { margin: 12px 0 2px; font-family: var(--font-mono); font-size: 14px; color: var(--cat, #9bb8ff); font-weight: 700; }
+.artifact-detail h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 26px; line-height: 1.05; color: #fff; letter-spacing: -0.01em; }
+.detail-blurb { margin: 0 0 14px; font-size: 13.5px; line-height: 1.5; color: rgba(238,244,250,0.82); }
+.detail-rows { margin: 0 0 14px; border-top: 1px solid rgba(255,255,255,0.15); }
+.detail-rows div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+.detail-rows dt { color: rgba(238,244,250,0.55); }
+.detail-rows dd { margin: 0; color: #f2f6fa; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.artifact-detail .btn { background: transparent; border-color: rgba(255,255,255,0.28); color: #fff; }
+.artifact-detail .btn:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+.detail-hint { margin: 12px 0 0; font-size: 11.5px; color: rgba(238,244,250,0.5); line-height: 1.4; }
+
+/* Vista reparto */
+.guion-head { margin-bottom: 14px; }
+.summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); margin-bottom: 16px; overflow: hidden; }
+.summary-strip div { padding: 14px 16px; border-right: 1px solid var(--line-soft); }
+.summary-strip div:last-child { border-right: 0; }
+.summary-strip b { display: block; font-family: var(--font-display); font-size: 27px; line-height: 1; color: var(--ink); letter-spacing: -0.01em; }
+.summary-strip span { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+.guion-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); overflow: auto; }
+table.run-sheet { width: 100%; border-collapse: collapse; font-size: 13px; }
+.run-sheet th { text-align: left; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.02em; font-weight: 700; color: var(--ink-2); background: var(--surface-2); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.run-sheet td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.run-sheet tr:last-child td { border-bottom: 0; }
+.run-sheet td.time { font-family: var(--font-mono); font-size: 11.5px; white-space: nowrap; color: var(--ink-2); }
+.run-sheet td.num { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.run-sheet td.topic { font-weight: 600; min-width: 190px; }
+.run-sheet td.topic button { border: 0; background: transparent; padding: 0; text-align: left; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.run-sheet td.topic button:hover { text-decoration-color: var(--blue); color: var(--blue-deep); }
+.speaker-pill { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.sp-oscar { background: var(--blue-soft); color: var(--blue-deep); }
+.sp-juan { background: var(--teal-soft); color: #075b63; }
+.sp-yaxon { background: var(--rose-soft); color: #7e2851; }
+.sp-none { background: var(--surface-2); color: var(--ink-3); }
+.guion-side { display: grid; gap: 12px; }
+.side-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 15px; }
+.side-card h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; line-height: 1.1; }
+.side-card p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.side-card p:last-child { margin-bottom: 0; }
+.side-card.dark { background: var(--ink); color: #eef4fa; border-color: var(--ink); }
+.side-card.dark h2 { color: #fff; }
+.side-card.dark p { color: rgba(238,244,250,0.76); }
+.side-card.dark strong { color: #fff; }
+.handoff-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.handoff-list li { padding: 8px 10px; background: var(--blue-soft); border-left: 3px solid var(--blue); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.handoff-list b { display: block; font-size: 11px; color: var(--blue-deep); margin-bottom: 2px; }
+.shortcut-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
+.shortcut-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+
+/* Modo presentación */
+.present-exit { display: none; }
+body.is-presenting { overflow: hidden; background: #0b151e; }
+body.is-presenting .topbar, body.is-presenting .deck-nav, body.is-presenting .notes, body.is-presenting .skip-link { display: none !important; }
+body.is-presenting .main { display: block; }
+body.is-presenting .view-slides { padding: 0; max-width: none; height: 100dvh; display: flex; align-items: center; justify-content: center; background: #0b151e; }
+body.is-presenting .deck-layout { display: block; }
+body.is-presenting .stage-shell { width: min(100vw, 177.78vh); padding: 0; border-radius: 0; box-shadow: none; background: #0b151e; margin: 0 auto; }
+body.is-presenting .stage { border-radius: 0; }
+body.is-presenting .present-exit { display: inline-flex; position: fixed; top: 12px; right: 12px; z-index: 60; align-items: center; gap: 6px; padding: 7px 11px; font-size: 12px; border: 1px solid rgba(255,255,255,0.3); border-radius: var(--r-sm); background: rgba(10,20,28,0.72); color: #fff; cursor: pointer; opacity: 0.28; transition: opacity .15s ease; }
+body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-visible { opacity: 1; }
+
+@media (max-width: 1220px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .tabs { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; overflow-x: auto; }
+  .top-actions { grid-column: 2; grid-row: 1; }
+  .deck-layout { grid-template-columns: minmax(0, 1fr) 330px; }
+  .keys-hint { display: none; }
+  .timeline-layout, .guion-layout { grid-template-columns: minmax(0, 1fr); }
+  .artifact-detail { position: static; max-height: none; }
+  .guion-side { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .view { padding: 14px 14px 22px; }
+  .topbar { padding: 9px 14px; }
+  .brand-text span { display: none; }
+  .deck-layout { grid-template-columns: 1fr; }
+  .notes { position: static; max-height: none; }
+  .deck-nav { grid-template-columns: 1fr auto; }
+  .deck-nav-center, .deck-nav-right { }
+  .deck-nav-right { grid-column: 1 / -1; justify-content: space-between; }
+  .summary-strip { grid-template-columns: 1fr 1fr; }
+  .summary-strip div:nth-child(2) { border-right: 0; }
+  .summary-strip div:nth-child(1), .summary-strip div:nth-child(2) { border-bottom: 1px solid var(--line-soft); }
+  .guion-side { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .slide.is-active .slide-inner { animation: none !important; }
+}
+@media print {
+  .topbar, .deck-nav, .notes, .present-exit { display: none !important; }
+  body { background: #fff; }
+  .view { padding: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#stage">Saltar a la lámina</a>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <div class="brand-text">
+        <strong>SERVITEC</strong>
+        <span>Proceso de desarrollo · Exposición 02423</span>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Vistas de la exposición">
+      <button class="tab" type="button" role="tab" id="tab-slides" aria-selected="true" aria-controls="view-slides" tabindex="0">Diapositivas</button>
+      <button class="tab" type="button" role="tab" id="tab-timeline" aria-selected="false" aria-controls="view-timeline" tabindex="-1">Línea de tiempo</button>
+      <button class="tab" type="button" role="tab" id="tab-guion" aria-selected="false" aria-controls="view-guion" tabindex="-1">Reparto</button>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-quiet" type="button" id="btnPresent">Presentar <kbd>F</kbd></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="view view-slides" id="view-slides" role="tabpanel" aria-labelledby="tab-slides">
+      <div class="deck-layout" id="deckLayout">
+        <div class="deck-main">
+          <div class="stage-shell" id="stageShell">
+            <div class="stage" id="stage" data-theme="dark">
+              <!-- 01 Portada -->
+              <article class="slide is-active" id="s1" data-slide="1" data-act="problema" data-theme="dark" data-title="Portada">
+                <div class="slide-inner s-cover">
+                  <div class="cover-top">
+                    <span class="cover-mark">SERVITEC</span>
+                    <span class="cover-meta">Proyecto Integrador 02423 · Exposición de 10 minutos</span>
+                  </div>
+                  <div class="cover-body">
+                    <p class="cover-kicker">Del problema al prototipo documentado</p>
+                    <h1 class="cover-title">Cómo se<br><span>desarrolló</span><br>SERVITEC</h1>
+                    <p class="cover-sub">Siete actos contados a través de sus artefactos. Sin demo de la aplicación; sin código.</p>
+                  </div>
+                  <aside class="cover-index" aria-label="Recorrido de la exposición">
+                    <span class="cover-index-label">El recorrido</span>
+                    <ol>
+                      <li><span>01</span>Problema</li>
+                      <li><span>02</span>Plan</li>
+                      <li><span>03</span>Diseño</li>
+                      <li><span>04</span>Sprints</li>
+                      <li><span>05</span>Calidad</li>
+                      <li><span>06</span>Asistente</li>
+                      <li><span>07</span>Cierre</li>
+                    </ol>
+                  </aside>
+                  <div class="cover-team">
+                    <span><b>Juan Pajuelo Chipana</b> · coordinador, backend y datos</span>
+                    <span><b>Oscar Carrillo Bautista</b> · Product Owner, gestión e informe</span>
+                    <span><b>Yaxon Calle Castillo</b> · asistente IA</span>
+                    <span><b>Sebastian F. Egusquiza</b> · Scrum Master</span>
+                    <span><b>Sebastian A. Alegría</b> · frontend y demo</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 02 El proceso en una mirada -->
+              <article class="slide" id="s2" data-slide="2" data-act="problema" data-theme="light" data-title="El proceso en una mirada" hidden>
+                <div class="slide-inner s2">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 01 · El proceso en una mirada</span>
+                    <span class="slide-num">02 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Siete actos, un mismo hilo</h2>
+                  <p class="slide-lead">Cada decisión dejó un artefacto que abrió la siguiente. Así se lee el proceso de extremo a extremo:</p>
+                  <div class="process-line" aria-label="Siete actos del proceso">
+                    <div class="process-step"><span class="p-num">01</span><h3>Problema</h3><p>Diagnóstico, SEPTE, objetivos y alcance</p><span class="p-ids">D-11 · D-12</span></div>
+                    <div class="process-step"><span class="p-num">02</span><h3>Plan</h3><p>Gestión, backlog, release y DoR/DoD</p><span class="p-ids">D-01…D-05<br>D-20 · D-21 · D-26</span></div>
+                    <div class="process-step"><span class="p-num">03</span><h3>Diseño</h3><p>Arquitectura, datos, API y prototipos</p><span class="p-ids">D-30…D-36</span></div>
+                    <div class="process-step"><span class="p-num">04</span><h3>Sprints</h3><p>Cuatro incrementos de dos semanas</p><span class="p-ids">D-22…D-25<br>D-27 · D-28</span></div>
+                    <div class="process-step"><span class="p-num">05</span><h3>Calidad</h3><p>Pruebas, integración continua y seguridad</p><span class="p-ids">D-39…D-42</span></div>
+                    <div class="process-step"><span class="p-num">06</span><h3>Asistente</h3><p>Diseño, integración, skill y pruebas del bot</p><span class="p-ids">D-50…D-54</span></div>
+                    <div class="process-step"><span class="p-num">07</span><h3>Cierre</h3><p>Conclusiones, informes y paquete de entrega</p><span class="p-ids">D-10 · D-13<br>D-70…D-72</span></div>
+                  </div>
+                  <div class="process-facts">
+                    <div><strong>45 HU · 111 pts</strong><span>Product Backlog priorizado y estimado</span></div>
+                    <div><strong>4 sprints · 8 semanas</strong><span>Planning, daily, review, retro y grooming</span></div>
+                    <div><strong>3 repos</strong><span>32 operaciones REST · PostgreSQL · Docker para Render</span></div>
+                    <div><strong>44 artefactos</strong><span>Un libro consolidado de 29 hojas y un informe de 23 páginas</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 03 Diagnóstico -->
+              <article class="slide" id="s3" data-slide="3" data-act="problema" data-theme="light" data-title="Diagnóstico" hidden>
+                <div class="slide-inner s3">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 01 · Diagnóstico (D-11)</span>
+                    <span class="slide-num">03 / 14</span>
+                  </header>
+                  <h2 class="slide-title">La atención técnica vivía dispersa</h2>
+                  <div class="s3-grid">
+                    <div>
+                      <p class="s3-lead">Citas, catálogo y clientes en mensajería y hojas de cálculo. Sin un registro único no se podía reconstruir la atención ni confiar en la disponibilidad real del inventario.</p>
+                      <div class="adv-box">
+                        <h3>Dos adversidades encadenadas</h3>
+                        <ol>
+                          <li>Gestión manual e inconexa de citas y catálogo.<span>Duplicidad, errores y demoras.</span></li>
+                          <li>Asesorías sobre especialistas saturados y stock incierto.<span>Reclamos y pérdida de confianza.</span></li>
+                        </ol>
+                      </div>
+                    </div>
+                    <div class="compare" role="table" aria-label="Contraste entre situación actual y situación deseada">
+                      <div class="compare-head" role="row"><span role="columnheader">Dimensión</span><span role="columnheader">Situación actual</span><span role="columnheader">Con SERVITEC</span></div>
+                      <div class="compare-row" role="row"><span class="dim" role="cell">Citas</span><span role="cell">Mensajería y hojas sueltas, sin control de solapamiento</span><span role="cell">Agenda centralizada con disponibilidad y validación</span></div>
+                      <div class="compare-row" role="row"><span class="dim" role="cell">Catálogo</span><span role="cell">Actualización manual, sin relación con el stock real</span><span role="cell">Catálogo único por categoría, con precio y existencias</span></div>
+                      <div class="compare-row" role="row"><span class="dim" role="cell">Usuarios</span><span role="cell">Sin roles ni permisos diferenciados</span><span role="cell">Autenticación con JWT y tres roles: cliente, asesor y admin</span></div>
+                      <div class="compare-row" role="row"><span class="dim" role="cell">Trazabilidad</span><span role="cell">No se reconstruye el historial ni el estado de cada atención</span><span role="cell">Estados de cita, notificaciones y recomendaciones verificables</span></div>
+                    </div>
+                  </div>
+                  <p class="note-line"><strong>Línea base:</strong> 45 minutos de respuesta y 15 % de cancelación son una hipótesis de trabajo, no una medición cerrada.</p>
+                </div>
+              </article>
+
+              <!-- 04 SEPTE, objetivos y alcance -->
+              <article class="slide" id="s4" data-slide="4" data-act="problema" data-theme="light" data-title="SEPTE, objetivos y alcance" hidden>
+                <div class="slide-inner s4">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 01 · SEPTE, objetivos y alcance (D-11 · D-12)</span>
+                    <span class="slide-num">04 / 14</span>
+                  </header>
+                  <h2 class="slide-title">El entorno marcó prioridades; tres metas, un alcance</h2>
+                  <div class="s4-grid">
+                    <section class="septe">
+                      <h3>SEPTE · cinco lecturas</h3>
+                      <ul>
+                        <li><b>Social</b>Usuarios sin conocimiento técnico para decidir una compra o repotenciación.</li>
+                        <li><b>Económica</b>Compras sobredimensionadas o incompatibles por falta de información clara.</li>
+                        <li><b>Política y legal</b>Datos personales bajo la Ley 29733 y su reglamento.</li>
+                        <li><b>Tecnológica</b>Stack React, Spring Boot y PostgreSQL maduro y documentado.</li>
+                        <li><b>Ecológica</b>Asesoría previa que evita reemplazos innecesarios y desplazamientos.</li>
+                      </ul>
+                    </section>
+                    <section class="objectives">
+                      <h3>Objetivos SMART · meta semana 7</h3>
+                      <div class="obj"><span class="obj-tag">OBJ 1</span><div><strong>Reducir ≥ 30 % el tiempo de registro y asignación de citas</strong><p>Indicador sobre un ensayo de diez solicitudes</p></div></div>
+                      <div class="obj"><span class="obj-tag">OBJ 2</span><div><strong>100 % de los casos críticos aprobados, con al menos seis casos</strong><p>Plan de pruebas, registros de ejecución y capturas</p></div></div>
+                      <div class="obj"><span class="obj-tag">OBJ 3</span><div><strong>Respuesta ≤ 3 s y usabilidad ≥ 4/5 con cinco usuarios</strong><p>Percentil 95 sobre veinte ejecuciones y acta de usabilidad</p></div></div>
+                    </section>
+                    <section class="scope">
+                      <h3>Alcance</h3>
+                      <p class="scope-main">Prototipo funcional</p>
+                      <ul>
+                        <li>Autenticación y roles</li>
+                        <li>Catálogo e inventario</li>
+                        <li>Citas y notificaciones</li>
+                        <li>Asistente conversacional</li>
+                      </ul>
+                      <p class="scope-out">Fuera: pagos reales, despliegue a producción y app móvil nativa.</p>
+                    </section>
+                  </div>
+                  <p class="note-line">Del diagnóstico salen tres metas medibles y un límite explícito de alcance: lo que no está, también se declara.</p>
+                </div>
+              </article>
+
+              <!-- 05 Gestión -->
+              <article class="slide" id="s5" data-slide="5" data-act="plan" data-theme="light" data-title="Gestión del proyecto" hidden>
+                <div class="slide-inner s5">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 02 · Gestión del proyecto (D-01 a D-05)</span>
+                    <span class="slide-num">05 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Gestionar antes de construir</h2>
+                  <div class="s5-grid">
+                    <div>
+                      <h3>Interesados · matriz poder–interés</h3>
+                      <div class="matrix">
+                        <div class="matrix-axis-y"><span>Poder</span></div>
+                        <div class="quad q-tl"><span>Mantener satisfecho</span><b>IN-05</b></div>
+                        <div class="quad q-tr"><span>Gestionar de cerca</span><b>IN-03 · IN-04 · IN-06</b></div>
+                        <div class="quad q-bl"><span>Monitorear</span><b>IN-07 · IN-08</b></div>
+                        <div class="quad q-br"><span>Mantener informado</span><b>IN-01 · IN-02</b></div>
+                      </div>
+                      <div class="matrix-axis-x">Interés →</div>
+                      <p class="matrix-note">8 interesados identificados · una estrategia de comunicación por cuadrante.</p>
+                    </div>
+                    <div class="governance">
+                      <div class="doc-row"><span class="doc-id">D-01</span><div><strong>Ficha de propuesta</strong><p>Problema, solución, alcance del ciclo, equipo y enfoque Scrum.</p></div></div>
+                      <div class="doc-row"><span class="doc-id">D-02</span><div><strong>Acta de constitución</strong><p>Objetivo, patrocinador, hitos, restricciones y criterios de aceptación.</p></div></div>
+                      <div class="doc-row"><span class="doc-id">D-05</span><div><strong>Registro de riesgos</strong><p>6 riesgos con probabilidad, impacto, respuesta y responsable.</p></div></div>
+                      <div class="viability">
+                        <span class="doc-id">D-03</span>
+                        <div><h3>Informe de viabilidad</h3><p>Técnica, económica y operativa</p></div>
+                        <div class="viability-num"><strong>S/ 11,495</strong><span>S/ 10,450 + 10 % de contingencia</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="note-line">No eran documentos decorativos: fijaron expectativas, responsables y límites antes de abrir el primer sprint.</p>
+                </div>
+              </article>
+
+              <!-- 06 Planificación Scrum -->
+              <article class="slide" id="s6" data-slide="6" data-act="plan" data-theme="light" data-title="Planificación Scrum" hidden>
+                <div class="slide-inner s6">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 02 · Planificación Scrum (D-20 · D-21 · D-26)</span>
+                    <span class="slide-num">06 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Un plan que cabe en cuatro sprints</h2>
+                  <div class="s6-top">
+                    <div class="backlog-stat"><span class="big">45</span><div><strong>historias</strong><p>HU-01 a HU-45 con prioridad MoSCoW, puntos Fibonacci y criterios de aceptación.</p></div></div>
+                    <div class="backlog-stat"><span class="big">111</span><div><strong>puntos</strong><p>Alta 22 / 64 · Media 21 / 45 · Baja 2 / 2</p></div></div>
+                    <div class="release" aria-label="Release Plan de cuatro sprints de dos semanas">
+                      <div class="rel-block"><b>S1</b><span>Sem 1–2</span><strong>28 pts</strong><small>11 HU</small></div>
+                      <div class="rel-block"><b>S2</b><span>Sem 3–4</span><strong>27 pts</strong><small>9 HU</small></div>
+                      <div class="rel-block"><b>S3</b><span>Sem 5–6</span><strong>29 pts</strong><small>13 HU</small></div>
+                      <div class="rel-block"><b>S4</b><span>Sem 7–8</span><strong>27 pts</strong><small>12 HU</small></div>
+                    </div>
+                  </div>
+                  <div class="moscow" aria-label="Distribución del Product Backlog por prioridad MoSCoW">
+                    <div class="moscow-head"><span>Priorización MoSCoW sobre los 111 puntos</span><span>45 historias en total</span></div>
+                    <div class="moscow-bar">
+                      <span style="flex:64;background:var(--blue)">Alta · 64 pts</span>
+                      <span style="flex:45;background:var(--teal)">Media · 45 pts</span>
+                      <span style="flex:2;background:var(--amber)"></span>
+                    </div>
+                    <div class="moscow-legend"><span>Alta: 22 HU / 64 pts</span><span>Media: 21 HU / 45 pts</span><span>Baja: 2 HU / 2 pts</span></div>
+                  </div>
+                  <div class="s6-bottom">
+                    <div class="rule-box">
+                      <h3>DoR · listo para entrar</h3>
+                      <p>Ocho criterios de entrada: formato de historia, criterio verificable, prioridad, estimación, respaldo trazable y tamaño acordado.</p>
+                      <div class="rule-tags"><span>DR1</span><span>DR2</span><span>DR3</span><span>DR4</span><span>DR5</span><span>DR6</span><span>DR7</span><span>DR8</span></div>
+                    </div>
+                    <div class="rule-box">
+                      <h3>DoD · listo para contar</h3>
+                      <p>Definición de terminado por niveles: por historia (HD1–HD6), por incremento del sprint (ID1–ID4) y por cierre de release (R1–R4).</p>
+                      <div class="rule-tags"><span>HD1–HD6</span><span>ID1–ID4</span><span>R1–R4</span></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 07 Arquitectura -->
+              <article class="slide" id="s7" data-slide="7" data-act="diseno" data-theme="light" data-title="Arquitectura" hidden>
+                <div class="slide-inner s7">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 03 · Diseño · Arquitectura (D-30 · D-36)</span>
+                    <span class="slide-num">07 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Tres repositorios, tres capas, un flujo</h2>
+                  <div class="arch">
+                    <div class="arch-row">
+                      <div class="arch-box"><span class="arch-repo">Fron-Servitec</span><strong>Portal público</strong><p>React 19 + Vite · clientes</p></div>
+                      <div class="arch-box"><span class="arch-repo">Servitec-admin-front</span><strong>Panel de administración</strong><p>React 19 + Vite · admin y asesores</p></div>
+                    </div>
+                    <div class="arch-link"><span>HTTPS · JSON · JWT</span></div>
+                    <div class="arch-box api"><span class="arch-repo">Servitec-api</span><strong>API REST · Spring Boot 4.1 · Java 17</strong><p>32 operaciones · JWT y roles · rate limit de chat · Dockerfile para Render</p></div>
+                    <div class="arch-link"><span>JDBC</span></div>
+                    <div class="arch-box db"><span class="arch-repo">PostgreSQL</span><strong>9 tablas Flyway + <code>chat_messages</code></strong><p>V1–V5 + R__01–R__04 · la décima tabla la gestiona Hibernate</p></div>
+                    <aside class="arch-side">
+                      <span class="arch-repo">Servicio externo</span>
+                      <strong>DeepSeek</strong>
+                      <p>Opcional. Si falla o falta la API key, la API responde localmente con los mismos datos del catálogo.</p>
+                    </aside>
+                  </div>
+                  <p class="note-line">La separación en tres repositorios permitió evolucionar portal, panel y API con despliegues y responsables independientes.</p>
+                </div>
+              </article>
+
+              <!-- 08 Datos, contrato y prototipos -->
+              <article class="slide" id="s8" data-slide="8" data-act="diseno" data-theme="light" data-title="Datos, API y prototipos" hidden>
+                <div class="slide-inner s8">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 03 · Datos, contrato y prototipos (D-31 a D-35)</span>
+                    <span class="slide-num">08 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Lo que el diseño dejó por escrito</h2>
+                  <div class="s8-grid">
+                    <section>
+                      <h3>Modelo de datos <span class="mono">D-31 · D-32 · D-33</span></h3>
+                      <div class="table-pills" aria-label="Tablas del modelo de datos">
+                        <span>roles</span><span>usuarios</span><span>categorias</span><span>subcategorias</span><span>productos</span><span>caracteristicas</span><span>tipos_cita</span><span>citas</span><span>notificaciones</span>
+                        <span class="pill-hib">chat_messages <em>· Hibernate</em></span>
+                      </div>
+                      <div class="data-facts">
+                        <strong>10</strong> tablas en runtime · 9 de Flyway + 1 de Hibernate
+                        <span><strong>57</strong> campos documentados · <strong>V1–V5</strong> + semillas R__01–R__04 · 60 productos, 300 características y 5 citas de ejemplo</span>
+                      </div>
+                    </section>
+                    <section>
+                      <h3>Contrato API <span class="mono">D-34 · OpenAPI 3.1</span></h3>
+                      <div class="api-row"><span>Autenticación</span><div class="bar"><i style="width:25%"></i></div><b>2</b></div>
+                      <div class="api-row"><span>Catálogo</span><div class="bar"><i style="width:75%"></i></div><b>6</b></div>
+                      <div class="api-row"><span>Citas</span><div class="bar"><i style="width:100%"></i></div><b>9</b></div>
+                      <div class="api-row"><span>Usuarios</span><div class="bar"><i style="width:62%"></i></div><b>5</b></div>
+                      <div class="api-row"><span>Notificaciones</span><div class="bar"><i style="width:25%"></i></div><b>2</b></div>
+                      <div class="api-row"><span>Asistente IA</span><div class="bar"><i style="width:90%"></i></div><b>8</b></div>
+                      <div class="api-total"><strong>32 operaciones</strong><span>6 módulos · identidad y rol desde JWT</span></div>
+                    </section>
+                    <aside class="proto-card">
+                      <span class="mono">D-35</span>
+                      <strong>10</strong>
+                      <span>prototipos de interfaz</span>
+                      <p>Pantallas P-01 a P-10 por rol y flujo. Los estados vacío, error y carga se documentaron con sus límites reales.</p>
+                    </aside>
+                  </div>
+                  <p class="note-line">Diseño y datos se hicieron en paralelo al primer sprint: cuando el equipo empezó a programar, ya sabía qué contrato y qué tablas lo sostenían.</p>
+                </div>
+              </article>
+
+              <!-- 09 Sprints -->
+              <article class="slide" id="s9" data-slide="9" data-act="sprints" data-theme="light" data-title="Cuatro sprints, cuatro incrementos" hidden>
+                <div class="slide-inner s9">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 04 · Ejecución (D-22 a D-25)</span>
+                    <span class="slide-num">09 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Cuatro sprints, cuatro incrementos</h2>
+                  <p class="slide-lead">Cuatro bloques de dos semanas, cada uno con una meta y un lote de historias comprometido.</p>
+                  <div class="sprints">
+                    <div class="sprint">
+                      <span class="sprint-num">S1</span>
+                      <span class="sprint-when">Semanas 1–2</span>
+                      <h3>Base utilizable</h3>
+                      <p>Registro e inicio de sesión con roles; catálogo público y administrable con inventario visible.</p>
+                      <ul class="sprint-points"><li>Registro e inicio de sesión con roles</li><li>Catálogo público y administrable</li><li>Alta de asesor y control de inventario</li></ul>
+                      <div class="sprint-meta"><b>11 HU</b><span>28 pts</span></div>
+                    </div>
+                    <div class="sprint">
+                      <span class="sprint-num">S2</span>
+                      <span class="sprint-when">Semanas 3–4</span>
+                      <h3>Citas sin solapamientos</h3>
+                      <p>Disponibilidad por asesor, solicitud, aprobación, cancelación y avisos al cliente.</p>
+                      <ul class="sprint-points"><li>Disponibilidad semanal por asesor</li><li>Solicitud, aprobación y cancelación</li><li>Avisos y prevención de solapamientos</li></ul>
+                      <div class="sprint-meta"><b>9 HU</b><span>27 pts</span></div>
+                    </div>
+                    <div class="sprint">
+                      <span class="sprint-num">S3</span>
+                      <span class="sprint-when">Semanas 5–6</span>
+                      <h3>Operación diaria</h3>
+                      <p>Mantenimiento de catálogo e inventario, seguimiento de agenda y notificaciones al usuario.</p>
+                      <ul class="sprint-points"><li>Mantenimiento de catálogo e inventario</li><li>Seguimiento de agenda por rol</li><li>Notificaciones de aprobación y cancelación</li></ul>
+                      <div class="sprint-meta"><b>13 HU</b><span>29 pts</span></div>
+                    </div>
+                    <div class="sprint">
+                      <span class="sprint-num">S4</span>
+                      <span class="sprint-when">Semanas 7–8</span>
+                      <h3>Cierre del prototipo</h3>
+                      <p>Panel de administración y asesor, más el asistente que recomienda hardware según presupuesto.</p>
+                      <ul class="sprint-points"><li>Panel de administración y asesor</li><li>Asistente con seis intenciones</li><li>Recomendación por presupuesto y feedback</li></ul>
+                      <div class="sprint-meta"><b>12 HU</b><span>27 pts</span></div>
+                      <div class="sprint-exc"><span>HU-44 No Done</span><span>HU-45 parcial</span></div>
+                    </div>
+                  </div>
+                  <p class="note-line">Cada sprint empezó con una meta, un lote de historias y una lista de tareas por responsable. El cuarto dejó dos excepciones visibles.</p>
+                </div>
+              </article>
+
+              <!-- 10 Ceremonias y control de avance -->
+              <article class="slide" id="s10" data-slide="10" data-act="sprints" data-theme="light" data-title="Ceremonias y avance" hidden>
+                <div class="slide-inner s10">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 04 · Ceremonias y avance (D-26 a D-28)</span>
+                    <span class="slide-num">10 / 14</span>
+                  </header>
+                  <h2 class="slide-title">El proceso se revisa en cada vuelta</h2>
+                  <div class="s10-grid">
+                    <section class="ceremonies">
+                      <h3>Cinco ceremonias, cinco salidas</h3>
+                      <ul>
+                        <li><strong>Planning</strong><span>Desglose de historias en tareas con tipo (análisis, diseño, desarrollo, pruebas) y responsable.</span></li>
+                        <li><strong>Daily Scrum</strong><span>Registro consolidado de qué avanzó, qué seguía y qué impedimento apareció.</span></li>
+                        <li><strong>Sprint Review</strong><span>Incremento mostrado, decisión del equipo y evidencia del tablero por lote.</span></li>
+                        <li><strong>Retrospectiva</strong><span>Qué salió bien, qué mejorar y una acción con responsable y momento.</span></li>
+                        <li><strong>Grooming</strong><span>Refinamiento de HU-44, HU-45, HU-18 y del historial del asistente.</span></li>
+                      </ul>
+                    </section>
+                    <section class="advance">
+                      <h3>Planificado vs. ejecutado</h3>
+                      <div class="advance-row"><span>Comprometido</span><b>111 pts</b><em>45 HU · 28 / 27 / 29 / 27</em></div>
+                      <div class="advance-row"><span>Código sin excepción</span><b>106 pts</b><em>28 / 27 / 29 / 22</em></div>
+                      <div class="advance-row"><span>Con HU-44 en observación</span><b>109 pts</b><em>HU-45 queda parcial</em></div>
+                      <div class="advance-row muted"><span>Done estricto (DoD)</span><b>0 pts</b><em>falta verificación por historia (HD2) y cierre de HD6</em></div>
+                      <p class="board-line">Tablero: 49 en revisión · 0 en Terminado · 1 en DoR</p>
+                    </section>
+                  </div>
+                  <p class="callout"><strong>El DoD hizo su trabajo:</strong> no se declaró terminado lo que todavía no tenía verificación registrada.</p>
+                </div>
+              </article>
+
+              <!-- 11 Calidad, CI y seguridad -->
+              <article class="slide" id="s11" data-slide="11" data-act="calidad" data-theme="light" data-title="Calidad, CI y seguridad" hidden>
+                <div class="slide-inner s11">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 05 · Calidad y control (D-39 a D-42)</span>
+                    <span class="slide-num">11 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Verificar también es parte de construir</h2>
+                  <div class="s11-grid">
+                    <section class="q-col">
+                      <h3>Pruebas</h3>
+                      <p class="q-sub">D-39 · D-40</p>
+                      <ul>
+                        <li>7 casos: P01–P07 (acceso, permisos, citas, catálogo y fallo de BD).</li>
+                        <li>Matriz sobre 45 HU: 7 con cobertura directa, 6 parcial y 32 sin caso directo.</li>
+                        <li>Suite en el repo: 17 métodos en 4 clases, incluido P07 simulado y rate limit.</li>
+                      </ul>
+                      <div class="q-stat">
+                        <strong>Corrida pendiente:</strong> el perfil de test valida el esquema y <code>chat_messages</code> no está en Flyway; sin veredictos aprobados.
+                        <span class="q-flag">0 / 7 con evidencia</span>
+                      </div>
+                    </section>
+                    <section class="q-col">
+                      <h3>Integración continua</h3>
+                      <p class="q-sub">D-41</p>
+                      <ul>
+                        <li>GitHub Flow: <code>main</code> más ramas cortas y PR con revisión cruzada.</li>
+                        <li>G1: tests de backend con PostgreSQL efímero.</li>
+                        <li>G2: lint y build del portal; G3: lint y build del panel.</li>
+                      </ul>
+                      <div class="q-stat">
+                        <strong>Pipeline propuesto, no instalado:</strong> ninguno de los tres repositorios tiene workflows todavía.
+                        <span class="q-flag">Plan + YAML anexo</span>
+                      </div>
+                    </section>
+                    <section class="q-col">
+                      <h3>Seguridad</h3>
+                      <p class="q-sub">D-42 · ISO/IEC 27001:2022</p>
+                      <ul>
+                        <li>5 controles constatados por lectura: 8.5, 8.3, 8.24, 8.26 y 8.15.</li>
+                        <li>Ya existen: rate limit de chat (20/min, 300/día), analytics solo admin, feedback validado y escalamiento.</li>
+                        <li>Residuales: fallback de JWT por defecto, sin MFA, sin auditoría completa ni rate limit en login.</li>
+                      </ul>
+                      <div class="q-stat">
+                        <strong>8 riesgos en la matriz.</strong> Sin pruebas de penetración ni conformidad afirmada.
+                        <span class="q-flag">Controles parciales abiertos</span>
+                      </div>
+                    </section>
+                  </div>
+                  <p class="note-line">Lo que falta también se documenta: el proceso sirvió para hacer visibles los huecos antes de declarar terminado.</p>
+                </div>
+              </article>
+
+              <!-- 12 Asistente IA -->
+              <article class="slide" id="s12" data-slide="12" data-act="asistente" data-theme="light" data-title="Asistente IA" hidden>
+                <div class="slide-inner s12">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 06 · Asistente IA (D-50 a D-54)</span>
+                    <span class="slide-num">12 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Un asistente que responde con datos, no con inventos</h2>
+                  <div class="flow" aria-label="Flujo de una consulta al asistente">
+                    <div class="flow-step"><b>01</b>Mensaje + JWT</div>
+                    <div class="flow-step"><b>02</b>Rate limit por usuario</div>
+                    <div class="flow-step"><b>03</b>Intención y datos reales</div>
+                    <div class="flow-step"><b>04</b>DeepSeek o respaldo local</div>
+                    <div class="flow-step"><b>05</b>Respuesta + recomendaciones</div>
+                    <div class="flow-step"><b>06</b>chat_messages + feedback</div>
+                  </div>
+                  <div class="s12-grid">
+                    <section>
+                      <h3>El diseño en números</h3>
+                      <div class="metric-grid">
+                        <div class="metric"><b>6</b><span>intenciones cerradas I-01…I-06</span></div>
+                        <div class="metric"><b>11</b><span>entidades tipadas</span></div>
+                        <div class="metric"><b>8</b><span>mensajes de error E-01…E-08</span></div>
+                        <div class="metric"><b>52</b><span>enunciados en el JSON del skill</span></div>
+                        <div class="metric"><b>10</b><span>diálogos de prueba G-01…G-10</span></div>
+                        <div class="metric"><b>8</b><span>operaciones de chat en la API</span></div>
+                      </div>
+                      <div class="chat-ops" aria-label="Operaciones de chat">
+                        <span>POST /api/chat/mensaje</span><span>POST /escalar</span><span>POST /feedback</span><span>GET /analytics</span><span>GET /historial</span><span>DELETE /historial</span>
+                      </div>
+                    </section>
+                    <aside class="s12-limits">
+                      <h3>Lo que el proceso dejó declarado</h3>
+                      <p><strong>Sin Watson:</strong> DeepSeek por créditos y respaldo local con los mismos datos del catálogo. La identidad y el rol salen del JWT, nunca del cuerpo.</p>
+                      <p><strong>Límites vigentes:</strong> HU-44 quedó No Done y HU-45 parcial; el caso E-03 sigue abierto cuando ningún producto cabe en el presupuesto. La persistencia del historial vive en <code>chat_messages</code>, la tabla que Hibernate crea fuera de Flyway.</p>
+                    </aside>
+                  </div>
+                  <p class="note-line">El asistente no es un adorno: tiene contrato, reglas de error, rate limit, feedback, escalamiento y pruebas definidas.</p>
+                </div>
+              </article>
+
+              <!-- 13 Estado, conclusiones y recomendaciones -->
+              <article class="slide" id="s13" data-slide="13" data-act="cierre" data-theme="light" data-title="Estado, conclusiones y recomendaciones" hidden>
+                <div class="slide-inner s13">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 07 · Cierre (D-13 · D-27 · D-40 · D-70)</span>
+                    <span class="slide-num">13 / 14</span>
+                  </header>
+                  <h2 class="slide-title">Lo que el proceso dejó, y lo que falta</h2>
+                  <div class="s13-grid">
+                    <section class="status-block">
+                      <h3>Estado del prototipo al cierre de esta lectura</h3>
+                      <div class="status-item"><div><strong>Construido y documentado de extremo a extremo</strong><p>Tres repositorios, 32 operaciones, 10 tablas en runtime, 44 entregables y un informe consolidado de 23 páginas.</p></div></div>
+                      <div class="status-item"><div><strong>En revisión, no en Done</strong><p>El avance en código no se declara incremento cerrado: falta la verificación registrada por historia que exige el DoD.</p></div></div>
+                      <div class="status-item"><div><strong>Pendientes declarados</strong><p>Ejecutar la batería P01–P07 tras corregir el esquema de pruebas, cerrar HU-44 y HU-45 e instalar el pipeline de CI.</p></div></div>
+                    </section>
+                    <section class="closing-block">
+                      <h3>Conclusiones C1–C3</h3>
+                      <ol class="list-num">
+                        <li><b>C1</b><span>Avance integrado de extremo a extremo, sin cierre verificado en sentido Done.</span></li>
+                        <li><b>C2</b><span>La planificación documental está completa; la ejecución verificada todavía no consta.</span></li>
+                        <li><b>C3</b><span>Quedan riesgos residuales abiertos: el prototipo no está terminado ni es conforme.</span></li>
+                      </ol>
+                      <div class="rec-list">
+                        <h3>Recomendaciones R1–R3</h3>
+                        <ol class="list-num">
+                          <li><b>R1</b><span>Llevar <code>chat_messages</code> a Flyway y ejecutar P01–P07 antes de reclasificar cualquier Done.</span></li>
+                          <li><b>R2</b><span>Retirar el secreto JWT por defecto y endurecer autenticación, auditoría y límites de acceso.</span></li>
+                          <li><b>R3</b><span>Instalar el workflow de CI en los tres repos y correr su primera verificación.</span></li>
+                        </ol>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 14 Cierre -->
+              <article class="slide" id="s14" data-slide="14" data-act="cierre" data-theme="dark" data-title="Cierre" hidden>
+                <div class="slide-inner s-closing">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 07 · Cierre</span>
+                    <span class="slide-num">14 / 14</span>
+                  </header>
+                  <p class="closing-quote">Un proceso correcto no oculta lo que falta: <span>lo hace visible y verificable.</span></p>
+                  <div class="closing-foot">
+                    <strong>Gracias.</strong>
+                    <span>44 entregables · 29 hojas consolidadas · 23 páginas de informe</span>
+                    <span>¿Preguntas?</span>
+                  </div>
+                  <p class="closing-team">SERVITEC · Proyecto Integrador 02423 · Juan Pajuelo · Oscar Carrillo · Yaxon Calle · Sebastian F. Egusquiza · Sebastian A. Alegría</p>
+                </div>
+              </article>
+
+              <!-- A1 Cobertura del libro consolidado -->
+              <article class="slide anexo" id="s15" data-slide="15" data-act="anexo" data-theme="light" data-title="Anexo A · Cobertura del libro consolidado" hidden>
+                <div class="slide-inner">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Anexo A · fuera de los 10 minutos</span>
+                    <span class="slide-num">A1</span>
+                  </header>
+                  <h2 class="slide-title">Cobertura del libro consolidado (29 hojas)</h2>
+                  <p class="slide-lead">Cada hoja del libro `SERVITEC-Documentacion-02423.xlsx` queda cubierta por una lámina o por la línea de tiempo.</p>
+                  <div class="cov-grid">
+                    <div class="cov-row"><span>Presentación</span><span>L01</span></div>
+                    <div class="cov-row"><span>Índice</span><span>L02</span></div>
+                    <div class="cov-row"><span>Requerimientos de Usuario</span><span>L06</span></div>
+                    <div class="cov-row"><span>Product Backlog Priorizado</span><span>L06</span></div>
+                    <div class="cov-row"><span>1.0 Sprint Planning</span><span>L09</span></div>
+                    <div class="cov-row"><span>2.0 Daily Scrum</span><span>L10</span></div>
+                    <div class="cov-row"><span>3.0 Sprint Review</span><span>L10</span></div>
+                    <div class="cov-row"><span>4.0 Sprint Retrospective</span><span>L10</span></div>
+                    <div class="cov-row"><span>5.0 Sprint Grooming</span><span>L10</span></div>
+                    <div class="cov-row"><span>Diagnóstico</span><span>L03</span></div>
+                    <div class="cov-row"><span>SEPTE</span><span>L04</span></div>
+                    <div class="cov-row"><span>Objetivos SMART</span><span>L04</span></div>
+                    <div class="cov-row"><span>Beneficiarios</span><span>L04</span></div>
+                    <div class="cov-row"><span>Interesados</span><span>L05</span></div>
+                    <div class="cov-row"><span>Riesgos</span><span>L05</span></div>
+                    <div class="cov-row"><span>DoR</span><span>L06</span></div>
+                    <div class="cov-row"><span>DoD</span><span>L06</span></div>
+                    <div class="cov-row"><span>Plan de pruebas</span><span>L11</span></div>
+                    <div class="cov-row"><span>Plan de CI</span><span>L11</span></div>
+                    <div class="cov-row"><span>Informes de avance</span><span>L10</span></div>
+                    <div class="cov-row"><span>Seguridad</span><span>L11</span></div>
+                    <div class="cov-row"><span>API REST</span><span>L08</span></div>
+                    <div class="cov-row"><span>Skill · intenciones</span><span>L12</span></div>
+                    <div class="cov-row"><span>Skill · entidades</span><span>L12</span></div>
+                    <div class="cov-row"><span>Skill · mensajes</span><span>L12</span></div>
+                    <div class="cov-row"><span>Skill · reglas</span><span>L12</span></div>
+                    <div class="cov-row"><span>Diccionario de datos</span><span>L08</span></div>
+                    <div class="cov-row"><span>Entregables</span><span>L14</span></div>
+                    <div class="cov-row"><span>Equipo</span><span>L01</span></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- A2 Preguntas previsibles -->
+              <article class="slide anexo" id="s16" data-slide="16" data-act="anexo" data-theme="light" data-title="Anexo B · Preguntas previsibles" hidden>
+                <div class="slide-inner">
+                  <header class="slide-head">
+                    <span class="slide-tag"><i class="tag-dot"></i>Anexo B · fuera de los 10 minutos</span>
+                    <span class="slide-num">A2</span>
+                  </header>
+                  <h2 class="slide-title">Preguntas previsibles, respuestas cortas</h2>
+                  <div class="qa-grid">
+                    <div class="qa-item"><strong>¿Por qué tres repositorios y no un monorepo?</strong><p>Portal, panel y API evolucionan con responsables y despliegues distintos; la API concentra el contrato y las migraciones, y ambos fronts consumen la misma API.</p></div>
+                    <div class="qa-item"><strong>¿Por qué no se usó IBM Watson?</strong><p>Era un servicio de pago. Se implementó DeepSeek por créditos con respaldo local usando los mismos datos del catálogo; el diseño del skill queda en D-50 y D-52.</p></div>
+                    <div class="qa-item"><strong>¿Las pruebas pasaron?</strong><p>No se afirma: la suite existe (17 métodos), pero la corrida quedó bloqueada porque el perfil de test valida el esquema y <code>chat_messages</code> no está en Flyway. Sin veredictos aprobados hasta corregir y ejecutar.</p></div>
+                    <div class="qa-item"><strong>¿El sistema está terminado?</strong><p>El prototipo está implementado y documentado; la aceptación formal sigue en revisión. Bajo el DoD, el Done estricto es 0 y HU-44/HU-45 quedaron como excepciones declaradas.</p></div>
+                    <div class="qa-item"><strong>¿Por qué no hay un pipeline activo?</strong><p>El plan de CI y su YAML están propuestos (D-41); ninguno de los tres repositorios tiene workflows instalados. Instalarlo y correr la primera verificación es la recomendación R3.</p></div>
+                    <div class="qa-item"><strong>¿Qué aporta el asistente?</strong><p>Seis intenciones, respuestas con datos reales del catálogo, historial en <code>chat_messages</code>, feedback, escalamiento a un asesor y rate limit. Sus límites (E-03 y HU-44/HU-45) están declarados.</p></div>
+                  </div>
+                </div>
+              </article>
+              <div class="stage-rail" id="stageRail" aria-label="Progreso por actos"></div>
+            </div>
+          </div>
+          <nav class="deck-nav" aria-label="Navegación entre láminas">
+            <div class="deck-nav-left">
+              <button class="btn" type="button" id="btnPrev" aria-label="Lámina anterior">← Anterior</button>
+              <button class="btn" type="button" id="btnNext" aria-label="Lámina siguiente">Siguiente →</button>
+            </div>
+            <div class="deck-counter" aria-live="polite">
+              <strong id="slideCounter">01 / 14</strong>
+              <span id="slideActLabel">Problema</span>
+            </div>
+            <div class="deck-nav-right">
+              <span class="keys-hint"><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>N</kbd> guion · <kbd>F</kbd> presentar</span>
+              <button class="btn btn-quiet" type="button" id="btnNotes" aria-pressed="true">Ocultar guion <kbd>N</kbd></button>
+            </div>
+          </nav>
+        </div>
+        <aside class="notes" id="notesPanel" aria-label="Guion de la lámina">
+          <div class="notes-head">
+            <div class="notes-overline">
+              <span id="notesOverline">Lámina 01 / 14</span>
+              <span class="speaker-badge" id="notesSpeaker">Oscar</span>
+            </div>
+            <h2 id="notesTitle">Portada</h2>
+            <p class="notes-meta" id="notesMeta">0:00–0:20 · 20 s · ~45 palabras</p>
+          </div>
+          <div class="notes-body">
+            <p class="notes-label">Discurso guía</p>
+            <p class="notes-script" id="notesScript"></p>
+            <blockquote class="notes-transition" id="notesTransition"><strong>Transición</strong><span></span></blockquote>
+            <p class="notes-cue" id="notesCue" hidden><strong>Ojo: </strong><span></span></p>
+            <div class="notes-artifacts">
+              <p class="notes-label">Artefactos de esta lámina</p>
+              <div class="chip-row" id="notesArtifacts"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view view-timeline" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+      <div class="timeline-head">
+        <div>
+          <h1>Línea de tiempo del proceso</h1>
+          <p>Los 44 artefactos ordenados por fase: qué se produjo, qué pregunta respondió y en qué lámina se cuenta. Haz clic en cualquier artefacto para ver su ficha.</p>
+        </div>
+        <div class="legend" aria-label="Bloques de trabajo">
+          <span><i style="background:var(--blue)"></i>Gestión e informe</span>
+          <span><i style="background:var(--violet)"></i>Scrum</span>
+          <span><i style="background:var(--teal)"></i>Técnico</span>
+          <span><i style="background:var(--amber)"></i>Calidad</span>
+          <span><i style="background:var(--rose)"></i>Asistente IA</span>
+          <span><i style="background:var(--slate)"></i>Cierre</span>
+        </div>
+      </div>
+      <p class="scroll-hint">Desplázate horizontalmente para recorrer las ocho fases →</p>
+      <div class="timeline-layout">
+        <div class="timeline-board" id="timelineBoard" tabindex="0" aria-label="Línea de tiempo por fases; se puede desplazar horizontalmente">
+          <div class="phase-strip" id="phaseStrip"></div>
+          <div class="expo-lane" id="expoLane"></div>
+        </div>
+        <aside class="artifact-detail detail-empty" id="artifactDetail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="view view-guion" id="view-guion" role="tabpanel" aria-labelledby="tab-guion" hidden>
+      <div class="guion-head">
+        <h1>Reparto y guion de 10 minutos</h1>
+        <p>Plan base con dos voces: Oscar abre y cierra; Juan sostiene el bloque técnico. Si el profesor permite tres, Yaxon toma las láminas 11 y 12 sin tocar el resto.</p>
+      </div>
+      <div class="summary-strip" aria-label="Resumen del reparto">
+        <div><b>10:00</b><span>Duración total · 14 láminas + 2 anexos</span></div>
+        <div><b>Oscar · 4:40</b><span>Láminas 1–6 y 13–14 · apertura, gestión y cierre</span></div>
+        <div><b>Juan · 5:20</b><span>Láminas 7–12 · diseño, ejecución, calidad y asistente</span></div>
+        <div><b>Yaxon · 2:00</b><span>Solo si exponen 3: toma las láminas 11–12</span></div>
+      </div>
+      <div class="guion-layout">
+        <div class="table-wrap">
+          <table class="run-sheet">
+            <caption class="sr-only">Reparto de láminas, tiempos y oradores</caption>
+            <thead>
+              <tr><th scope="col">Reloj</th><th scope="col">Lámina</th><th scope="col">Tema</th><th scope="col">2 voces</th><th scope="col">3 voces</th><th scope="col">Tiempo</th></tr>
+            </thead>
+            <tbody id="runSheetBody"></tbody>
+          </table>
+        </div>
+        <aside class="guion-side">
+          <div class="side-card">
+            <h2>Entregas de voz</h2>
+            <ul class="handoff-list">
+              <li><b>2:25 · Oscar → Juan</b>«Hasta aquí el porqué y el plan; Juan cuenta cómo se construyó.»</li>
+              <li><b>8:20 · Juan → Oscar</b>«Con el asistente cerramos la construcción; Oscar retoma para el estado y el cierre.»</li>
+            </ul>
+          </div>
+          <div class="side-card dark">
+            <h2>Reglas de la exposición</h2>
+            <p>Sin demo de la aplicación ni código. Se muestran el proceso, los artefactos y las decisiones.</p>
+            <p>Las cifras salen del informe consolidado y de los artefactos; no se afirma nada que no esté registrado. El cierre declara lo que falta.</p>
+          </div>
+          <div class="side-card">
+            <h2>Atajos de esta presentación</h2>
+            <ul class="shortcut-list">
+              <li><span>Navegar láminas</span><kbd>←</kbd> <kbd>→</kbd></li>
+              <li><span>Mostrar u ocultar guion</span><kbd>N</kbd></li>
+              <li><span>Modo presentación</span><kbd>F</kbd></li>
+              <li><span>Salir de presentación</span><kbd>Esc</kbd></li>
+              <li><span>Cambiar de vista</span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+<button class="present-exit" id="presentExit" type="button">Salir de la presentación <kbd>Esc</kbd></button>
+<script>
+const SLIDES = [
+  { n: 1, label: '01', act: 'problema', title: 'Portada', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 20, artifacts: ['D-70', 'D-71'],
+    guide: 'Buenas tardes. Somos el equipo de SERVITEC y en los próximos diez minutos les vamos a contar cómo desarrollamos este proyecto. No mostraremos la aplicación ni código: mostraremos el proceso, los artefactos que lo hicieron trazable y las decisiones que nos llevaron del problema a un prototipo documentado.',
+    transition: 'Empecemos por entender el proceso completo.',
+    cue: 'Saludo breve; no afirmar que se mostrará la app.' },
+  { n: 2, label: '02', act: 'problema', title: 'El proceso en una mirada', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 25, artifacts: ['D-11', 'D-20', 'D-30', 'D-22', 'D-39', 'D-50', 'D-70'],
+    guide: 'El proyecto lo ordenamos en siete actos: entender el problema, planificar el producto, diseñar la solución, ejecutarlo en cuatro sprints, verificar la calidad, construir el asistente y cerrar con evidencia. La idea que atraviesa todo es simple: cada decisión dejó un artefacto que alimentó la siguiente.',
+    transition: 'Todo empieza con un problema concreto.',
+    cue: 'Señalar la línea de actos; es el mapa de toda la exposición.' },
+  { n: 3, label: '03', act: 'problema', title: 'Diagnóstico', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-11'],
+    guide: 'La atención técnica de SERVITEC se apoyaba en mensajería y hojas de cálculo sueltas. No había un lugar único para citas, catálogo e historial; la disponibilidad del inventario no se controlaba y cada cliente vivía una experiencia distinta. La línea base de cuarenta y cinco minutos y quince por ciento de cancelación es una hipótesis de trabajo, no una medición cerrada. El diagnóstico dejó dos adversidades encadenadas: gestión manual y asesorías sobre especialistas saturados.',
+    transition: 'Para responder a ese diagnóstico miramos el entorno y fijamos metas medibles.',
+    cue: 'La línea base es hipótesis, no medición.' },
+  { n: 4, label: '04', act: 'problema', title: 'SEPTE, objetivos y alcance', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-11', 'D-12'],
+    guide: 'El análisis SEPTE mostró que el entorno empujaba en la misma dirección: usuarios sin conocimientos técnicos, compras sobredimensionadas, una ley de protección de datos y un stack maduro. Con eso escribimos tres objetivos SMART: reducir al menos treinta por ciento el tiempo de registro de citas; ejecutar al menos seis casos de prueba con el cien por ciento de los críticos aprobados; y lograr respuestas de tres segundos o menos con usabilidad de cuatro sobre cinco. El alcance se cerró en un prototipo funcional: sin pagos ni producción.',
+    transition: 'Antes de construir, había que gestionar el encargo.',
+    cue: 'Los objetivos se dicen como metas a la semana 7, no como algo ya medido.' },
+  { n: 5, label: '05', act: 'plan', title: 'Gestión del proyecto', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 30, artifacts: ['D-01', 'D-02', 'D-03', 'D-04', 'D-05'],
+    guide: 'La gestión se documentó en cinco piezas: la ficha de propuesta, el acta de constitución, el registro de ocho interesados en una matriz poder–interés, seis riesgos con respuesta y responsable, y un informe de viabilidad con presupuesto de once mil cuatrocientos noventa y cinco soles, incluyendo diez por ciento de contingencia. No eran documentos decorativos: fijaron expectativas, responsables y límites.',
+    transition: 'Con el encargo claro, pasamos a planificar el producto.',
+    cue: 'Mencionar la matriz y el presupuesto; no leer cada documento.' },
+  { n: 6, label: '06', act: 'plan', title: 'Planificación Scrum', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-20', 'D-21', 'D-26'],
+    guide: 'Planificamos con Scrum. El Product Backlog quedó en cuarenta y cinco historias y ciento once puntos, priorizadas con MoSCoW y estimadas en Fibonacci. El Release Plan las repartió en cuatro sprints de dos semanas: veintiocho, veintisiete, veintinueve y veintisiete puntos. Y definimos un acuerdo de DoR y DoD: ocho criterios de entrada y una definición de terminado por niveles, de historia, de incremento y de release. Sin ese acuerdo, terminado habría sido una opinión.',
+    transition: 'Hasta aquí el porqué y el plan; ahora Juan cuenta cómo se construyó.',
+    cue: 'Cambio de voz a Juan al terminar esta lámina.' },
+  { n: 7, label: '07', act: 'diseno', title: 'Arquitectura', speaker2: 'Juan', speaker3: 'Juan', seconds: 35, artifacts: ['D-30', 'D-36', 'D-33'],
+    guide: 'Gracias, Oscar. La solución vive en tres repositorios independientes: el portal público Fron-Servitec, el panel de administración Servitec-admin-front y la API Servitec-api, que también contiene las migraciones. El flujo es el clásico de tres capas: React y Vite en la interfaz, Spring Boot con Java 17 en la API, PostgreSQL para persistencia y una conexión opcional a DeepSeek para el asistente, con respaldo local. La API se empaqueta con Docker para Render y las interfaces se conectan por HTTPS con JWT.',
+    transition: 'Sobre esa arquitectura viven los datos y el contrato de la API.',
+    cue: 'Señalar los tres repositorios y la caja de PostgreSQL; DeepSeek es opcional.' },
+  { n: 8, label: '08', act: 'diseno', title: 'Datos, API y prototipos', speaker2: 'Juan', speaker3: 'Juan', seconds: 40, artifacts: ['D-31', 'D-32', 'D-33', 'D-34', 'D-35'],
+    guide: 'En datos pasamos de nueve tablas Flyway a diez tablas en ejecución: la décima es chat_messages, que la crea Hibernate y no una migración; la V cinco solo agrega las columnas de feedback. En total son cincuenta y siete campos. El contrato de API es un OpenAPI 3.1 con treinta y dos operaciones en seis módulos; el chat aporta ocho, incluyendo mensaje, historial, feedback, escalamiento y analytics solo para administradores. Y la interfaz se aterrizó en diez prototipos por rol y flujo.',
+    transition: 'Con el diseño cerrado, empezó la ejecución.',
+    cue: 'Aclarar que chat_messages no está en Flyway; no es un detalle menor.' },
+  { n: 9, label: '09', act: 'sprints', title: 'Cuatro sprints, cuatro incrementos', speaker2: 'Juan', speaker3: 'Juan', seconds: 70, artifacts: ['D-22', 'D-23', 'D-24', 'D-25'],
+    guide: 'El trabajo se ejecutó en cuatro sprints. El primero levantó la base: once historias y veintiocho puntos para registro, inicio de sesión con roles y catálogo administrable. El segundo resolvió el flujo de citas sin solapamientos: nueve historias y veintisiete puntos para disponibilidad, solicitud, aprobación, cancelación y avisos. El tercero cubrió la operación diaria: trece historias y veintinueve puntos para inventario, agenda y notificaciones. Y el cuarto cerró el prototipo con doce historias y veintisiete puntos: panel de administración y de asesor, más el asistente que recomienda hardware según presupuesto. En el último sprint quedaron dos excepciones declaradas: HU cuarenta y cuatro No Done y HU cuarenta y cinco parcial.',
+    transition: 'Los sprints no avanzaron solos: cada uno tuvo sus ceremonias y su control.',
+    cue: 'Recorrer S1 a S4 con el dedo; no leer cada tarjeta.' },
+  { n: 10, label: '10', act: 'sprints', title: 'Ceremonias y avance', speaker2: 'Juan', speaker3: 'Juan', seconds: 55, artifacts: ['D-26', 'D-27', 'D-28'],
+    guide: 'Cada sprint tuvo planning, daily, review, retrospectiva y grooming. El planning desglosó las historias en tareas con tipo y responsable; el daily quedó como registro consolidado de avance e impedimentos; el review mostró el incremento; la retrospectiva dejó acciones de mejora; y el grooming refinó las historias con problemas. El resultado honesto: de ciento once puntos comprometidos, ciento seis quedaron en código sin excepción; con HU cuarenta y cuatro suman ciento nueve. Pero el Done estricto es cero: faltaba verificación registrada por historia y el cierre formal del DoD. El tablero terminó con cuarenta y nueve tarjetas en revisión, cero en terminado. Eso no es un fracaso: es el DoD funcionando.',
+    transition: 'Para cerrar esa verificación estaba el plan de pruebas, junto con CI y seguridad.',
+    cue: 'No decir que los sprints cerraron en Done; el Done estricto es 0.' },
+  { n: 11, label: '11', act: 'calidad', title: 'Calidad, CI y seguridad', speaker2: 'Juan', speaker3: 'Yaxon', seconds: 60, artifacts: ['D-39', 'D-40', 'D-41', 'D-42'],
+    guide: 'El plan de pruebas definió siete casos, P cero uno a P cero siete, y una matriz sobre las cuarenta y cinco historias: siete con cobertura directa, seis parcial y treinta y dos sin caso directo. La suite en el repositorio ya tiene diecisiete métodos en cuatro clases, pero la corrida quedó bloqueada: el perfil de pruebas valida el esquema y chat_messages no está en Flyway, así que no se registraron veredictos aprobados. El plan de integración continua propone tres compuertas —tests de backend, lint y build del portal, lint y build del panel— pero todavía no está instalado en ninguno de los tres repos. En seguridad documentamos cinco controles ISO 27001 a partir de lectura de código y ocho riesgos; ya existen rate limit en el chat, analytics solo admin y feedback validado, pero siguen abiertos el secreto JWT por defecto, MFA y auditoría. No afirmamos conformidad.',
+    transition: 'Y el diferencial del producto fue el asistente conversacional.',
+    cue: 'Nunca afirmar pruebas aprobadas ni conformidad; si exponen 3, esta lámina pasa a Yaxon.' },
+  { n: 12, label: '12', act: 'asistente', title: 'Asistente IA', speaker2: 'Juan', speaker3: 'Yaxon', seconds: 60, artifacts: ['D-50', 'D-51', 'D-52', 'D-53', 'D-54'],
+    guide: 'El asistente se diseñó con seis intenciones, once entidades y ocho mensajes de error; el JSON del skill reúne cincuenta y dos enunciados y diez diálogos de prueba. Funciona por turnos: recibe el mensaje con identidad tomada del JWT, aplica rate limit de veinte mensajes por minuto y trescientos por día, consulta el catálogo o los datos del usuario y responde con DeepSeek; si no hay API key o el proveedor falla, responde localmente con los mismos datos. Guarda el historial en chat_messages, permite feedback útil o no útil y escala a un asesor humano con una notificación. Los límites siguen declarados: HU cuarenta y cuatro y cuarenta y cinco no están cerradas y el caso E cero tres sigue vigente.',
+    transition: 'Con el asistente cerramos la construcción; Oscar retoma para el estado y el cierre.',
+    cue: 'Si exponen 3, Yaxon presenta 11 y 12; cambio de voz a Oscar al terminar.' },
+  { n: 13, label: '13', act: 'cierre', title: 'Estado, conclusiones y recomendaciones', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 65, artifacts: ['D-13', 'D-27', 'D-40', 'D-41', 'D-42', 'D-70'],
+    guide: '¿Qué resultó? Un prototipo construido y documentado de extremo a extremo: tres repositorios, treinta y dos operaciones, diez tablas en ejecución y cuarenta y cuatro entregables. Pero el avance en código no es un incremento cerrado: la verificación quedó pendiente. De ahí salen tres conclusiones: hubo avance integrado pero sin cierre verificado; la planificación completa no equivale a ejecución verificada; y los riesgos residuales siguen abiertos. Las recomendaciones son concretas: primero, llevar chat_messages a una migración Flyway y ejecutar la batería P cero uno a P cero siete antes de reclasificar cualquier historia; segundo, retirar el secreto JWT por defecto y endurecer autenticación y auditoría; tercero, instalar el workflow de CI y correr su primera verificación.',
+    transition: 'Cerramos con una idea y con el equipo.',
+    cue: 'Tono honesto y constructivo: el proceso hizo visibles los pendientes.' },
+  { n: 14, label: '14', act: 'cierre', title: 'Cierre', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-70', 'D-71', 'D-72'],
+    guide: 'Un proceso correcto no oculta lo que falta: lo hace visible y verificable. Eso es lo que dejamos: cuarenta y cuatro entregables, un libro consolidado de veintinueve hojas y un informe de veintitrés páginas, todo trazable. Muchas gracias por su atención; quedamos atentos a sus preguntas.',
+    transition: 'Fin de la exposición.',
+    cue: 'Invitar preguntas; no volver a abrir la aplicación.' },
+  { n: 15, label: 'A1', act: 'anexo', title: 'Anexo A · Cobertura del libro consolidado', speaker2: '—', speaker3: '—', seconds: 0, appendix: true, artifacts: [],
+    guide: 'Lámina de apoyo para preguntas o para verificar cobertura. No se muestra en los diez minutos. Relaciona las 29 hojas del libro consolidado con las láminas donde se explican.',
+    transition: '', cue: 'Solo si el profesor pregunta por la cobertura del libro.' },
+  { n: 16, label: 'A2', act: 'anexo', title: 'Anexo B · Preguntas previsibles', speaker2: '—', speaker3: '—', seconds: 0, appendix: true, artifacts: [],
+    guide: 'Lámina de apoyo con respuestas cortas a las preguntas más probables. No se muestra en los diez minutos; sirve para tenerlas a mano durante el turno de preguntas.',
+    transition: '', cue: 'Solo para el turno de preguntas.' }
+];
+const ACTS = [
+  { id: 'problema', label: 'Problema', full: 'Entender el problema', first: 1 },
+  { id: 'plan', label: 'Plan', full: 'Planificar el producto', first: 5 },
+  { id: 'diseno', label: 'Diseño', full: 'Diseñar la solución', first: 7 },
+  { id: 'sprints', label: 'Sprints', full: 'Construir y revisar', first: 9 },
+  { id: 'calidad', label: 'Calidad', full: 'Verificar y asegurar', first: 11 },
+  { id: 'asistente', label: 'Asistente', full: 'Asistente IA', first: 12 },
+  { id: 'cierre', label: 'Cierre', full: 'Cerrar con evidencia', first: 13 }
+];
+const PHASES = [
+  { id: 'definicion', num: '01', name: 'Definición', cat: 'gestion', when: 'Antes de S1', blurb: 'Problema, metas, encargo y gestión inicial.', artifacts: ['D-01', 'D-11', 'D-12', 'D-02', 'D-04', 'D-05', 'D-03'] },
+  { id: 'planificacion', num: '02', name: 'Planificación', cat: 'scrum', when: 'Antes de S1', blurb: 'Qué se construye y con qué criterios de entrada y salida.', artifacts: ['D-20', 'D-21', 'D-26'] },
+  { id: 'diseno', num: '03', name: 'Diseño', cat: 'tecnico', when: 'En paralelo a S1', blurb: 'Arquitectura, datos, contrato, prototipos y repositorios.', artifacts: ['D-30', 'D-33', 'D-31', 'D-32', 'D-34', 'D-35', 'D-36', 'D-38'] },
+  { id: 'sprints', num: '04', name: 'Sprints', cat: 'scrum', when: 'Semanas 1–8', blurb: 'Cuatro incrementos de dos semanas; 45 HU y 111 puntos.', artifacts: ['D-22', 'D-23', 'D-24', 'D-25'] },
+  { id: 'ceremonias', num: '05', name: 'Ceremonias y avance', cat: 'scrum', when: 'Cierre de cada sprint', blurb: 'Planning, daily, review, retro y grooming convertidos en registro.', artifacts: ['D-27', 'D-28'] },
+  { id: 'calidad', num: '06', name: 'Calidad y control', cat: 'calidad', when: 'Transversal · S3–S4', blurb: 'Plan de pruebas, ejecución, integración continua y seguridad.', artifacts: ['D-39', 'D-40', 'D-41', 'D-42'] },
+  { id: 'asistente', num: '07', name: 'Asistente IA', cat: 'ia', when: 'Sprints 3–4', blurb: 'Diseño, integración, skill y pruebas del asistente conversacional.', artifacts: ['D-50', 'D-51', 'D-52', 'D-54', 'D-53'] },
+  { id: 'cierre', num: '08', name: 'Cierre documental', cat: 'cierre', when: 'Después de S4', blurb: 'Conclusiones, informes, manuales, datos demo y paquete de entrega.', artifacts: ['D-13', 'D-10', 'D-37', 'D-63', 'D-62', 'D-70', 'D-72', 'D-71'] }
+];
+const EXPO = ['D-60', 'D-61', 'D-64'];
+const ARTIFACTS = {
+  'D-01': { name: 'Ficha de propuesta', cat: 'gestion', phase: 'definicion', slide: 5, blurb: 'Problema, solución, alcance del ciclo, equipo y enfoque Scrum en una página.' },
+  'D-11': { name: 'Diagnóstico y análisis SEPTE', cat: 'gestion', phase: 'definicion', slide: 3, blurb: 'Situación actual y deseada, dos adversidades y cinco dimensiones del entorno con su implicancia.' },
+  'D-12': { name: 'Objetivos y justificación', cat: 'gestion', phase: 'definicion', slide: 4, blurb: 'Objetivo general, tres objetivos específicos SMART con indicador, meta, plazo y evidencia.' },
+  'D-02': { name: 'Acta de constitución', cat: 'gestion', phase: 'definicion', slide: 5, blurb: 'Objetivo, patrocinador, equipo, hitos, restricciones y criterios de aceptación.' },
+  'D-04': { name: 'Registro de interesados', cat: 'gestion', phase: 'definicion', slide: 5, blurb: 'Ocho interesados en matriz poder–interés, expectativas y estrategia de comunicación.' },
+  'D-05': { name: 'Registro de riesgos', cat: 'gestion', phase: 'definicion', slide: 5, blurb: 'Seis riesgos con probabilidad, impacto, respuesta y responsable.' },
+  'D-03': { name: 'Informe de viabilidad', cat: 'gestion', phase: 'definicion', slide: 5, blurb: 'Viabilidad técnica, económica y operativa; presupuesto S/ 11,495 con contingencia del 10 %.' },
+  'D-20': { name: 'Product Backlog', cat: 'scrum', phase: 'planificacion', slide: 6, blurb: '45 historias HU-01…HU-45 con prioridad MoSCoW, puntos Fibonacci y criterios de aceptación.' },
+  'D-21': { name: 'Release Plan', cat: 'scrum', phase: 'planificacion', slide: 6, blurb: 'Cuatro sprints de dos semanas: 28 + 27 + 29 + 27 = 111 puntos.' },
+  'D-26': { name: 'DoR y DoD', cat: 'scrum', phase: 'planificacion', slide: 6, blurb: 'Criterios de entrada DR1–DR8 y definición de terminado por historia, incremento y release.' },
+  'D-22': { name: 'Sprint Backlog 1', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S1 · 11 historias / 28 puntos: base de acceso, roles y catálogo.' },
+  'D-23': { name: 'Sprint Backlog 2', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S2 · 9 historias / 27 puntos: flujo de citas sin solapamientos.' },
+  'D-24': { name: 'Sprint Backlog 3', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S3 · 13 historias / 29 puntos: operación diaria, inventario, agenda y avisos.' },
+  'D-25': { name: 'Sprint Backlog 4', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S4 · 12 historias / 27 puntos: panel y asistente; excepciones HU-44 y HU-45.' },
+  'D-27': { name: 'Informes de avance', cat: 'scrum', phase: 'ceremonias', slide: 10, blurb: 'Planificado contra ejecutado por sprint: 106 / 111 puntos en código y Done estricto 0.' },
+  'D-28': { name: 'Evidencia de ceremonias', cat: 'scrum', phase: 'ceremonias', slide: 10, blurb: 'Actas de review y retrospectiva por sprint y capturas del tablero al cierre.' },
+  'D-30': { name: 'Documento de arquitectura', cat: 'tecnico', phase: 'diseno', slide: 7, blurb: 'Tres repositorios, tres capas y el flujo SPA → API REST → PostgreSQL.' },
+  'D-33': { name: 'Scripts de base de datos', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: 'V1–V5 y R__01–R__04: esquema, semillas y feedback del chat.' },
+  'D-31': { name: 'Modelo de datos', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: '10 entidades en runtime: 9 de Flyway más chat_messages gestionada por Hibernate.' },
+  'D-32': { name: 'Diccionario de datos', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: '57 campos con tipo, longitud, nulabilidad y restricciones.' },
+  'D-34': { name: 'Especificación de API', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: 'OpenAPI 3.1 con 32 operaciones REST en 6 módulos.' },
+  'D-35': { name: 'Prototipos de interfaz', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: '10 pantallas por rol y flujo (P-01 a P-10) con sus estados documentados.' },
+  'D-36': { name: 'Aplicación desarrollada', cat: 'tecnico', phase: 'diseno', slide: 7, blurb: 'Identificación trazable de los tres repositorios finales y sus HEADs.' },
+  'D-38': { name: 'Guía de instalación', cat: 'tecnico', phase: 'diseno', slide: 7, blurb: 'Requisitos, configuración y despliegue de los tres repositorios.' },
+  'D-39': { name: 'Plan de pruebas', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'Siete casos P01–P07 y matriz de trazabilidad sobre 45 historias.' },
+  'D-40': { name: 'Reporte de ejecución', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'Intento de corrida bloqueado por chat_messages en el perfil de test; sin veredictos aprobados.' },
+  'D-41': { name: 'Plan de integración continua', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'GitHub Flow y tres compuertas G1–G3; propuesto y aún no instalado.' },
+  'D-42': { name: 'Documento de seguridad', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'Cinco controles ISO/IEC 27001:2022 y matriz de ocho riesgos residuales.' },
+  'D-50': { name: 'Diseño del asistente', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Seis intenciones, once entidades, ocho mensajes y flujo por turnos.' },
+  'D-51': { name: 'Integración con la API', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Chat del portal y del panel conectados a la API con JWT y rate limit.' },
+  'D-52': { name: 'JSON del skill', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Configuración exportable: seis intenciones, 52 enunciados y reglas de comportamiento.' },
+  'D-54': { name: 'Guion y pruebas del bot', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Diez diálogos G-01…G-10 con oráculos contra el catálogo.' },
+  'D-53': { name: 'Evidencia de funcionamiento', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Guion de evidencia y smoke de siete casos contra la API desplegada.' },
+  'D-13': { name: 'Conclusiones y aparato crítico', cat: 'cierre', phase: 'cierre', slide: 13, blurb: 'Conclusiones C1–C3, recomendaciones R1–R3, glosario y bibliografía APA 7.' },
+  'D-10': { name: 'Informe del proyecto', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Informe completo en tres capítulos, cierre y anexos.' },
+  'D-37': { name: 'Manual de usuario', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Recorrido por rol: cliente, asesor y administrador.' },
+  'D-63': { name: 'Datos de demostración', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Relato demo y SQL de agenda relativa; semillas intactas.' },
+  'D-62': { name: 'Video de respaldo', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Guion de recorrido funcional de 10:00; sin video grabado en esta corrida.' },
+  'D-70': { name: 'Informe consolidado', cat: 'cierre', phase: 'cierre', slide: 13, blurb: 'Informe consolidado en Markdown, DOCX y PDF de 23 páginas.' },
+  'D-72': { name: 'Índice de anexos', cat: 'cierre', phase: 'cierre', slide: 14, blurb: '18 anexos correlativos con su ubicación exacta y estado en el paquete.' },
+  'D-71': { name: 'Paquete de entrega', cat: 'cierre', phase: 'cierre', slide: 14, blurb: 'ZIP con informe editable y PDF, repositorios y presentación.' },
+  'D-60': { name: 'PPT de sustentación', cat: 'expo', phase: 'expo', slide: null, blurb: 'Presentación de 15 láminas y guion de diez minutos (versión base).' },
+  'D-61': { name: 'Guion del orador', cat: 'expo', phase: 'expo', slide: null, blurb: 'Texto por lámina, transiciones y reparto en cinco tramos.' },
+  'D-64': { name: 'Ensayo cronometrado', cat: 'expo', phase: 'expo', slide: null, blurb: 'Plan de dos ensayos cronometrados y plan de contingencia.' }
+};
+(function () {
+  'use strict';
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const slideEls = $$('.slide');
+  const slideByNum = new Map(SLIDES.map((s) => [s.n, s]));
+  const actById = new Map(ACTS.map((a) => [a.id, a]));
+  const phaseById = new Map(PHASES.map((p) => [p.id, p]));
+  phaseById.set('expo', { id: 'expo', num: '09', name: 'Exposición', cat: 'expo', when: 'Fuera del proceso', blurb: 'Artefactos de la sustentación, no del desarrollo.' });
+
+  const TIME = {};
+  let cursor = 0;
+  for (const s of SLIDES) {
+    if (!s.appendix) { TIME[s.n] = { start: cursor, end: cursor + s.seconds }; cursor += s.seconds; }
+  }
+  const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  const words = (text) => text.trim().split(/\s+/).length;
+  const speakerClass = (name) => ({ Oscar: 'sp-oscar', Juan: 'sp-juan', Yaxon: 'sp-yaxon' }[name] || 'sp-none');
+
+  const state = { slide: 0, view: 'slides', notes: true, presenting: false, artifact: null };
+  const stage = $('#stage'), stageRail = $('#stageRail');
+  const notesSpeaker = $('#notesSpeaker'), notesOverline = $('#notesOverline');
+  const notesTitle = $('#notesTitle'), notesMeta = $('#notesMeta');
+  const notesScript = $('#notesScript'), notesTransition = $('#notesTransition');
+  const notesCue = $('#notesCue'), notesArtifacts = $('#notesArtifacts');
+  const notesArtifactsWrap = notesArtifacts ? notesArtifacts.closest('.notes-artifacts') : null;
+  const slideCounter = $('#slideCounter'), slideActLabel = $('#slideActLabel');
+  const btnPrev = $('#btnPrev'), btnNext = $('#btnNext'), btnNotes = $('#btnNotes'), btnPresent = $('#btnPresent');
+  const deckLayout = $('#deckLayout'), timelineBoard = $('#timelineBoard'), phaseStrip = $('#phaseStrip'), expoLane = $('#expoLane');
+  const artifactDetail = $('#artifactDetail'), runSheetBody = $('#runSheetBody');
+
+  function renderRail() {
+    const s = SLIDES[state.slide];
+    stageRail.hidden = s.act === 'anexo';
+    stageRail.innerHTML = ACTS.map((a) => {
+      const currentIndex = ACTS.findIndex((x) => x.id === s.act);
+      const idx = ACTS.indexOf(a);
+      const cls = ['', a.id === s.act ? 'is-current' : '', idx < currentIndex ? 'is-done' : ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-act="${a.id}" title="${a.full}"${a.id === s.act ? ' aria-current="step"' : ''}>${a.label}</button>`;
+    }).join('');
+  }
+
+  function renderNotes() {
+    const s = SLIDES[state.slide];
+    notesSpeaker.textContent = s.speaker2;
+    notesSpeaker.className = `speaker-badge ${speakerClass(s.speaker2)}`;
+    notesOverline.textContent = s.appendix ? `Anexo ${s.label}` : `Lámina ${s.label} / 14`;
+    notesTitle.textContent = s.title;
+    if (s.appendix) {
+      notesMeta.textContent = 'Fuera de los 10 minutos · solo para preguntas';
+    } else {
+      const t = TIME[s.n];
+      notesMeta.textContent = `${fmt(t.start)}–${fmt(t.end)} · ${s.seconds} s · ~${words(s.guide)} palabras`;
+    }
+    notesScript.textContent = s.guide;
+    const transSpan = notesTransition.querySelector('span');
+    if (s.transition && s.transition !== 'Fin de la exposición.') {
+      notesTransition.hidden = false; transSpan.textContent = s.transition;
+    } else { notesTransition.hidden = true; }
+    if (s.cue) { notesCue.hidden = false; notesCue.querySelector('span').textContent = s.cue; }
+    else { notesCue.hidden = true; }
+    if (notesArtifactsWrap) {
+      if (s.artifacts.length) {
+        notesArtifactsWrap.hidden = false;
+        notesArtifacts.innerHTML = s.artifacts.map((id) => `<button type="button" class="chip" data-artifact="${id}" title="Ver ${id} en la línea de tiempo">${id}</button>`).join('');
+      } else { notesArtifactsWrap.hidden = true; notesArtifacts.innerHTML = ''; }
+    }
+  }
+
+  function syncHash() {
+    const h = state.view === 'slides' ? `#lamina-${SLIDES[state.slide].n}` : state.view === 'timeline' ? '#linea-de-tiempo' : '#reparto';
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+
+  function showSlide(index, skipHash = false) {
+    const next = Math.max(0, Math.min(slideEls.length - 1, index));
+    state.slide = next;
+    slideEls.forEach((el, i) => {
+      const active = i === next;
+      el.classList.toggle('is-active', active);
+      el.hidden = !active;
+    });
+    const s = SLIDES[next];
+    stage.dataset.theme = s.act === 'anexo' ? 'light' : (s.theme || (s.n === 1 || s.n === 14 ? 'dark' : 'light'));
+    renderRail();
+    renderNotes();
+    btnPrev.disabled = next === 0;
+    btnNext.disabled = next === slideEls.length - 1;
+    slideCounter.textContent = s.appendix ? `${s.label} / A2` : `${s.label} / 14`;
+    slideActLabel.textContent = s.appendix ? 'Anexo · fuera de los 10 minutos' : actById.get(s.act).full;
+    if (!skipHash) syncHash();
+  }
+
+  function setNotes(visible) {
+    state.notes = visible;
+    deckLayout.classList.toggle('notes-hidden', !visible);
+    btnNotes.setAttribute('aria-pressed', String(visible));
+    btnNotes.innerHTML = visible ? 'Ocultar guion <kbd>N</kbd>' : 'Mostrar guion <kbd>N</kbd>';
+  }
+
+  function setView(view, skipHash = false) {
+    state.view = view;
+    const map = { slides: 0, timeline: 1, guion: 2 };
+    $$('.tab').forEach((tab, i) => {
+      const selected = i === map[view];
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    ['slides', 'timeline', 'guion'].forEach((v) => {
+      const panel = document.getElementById(`view-${v}`);
+      if (panel) panel.hidden = v !== view;
+    });
+    if (!skipHash) syncHash();
+  }
+
+  function artifactSub(id) {
+    const a = ARTIFACTS[id];
+    return a && a.slide ? `Lámina ${String(a.slide).padStart(2, '0')}` : 'Ficha de cierre';
+  }
+
+  function renderTimeline() {
+    phaseStrip.innerHTML = PHASES.map((p) => `
+      <article class="phase-col cat-${p.cat}" data-phase="${p.id}">
+        <header class="phase-head">
+          <span class="phase-num">${p.num}</span>
+          <h2>${p.name}</h2>
+          <p class="phase-when">${p.when}</p>
+          <p class="phase-blurb">${p.blurb}</p>
+        </header>
+        <div class="phase-list">
+          ${p.artifacts.map((id) => {
+            const a = ARTIFACTS[id];
+            return `<button type="button" class="artifact-chip" data-artifact="${id}" aria-pressed="false"><span class="a-id">${id}</span><span class="a-name">${a.name}</span><span class="a-sub">${artifactSub(id)}</span></button>`;
+          }).join('')}
+        </div>
+      </article>`).join('');
+    expoLane.innerHTML = `
+      <div class="expo-label"><strong>Exposición</strong><span>Meta: documentan esta sustentación; no son parte del desarrollo del producto.</span></div>
+      <div class="expo-chips">
+        ${EXPO.map((id) => {
+          const a = ARTIFACTS[id];
+          return `<button type="button" class="artifact-chip cat-expo" data-artifact="${id}" aria-pressed="false"><span class="a-id">${id}</span><span class="a-name">${a.name}</span><span class="a-sub">Meta de la exposición</span></button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function renderDetail(id) {
+    if (!id) {
+      state.artifact = null;
+      artifactDetail.className = 'artifact-detail detail-empty';
+      artifactDetail.removeAttribute('data-cat');
+      artifactDetail.style.removeProperty('--cat');
+      artifactDetail.innerHTML = `
+        <span class="detail-kicker"><i></i>Línea de tiempo</span>
+        <div class="detail-big">44 artefactos.<br>Un proceso.</div>
+        <p>Haz clic en cualquier artefacto para ver qué pregunta respondió, en qué fase vive y en qué lámina se cuenta.</p>
+        <p>Las ocho columnas siguen el recorrido del proceso: de la definición al cierre documental. El color indica el bloque de trabajo.</p>
+        <div class="detail-stats">
+          <div><b>8</b><span>fases del proceso</span></div>
+          <div><b>29</b><span>hojas en el libro consolidado</span></div>
+          <div><b>14</b><span>láminas de la exposición</span></div>
+          <div><b>10:00</b><span>minutos de recorrido</span></div>
+        </div>`;
+      return;
+    }
+    const a = ARTIFACTS[id];
+    const p = phaseById.get(a.phase) || { name: '—', when: '—', cat: a.cat };
+    state.artifact = id;
+    artifactDetail.className = `artifact-detail cat-${a.cat}`;
+    artifactDetail.innerHTML = `
+      <span class="detail-kicker"><i></i>${p.name} · ${p.when}</span>
+      <p class="detail-id">${id}</p>
+      <h2>${a.name}</h2>
+      <p class="detail-blurb">${a.blurb}</p>
+      <dl class="detail-rows">
+        <div><dt>Fase</dt><dd>${p.name}</dd></div>
+        <div><dt>Cuándo</dt><dd>${p.when}</dd></div>
+        <div><dt>Lámina</dt><dd>${a.slide ? 'Lámina ' + String(a.slide).padStart(2, '0') : 'Sin lámina propia; se consulta en la línea de tiempo y el informe'}</dd></div>
+      </dl>
+      <div class="detail-actions">
+        ${a.slide ? `<button type="button" class="btn" data-goto-slide="${a.slide - 1}">Ver en la exposición</button>` : ''}
+      </div>
+      <p class="detail-hint">También puedes abrir la carpeta <span class="mono">entregables/${id}-…/</span> en el repositorio.</p>`;
+    $$('.artifact-chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.artifact === id)));
+  }
+
+  function renderRunSheet() {
+    if (!runSheetBody) return;
+    runSheetBody.innerHTML = SLIDES.filter((s) => !s.appendix).map((s) => {
+      const t = TIME[s.n];
+      return `<tr>
+        <td class="time">${fmt(t.start)}–${fmt(t.end)}</td>
+        <td class="num">L${s.label}</td>
+        <td class="topic"><button type="button" data-goto="${s.n - 1}">${s.title}</button></td>
+        <td><span class="speaker-pill ${speakerClass(s.speaker2)}">${s.speaker2}</span></td>
+        <td><span class="speaker-pill ${speakerClass(s.speaker3)}">${s.speaker3}</span></td>
+        <td class="time">${s.seconds} s</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function selectArtifact(id) {
+    if (!ARTIFACTS[id]) return;
+    renderDetail(id);
+    const chip = timelineBoard.querySelector(`.artifact-chip[data-artifact="${id}"]`);
+    if (chip) chip.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  function openArtifact(id) {
+    setView('timeline');
+    selectArtifact(id);
+  }
+
+  function setPresenting(on) {
+    state.presenting = on;
+    document.body.classList.toggle('is-presenting', on);
+    if (on) {
+      if (state.view !== 'slides') setView('slides');
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    } else if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  btnPrev.addEventListener('click', () => showSlide(state.slide - 1));
+  btnNext.addEventListener('click', () => showSlide(state.slide + 1));
+  btnNotes.addEventListener('click', () => setNotes(!state.notes));
+  btnPresent.addEventListener('click', () => setPresenting(true));
+  $('#presentExit').addEventListener('click', () => setPresenting(false));
+
+  stageRail.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const act = actById.get(btn.dataset.act);
+    if (act) showSlide(act.first - 1);
+  });
+
+  notesArtifacts.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-artifact]');
+    if (chip) openArtifact(chip.dataset.artifact);
+  });
+
+  timelineBoard.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-artifact]');
+    if (chip) selectArtifact(chip.dataset.artifact);
+  });
+
+  artifactDetail.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-goto-slide]');
+    if (!btn) return;
+    setView('slides');
+    showSlide(Number(btn.dataset.gotoSlide));
+  });
+
+  runSheetBody.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-goto]');
+    if (!btn) return;
+    setView('slides');
+    showSlide(Number(btn.dataset.goto));
+  });
+
+  const tabs = $$('.tab');
+  const views = ['slides', 'timeline', 'guion'];
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => setView(views[i]));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault(); e.stopPropagation();
+        tabs[next].focus(); setView(views[next]);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    const tag = t && t.tagName ? t.tagName : '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable);
+    if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+    const key = e.key;
+    const onControl = !!(t && t.closest && t.closest('button, a, input, select, textarea, [role="tab"]'));
+    if (state.presenting) {
+      if (key === 'Escape') { setPresenting(false); return; }
+      if (key === 'ArrowRight' || key === 'PageDown' || (key === ' ' && !onControl)) { e.preventDefault(); showSlide(state.slide + 1); return; }
+      if (key === 'ArrowLeft' || key === 'PageUp') { e.preventDefault(); showSlide(state.slide - 1); return; }
+      if (key === 'Home') { e.preventDefault(); showSlide(0); return; }
+      if (key === 'End') { e.preventDefault(); showSlide(slideEls.length - 1); return; }
+      if (key.toLowerCase() === 'f') { setPresenting(false); return; }
+      return;
+    }
+    if (state.view === 'slides') {
+      if (t && t.closest && t.closest('.tabs')) return;
+      if (key === 'ArrowRight' || key === 'PageDown' || (key === ' ' && !onControl)) { e.preventDefault(); showSlide(state.slide + 1); }
+      else if (key === 'ArrowLeft' || key === 'PageUp') { e.preventDefault(); showSlide(state.slide - 1); }
+      else if (key === 'Home') { e.preventDefault(); showSlide(0); }
+      else if (key === 'End') { e.preventDefault(); showSlide(slideEls.length - 1); }
+      else if (key.toLowerCase() === 'n') { e.preventDefault(); setNotes(!state.notes); }
+      else if (key.toLowerCase() === 'f') { e.preventDefault(); setPresenting(true); }
+      else if (key === '2') { setView('timeline'); }
+      else if (key === '3') { setView('guion'); }
+    } else {
+      if (key === '1') setView('slides');
+      else if (key === '2') setView('timeline');
+      else if (key === '3') setView('guion');
+      else if (key.toLowerCase() === 'f') { setView('slides'); setPresenting(true); }
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && state.presenting) {
+      state.presenting = false;
+      document.body.classList.remove('is-presenting');
+    }
+  });
+
+  renderTimeline();
+  renderRunSheet();
+  renderDetail(null);
+  setNotes(true);
+  setView('slides', true);
+  const hash = decodeURIComponent(location.hash || '');
+  if (hash.startsWith('#lamina-')) {
+    const num = parseInt(hash.replace('#lamina-', ''), 10);
+    const idx = SLIDES.findIndex((s) => s.n === num);
+    showSlide(idx >= 0 ? idx : 0, true);
+  } else if (hash === '#linea-de-tiempo') {
+    setView('timeline', true);
+    showSlide(0, true);
+  } else if (hash === '#reparto') {
+    setView('guion', true);
+    showSlide(0, true);
+  } else {
+    showSlide(0, true);
+  }
+})();
+</script>
+</body>
+</html>
