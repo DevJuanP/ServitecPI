@@ -5,9 +5,12 @@
 | Entregable | D-26 — DoR y DoD |
 | Curso | Proyecto Integrador 02423 (Computación e Informática / Tecnologías de la Información, Sexto ciclo, 2026) |
 | Vigencia | 2026-12-10 |
+| Actualización | 2026-12-15 (auditoría de los tres repositorios finales; `docs/repos-finales.md` §1–§3) |
 | Responsable | Sebastian Francisco Egusquiza Jimenez |
-| Fuentes | `data-entregables.json` (D-20, D-21, D-22 a D-25, D-12, D-34, D-39, D-40, D-38); `docs/decisiones.md` (DEC-013, DEC-017, DEC-022, DEC-028, DEC-034 y cautelas P[217]/P[227]/P[229]); Scrum Guide 2020, Scrum.org (DoR/DoD) y Atlassian (DoR) — ver §12 |
+| Fuentes | `data-entregables.json` (D-20, D-21, D-22 a D-25, D-12, D-34, D-39, D-40, D-38); `docs/decisiones.md` (DEC-013, DEC-017, DEC-022, DEC-028, DEC-034 y cautelas P[217]/P[227]/P[229]); Scrum Guide 2020, Scrum.org (DoR/DoD) y Atlassian (DoR) — ver §12; repos finales `../repos-finales/Fron-Servitec` (`main@163cf4e9d0d055ffaa932dc70186d17554291760`), `../repos-finales/Servitec-admin-front` (`main@da7b5c28b94abc8a0e9afc4c48490ad95babf544`) y `../repos-finales/Servitec-api` (`main@8366a31d1f2f7a724b063dafbe0a296d41fbe152`) — auditoría 2026-12-15, `docs/repos-finales.md` §1–§3; D-20, D-34, D-38, D-39, D-40 y D-42 actualizados 2026-12-15; DEC-206 |
 | Nota | Este acuerdo no afirma cierres, reviews celebradas ni despliegues. |
+
+> **Actualización 2026-12-15 (auditoría de repos finales).** El estado actual del sistema se contrastó por lectura con los tres repositorios finales (`docs/repos-finales.md` §1–§3): `Servitec-api` tiene 32 operaciones en 6 controladores (8 de chat: mensaje, escalar, feedback, analytics solo ADMIN, historial y limpieza), respuesta de mensaje de cinco campos con `mensajeId`, rate limit en memoria de 20/min y 300/día por usuario → 429 en `POST /api/chat/mensaje`, `V5__chat_feedback.sql` (solo `ALTER TABLE IF EXISTS`) y `chat_messages` creada por Hibernate (`ddl-auto: update`; 8 campos; 10 tablas/57 campos en runtime), DeepSeek + respaldo local (sin Watson ni Gemini) y E-03 vigente en `ChatService.recomendar()`. La estructura DoR/DoD (DR/HD/ID/R), las excepciones HU-44/HU-45, las cautelas P[217]/P[227]/P[229], las referencias web y la corrida Trello del 2026-12-10 se conservan sin cambios; se actualizan solo las remisiones a D-34, D-39, D-40, D-42, D-38 y D-20 y la constancia de estados. Auditoría de solo lectura: no se ejecutaron pruebas ni smoke, no se levantó el sistema y no se afirma despliegue. El monorepo legado queda solo como procedencia histórica declarada en `_fuentes/D-26-verificacion-trello.md`.
 
 ## 1. Objeto y alcance
 
@@ -35,7 +38,7 @@ Definición normativa: una historia está **Ready** (lista para entrar a un spri
 | DR2 | Criterio de aceptación verificable: redactado antes de entrar, observable sí/no; prohibido «funciona bien» sin condición comprobable. Los filos o parcialidades conocidos se declaran en el propio criterio (precedente HU-44/HU-45) | Texto del criterio legible y comprobable antes de la admisión | Texto en la tarjeta y en el XLSX del sprint |
 | DR3 | Prioridad y orden: prioridad de D-20 y sprint asignado en D-21, o lugar declarado en el orden del Product Backlog. Adelantar contra la prioridad declara su motivo (dependencia o Sprint Goal) | Prioridad y asignación contrastadas | D-20 + hoja `Asignacion_HU` de D-21 |
 | DR4 | Estimación y tamaño: puntos Fibonacci vigentes de D-20; completable como Done en un sprint de 2 semanas relativas (DEC-013, sin fechas calendario). **Umbral (redacción nueva del caso):** el backlog vigente no supera 5 puntos por historia; una historia nueva de más de 5 puntos se divide o refina antes de entrar | Puntos ≤ 5 y tamaño planificable en un sprint | Puntos en D-20 y en la tarjeta |
-| DR5 | Respaldo trazable: endpoint, pantalla o servicio identificado en la tarjeta/D-20. Si toca la API, remisión a D-34 (29 operaciones) sin copiarla. Un respaldo «No consta» se declara y pasa a refinamiento antes de entrar | Respaldo nombrado o declarado ausente | Campo Respaldo |
+| DR5 | Respaldo trazable: endpoint, pantalla o servicio identificado en la tarjeta/D-20. Si toca la API, remisión a D-34 (32 operaciones en 6 controladores; 8 de chat) sin copiarla. Un respaldo «No consta» se declara y pasa a refinamiento antes de entrar | Respaldo nombrado o declarado ausente | Campo Respaldo |
 | DR6 | Dependencias identificadas, sin bloqueo conocido: dependencias (HU previas, datos, contrato de API) nombradas; satisfecha o secuencia en el sprint declarada (precedente DEC-012: catálogo antes que asistente). Bloqueo conocido = impedimento para el Done dentro del sprint | Dependencias nombradas y sin impedimento vigente | Nota o comentario en la tarjeta, o campo de tareas |
 | DR7 | Responsable asignable: titular por carril del plan de acción, con apoyo, en la tarjeta y/o el XLSX del sprint. Sebastian F. es el operador del tablero y no el titular de desarrollo por defecto. En Trello, si el titular no es identificable sin ambigüedad, el registro es por **comentario** (DEC-027/DEC-029), nunca equiparando a `lonelyglitch_` con Sebastian Alejandro | Titular + apoyo identificables sin ambigüedad | Comentario en la tarjeta y/o XLSX del sprint |
 | DR8 | Trabajo esbozado: tareas iniciales identificables suficientes para planificar (referencia: checklist de 3 tareas de D-22 a D-25), sin descomposición día a día | Al menos las tareas iniciales nombradas | Checklist «Tareas Sprint N» o plan en el XLSX |
@@ -57,9 +60,9 @@ Definición: una historia está **Done** solo si cumple HD1–HD6. El incremento
 | Código | Criterio | Verificación mínima |
 |---|---|---|
 | HD1 | Criterio cumplido y verificable: el criterio de DR2 cumplido tal cual, con evidencia observable (comportamiento, dato, captura o log). «Hecha en código» (D-20) ≠ Done | Evidencia observable contra el criterio literal |
-| HD2 | Pruebas/verificación registradas: verificación proporcional con resultado real registrado —el caso aplicable de D-39 (P01–P07, Tabla 17) si existe para esa función, o verificación manual contra el criterio si no—. No se exige P01–P07 en cada HU ni se anticipan resultados de D-40. Un defecto crítico abierto ⇒ no Done | Resultado registrado en la tarjeta o remisión a D-40 |
+| HD2 | Pruebas/verificación registradas: verificación proporcional con resultado real registrado —el caso aplicable de D-39 (P01–P07, Tabla 17; cobertura Directa 7 · Parcial 6 · Sin caso directo 32 según la matriz HU↔caso de D-39 actualizada 2026-12-15) si existe para esa función, o verificación manual contra el criterio si no—. No se exige P01–P07 en cada HU ni se anticipan resultados de D-40 (su suite real de 17 métodos en 4 clases no se ejecutó en la auditoría y el reporte registra la 3.ª pasada bloqueada 0/7). Un defecto crítico abierto ⇒ no Done | Resultado registrado en la tarjeta o remisión a D-40 |
 | HD3 | Sin regresiones conocidas: sin regresiones en los flujos verificados. Una regresión crítica conocida impide el Done (solo puede presentarse como no-Done con el defecto declarado, para inspección, §7); las menores se registran con remisión a D-40, sin ocultarse | Sin regresión crítica abierta |
-| HD4 | Roles/seguridad donde aplique: comportamiento observado contra el criterio si toca autenticación o roles. Sin corroboración general de seguridad (P[217], por corroborar con las pruebas de D-03/D-30; afirmar «seguro» en general excede este acuerdo, D-42 pendiente) | Comportamiento observado en lo que toque a auth/roles |
+| HD4 | Roles/seguridad donde aplique: comportamiento observado contra el criterio si toca autenticación o roles. Sin corroboración general de seguridad (P[217], por corroborar con las pruebas de D-03/D-30; afirmar «seguro» en general excede este acuerdo; D-42 actualizado 2026-12-15: controles constatados solo por lectura, 12 riesgos RS-01…RS-12 con residuales abiertos, sin conformidad) | Comportamiento observado en lo que toque a auth/roles |
 | HD5 | Trazabilidad actualizada: tarjeta al día (checklist de verificación, comentario con el resultado, responsable), XLSX del sprint y estado de D-20 coherentes. Los cambios de contrato viven en D-34; este acuerdo solo remite | Tarjeta, XLSX y D-20 sin contradicciones |
 | HD6 | Inspección antes de «Terminado»: estar en Review ≠ Done; es pendiente de inspección. Solo tras inspeccionarse (Sprint Review evidenciada en D-28) y constar en el informe de avance (D-27) puede pasar a Terminado (DoD); en la corrida condensada ese paso lo evidencian D-27/D-28, no D-26 | Inspección evidenciada en D-27/D-28 |
 
@@ -101,19 +104,19 @@ Lo que no cumple el DoD no se presenta como Done en la Sprint Review, no pasa a 
 
 | HU | Estado literal | Tratamiento |
 |---|---|---|
-| HU-44 — Que el asistente recomiende hardware según el presupuesto usando datos del catálogo (Alta, 3 pts) | «Hecha (con observación)». El criterio exige productos reales **dentro** del presupuesto; la observación literal declara que, si ninguno cabe, «hoy recomienda igual fuera de él» | La rama «sin producto en presupuesto» **falla HD1 tal cual está escrito**. No es Done plena hasta (a) corregir el comportamiento y reverificar, o (b) reformular el criterio en refinamiento con el cambio registrado. En D-26 no se mueve ni se marca; en D-27 no cuenta como entregada sin verificación. |
-| HU-45 — Que, si el asistente no encuentra coincidencias, lo diga y derive a asesoría (Media, 2 pts) | «Parcial». El fallback declara el límite, pero «la derivación a cita no ocurre en todos los temas»; el respaldo remite al guion de D-54, pendiente. D-21, §7 Metodologia: «se incluye como trabajo del Sprint 4, no como hecho» | Parcial ≠ Done: falla HD1/HD2 en la derivación. Requiere la derivación en todos los temas del criterio (o el guion aplicable) o una reformulación declarada. No se mueve; no suma en D-27 hasta reverificarse. |
+| HU-44 — Que el asistente recomiende hardware según el presupuesto usando datos del catálogo (Alta, 3 pts) | «Hecha (con observación)» (reauditoría D-20 de 2026-12-15: hecha en código con observación). El criterio exige productos reales **dentro** del presupuesto; la observación literal declara que, si ninguno cabe, «hoy recomienda igual fuera de él» (E-03 vigente en `ChatService.recomendar()`, `ChatService.java:606-618`) | La rama «sin producto en presupuesto» **falla HD1 tal cual está escrito**. No es Done plena hasta (a) corregir el comportamiento y reverificar, o (b) reformular el criterio en refinamiento con el cambio registrado. En D-26 no se mueve ni se marca; en D-27 no cuenta como entregada sin verificación. (D-27 actualizado 2026-12-15: HU-44 No Done). |
+| HU-45 — Que, si el asistente no encuentra coincidencias, lo diga y derive a asesoría (Media, 2 pts) | «Parcial» (reauditoría D-20 de 2026-12-15: HU-45 parcial). El fallback declara el límite, pero «la derivación a cita no ocurre en todos los temas»; el escalamiento es solo explícito en `POST /api/chat/escalar` y el respaldo remite al guion de D-54 actualizado 2026-12-15 (sin ejecutar). D-21, §7 Metodologia: «se incluye como trabajo del Sprint 4, no como hecho» | Parcial ≠ Done: falla HD1/HD2 en la derivación. Requiere la derivación en todos los temas del criterio (o el guion aplicable) o una reformulación declarada. No se mueve; no suma en D-27 hasta reverificarse. (D-27 actualizado 2026-12-15: HU-45 Parcial). |
 
 Nunca se crean en D-26 excepciones retroactivas nuevas por otros filos: cualquier otro caso se registra en D-27/D-28.
 
 ## 9. Relación con otros entregables
 
-- **D-27 (Informes de avance):** usa el DoD para contar planificado contra entregado (HU-44 y HU-45 no cuentan sin verificación); allí nace la velocidad observada.
+- **D-27 (Informes de avance, hecho; actualizado 2026-12-15):** usa el DoD para contar planificado contra entregado (Done estricto 0 pts; HU-44 No Done y HU-45 Parcial, sin contar sin verificación); allí nace la velocidad observada.
 - **D-28 (Evidencia de ceremonias):** evidencia la Review, la retrospectiva y las capturas; el checklist HD es la base de inspección. D-26 no afirma ceremonias.
-- **D-39 (Plan de pruebas, parcial):** HD2/HD3 remiten a los casos P01–P07 (Tabla 17). D-26 no duplica la matriz HU↔caso ni los criterios de salida faltantes, ni anticipa su cierre.
-- **D-40 (Reporte de ejecución, falta):** sus resultados y defectos alimentan HD2/HD3 a nivel de release (R2).
-- **D-34 (Especificación de API, hecho, 29 operaciones):** remisión del contrato en DR5/HD5; este acuerdo no copia endpoints.
-- **D-38 (Guía de instalación, hecho):** la instalación local queda fuera del DoD (§6).
+- **D-39 (Plan de pruebas, hecho; actualizado 2026-12-15):** HD2/HD3 remiten a los casos P01–P07 (Tabla 17) y a la matriz HU↔caso (Directa 7 · Parcial 6 · Sin caso directo 32) y criterios de salida definidos en D-39; la suite real de Servitec-api (17 métodos en 4 clases) no se ejecutó en la auditoría. D-26 no duplica la matriz ni los criterios de salida, ni anticipa su cierre.
+- **D-40 (Reporte de ejecución, hecho; actualizado 2026-12-15):** registra la 3.ª pasada bloqueada (0/7, autenticación PostgreSQL; por lectura, perfil `test` con `validate` frente a `chat_messages` fuera de Flyway); sus resultados y defectos alimentan HD2/HD3 y la condición de release (R2), sin afirmar veredictos.
+- **D-34 (Especificación de API, hecho; 32 operaciones en 6 controladores, actualizado 2026-12-15):** remisión del contrato en DR5/HD5; el chat tiene 8 operaciones (mensaje, escalar, feedback, analytics solo ADMIN, historial y limpieza), rate limit 20/min y 300/día → 429 y respuesta de cinco campos con `mensajeId`; este acuerdo no copia endpoints.
+- **D-38 (Guía de instalación, hecho; actualizada 2026-12-15 a los tres repositorios finales):** la instalación local queda fuera del DoD (§6).
 - **D-12 (Objetivos y justificación):** las metas OBJ son el Nivel 3 de R1, no resultados medidos en D-12.
 
 ## 10. Reflejo en el tablero
@@ -125,6 +128,8 @@ El volcado al tablero Trello se ejecutó según la spec de esta corrida, con res
 
 Conteos reales antes/después: Product Backlog 0→0, DoR 0→1, Sprint en curso 13→13, En revisión (Review) 36→36, Terminado (DoD) 0→0; total 49→50. Ninguna tarjeta HU ni Goal se movió, editó, comentó, marcó ni archivó en esta corrida.
 
+Esta sección conserva la corrida del 2026-12-10 como procedencia histórica; en la actualización 2026-12-15 no se realizaron operaciones Trello (la descripción literal del board con la URL del monorepo legado consta solo en `_fuentes/D-26-verificacion-trello.md` §§2, 3 y 5).
+
 ## 11. Revisión del acuerdo
 
 Este acuerdo se adapta en las retrospectivas (D-28) o al cerrar D-39/D-40, con una entrada DEC nueva en `docs/decisiones.md`. Nunca mediante edición silenciosa.
@@ -133,12 +138,15 @@ Este acuerdo se adapta en las retrospectivas (D-28) o al cerrar D-39/D-40, con u
 
 **Del proyecto (literal o remisión, según se indica):**
 
-- Campos y literales de historias: extracción de D-21 / campos de D-20 (en particular HU-44 y HU-45, con sus observaciones literales).
+- Campos y literales de historias: extracción de D-21 / campos de D-20 (en particular HU-44 y HU-45, con sus observaciones literales), con la reauditoría de D-20 de 2026-12-15 (HU-44 con observación/E-03 vigente; HU-45 parcial).
 - Mini-DoR provisional: D-22 a D-25 y DEC-017/DEC-022/DEC-028/DEC-034 («D-26 pendiente» en cada sprint).
 - Metas OBJ1–OBJ3: D-12, §§1–3 (metas SMART; son criterios, no resultados medidos).
-- Cautelas P[217] (seguridad por corroborar), P[227] (resultados no medidos) y P[229] (sin despliegue/pagos evidenciados): D-03 (§1 alcance, §2.2) y D-30 (§8.2); DEC-030.
-- Estados en el JSON: D-39 parcial (P01–P07, Tabla 17; faltan matriz y criterios de salida), D-40 falta, D-34 hecho (29 operaciones), D-38 hecho; carriles y responsables del plan de acción.
+- Cautelas P[217] (seguridad por corroborar), P[227] (resultados no medidos) y P[229] (sin despliegue/pagos evidenciados): D-03 (§1 alcance, §2.2) y D-30 (§8.2 y §9.2, procedencia histórica); DEC-030.
+- Estados en el JSON (todos `hecho`; actualizados 2026-12-15 contra los repos finales): D-39 (Tabla 17, matriz HU↔caso y criterios de salida definidos; suite 17 métodos/4 clases no ejecutada), D-40 (3.ª pasada 2026-12-15 bloqueada 0/7 por autenticación PostgreSQL), D-34 (32 operaciones), D-42 (12 riesgos RS-01…RS-12 con residuales abiertos), D-38 (tres repositorios), D-20/D-27/D-54 actualizados; carriles y responsables del plan de acción. Procedencia histórica: monorepo legado (`../SERVITEC-Monorepo`) y corrida Trello 2026-12-10 en `_fuentes/D-26-verificacion-trello.md`.
 - Conteos y descripción del tablero: relecturas Trello de la verificación en `_fuentes/D-26-verificacion-trello.md` (baseline del planificador y relectura del ejecutor).
+- Auditoría 2026-12-15: `docs/repos-finales.md` §1–§3 y §5 (fila 21); `Servitec-api` (`ChatController.java:24,44-141`, `ChatService.java:590-618,742-801`, `ChatRateLimitService.java:16-71`, `model/ChatMessage.java:11-40`, `db/migrations/V5__chat_feedback.sql:1-8`, `application.yml:16-22,27-34`, `src/test/resources/application-test.yml:8,12` y tests en `src/test/java/com/servitec/`); `Fron-Servitec` y `Servitec-admin-front` solo por remisión a D-36/D-38/D-39/D-51; D-20, D-27, D-34, D-38, D-39, D-40, D-42 y D-54 depositados y actualizados; `docs/decisiones.md` DEC-206.
+
+Las referencias web de la lista siguiente se conservan de la redacción 2026-12-10; en la actualización 2026-12-15 no se re-investigó el formato.
 
 **Web (consultadas; los desvíos se declaran en §13 y en DEC-036):**
 
