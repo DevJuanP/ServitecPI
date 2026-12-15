@@ -3,30 +3,170 @@
   "schema": "servitec.skill/v1",
   "metadatos": {
     "fecha": "2026-12-10",
+    "fecha_actualizacion": "2026-12-15",
+    "auditoria_repos_finales": "2026-12-15",
+    "pines_repos_finales": {
+      "Fron-Servitec": "main @ 163cf4e9d0d055ffaa932dc70186d17554291760",
+      "Servitec-admin-front": "main @ da7b5c28b94abc8a0e9afc4c48490ad95babf544",
+      "Servitec-api": "main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152"
+    },
     "fuentes": [
-      "D-50 — Diseño del asistente (entregables/D-50-diseno-del-asistente/D-50-diseno-asistente.md §§2, 4, 5, 6, 7, 8, 9.2, 10)",
-      "D-34 — Especificación de API REST (D-34-openapi.yaml:625,638-645,1185-1224; D-34-especificacion-api-rest.md §9:352-390)",
-      "D-51 — Integración con la API (pin N1, E-03 vigente, §§3-4, 8-9)"
+      "D-50 — Diseño del asistente actualizado (entregables/D-50-diseno-del-asistente/D-50-diseno-asistente.md §§4–10)",
+      "D-34 — Especificación de API REST actualizada (D-34-especificacion-api-rest.md §3 ops. 25–32 y §9; D-34-openapi.yaml:633-853)",
+      "D-51 — Integración con la API actualizada (D-51-integracion-api.md §§2–9, 13–14)"
     ],
     "pin_normativo_monorepo": "33a17d8fdd0e31fd5b47170ec436b8665210bcb3",
-    "procedencia": "JSON de configuración del asistente construido en esta corrida desde el diseño D-50, el contrato D-34 y la verificación D-51. No fue exportado desde IBM Watson, Dialogflow ni ninguna consola: no existe tal consola en el proyecto (DEC-023) y el proveedor efectivo es un backend propio."
+    "procedencia": "JSON de configuración del asistente construido el 2026-12-10 desde el diseño D-50, el contrato D-34 y la verificación D-51; actualizado el 2026-12-15 por lectura de los tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api). No fue exportado desde IBM Watson, Dialogflow ni ninguna consola: no existe tal consola en el proyecto (DEC-023) y el proveedor efectivo es un backend propio. El pin_normativo_monorepo (33a17d8fdd0e31fd5b47170ec436b8665210bcb3) se conserva solo como procedencia histórica y no describe el estado actual.",
+    "referencias_repos_finales": [
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/controller/ChatController.java:24,44-141",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/service/ChatService.java:62-79,96-103,145-163,181-259,261-351,357-395,398-431,590-663,718-732,742-801,803-833,906-994,969-976",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/service/ChatRateLimitService.java:16-71",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/service/ChatEscalationService.java:25,35-61",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/service/ChatAnalyticsService.java:28-55",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/dto/chat/RespuestaChatDto.java:9-10",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/dto/chat/RecomendacionDto.java:9-15",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/model/ChatMessage.java:11-40",
+      "../repos-finales/Servitec-api/src/main/java/com/servitec/config/SecurityConfig.java:56,71-72,99-109",
+      "../repos-finales/Servitec-api/db/migrations/V5__chat_feedback.sql:1-8",
+      "../repos-finales/Servitec-api/src/main/resources/application.yml:16-34 (solo nombres/defaults; línea 36 no transcrita)",
+      "../repos-finales/Servitec-api/src/test/resources/application-test.yml:6-12",
+      "../repos-finales/Servitec-api/src/test/java/com/servitec/** (17 métodos en 4 clases, no ejecutados)",
+      "../repos-finales/Servitec-api/tools/chat-eval/README.md:18-19,37-55",
+      "../repos-finales/Fron-Servitec/src/componentes/bot/chatBot.jsx:13-14,48-83,117-168,177-201,277-347",
+      "../repos-finales/Servitec-admin-front/src/components/Chatbot.jsx:86-110,135-173"
+    ]
   },
   "proveedor": {
-    "externo": "DeepSeek por créditos",
+    "externo": "DeepSeek (proveedor externo único; API compatible con OpenAI; créditos por decisión DEC-023)",
+    "modelo_por_defecto": "deepseek-ai/deepseek-v4.1-flash-1017 (DEEPSEEK_MODEL; application.yml:33)",
+    "url_por_defecto": "https://api-cdn.deploy.com/api/v1/chat/completions (DEEPSEEK_URL; application.yml:34)",
+    "nota_defaults": "Los @Value de ChatService.java:96-103 declaran defaults propios (deepseek-chat y https://api.deepseek.com/chat/completions) que application.yml:29-34 sobrescribe; DEEPSEEK_API_KEY se nombra sin valor.",
     "respuesta_proveedores_permitidos": [
       "deepseek",
       "local"
     ],
-    "respaldo": "local sin clave ante ausencia o fallo del proveedor externo (E-05)",
+    "respaldo": "local sin clave, fallo HTTP/excepción o respuesta vacía; proveedor=local (ChatService.java:250-258,357-395; E-05)",
     "watson": "no usado (DEC-023)",
-    "clasificador": "Sin clasificador ML de herramienta externa: el backend propio resuelve por prompt y respuestas locales por palabras clave (D-51 §8)",
+    "gemini": "no usado; sin Watson ni Gemini en los repos finales (solo comentario obsoleto en Servitec-admin-front/src/components/Chatbot.jsx:150)",
+    "clasificador": "Sin clasificador ML: el backend usa heurísticas locales por palabras clave (respuestaLocal/esFaq/esSaludo/esSolicitudAsesor/pideRecomendacion, ChatService.java:742-801,906-994) y, con clave DeepSeek, prompt/contexto real (ChatService.java:261-351,361-395)",
     "variables_solo_nombres": [
       "DEEPSEEK_API_KEY",
       "DEEPSEEK_MODEL",
       "DEEPSEEK_URL",
       "app.deepseek.api-key",
       "app.deepseek.model",
-      "app.deepseek.url"
+      "app.deepseek.url",
+      "CHAT_RATE_LIMIT_PER_MINUTE",
+      "CHAT_RATE_LIMIT_PER_DAY",
+      "app.chat.rate-limit-per-minute",
+      "app.chat.rate-limit-per-day"
+    ]
+  },
+  "operaciones_chat": [
+    {
+      "operacion": 25,
+      "metodo": "POST",
+      "ruta": "/api/chat/mensaje",
+      "acceso": "ADMIN, ASESOR, CLIENTE",
+      "descripcion": "Enviar mensaje y recibir respuesta (rate limit; 429)",
+      "fuente": "D-34 §3:135; ChatController.java:44-64"
+    },
+    {
+      "operacion": 26,
+      "metodo": "POST",
+      "ruta": "/api/chat/escalar",
+      "acceso": "ADMIN, ASESOR, CLIENTE",
+      "descripcion": "Escalar a atención humana (notifica a admin/asesores); sin consumidor en los fronts",
+      "fuente": "D-34 §3:136; ChatController.java:71-77"
+    },
+    {
+      "operacion": 27,
+      "metodo": "POST",
+      "ruta": "/api/chat/feedback",
+      "acceso": "ADMIN, ASESOR, CLIENTE",
+      "descripcion": "Valorar respuesta del bot (1 o -1)",
+      "fuente": "D-34 §3:137; ChatController.java:80-91"
+    },
+    {
+      "operacion": 28,
+      "metodo": "GET",
+      "ruta": "/api/chat/analytics",
+      "acceso": "ADMIN",
+      "descripcion": "Métricas del chat (últimos 7 días y top preguntas); solo ADMIN; sin consumidor en los fronts",
+      "fuente": "D-34 §3:138; ChatController.java:94-100"
+    },
+    {
+      "operacion": 29,
+      "metodo": "GET",
+      "ruta": "/api/chat/historial",
+      "acceso": "ADMIN, ASESOR, CLIENTE",
+      "descripcion": "Historial propio persistido",
+      "fuente": "D-34 §3:139; ChatController.java:103-106"
+    },
+    {
+      "operacion": 30,
+      "metodo": "DELETE",
+      "ruta": "/api/chat/historial",
+      "acceso": "ADMIN, ASESOR, CLIENTE",
+      "descripcion": "Borrar historial propio",
+      "fuente": "D-34 §3:140; ChatController.java:109-118"
+    },
+    {
+      "operacion": 31,
+      "metodo": "GET",
+      "ruta": "/api/chat/historial/{usuarioId}",
+      "acceso": "ADMIN, ASESOR, CLIENTE (solo dueño)",
+      "descripcion": "Historial por usuario (compatibilidad)",
+      "fuente": "D-34 §3:141; ChatController.java:124-131"
+    },
+    {
+      "operacion": 32,
+      "metodo": "DELETE",
+      "ruta": "/api/chat/limpiar/{usuarioId}",
+      "acceso": "ADMIN, ASESOR, CLIENTE (solo dueño)",
+      "descripcion": "Borrar por usuario (compatibilidad)",
+      "fuente": "D-34 §3:142; ChatController.java:133-141"
+    }
+  ],
+  "contrato_mensaje": {
+    "operacion": 25,
+    "request": "{\"mensaje\": \"texto\"} (cuerpo opcional; ausente o no string = texto vacío)",
+    "response_200": {
+      "campos": [
+        "respuesta",
+        "recomendaciones",
+        "proveedor",
+        "mensajeId",
+        "usuarioId"
+      ]
+    },
+    "recomendaciones_max": 4,
+    "recomendaciones_item": [
+      "id",
+      "nombre",
+      "precio",
+      "stock",
+      "categoria",
+      "motivo"
+    ],
+    "proveedor_enum": [
+      "deepseek",
+      "local"
+    ],
+    "mensajeId": "id del mensaje model guardado o null si el mensaje está vacío (E-01 sin guardar)",
+    "usuarioId": "añadido por el controlador desde el JWT (sub); nunca del cuerpo",
+    "errores": [
+      400,
+      401,
+      403,
+      404,
+      429
+    ],
+    "fuentes": [
+      "ChatController.java:44-64",
+      "RespuestaChatDto.java:9-10",
+      "RecomendacionDto.java:9-15",
+      "ChatService.java:181-240"
     ]
   },
   "intenciones": [
@@ -323,7 +463,7 @@
         "metodo": "POST",
         "ruta": "/api/chat/mensaje",
         "operacion_d34": 25,
-        "nota": "recomendaciones[] con id, nombre, precio, stock, categoria, motivo; sin ruta dedicada de recomendación: vía recomendar(), máx. 4 recomendaciones (D-50 §4 I-02, §6; D-51 §8)"
+        "nota": "recomendaciones[] con id, nombre, precio, stock, categoria, motivo; sin ruta dedicada de recomendación: vía recomendar(), máx. 4 recomendaciones (D-50 §4 I-02, §6; D-51 §8); E-03 vigente: si ningún producto cabe en el presupuesto, recomendar() recomienda igual fuera de presupuesto (ChatService.java:607-618)"
       },
       "respuesta_tipo": "Confirmación del criterio + una viñeta por producto «• Nombre — S/ precio · categoría · stock · motivo» y tarjetas; solo productos reales, dentro del presupuesto (ver E-03 si ninguno cabe)."
     },
@@ -431,10 +571,14 @@
         "metodo": "GET",
         "ruta": "/api/productos",
         "operacion_d34": null,
+        "operaciones_d34": [
+          3,
+          4
+        ],
         "rutas_adicionales": [
           "GET /api/categorias"
         ],
-        "nota": "Filtros categoria y subcategoria (D-34 §5), resumido vía el chat (D-50 §4 I-03, §6)"
+        "nota": "GET /api/categorias (op. 3) y GET /api/productos (op. 4), filtros categoria y subcategoria (D-34 §3:113-114), resumido vía el chat (D-50 §4 I-03, §6)"
       },
       "respuesta_tipo": "Conteo/categorías o lista acotada con precio y stock por producto; nunca un precio ni stock global inventado."
     },
@@ -589,14 +733,14 @@
       "accion": {
         "metodo": "GET/DELETE",
         "ruta": "/api/chat/historial",
-        "operacion_d34": 26,
+        "operacion_d34": 29,
         "operaciones_d34": [
-          26,
-          27,
-          28,
-          29
+          29,
+          30,
+          31,
+          32
         ],
-        "nota": "GET /api/chat/historial (op. 26, recuperar) y DELETE /api/chat/historial (op. 27, borrar tras confirmar); rutas legacy solo-dueño GET /api/chat/historial/{usuarioId} y DELETE /api/chat/limpiar/{usuarioId} (ops. 28-29) (D-50 §4 I-05, §6)"
+        "nota": "GET /api/chat/historial (op. 29, recuperar) y DELETE /api/chat/historial (op. 30, borrar tras confirmar); rutas legacy solo-dueño GET /api/chat/historial/{usuarioId} y DELETE /api/chat/limpiar/{usuarioId} (ops. 31-32, 403 «No autorizado» si no es el dueño) (D-50 §4 I-05, §6)"
       },
       "respuesta_tipo": "Historial propio ordenado, o aviso «sin mensajes» / confirmación «Historial limpiado correctamente» (literal D-34)."
     },
@@ -723,7 +867,7 @@
       "obligatoria_en": [
         "I-02"
       ],
-      "origen": "HU-44 / D-20; extracción constatada: patrón «presupuesto|hasta|menos de|max…» + monto de 2-6 dígitos, o monto seguido de «soles|S/» (extraerPresupuesto())"
+      "origen": "HU-44 / D-20; extracción constatada: patrón «presupuesto|hasta|menos de|max…» + monto de 2-6 dígitos, o monto seguido de «soles|S/» (extraerPresupuesto(), ChatService.java:718-732)"
     },
     {
       "nombre": "uso",
@@ -801,7 +945,7 @@
       "obligatoria_en": [
         "Todas"
       ],
-      "origen": "Claim rol del JWT (D-34 §9.1); nunca del texto del usuario ni del cuerpo"
+      "origen": "Claim rol del JWT (D-34 §9.1); nunca del texto del usuario ni del cuerpo; ChatController.java:143-157 (rol normalizado a minúsculas, defecto cliente); SecurityConfig.java:71-72 (exige rol conocido; ADMIN para analytics)"
     }
   ],
   "mensajes_error": [
@@ -810,62 +954,69 @@
       "disparador": "Mensaje vacío",
       "http_o_campo": null,
       "texto": "Escribe una pregunta sobre el catálogo, citas, usuarios, contacto u horarios.",
-      "siguiente_paso": "Repreguntar en el mismo turno; no consume el contador de No Match"
+      "siguiente_paso": "Repreguntar en el mismo turno; no consume el contador de No Match",
+      "estado_repos_finales": "ChatService.java:181-187: texto literal en :185; retorna antes de guardar con proveedor \"local\", recomendaciones [] y mensajeId null; el rate limit se aplica antes en ChatController.java:53"
     },
     {
       "codigo": "E-02",
       "disparador": "Sin coincidencia (HU-45)",
       "http_o_campo": null,
       "texto": "N1: disculpa breve + repregunta. N2: «Puedo ayudarte con el catálogo, citas, servicios, contacto u horarios. ¿Sobre cuál consultas?» Al agotar intentos: se declara el límite y se deriva a agendar cita/contacto",
-      "siguiente_paso": "Ofrecer opciones; derivar a I-03/I-04"
+      "siguiente_paso": "Ofrecer opciones; derivar a I-03/I-04",
+      "estado_repos_finales": "Fallback local con un único texto fijo (ChatService.java:800); sin contador de No Match en el servidor; HU-45 parcial (D-20 reauditado 2026-12-15)"
     },
     {
       "codigo": "E-03",
       "disparador": "Sin producto dentro del presupuesto (HU-44)",
-      "http_o_campo": "recomendaciones: []",
+      "http_o_campo": "recomendaciones: [] (contrato de diseño)",
       "texto": "No encontré productos de esa categoría dentro de tu presupuesto de S/ X. ¿Quieres que te muestre el más cercano fuera de presupuesto?",
-      "siguiente_paso": "Prohibido presentar opciones fuera de presupuesto como si estuvieran dentro"
+      "siguiente_paso": "Prohibido presentar opciones fuera de presupuesto como si estuvieran dentro",
+      "estado_repos_finales": "E-03 vigente en ChatService.java:607-618: si ningún producto cabe en el presupuesto, la base no se reemplaza y recomendar() recomienda fuera de presupuesto (:615-617); el texto E-03 es diseño objetivo no constatado en código; HU-44 hecha en código con observación (D-20 reauditado 2026-12-15); corregirlo es trabajo de código en Servitec-api, no en D-52"
     },
     {
       "codigo": "E-04",
       "disparador": "Catálogo sin datos o error de lectura",
       "http_o_campo": null,
       "texto": "No pude leer el catálogo en este momento. Revisa la sección Catálogo del panel.",
-      "siguiente_paso": "Remitir a la sección Catálogo; no inventar datos"
+      "siguiente_paso": "Remitir a la sección Catálogo; no inventar datos",
+      "estado_repos_finales": "Patrón constatado en ChatService.java:831 (resumenProductos(): «No pude leer el catálogo en este momento. Revisa la sección Catálogo del panel.»)"
     },
     {
       "codigo": "E-05",
       "disparador": "Proveedor no disponible / sin clave",
       "http_o_campo": "proveedor: \"local\"",
       "texto": null,
-      "siguiente_paso": "Respuesta local con datos reales, sin error visible por la caída del proveedor; nunca mencionar a Watson como proveedor vigente; el enum D-34 es deepseek|local"
+      "siguiente_paso": "Respuesta local con datos reales, sin error visible por la caída del proveedor; DeepSeek es el único proveedor externo y el respaldo es local; sin Watson ni Gemini en los repos finales (solo comentario obsoleto en Servitec-admin-front/src/components/Chatbot.jsx:150); el enum D-34 es deepseek|local; modelo y URL por application.yml:33-34; nunca mencionar a Watson como proveedor vigente"
     },
     {
       "codigo": "E-06",
       "disparador": "Sin autenticación / sin permiso",
       "http_o_campo": "401 / 403",
-      "texto": "401 → «Tu sesión expiró. Inicia sesión para continuar y guardar tu historial.»; 403 historial ajeno → «No autorizado»",
-      "siguiente_paso": "Exigir login; temas de rol sin datos ajenos"
+      "texto": "401 → «Tu sesión expiró. Inicia sesión para continuar y guardar tu historial.» (front público chatBot.jsx:153-154; backend «No autenticado», SecurityConfig.java:99-109); 403 backend «Acceso denegado» (SecurityConfig.java:99-109) y 403 «No autorizado» en rutas legacy de historial ajeno (ChatController.java:127-129,136-138)",
+      "siguiente_paso": "Exigir login; temas de rol sin datos ajenos",
+      "estado_repos_finales": "Backend con literales «No autenticado» (401) y «Acceso denegado» (403) en SecurityConfig.java:99-109; 401 del front público en chatBot.jsx:153-154; 403 «No autorizado» de las rutas legacy solo-dueño en ChatController.java:127-129,136-138"
     },
     {
       "codigo": "E-07",
       "disparador": "Persistencia no disponible (chat_messages)",
       "http_o_campo": null,
       "texto": null,
-      "siguiente_paso": "Mensaje de sistema honesto si el historial falla, sin afirmar que se guardó; la tabla no existe en V1-V4; no afirmar persistencia"
+      "siguiente_paso": "Mensaje de sistema honesto si el historial falla, sin afirmar que se guardó; persistencia en chat_messages no verificada en ejecución",
+      "estado_repos_finales": "chat_messages la crea Hibernate con ddl-auto: update (application.yml:16-18; ChatMessage.java:11-40, 8 campos, índice idx_chat_messages_usuario); V5__chat_feedback.sql:1-8 solo hace ALTER TABLE IF EXISTS ADD COLUMN IF NOT EXISTS; ninguna migración Flyway V1–V5 crea la tabla; el perfil test usa validate (application-test.yml:8) y en BD limpia falla por missing table [chat_messages] (por lectura); D-40 3.ª pasada 2026-12-15 bloqueada 0/7 por autenticación PostgreSQL (DEC-184); guardado directo sin manejo específico del fallo (ChatService.java:137-139,191-195,233-237); el texto E-07 es diseño no constatado en código"
     },
     {
       "codigo": "E-08",
       "disparador": "Dato obligatorio ausente tras 2 repreguntas",
       "http_o_campo": null,
       "texto": null,
-      "siguiente_paso": "Cierre del slot filling con opciones concretas (sin bucle); ofrecer categorías/temas y derivación a cita/contacto"
+      "siguiente_paso": "Cierre del slot filling con opciones concretas (sin bucle); ofrecer categorías/temas y derivación a cita/contacto",
+      "estado_repos_finales": "Diseño no constatado en el código final; el servidor no mantiene estado de slot filling ni contador de repreguntas"
     }
   ],
   "reglas": [
     {
       "regla": "Identidad y rol solo desde el JWT, nunca del cuerpo del mensaje ni del texto libre",
-      "fuente": "D-50 §3.2; D-34 §9.1"
+      "fuente": "D-50 §3.2; D-34 §9.1; ChatController.java:49-51,143-157"
     },
     {
       "regla": "La lista recomendaciones puede venir vacía",
@@ -877,7 +1028,7 @@
     },
     {
       "regla": "E-03 honesto: las opciones fuera de presupuesto nunca se presentan como si estuvieran dentro (brecha vigente)",
-      "fuente": "D-50 §8 E-03; D-51 §8"
+      "fuente": "D-50 §8 E-03; D-51 §8; ChatService.java:607-618"
     },
     {
       "regla": "Solo datos reales del catálogo; prohibido inventar productos, precios o stock",
@@ -885,7 +1036,7 @@
     },
     {
       "regla": "El proveedor externo nunca es imprescindible: respaldo local declarando proveedor \"local\" en el contrato",
-      "fuente": "D-50 §3.4; D-34 §9.1"
+      "fuente": "D-50 §3.4; D-34 §9.1; ChatService.java:250-258,357-395"
     },
     {
       "regla": "El chat no crea citas; deriva a la sección Citas",
@@ -897,11 +1048,43 @@
     },
     {
       "regla": "Máx. 4 recomendaciones",
-      "fuente": "D-51 §8 (MAX_RECOMENDACIONES = 4)"
+      "fuente": "D-51 §8 (MAX_RECOMENDACIONES = 4); ChatService.java:69"
     },
     {
       "regla": "Los diez diálogos de prueba son D-54 y reutilizan estos enunciados y E-02; la evidencia de funcionamiento con datos reales es D-53",
       "fuente": "D-50 §9.2"
+    },
+    {
+      "regla": "Contrato de POST /api/chat/mensaje (op. 25): respuesta de cinco campos (respuesta, recomendaciones, proveedor, mensajeId, usuarioId); recomendaciones puede venir vacía (máx. 4, ítems id, nombre, precio, stock, categoria, motivo); proveedor ∈ {deepseek, local}; mensajeId es el id del mensaje model guardado o null (mensaje vacío, E-01)",
+      "fuente": "ChatController.java:56-61; RespuestaChatDto.java:9-10; RecomendacionDto.java:9-15; ChatService.java:69,181-240"
+    },
+    {
+      "regla": "Rate limit del chat en memoria por usuario: 20 mensajes/minuto (ventana 60 s) y 300/día (fecha de Lima, -05:00) → 429 solo en POST /api/chat/mensaje (op. 25), antes de responder; no cubre /feedback, /escalar, /historial ni /analytics; se reinicia si la API se reinicia; el front público no distingue 429 (muestra error genérico de conexión)",
+      "fuente": "ChatRateLimitService.java:16-71,52-53,66-67; ChatController.java:53; application.yml:25-28; chatBot.jsx:150-157"
+    },
+    {
+      "regla": "Feedback (op. 27): mensajeId obligatorio, valor 1 o -1, solo mensajes propios con rol model, comentario ≤300; respuesta {\"mensaje\":\"Gracias por tu opinión\"}",
+      "fuente": "ChatController.java:80-91; ChatService.java:145-163; chatBot.jsx:189-201,313-347"
+    },
+    {
+      "regla": "Escalamiento (op. 26): notifica tipo chat a todos los admin y asesores; motivo ≤200 y detalle ≤300; salida mensaje, notificados, usuarioId, correoContacto; también se dispara automáticamente si el texto pide asesor; sin consumidor en los fronts",
+      "fuente": "ChatEscalationService.java:25,35-61; ChatController.java:71-77; ChatService.java:197-208,969-976"
+    },
+    {
+      "regla": "Analytics (op. 28): solo ADMIN (403 «Acceso denegado»); métricas totalMensajes, mensajesUsuario, mensajesBot, usuarios, feedbackPositivo, feedbackNegativo, ultimos7Dias y topPreguntas (hasta 10); sin consumidor en los fronts",
+      "fuente": "ChatController.java:94-100; ChatAnalyticsService.java:28-55; SecurityConfig.java:71"
+    },
+    {
+      "regla": "Historial (ops. 29–30) propio del usuario autenticado; rutas legacy ops. 31–32 solo dueño con 403 «No autorizado»; persistencia en chat_messages creada por Hibernate (ddl-auto: update) con V5__chat_feedback.sql solo ALTER TABLE IF EXISTS; perfil test validate; D-40 3.ª pasada 0/7 bloqueada por autenticación PostgreSQL (DEC-184); persistencia no verificada en ejecución",
+      "fuente": "ChatController.java:103-141; ChatMessage.java:11-40; application.yml:16-18; V5__chat_feedback.sql:1-8; application-test.yml:8,12; D-40 (DEC-184)"
+    },
+    {
+      "regla": "HU-44 hecha en código con observación (E-03 vigente) y HU-45 parcial (D-20 reauditado 2026-12-15); las cifras históricas 106/111 de D-27 se conservan como registro sin recalcular",
+      "fuente": "D-20 reauditado (DEC-180); D-50 §§8,10; D-27 (DEC-190, DEC-192)"
+    },
+    {
+      "regla": "DeepSeek es el único proveedor externo con modelo y URL por application.yml:33-34 (DEEPSEEK_MODEL, DEEPSEEK_URL) y respaldo local; sin Watson ni Gemini en los repos finales",
+      "fuente": "application.yml:29-34; ChatService.java:96-103,250-258,357-395; docs/repos-finales.md §2.3; DEC-023"
     }
   ]
 }
