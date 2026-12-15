@@ -4,18 +4,21 @@
 | --- | --- |
 | Entregable | D-35 — Prototipos de interfaz |
 | Bloque / momento | Bloque 3 · Entregables técnicos · AT2 |
-| Fuente | assets/servitec/ — 10 pantallas (archivos 02 a 11). El archivo 01-arquitectura-monorepo.png se excluye: no es una pantalla y ya está depositado en D-30 |
+| Actualización | 2026-12-15 — auditoría de solo lectura de los tres repositorios finales; capturas conservadas sin recapturar |
+| Fuente | assets/servitec/ contiene al 2026-12-15 13 archivos: 11 PNG históricos (01–11) + 2 SVG nuevos de D-30 (12-arquitectura-repos-finales.svg, 13-despliegue-docker-render.svg); D-35 deposita 10 pantallas 02–11 (P-01…P-10); 01-arquitectura-monorepo.png se excluye por ser infografía histórica (no pantalla), conservada en D-30 junto a los 2 SVG nuevos; los SVG 12 y 13 no son pantallas y no se copian a D-35 |
 | Archivos depositados | D-35-prototipos-interfaz.md (este índice) · _evidencias/ (10 PNG byte-idénticas) · _fuentes/D-35-manifiesto-capturas.md (inventario y SHA-256) |
 | Dependencias | Raíz (dependeDe vacío) · desbloquea a D-37 (Manual de usuario) |
 | Ficha de seguimiento | D-35-prototipos-de-interfaz.md — generada desde data-entregables.json, no se edita a mano |
 
+> **Actualización 2026-12-15 (auditoría de solo lectura de los tres repositorios finales).** Fuente actual: `Fron-Servitec` `main @ 163cf4e9d0d055ffaa932dc70186d17554291760` (`../repos-finales/Fron-Servitec`), `Servitec-admin-front` `main @ da7b5c28b94abc8a0e9afc4c48490ad95babf544` (`../repos-finales/Servitec-admin-front`) y `Servitec-api` `main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152` (`../repos-finales/Servitec-api`), según `docs/repos-finales.md` §1. Las diez capturas P-01…P-10 y sus copias en `_evidencias/` son las mismas del depósito 2026-12-10 (origen `assets/servitec/`), no recapturadas contra los HEADs finales, y corresponden a una versión previa de la interfaz. El código final conserva pantallas equivalentes con rutas verificadas por lectura (§2.1), añade el chat/asistente en ambos fronts y otras vistas no capturadas; ninguna captura muestra el chat. No se crean capturas nuevas ni se modifican imágenes. Los datos demo se mantienen sin difuminar y la excepción P-05 sigue remitida a D-63 (§5). La cobertura de estados sigue siendo parcial (§4). Detalle en `_fuentes/D-35-manifiesto-capturas.md` §§6–8, coherente con D-53 §2.1 y D-37 sin modificarlos.
+
 ## 1. Alcance y criterio de fidelidad
 
-Este documento reúne las pantallas del sistema SERVITEC ya construido, en diez fichas ordenadas por rol y flujo de tarea (P-01 a P-10), cada una con la imagen real incrustada y una copia byte-idéntica en _evidencias/.
+Este documento reúne las pantallas del depósito histórico 2026-12-10 del sistema SERVITEC, en diez fichas ordenadas por rol y flujo de tarea (P-01 a P-10), cada una con la imagen real incrustada y una copia byte-idéntica en _evidencias/.
 
-Qué son y qué no son. Son capturas estáticas del sistema final en funcionamiento. No son mockups de Figma ni prototipos desechables probados con usuarios: en la fuente disponible no consta ningún archivo de diseño, enlace a herramienta de prototipado, ni registro de pruebas con usuarios, y este documento no los inventa. Tampoco hay un prototipo de baja fidelidad previo al código que se pueda mostrar.
+Qué son y qué no son. Son capturas estáticas de una versión previa de la interfaz, depositadas el 2026-12-10 desde assets/servitec/ y no recapturadas contra los tres repositorios finales; no describen el estado actual del código ni afirman funcionamiento vivo. No son mockups de Figma ni prototipos desechables probados con usuarios: en la fuente disponible no consta ningún archivo de diseño, enlace a herramienta de prototipado, ni registro de pruebas con usuarios, y este documento no los inventa. Tampoco hay un prototipo de baja fidelidad previo al código que se pueda mostrar.
 
-Criterio de fidelidad aplicado. Las diez pantallas son de alta fidelidad visual y de contenido: muestran tipografía, colores, componentes, textos y datos reales del sistema. Son, sin embargo, estáticas: la interactividad no se demuestra con una imagen, de modo que cada ficha registra la acción visible (el texto del botón o del control) y no afirma que la acción funcione. En términos de proceso, corresponden al extremo de un prototipo evolutivo ya cristalizado en el producto y, en la práctica, son evidencia de funcionamiento adelantada reutilizable por D-37.
+Criterio de fidelidad aplicado. Las diez pantallas son de alta fidelidad visual y de contenido: muestran tipografía, colores, componentes, textos y datos reales del sistema. Son, sin embargo, estáticas: la interactividad no se demuestra con una imagen, de modo que cada ficha registra la acción visible (el texto del botón o del control) y no afirma que la acción funcione. En términos de proceso, corresponden al extremo de un prototipo evolutivo ya cristalizado en el producto y, en la práctica, su reutilización por D-37 se conserva, pero estas capturas no sostienen por sí solas el estado actual de los HEADs finales (remisión a §2.1 y §4).
 
 Estados: definiciones aplicadas. Normal es contenido poblado y legible; vacío es el mensaje que comunica que no hay datos tras una carga exitosa; error es el mensaje de fallo con una vía de recuperación o reintento; carga es el indicador de progreso o esqueleto mientras llegan los datos. Las definiciones provienen de las referencias del §7 y su aplicación concreta a estas capturas se detalla en el §4.
 
@@ -36,9 +39,30 @@ Orden único declarado: primero acceso y administración (P-01 a P-05), después
 | P-09 | ![](_evidencias/D-35-10-delivery.png) | 10-delivery.png | Portal · «Opciones de Delivery» (URL no consta) | Cliente | «REALIZAR PEDIDO» | Normal |
 | P-10 | ![](_evidencias/D-35-11-modelo-negocio.png) | 11-modelo-negocio.png | Portal · Modelo de Negocio (URL no consta) | Público | Reproducir videos embebidos | Normal |
 
+### 2.1 Correspondencia con el código final (auditoría 2026-12-15)
+
+La correspondencia siguiente se verificó por lectura del código de los tres repositorios finales en los HEADs congelados (`docs/repos-finales.md` §1); la ruta es la del código final y no consta en la imagen, porque ninguna captura muestra la barra de dirección del navegador.
+
+| P | Pantalla capturada | Ruta verificada en el código final | Archivo:línea |
+| --- | --- | --- | --- |
+| P-01 | Panel de Administración (login) | `/login` | `Servitec-admin-front/src/App.jsx:34-38`; `src/pages/login/Login.jsx:45-46,88-89` |
+| P-02 | Dashboard del administrador | `/` (roles admin y asesor) | `Servitec-admin-front/src/App.jsx:46-50`; `src/layouts/AdminLayout.jsx:97-102`; `src/pages/dashboard/Dashboard.jsx:149-350` |
+| P-03 | Catálogo e inventario | `/catalogo` (solo admin) | `Servitec-admin-front/src/App.jsx:51-55` |
+| P-04 | Agenda de citas | `/citas` (admin y asesor) | `Servitec-admin-front/src/App.jsx:56-60` |
+| P-05 | Usuarios y roles | `/usuarios` (solo admin) | `Servitec-admin-front/src/App.jsx:66-70` |
+| P-06 | Portal catálogo/combos | `/productos` y `/productos/:categoria` (subcategoría combos) | `Fron-Servitec/src/main.jsx:32-33`; `src/pages/productos/Productos.jsx:26-45,76-80` |
+| P-07 | Portal registro de citas | `/citas` | `Fron-Servitec/src/main.jsx:34`; `src/pages/citas/FormularioCitas.jsx:5-7,15`; `src/pages/citas/components/MisCitas.jsx:58` |
+| P-08 | Portal Nuestros Locales | `/locales` | `Fron-Servitec/src/main.jsx:28`; `src/componentes/header/Header.jsx:10`; `src/pages/locales/Locales.jsx:21-60` |
+| P-09 | Portal Delivery | `/delivery` | `Fron-Servitec/src/main.jsx:27`; `src/componentes/header/Header.jsx:11`; `src/pages/delivery/Delivery.jsx:17-62,126` |
+| P-10 | Portal Modelo de Negocio | `/negocio` | `Fron-Servitec/src/main.jsx:29`; `src/componentes/header/Header.jsx:12`; `src/pages/negocio/Negocio.jsx:63-82` |
+
+**Vistas/rutas del código final sin captura en D-35.** En el portal público (`Fron-Servitec/src/main.jsx:24-40`): Home `/` (:26), `/pago` (:30), `/servicios` (:31), `/login` (:35), `/register` (:36), `/mapsite` (:37), `/productos/detalle/:id` (:38) y `/users` (:39); además, las notificaciones de cabecera (`src/componentes/header/Header.jsx:96-100`) y el chat flotante (`src/App.jsx:2,10`; `src/componentes/bot/chatBot.jsx:6-11,277-347,363-399`). En el panel de administración: `/citas/nueva` (`Servitec-admin-front/src/App.jsx:61-65`; `src/pages/citas/NuevaCita.jsx:203`) y el chatbot (`src/pages/dashboard/Dashboard.jsx:7,612`; `src/components/Chatbot.jsx:77`). El rol asesor no tiene vista exclusiva capturada: comparte `/` y `/citas` con `RoleRoute` para admin/asesor (`src/App.jsx:46-60`), el menú se filtra por rol (`src/layouts/AdminLayout.jsx:97-102,114-116`) y el Dashboard adapta sus datos por rol (`src/pages/dashboard/Dashboard.jsx:150,167-169,356-406`).
+
+**Diferencias verificadas respecto de la versión capturada.** La lectura de los HEADs finales muestra diferencias frente a las imágenes del depósito: P-01 presenta en la captura la credencial demo precargada, mientras `Login.jsx:8-9` inicializa correo y contraseña vacíos, con placeholders en `:58-59,73-75` y aviso demo en el pie `:89-91` (contenido no transcrito); P-02 muestra en la captura «Bienvenido, Administrador Servitec» con KPIs de 59 productos y 3 agotados, mientras `Dashboard.jsx:342-350` usa el título «Dashboard» con subtítulo y `:353-407` define los KPIs «Productos en catálogo», «Agotados», «Total de citas» y «Efectividad», con esqueleto de carga y error con reintento en `:308-337`; P-06 muestra «PC COMBOS», mientras `Productos.jsx:17,26-45,104-145,147` pagina el catálogo de 12 en 12 y `src/servicios/productos.js:66` denomina la categoría «PC Armadas y Combos»; P-08 muestra dirección, mapa, fotografía y botón «Abrir en Maps», mientras `Locales.jsx:6-19,21-60` lista dos locales con iframe de mapa y datos, sin fotografía ni botón; P-10 muestra dos videos embebidos, mientras `Negocio.jsx:63-82` define tres guías con video de YouTube. El chat/asistente está ausente en todas las capturas y presente en el código final (`Fron-Servitec/src/App.jsx:2,10`; `Servitec-admin-front/src/pages/dashboard/Dashboard.jsx:7,612`). No se describen diferencias de píxeles no verificadas.
+
 ## 3. Fichas por pantalla
 
-Cada ficha lleva la imagen real incrustada, el nombre original con su ruta de origen, la copia en _evidencias/ y los metadatos leídos de la imagen. Los SHA-256 no se repiten aquí: viven en _fuentes/D-35-manifiesto-capturas.md, que es la única fuente de hashes.
+Cada ficha lleva la imagen real incrustada, el nombre original con su ruta de origen, la copia en _evidencias/ y los metadatos leídos de la imagen. Los SHA-256 no se repiten aquí: viven en _fuentes/D-35-manifiesto-capturas.md, que es la única fuente de hashes. El contenido de cada ficha describe lo que muestra la imagen del depósito 2026-12-10; la ruta vigente del código final figura en §2.1 y no convierte a la captura en evidencia del estado actual de los HEADs finales.
 
 ### P-01 — Panel de Administración (login)
 
@@ -233,9 +257,11 @@ No confundir el estado del dato con el estado de la interfaz. Los distintivos Ca
 
 Rol asesor. No hay captura de una vista propia del asesor. P-01 anuncia que los asesores acceden al panel y P-04 los usa como filtro y como columna, pero ninguna imagen es una pantalla exclusiva de ese rol: la ausencia se declara aquí y en el manifiesto, y no se simula.
 
+Estados presentes en el código final y no capturados (auditoría 2026-12-15). Por lectura de los HEADs finales existen estados de carga, error y vacío que no aparecen en ninguna captura: esqueleto de carga y error con botón «Reintentar» en el Dashboard (`Servitec-admin-front/src/pages/dashboard/Dashboard.jsx:308-319` y `:321-337`); error y carga del botón de login (`src/pages/login/Login.jsx:50,82-84`); carga, error con «Reintentar», vacío «Aún no hay citas» y «Sin coincidencias» en citas (`src/pages/citas/Citas.jsx:295,435-447`); vacío «No hay usuarios registrados» (`src/pages/usuarios/Usuarios.jsx:255`); «Cargando catálogo…» y error con «Reintentar» en el portal (`Fron-Servitec/src/pages/productos/Productos.jsx:196,311-320`); y vacío «No tienes citas registradas» en `src/pages/citas/components/MisCitas.jsx:58` (coincide con el vacío parcial de P-07). Estos estados constan en código, NO están evidenciados visualmente en las capturas ni fueron ejecutados en esta auditoría; la matriz de imágenes no cambia.
+
 ## 5. Datos visibles y excepción
 
-Criterio del plan (Fase 0). Los datos demo del proyecto se mantienen visibles a propósito para la sustentación: las cuentas del dominio corporativo del proyecto y la credencial de demostración del login de P-01 no se difuminan, recortan ni sustituyen.
+Criterio del plan (Fase 0). Los datos demo del proyecto se mantienen visibles a propósito para la sustentación: las cuentas del dominio corporativo del proyecto y la credencial de demostración del login de P-01 no se difuminan, recortan ni sustituyen. En la actualización 2026-12-15 no se recapturan ni editan imágenes; el saneamiento de la excepción P-05 y de los registros de prueba sigue remitido a D-63.
 
 Excepción única y su trámite. En 04-usuarios-roles.png (P-05) la fila de un usuario de prueba contiene una dirección de correo personal real de un integrante del equipo. Se deposita tal cual, byte-idéntica, sin difuminar ni editar píxeles, porque es la única evidencia visual del módulo de usuarios y porque esa imagen ya está versionada en el repositorio, de modo que la copia no amplía la exposición. Su saneamiento se remite a D-63: tras limpiar la base se recaptura la pantalla y esta copia se reemplaza por la nueva, byte-idéntica, actualizando su SHA-256. La alternativa de difuminar se descarta porque presentaría una copia alterada como si fuera el original y rompería la trazabilidad por hash de D-30.
 
@@ -245,10 +271,11 @@ Regla de no transcripción. Ni este documento ni el manifiesto transcriben en te
 
 ## 6. Trazabilidad
 
-- Método de copia. Cada archivo se copió con shutil.copyfile, es decir, byte a byte y sin PIL: no se recomprimió, redimensionó, recortó ni editó ningún píxel. El nombre de destino se forma anteponiendo el prefijo D-35- al nombre original, y esa regla es el mapa de equivalencias completo.
-- Verificación. Tras la copia se recalcularon tamaño y SHA-256 de las diez copias y se compararon con su origen: diez de diez idénticos. La comprobación se repitió al cerrar el depósito.
-- Conteos. En assets/servitec/ hay 11 PNG (archivos 01 a 11). Se excluye 01-arquitectura-monorepo.png, que es la infografía de estructura del monorepo, no una pantalla, y que ya está depositada byte-idéntica en D-30. Se depositan por tanto 10 pantallas de interfaz (archivos 02 a 11).
-- Divergencia declarada. El campo donde anterior del JSON afirmaba diecisiete capturas; la medición real da 11 PNG de origen y 10 pantallas. No se fuerza la cifra de diecisiete y la corrección se explica en el manifiesto, no se aplica en silencio.
+- Método de copia (depósito 2026-12-10). Cada archivo se copió con shutil.copyfile, es decir, byte a byte y sin PIL: no se recomprimió, redimensionó, recortó ni editó ningún píxel. El nombre de destino se forma anteponiendo el prefijo D-35- al nombre original, y esa regla es el mapa de equivalencias completo.
+- Verificación (depósito 2026-12-10). Tras la copia se recalcularon tamaño y SHA-256 de las diez copias y se compararon con su origen: diez de diez idénticos. La comprobación se repitió al cerrar el depósito.
+- Conteos. En assets/servitec/ hay, al 2026-12-15, 13 archivos: 11 PNG históricos (archivos 01 a 11) y 2 SVG nuevos de D-30 (12-arquitectura-repos-finales.svg y 13-despliegue-docker-render.svg). Se excluye 01-arquitectura-monorepo.png, infografía histórica de estructura del monorepo, no una pantalla, conservada en D-30 junto a los dos SVG nuevos. Los SVG 12 y 13 no son pantallas y no se copian a D-35. D-35 deposita por tanto 10 pantallas de interfaz (archivos 02 a 11).
+- Divergencia declarada. El campo donde anterior del JSON afirmaba diecisiete capturas; la medición real da 11 PNG de origen (históricos, al 2026-12-10) y 10 pantallas. No se fuerza la cifra de diecisiete y la corrección se explica en el manifiesto, no se aplica en silencio.
+- Copias y hashes vigentes. Las 10 copias de _evidencias/ no se modificaron en la actualización 2026-12-15; los SHA-256 vigentes, su verificación/recálculo real y el resultado constan en _fuentes/D-35-manifiesto-capturas.md §§1 y 8.
 - Fuente de hashes. El inventario con bytes y SHA-256 par a par vive en _fuentes/D-35-manifiesto-capturas.md. Este índice remite a él y no duplica los valores, para que no puedan divergir por transcripción.
 
 ## 7. Referencias
@@ -256,8 +283,9 @@ Regla de no transcripción. Ni este documento ni el manifiesto transcriben en te
 ### 7.1 Fuentes del proyecto
 
 - Las diez capturas de assets/servitec/ depositadas en _evidencias/ (archivos 02 a 11), con su inventario y SHA-256 en _fuentes/D-35-manifiesto-capturas.md.
-- Exclusión declarada: assets/servitec/01-arquitectura-monorepo.png — infografía de estructura del proyecto, no una pantalla; pertenece a D-30, donde ya consta con su hash.
+- Exclusión declarada: assets/servitec/01-arquitectura-monorepo.png — infografía histórica de estructura del proyecto, no una pantalla; pertenece a D-30, donde consta con su hash y que conserva además los 2 SVG nuevos 12-arquitectura-repos-finales.svg y 13-despliegue-docker-render.svg.
 - Plan de trabajo del proyecto, plan-de-accion.md, Fase 0: criterio sobre datos demo visibles y sobre el saneamiento remitido a D-63.
+- Auditoría de repositorios finales: docs/repos-finales.md (fila 22 de la cola), ../repos-finales/Fron-Servitec (rutas y pantallas), ../repos-finales/Servitec-admin-front (rutas y pantallas); D-36 (identificación de los tres repositorios), D-53 §2.1 (las capturas D-35 son estáticas y ninguna es del chat) y D-30 (infografía histórica y 2 SVG nuevos).
 
 ### 7.2 Marcos teóricos y precedentes de formato consultados
 

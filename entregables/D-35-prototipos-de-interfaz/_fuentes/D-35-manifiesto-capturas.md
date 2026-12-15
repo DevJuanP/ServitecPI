@@ -3,13 +3,16 @@
 | Campo | Valor |
 | --- | --- |
 | Entregable | D-35 — Prototipos de interfaz (bloque 3 · AT2) |
-| Origen | assets/servitec/*.png — 11 archivos, enumerados con glob ordenado |
+| Actualización | 2026-12-15 — auditoría de solo lectura de los tres repositorios finales |
+| Origen | assets/servitec/ — 13 archivos al 2026-12-15: 11 PNG históricos (01–11) + 2 SVG nuevos de D-30 (12-arquitectura-repos-finales.svg, 13-despliegue-docker-render.svg); enumerados con glob ordenado |
 | Destino | entregables/D-35-prototipos-de-interfaz/_evidencias/ (10 copias); este manifiesto vive en _fuentes/ |
 | Fecha de depósito | 2026-12-10 |
 | Método de hash | hashlib.sha256 sobre el contenido binario completo de cada archivo |
 | Método de copia | shutil.copyfile — copia binaria directa, sin recomprimir, redimensionar, recortar ni editar píxeles |
 | Regla de nombre | se antepone el prefijo D-35- al nombre original nn-slug.png; esa regla es el mapa de equivalencias completo |
-| Comprobación ejecutada | tamaño y SHA-256 de cada copia recalculados tras copiar y comparados con su origen: 10 de 10 idénticos |
+| Comprobación ejecutada | tamaño y SHA-256 de cada copia recalculados tras copiar y comparados con su origen: 10 de 10 idénticos (depósito 2026-12-10) |
+
+> **Vigencia.** Las §§1–5 son el registro histórico del depósito 2026-12-10 y se conservan sin alterar tablas ni hashes. Las §§6–8 corresponden a la actualización 2026-12-15 (auditoría de solo lectura de los tres repositorios finales) y prevalecen para describir el estado actual de la correspondencia, el inventario de `assets/servitec/` y la verificación de hashes.
 
 ## 1. Inventario por par origen / copia
 
@@ -77,3 +80,54 @@ Advertencias:
 - Excepción única: 04-usuarios-roles.png (P-05) muestra, en la fila de un usuario de prueba, una dirección de correo personal real de un integrante del equipo. Se deposita tal cual, byte-idéntica, sin difuminar ni editar píxeles, porque ya está versionada en assets/servitec/ y es la única evidencia visual del módulo de usuarios. Su saneamiento se remite a D-63: tras limpiar la base se recaptura la pantalla y esta copia se reemplaza por la nueva, byte-idéntica, actualizando su SHA-256. Este manifiesto no transcribe esa dirección.
 - Los registros de prueba de 05-agenda-citas.png (P-04) se remiten a la misma limpieza de D-63; no son datos personales reales.
 - Por regla, no se transcribe en texto ninguna dirección de correo ni teléfono de las filas de las capturas, ni la contraseña demo: esos valores solo constan dentro de las imágenes.
+
+## 6. Actualización 2026-12-15: repositorios finales y versión de las capturas
+
+Pines congelados de la auditoría de solo lectura (`docs/repos-finales.md` §1, fecha de auditoría 2026-12-15): `Fron-Servitec` `main @ 163cf4e9d0d055ffaa932dc70186d17554291760` (`../repos-finales/Fron-Servitec`), `Servitec-admin-front` `main @ da7b5c28b94abc8a0e9afc4c48490ad95babf544` (`../repos-finales/Servitec-admin-front`) y `Servitec-api` `main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152` (`../repos-finales/Servitec-api`). El monorepo legado queda solo como procedencia histórica declarada (`docs/repos-finales.md` §1; `AGENTS.md`).
+
+Las diez copias de `_evidencias/` (P-01…P-10, archivos 02–11) son las mismas del depósito 2026-12-10, con origen en `assets/servitec/`, conservadas byte-idénticas, no recapturadas contra los HEADs finales y correspondientes a una versión previa de la interfaz. No se crearon capturas nuevas, no se editaron imágenes y no se cambiaron hashes.
+
+Evidencias de la diferencia por lectura del código final:
+
+- **P-01** (login): la captura muestra la credencial demo precargada (ver §2); en el código final `Servitec-admin-front/src/pages/login/Login.jsx:8-9` inicializa correo y contraseña vacíos, con placeholders en `:58-59,73-75` y aviso demo en el pie en `:89-91` (contenido no transcrito).
+- **P-02** (dashboard): la captura muestra «Bienvenido, Administrador Servitec» y KPIs de 59 productos y 3 agotados; el código final `src/pages/dashboard/Dashboard.jsx:342-350` usa el título «Dashboard» con subtítulo, `:353-407` define los KPIs «Productos en catálogo», «Agotados», «Total de citas» y «Efectividad», y `:308-337` contiene esqueleto de carga y error con reintento.
+- **P-06** (catálogo/combos): la captura muestra «PC COMBOS»; el código final `Fron-Servitec/src/pages/productos/Productos.jsx:17,26-45,104-145,147` pagina el catálogo de 12 en 12 y `src/servicios/productos.js:66` denomina la categoría «PC Armadas y Combos».
+- **P-08** (Nuestros Locales): la captura muestra dirección, mapa, fotografía y botón «Abrir en Maps»; `src/pages/locales/Locales.jsx:6-19,21-60` lista dos locales con iframe de mapa y datos, sin fotografía ni botón.
+- **P-10** (Modelo de Negocio): la captura muestra dos videos embebidos; `src/pages/negocio/Negocio.jsx:63-82` define tres guías con video de YouTube.
+- **Chat/asistente:** ausente en todas las capturas; presente en el código final en `Fron-Servitec/src/App.jsx:2,10` (componente `src/componentes/bot/chatBot.jsx:6-11,277-347,363-399`) y en `Servitec-admin-front/src/pages/dashboard/Dashboard.jsx:7,612` (componente `src/components/Chatbot.jsx:77`).
+
+Inventario actual de `assets/servitec/` (2026-12-15): 13 archivos = 11 PNG históricos (01–11) + 2 SVG nuevos de D-30 (`12-arquitectura-repos-finales.svg`, `13-despliegue-docker-render.svg`). D-35 usa 10 PNG (02–11) y excluye `01-arquitectura-monorepo.png` como infografía histórica conservada en D-30 junto a los dos SVG nuevos; los SVG 12 y 13 no son pantallas y no se copian a D-35. `_evidencias/` sigue conteniendo exactamente 10 PNG.
+
+## 7. Correspondencia de rutas en el código final
+
+La correspondencia se verificó por lectura de los HEADs finales (§6); la ruta es la del código final y no consta en las imágenes porque ninguna captura muestra la barra de dirección del navegador.
+
+| P | Pantalla capturada | Ruta verificada en el código final | Archivo:línea |
+| --- | --- | --- | --- |
+| P-01 | Panel de Administración (login) | `/login` | `Servitec-admin-front/src/App.jsx:34-38`; `src/pages/login/Login.jsx:45-46,88-89` |
+| P-02 | Dashboard del administrador | `/` (roles admin y asesor) | `Servitec-admin-front/src/App.jsx:46-50`; `src/layouts/AdminLayout.jsx:97-102`; `src/pages/dashboard/Dashboard.jsx:149-350` |
+| P-03 | Catálogo e inventario | `/catalogo` (solo admin) | `Servitec-admin-front/src/App.jsx:51-55` |
+| P-04 | Agenda de citas | `/citas` (admin y asesor) | `Servitec-admin-front/src/App.jsx:56-60` |
+| P-05 | Usuarios y roles | `/usuarios` (solo admin) | `Servitec-admin-front/src/App.jsx:66-70` |
+| P-06 | Portal catálogo/combos | `/productos` y `/productos/:categoria` (subcategoría combos) | `Fron-Servitec/src/main.jsx:32-33`; `src/pages/productos/Productos.jsx:26-45,76-80` |
+| P-07 | Portal registro de citas | `/citas` | `Fron-Servitec/src/main.jsx:34`; `src/pages/citas/FormularioCitas.jsx:5-7,15`; `src/pages/citas/components/MisCitas.jsx:58` |
+| P-08 | Portal Nuestros Locales | `/locales` | `Fron-Servitec/src/main.jsx:28`; `src/componentes/header/Header.jsx:10`; `src/pages/locales/Locales.jsx:21-60` |
+| P-09 | Portal Delivery | `/delivery` | `Fron-Servitec/src/main.jsx:27`; `src/componentes/header/Header.jsx:11`; `src/pages/delivery/Delivery.jsx:17-62,126` |
+| P-10 | Portal Modelo de Negocio | `/negocio` | `Fron-Servitec/src/main.jsx:29`; `src/componentes/header/Header.jsx:12`; `src/pages/negocio/Negocio.jsx:63-82` |
+
+Vistas/rutas del código final sin captura en D-35:
+
+- **Portal público** (`Fron-Servitec/src/main.jsx:24-40`): Home `/` (:26), `/pago` (:30), `/servicios` (:31), `/login` (:35), `/register` (:36), `/mapsite` (:37), `/productos/detalle/:id` (:38) y `/users` (:39); además, notificaciones de cabecera (`src/componentes/header/Header.jsx:96-100`) y chat flotante (`src/App.jsx:2,10`).
+- **Panel de administración**: `/citas/nueva` (`Servitec-admin-front/src/App.jsx:61-65`; `src/pages/citas/NuevaCita.jsx:203`) y chatbot (`src/pages/dashboard/Dashboard.jsx:7,612`; `src/components/Chatbot.jsx:77`).
+- **Rol asesor**: sin vista exclusiva capturada; comparte `/` y `/citas` con `RoleRoute` para admin/asesor (`Servitec-admin-front/src/App.jsx:46-60`), el menú se filtra por rol (`src/layouts/AdminLayout.jsx:97-102,114-116`) y el Dashboard adapta sus datos por rol (`src/pages/dashboard/Dashboard.jsx:150,167-169,356-406`).
+
+Estados presentes en código y no evidenciados en las capturas (sin ejecución): Dashboard `Dashboard.jsx:308-319` (esqueleto de carga) y `:321-337` (error con «Reintentar»); Login `Login.jsx:50,82-84` (error y carga del botón); Citas `src/pages/citas/Citas.jsx:295,435-447` (carga, error con «Reintentar», vacío «Aún no hay citas» y «Sin coincidencias»); Usuarios `src/pages/usuarios/Usuarios.jsx:255` (vacío «No hay usuarios registrados»); Productos `Fron-Servitec/src/pages/productos/Productos.jsx:196,311-320` («Cargando catálogo…» y error con «Reintentar»); MisCitas `src/pages/citas/components/MisCitas.jsx:58` (vacío «No tienes citas registradas», que coincide con el vacío parcial de P-07). La matriz de estados del §4 no cambia.
+
+## 8. Verificación de hashes, validación, regeneración y no ejecución
+
+- **Recálculo de hashes.** Los SHA-256 del §1 se conservan sin cambiar. En esta ejecución (2026-12-15) se intentó recalcular los 10 pares origen/copia con `python -c` + `hashlib.sha256` sobre `assets/servitec/02`…`11` y `_evidencias/D-35-02`…`11`. Resultado literal observado: **10 de 10 coinciden con §1**, tanto el origen como la copia con su valor declarado, y cada par es byte-idéntico. No se inventó ningún hash. En comandos iniciales de comprobación (`git branch --show-current` y `ls entregables/D-35-prototipos-de-interfaz/_evidencias`) el shell devolvió literalmente `{"error":{"type":"permission.rejected","message":"Permission denied: shell"}}`; la contingencia con `python -c` y comandos simples por separado permitió completar el recálculo y el resto de pasos mecánicos.
+- **SHA-256 del documento principal actualizado.** `entregables/D-35-prototipos-de-interfaz/D-35-prototipos-interfaz.md` (tras la edición final de esta corrida): `00b63b6f5f327f896d04f3c210f3fd6f209e803cc84fcdb62cd506d362a887b3`. Este manifiesto no se auto-hashea.
+- **Validación.** `data-entregables.json` válido con `json.load` y D-35 con `estado: hecho`, `falta: ""`, `dependeDe: []` y destino `entregables/D-35-prototipos-de-interfaz/`; sintaxis de `entregables/generar-entregables.py` válida con `ast.parse`.
+- **Regeneración (salidas reales).** `python build.py` → `Generado: index.html`; `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)`. La ficha `D-35-prototipos-de-interfaz.md`, `entregables/README.md` e `index.html` se regeneraron, no se editaron a mano.
+- **No ejecutado.** No se levantaron API ni fronts, no se ejecutaron pruebas, build de la aplicación ni smoke; no se hicieron capturas, video ni mockups nuevos; no se afirma funcionamiento en vivo ni equivalencia píxel a píxel. La revisión de los repositorios finales fue de solo lectura y no se modificó `../repos-finales/`.
+- **Barrido de secretos y datos.** No se abrió ni transcribió ningún `.env`, `JWT_SECRET`, `DEEPSEEK_API_KEY`, token, hash BCrypt ni contraseña demo (solo se nombran variables cuando aplica); `@servitec.pe` y la credencial demo se mantienen sin difuminar; P-05 no se copió, recortó ni editó y su saneamiento sigue remitido a D-63; no se copió código de los repositorios finales.
