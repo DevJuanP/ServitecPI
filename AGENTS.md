@@ -38,5 +38,19 @@ Instrucciones para cualquier agente que trabaje en este repo (Proyecto Integrado
 
 ## Código de la aplicación
 
-El sistema (front, admin, API, migraciones) vive en el repo hermano `../SERVITEC-Monorepo`;
-este repo guarda inventario, fichas y documentos del curso. No mezclar ambos en un mismo commit.
+El estado actual del sistema vive en **tres repositorios finales** (clonados en `../repos-finales/`,
+solo lectura para los agentes):
+
+- Portal público: `https://github.com/Yax-CalleCas/Fron-Servitec` → `../repos-finales/Fron-Servitec` (`main @ 163cf4e9d0d055ffaa932dc70186d17554291760`).
+- Panel de administración: `https://github.com/Yax-CalleCas/Servitec-admin-front` → `../repos-finales/Servitec-admin-front` (`main @ da7b5c28b94abc8a0e9afc4c48490ad95babf544`).
+- API + migraciones: `https://github.com/Yax-CalleCas/Servitec-api` → `../repos-finales/Servitec-api` (`main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152`).
+
+La auditoría de esos repos, los hechos verificados y la cola/orden de actualización viven en
+**`docs/repos-finales.md`** (leerlo antes de tocar cualquier entregable). El monorepo
+`../SERVITEC-Monorepo` (`DevJuanP/SERVITEC-Monorepo`, pin `33a17d8…`) es **legado histórico**: solo se
+conserva como procedencia declarada en documentos anteriores; no se usa para describir la versión actual.
+
+Este repo guarda inventario, fichas y documentos del curso. No mezclar los repositorios de código en
+commits de este repo ni copiar su código dentro de `entregables/`. Los 44 entregables ya están `hecho`:
+las corridas de actualización mantienen `estado: hecho`, actualizan `donde` y documentos, y regeneran
+`index.html` y las fichas con `python build.py` y `python entregables/generar-entregables.py`.
