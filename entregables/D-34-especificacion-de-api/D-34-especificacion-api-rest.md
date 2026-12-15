@@ -3,14 +3,25 @@
 > **Entrega final de D-34.** Este documento es la especificación legible para
 > sustentación y el archivo compañero `D-34-openapi.yaml` (OpenAPI 3.1) es la
 > especificación canónica legible por herramientas; ambos se depositan en esta
-> carpeta junto con las evidencias Swagger generadas desde el YAML
-> (`_evidencias/`). D-34 consta como `hecho` en `data-entregables.json`.
+> carpeta junto con las evidencias Swagger (`_evidencias/`, 3 capturas de la
+> versión anterior de 29 operaciones que no se regeneraron). D-34 consta como
+> `hecho` en `data-entregables.json`.
 >
-> Fuente auditada (solo lectura): repositorio `SERVITEC-Monorepo`, rama
-> `main`, commit `33a17d8fdd0e31fd5b47170ec436b8665210bcb3`
-> («refactor(chat): deja DeepSeek como único proveedor y elimina Gemini/Watson», 2026-12-10). Cada ruta,
-> parámetro y código de error de este documento se contrastó contra los
-> controladores, DTOs, `SecurityConfig` y `GlobalExceptionHandler` de esa versión.
+> **Actualización 2026-12-15.** Fuente actual (solo lectura): repositorio
+> `Servitec-api` (https://github.com/Yax-CalleCas/Servitec-api), rama `main`,
+> commit `8366a31d1f2f7a724b063dafbe0a296d41fbe152`. Cada dato actualizado se
+> verificó por lectura de los controladores, DTOs, `SecurityConfig`, `CorsConfig`,
+> `GlobalExceptionHandler`, `ChatRateLimitService`, `ChatEscalationService`,
+> `ChatAnalyticsService`, `ChatService` y `application.yml` de ese HEAD; no se
+> ejecutaron pruebas ni se consultó una API viva.
+>
+> **Procedencia histórica.** El depósito anterior se auditó contra el monorepo
+> legado `SERVITEC-Monorepo`, rama `main`, commit
+> `33a17d8fdd0e31fd5b47170ec436b8665210bcb3` (su YAML citaba
+> `feat/paul-cambios@824491c8c928f526c32a1a9c910139a267b8b7b9`, 29 operaciones),
+> auditado el 2026-12-10. El monorepo y esos pines se conservan solo como
+> procedencia histórica. Las 3 capturas de `_evidencias/` corresponden a la
+> versión anterior y no se regeneraron (ver §11 y §13).
 
 | Campo | Valor |
 | --- | --- |
@@ -24,8 +35,8 @@
 ## 1. Alcance
 
 Este documento describe la superficie HTTP que el backend de SERVITEC expone hoy a
-la tienda pública (front) y al panel de administración (admin): **29 operaciones**
-en 25 rutas, agrupadas en seis módulos.
+la tienda pública (front) y al panel de administración (admin): **32 operaciones**
+en 28 rutas, agrupadas en seis módulos.
 
 | Módulo | Operaciones | Acceso general |
 | --- | --- | --- |
@@ -34,21 +45,27 @@ en 25 rutas, agrupadas en seis módulos.
 | Citas | 9 | Mixto según operación (ver §5) |
 | Usuarios | 5 | Según operación (ver §6) |
 | Notificaciones | 2 | Usuario autenticado |
-| Asistente IA | 5 | Roles ADMIN, ASESOR o CLIENTE |
+| Asistente IA | 8 | ADMIN, ASESOR o CLIENTE; analytics solo ADMIN |
 
 El diseño funcional del asistente (intenciones, prompts y guion de pruebas)
 corresponde a D-50/D-51/D-54; aquí solo se documentan sus endpoints ya
 implementados porque forman parte de la API real. La misma especificación existe
 en formato OpenAPI 3.1 en el archivo compañero `D-34-openapi.yaml`, pensado para
-Swagger UI y otras herramientas. El proyecto **no incluye todavía** la dependencia
-`springdoc-openapi` en su `pom.xml` (verificado en el commit auditado), por lo que
-el YAML se redactó a mano desde el código; incorporarla a futuro permitiría
-generarlo automáticamente y evitar divergencias.
+Swagger UI y otras herramientas. El repo final `Servitec-api` **no incluye**
+la dependencia `springdoc-openapi` en su `pom.xml` ni un archivo OpenAPI
+(verificado en el HEAD auditado), por lo que el YAML se redactó a mano desde el
+código; incorporarla a futuro permitiría generarlo automáticamente y evitar
+divergencias.
 
 ## 2. Convenciones generales
 
 - **Base:** todas las rutas cuelgan de `/api`. En desarrollo local el backend
-  escucha en el puerto 8080 (`http://localhost:8080/api/...`).
+  escucha en el puerto 8080 (`http://localhost:8080/api/...`, configurable con
+  `SERVER_PORT`).
+- **Configuración:** CORS se configura con `CORS_ALLOWED_ORIGINS` (defecto
+  `http://localhost:5173,http://localhost:5174`); el rate limit del chat se
+  configura con `CHAT_RATE_LIMIT_PER_MINUTE` (defecto 20) y
+  `CHAT_RATE_LIMIT_PER_DAY` (defecto 300).
 - **Formato:** JSON en request y response (`Content-Type: application/json`).
 - **Autenticación:** JWT Bearer firmado con HS256, emitido por
   `POST /api/auth/login` y con vigencia de **120 minutos**. Se envía como
@@ -79,11 +96,12 @@ Todos los errores de negocio y de validación devuelven un único campo:
 | --- | --- |
 | `200` | Operación exitosa (lecturas y acciones sobre citas/chat/notificaciones). |
 | `201` | Recurso creado: registro, producto, cita y asesor. |
-| `400` | Datos inválidos. El mensaje identifica el primer campo con error (`campo: detalle`) tras una validación; si el JSON o un parámetro no se pueden interpretar, el mensaje es «Solicitud inválida». |
+| `400` | Datos inválidos. El mensaje identifica el primer campo con error (`campo: detalle`) tras una validación; si el JSON o un parámetro no se pueden interpretar, el mensaje es «Solicitud inválida». En el feedback también puede ser «mensajeId es obligatorio», «El feedback debe ser 1 o -1» o «Solo se puede valorar una respuesta del asistente». |
 | `401` | Sin token, vencido o inválido («No autenticado»), o credenciales incorrectas en el login. |
-| `403` | El rol autenticado no puede hacer la operación («Acceso denegado»); en el chat heredado también «No autorizado» cuando el token no es dueño del historial. En login: usuario inactivo. |
-| `404` | Recurso inexistente (producto, cita, usuario, asesor, cliente, tipo de cita o notificación, según la operación). |
-| `409` | Conflicto: correo ya registrado, horario ocupado, cita ya cancelada o transición de estado inválida. |
+| `403` | El rol autenticado no puede hacer la operación («Acceso denegado»); `GET /api/chat/analytics` es solo ADMIN. En el chat heredado también «No autorizado» cuando el token no es dueño del historial. En login: usuario inactivo. |
+| `404` | Recurso inexistente (producto, cita, usuario, asesor, cliente, tipo de cita, notificación o mensaje de chat, según la operación). El feedback de un mensaje inexistente o ajeno devuelve «Mensaje no encontrado». |
+| `409` | Conflicto: correo ya registrado, horario ocupado, cita ya cancelada o transición de estado inválida. El manejador global también devuelve «Conflicto de datos» ante una violación de integridad no controlada. |
+| `429` | Límite de uso del chat superado: más de 20 mensajes en 60 s o más de 300 en el día (hora de Lima) por usuario. Mensajes: «Has enviado demasiados mensajes. Espera un minuto y vuelve a intentarlo.» / «Alcanzaste el límite diario de mensajes del asistente. Inténtalo mañana.». |
 | `500` | Error interno («Error interno del servidor»); por ejemplo, un rol semilla no configurado al registrar o crear un asesor. |
 
 ## 3. Mapa de endpoints
@@ -114,11 +132,14 @@ Todos los errores de negocio y de validación devuelven un único campo:
 | 22 | Usuarios | `POST /api/user/asesores` | ADMIN | Dar de alta un asesor |
 | 23 | Notificaciones | `GET /api/notificaciones` | Autenticado | Bandeja propia |
 | 24 | Notificaciones | `POST /api/notificaciones/leer` | Autenticado | Marcar una o todas como leídas |
-| 25 | Asistente IA | `POST /api/chat/mensaje` | ADMIN, ASESOR, CLIENTE | Enviar mensaje y recibir respuesta |
-| 26 | Asistente IA | `GET /api/chat/historial` | ADMIN, ASESOR, CLIENTE | Historial propio |
-| 27 | Asistente IA | `DELETE /api/chat/historial` | ADMIN, ASESOR, CLIENTE | Borrar historial propio |
-| 28 | Asistente IA | `GET /api/chat/historial/{usuarioId}` | ADMIN, ASESOR, CLIENTE (solo dueño) | Historial por usuario (compatibilidad) |
-| 29 | Asistente IA | `DELETE /api/chat/limpiar/{usuarioId}` | ADMIN, ASESOR, CLIENTE (solo dueño) | Borrar por usuario (compatibilidad) |
+| 25 | Asistente IA | `POST /api/chat/mensaje` | ADMIN, ASESOR, CLIENTE | Enviar mensaje y recibir respuesta (rate limit; 429) |
+| 26 | Asistente IA | `POST /api/chat/escalar` | ADMIN, ASESOR, CLIENTE | Escalar a atención humana (notifica a admin/asesores) |
+| 27 | Asistente IA | `POST /api/chat/feedback` | ADMIN, ASESOR, CLIENTE | Valorar respuesta del bot (1 o -1) |
+| 28 | Asistente IA | `GET /api/chat/analytics` | ADMIN | Métricas del chat (últimos 7 días y top preguntas) |
+| 29 | Asistente IA | `GET /api/chat/historial` | ADMIN, ASESOR, CLIENTE | Historial propio persistido |
+| 30 | Asistente IA | `DELETE /api/chat/historial` | ADMIN, ASESOR, CLIENTE | Borrar historial propio |
+| 31 | Asistente IA | `GET /api/chat/historial/{usuarioId}` | ADMIN, ASESOR, CLIENTE (solo dueño) | Historial por usuario (compatibilidad) |
+| 32 | Asistente IA | `DELETE /api/chat/limpiar/{usuarioId}` | ADMIN, ASESOR, CLIENTE (solo dueño) | Borrar por usuario (compatibilidad) |
 
 ## 4. Autenticación y sesión
 
@@ -351,12 +372,38 @@ Ejemplo de entrada (§6.5):
 
 ## 9. Asistente IA (chat)
 
+Las ocho operaciones del módulo exigen un rol conocido del JWT: `ADMIN`, `ASESOR`
+o `CLIENTE` (`SecurityConfig.java:72`); `GET /api/chat/analytics` exige además
+`ADMIN` (`SecurityConfig.java:71`). El `usuarioId` y el rol se toman del token
+(`sub` y `rol`); el rol del controlador se normaliza a minúsculas y, si falta o
+está vacío, se usa `cliente` (`ChatController.java:49-50,143-157`).
+
 ### 9.1 `POST /api/chat/mensaje` — enviar un mensaje
 
-- **Acceso:** ADMIN, ASESOR o CLIENTE. El usuario y el rol salen del JWT; el
-  cuerpo es opcional (sin `mensaje` se trata como texto vacío).
-- **Entrada:** `{"mensaje": "Quiero un procesador para jugar, mi presupuesto es 700 soles"}`.
-- **Salida `200`:**
+- **Acceso:** ADMIN, ASESOR o CLIENTE. El usuario y el rol salen del JWT.
+- **Entrada:** cuerpo opcional (`@RequestBody(required=false)`); si no hay body o
+  `mensaje` no es string, se usa `""` (`ChatController.java:47-51`). Ejemplo:
+  `{"mensaje": "Quiero un procesador para jugar, mi presupuesto es 700 soles"}`.
+- **Rate limit:** por usuario, en memoria (se reinicia si se reinicia la API):
+  ventana deslizante de 60 000 ms con máximo 20 mensajes/minuto y tope diario de
+  300 según la fecha en America/Lima (UTC-05); configurable con
+  `CHAT_RATE_LIMIT_PER_MINUTE` y `CHAT_RATE_LIMIT_PER_DAY`
+  (`ChatRateLimitService.java:17-81`, `application.yml:24-28`). Se aplica antes
+  de responder (`ChatController.java:53`). Al superar el minuto:
+  `429 {"error":"Has enviado demasiados mensajes. Espera un minuto y vuelve a intentarlo."}`;
+  al superar el día:
+  `429 {"error":"Alcanzaste el límite diario de mensajes del asistente. Inténtalo mañana."}`.
+- **Mensaje vacío o en blanco:** devuelve una respuesta fija («Escribe una
+  pregunta sobre el catálogo, citas, usuarios, contacto u horarios.»),
+  `recomendaciones: []`, `proveedor: "local"` y `mensajeId: null`, y no guarda
+  mensajes (`ChatService.java:181-187`); el rate limit sí se aplica.
+- **Solicitud de atención humana:** si el texto pide un asesor
+  (`ChatService.java:198-208,970-976`), se escala automáticamente, se guardan los
+  mensajes `user` y `model`, y se responde en local con el mensaje de escalado y
+  `recomendaciones: []`.
+- **Salida `200`:** objeto con exactamente los cinco campos `respuesta`,
+  `recomendaciones`, `proveedor`, `mensajeId` y `usuarioId`
+  (`ChatController.java:56-61`; `RespuestaChatDto.java:9-10`):
 
 ```json
 {
@@ -366,28 +413,103 @@ Ejemplo de entrada (§6.5):
      "categoria": "Procesadores", "motivo": "Dentro de tu presupuesto"}
   ],
   "proveedor": "deepseek",
+  "mensajeId": 345,
   "usuarioId": 5
 }
 ```
 
-  `proveedor` refleja el proveedor efectivo: `deepseek` cuando hay
-  `DEEPSEEK_API_KEY` configurada; `local` cuando no la hay y el backend responde
-  con el catálogo real. Gemini y Watson ya no existen en el código. Las
-  recomendaciones son productos reales del catálogo; puede venir la lista vacía.
-- **Errores:** `401` · `403`.
+- **`proveedor`:** refleja el proveedor efectivamente usado
+  (`ChatService.java:215-258`): `deepseek` solo cuando hay `DEEPSEEK_API_KEY` y
+  la llamada al modelo devuelve texto útil; `local` en respuestas
+  fijas/FAQ/saludo/rol/usuarios/consultas exactas, cuando no hay clave, cuando la
+  llamada falla o cuando devuelve vacío. No equivale a la simple presencia de la
+  clave. El modelo y la URL por defecto están en `application.yml:29-34`
+  (`deepseek-ai/deepseek-v4.1-flash-1017` y
+  `https://api-cdn.deploy.com/api/v1/chat/completions`); no se usa Watson ni
+  Gemini.
+- **Recomendaciones:** hasta 4 (`MAX_RECOMENDACIONES = 4`, `ChatService.java:69`),
+  productos reales del catálogo; pueden venir vacías. Se eligen según intención y
+  presupuesto (`ChatService.java:590-644`). El defecto E-03 sigue vigente: si
+  ningún producto cabe en el presupuesto, se conserva la lista original y se
+  recomienda fuera de presupuesto (`ChatService.java:607-618`).
+- **Errores:** `400` «Solicitud inválida» si el JSON es ilegible · `401` · `403`
+  si el rol no está autorizado o es desconocido · `429` por rate limit.
 
-### 9.2 Historial propio
+### 9.2 `POST /api/chat/escalar` — escalar a atención humana
 
-- `GET /api/chat/historial` → `200` con la lista persistida de mensajes propios:
-  `{id, usuarioId, rol, contenido, creadoEn}`.
-- `DELETE /api/chat/historial` → `200` `{mensaje, usuarioId}`; deja el historial vacío.
+- **Acceso:** ADMIN, ASESOR o CLIENTE. Body opcional `{"motivo": "…"}`; si
+  `motivo` no es string o no viene, se usa `""` (`ChatController.java:71-77`).
+- **Comportamiento:** busca al usuario del token; si no existe responde
+  `404 {"error":"Usuario no encontrado"}`. Crea una notificación de tipo `chat`,
+  `cita = null`, `leida = false` y fecha actual para cada usuario con rol `admin`
+  y luego para cada `asesor` (`ChatEscalationService.java:35-61`,
+  `NotificacionService.java:29-38`). El detalle incluye nombre, correo y rol del
+  usuario; si hay motivo, se añade el motivo recortado a 200 caracteres, y el
+  detalle completo se recorta a 300 (`ChatEscalationService.java:43-48,64-70`).
+- **Salida `200`:** `{"mensaje":"Solicitud enviada. Un asesor de SERVITEC te contactará pronto.","notificados":<int>,"usuarioId":<id>,"correoContacto":"<correo>"}`
+  (`ChatEscalationService.java:56-61`).
+- **Errores:** `400` JSON ilegible · `401` · `403` · `404` «Usuario no encontrado».
 
-### 9.3 Rutas heredadas de compatibilidad
+### 9.3 `POST /api/chat/feedback` — valorar una respuesta del asistente
+
+- **Acceso:** ADMIN, ASESOR o CLIENTE. Body opcional (`required = false`); se
+  leen `mensajeId` (número → Long), `valor` (número → Integer) y `comentario`
+  (string, por defecto `""`) (`ChatController.java:80-91`).
+- **Validaciones del servicio** (`ChatService.java:145-163`): `mensajeId` nulo →
+  `400 {"error":"mensajeId es obligatorio"}`; `valor` nulo o distinto de `1` y
+  `-1` → `400 {"error":"El feedback debe ser 1 o -1"}`; el mensaje debe existir y
+  pertenecer al usuario del token → si no, `404 {"error":"Mensaje no encontrado"}`
+  (también si es de otro usuario); el rol del mensaje debe ser `model` (sin
+  distinguir mayúsculas) → si no,
+  `400 {"error":"Solo se puede valorar una respuesta del asistente"}`.
+- **Persistencia:** guarda `feedback` (1 o -1), `feedbackComentario` (recortado a
+  300 caracteres; vacío o en blanco → `null`) y `feedbackEn = Instant.now()`
+  (`ChatService.java:158-162,1004-1010`).
+- **Salida `200`:** `{"mensaje":"Gracias por tu opinión"}` (`ChatController.java:90`).
+- **Errores:** `400` (mensajeId, valor o mensaje no `model`), `401`, `403`, `404`
+  «Mensaje no encontrado».
+
+### 9.4 `GET /api/chat/analytics` — métricas del chat (solo ADMIN)
+
+- **Acceso:** solo ADMIN. `SecurityConfig.java:71` exige `hasRole("ADMIN")` y el
+  controlador vuelve a comprobar que el rol del JWT sea `admin`; otro rol recibe
+  `403 {"error":"Acceso denegado"}` (`ChatController.java:94-100`).
+- **Salida `200`:** objeto con `totalMensajes`, `mensajesUsuario` (rol `user`),
+  `mensajesBot` (rol `model`), `usuarios` (distintos), `feedbackPositivo` (1),
+  `feedbackNegativo` (-1), `ultimos7Dias` (lista de
+  `{fecha: "YYYY-MM-DD" en America/Lima, mensajes: long}` desde ahora menos 7 días)
+  y `topPreguntas` (hasta 10 objetos `{pregunta: minúsculas, veces: long}` de
+  mensajes `rol = user` con longitud ≥ 5) (`ChatAnalyticsService.java:28-55`,
+  `ChatMessageRepository.java:25-49`).
+- **Errores:** `401` · `403` «Acceso denegado».
+
+### 9.5 Historial propio
+
+- `GET /api/chat/historial` → `200` con la lista de `ChatMessage` del usuario del
+  token, ordenada por `creadoEn` ascendente y luego `id` ascendente
+  (`ChatController.java:103-106`, `ChatMessageRepository.java:17-18`). Cada
+  mensaje tiene 8 campos: `id`, `usuarioId`, `rol` (`user` o `model`), `contenido`,
+  `creadoEn`, `feedback`, `feedbackComentario` y `feedbackEn`; los tres de
+  feedback pueden ser `null` (`ChatMessage.java:11-40`).
+- `DELETE /api/chat/historial` → `200`
+  `{"mensaje":"Historial limpiado correctamente","usuarioId":<id>}` y borra los
+  mensajes del usuario del token (`ChatController.java:109-118`).
+- **Persistencia:** los mensajes viven en `chat_messages`, con índice
+  `idx_chat_messages_usuario (usuario_id, creado_en)`. La tabla la crea Hibernate
+  con `ddl-auto: update` (`application.yml:16-18`); la migración V5 solo añade
+  las columnas de feedback con `ALTER TABLE IF EXISTS`
+  (`db/migrations/V5__chat_feedback.sql:1-8`).
+
+### 9.6 Rutas heredadas de compatibilidad
 
 - `GET /api/chat/historial/{usuarioId}` y `DELETE /api/chat/limpiar/{usuarioId}`
-  existen para clientes anteriores. Solo se autorizan si el `usuarioId` coincide
-  con el dueño del token; si no, `403` `{"error": "No autorizado"}`.
-  Se recomienda usar las rutas propias del §9.2 (HU-41/HU-42).
+  existen para clientes anteriores. Solo se autorizan si el `usuarioId` de la
+  ruta coincide con el dueño del token (`sub`); si no, `403 {"error":"No autorizado"}`,
+  también para ADMIN (`ChatController.java:124-141`).
+- `GET` devuelve la lista de mensajes con los 8 campos del §9.5. `DELETE` devuelve
+  `200 {"mensaje":"Historial limpiado correctamente"}` y borra el historial del
+  usuario; esta respuesta heredada **no** incluye `usuarioId`.
+- Se recomienda usar las rutas propias del §9.5.
 
 ## 10. Trazabilidad con el Product Backlog (D-20)
 
@@ -400,21 +522,35 @@ Ejemplo de entrada (§6.5):
 | Notificaciones | HU-32, HU-33, HU-34, HU-35 |
 | Asistente IA | HU-39, HU-40, HU-41, HU-42, HU-43, HU-44, HU-45 |
 
+> Nota (actualización 2026-12-15): el escalamiento, el feedback, las métricas de
+> analytics y el rate limit se incorporaron al chat después de redactado el
+> backlog; deben considerarse en la reauditoría de D-20/D-27 (sin asumir el
+> conteo 106/111 ni el cierre de HU-44/HU-45).
+
 ## 11. Observaciones de auditoría (para D-39 y siguientes)
 
 1. **Sin detalle de producto por id:** HU-18 se resuelve en el front cargando el
    listado (§5.4). Si se quisiera un contrato dedicado, sería trabajo nuevo.
 2. **Usuarios sin edición/borrado:** no hay `PUT`/`DELETE` de usuario ni cambio de
    contraseña.
-3. **Roles heredados del chat:** las rutas §9.3 duplican §9.2 y pueden retirarse
+3. **Roles heredados del chat:** las rutas §9.6 duplican §9.5 y pueden retirarse
    cuando ningún cliente las use.
 4. **El rol viaja en el cuerpo de la respuesta de login** y también como claim del
    JWT; el front no debe confiar en el `sub`/`rol` del cuerpo de otras peticiones.
-5. **Sin `springdoc-openapi`:** el `D-34-openapi.yaml` compañero es manual; si el
-   equipo incorpora la dependencia al monorepo, este documento debería generarse
-   desde ella y dejar de mantenerse a mano.
-6. **Secretos:** este documento no incluye credenciales ni el secreto JWT; solo
-   comportamiento observable (algoritmo, vigencia y claims).
+5. **Sin `springdoc-openapi` en `Servitec-api`:** `pom.xml` no declara la
+   dependencia y el repo no contiene archivo OpenAPI; el `D-34-openapi.yaml`
+   compañero es manual. Si el equipo incorpora la dependencia en el repo final,
+   este documento debería generarse desde ella y dejar de mantenerse a mano.
+6. **Secretos:** este documento no incluye credenciales, la API key de DeepSeek
+   ni el secreto JWT; solo comportamiento observable (algoritmo, vigencia y
+   claims).
+7. **Evidencias Swagger históricas:** las 3 capturas de `_evidencias/`
+   (`D-34-swagger-ui-01..03.png`) corresponden a la versión anterior de 29
+   operaciones y no se regeneraron: el repo final no tiene Springdoc/Swagger UI y
+   no se verificó una API viva. No se inventan capturas nuevas.
+8. **Pruebas y API viva:** en la auditoría del 2026-12-15 no se ejecutaron pruebas
+   ni smoke de la API en vivo; el contrato se verificó por lectura de código del
+   HEAD `8366a31d1f2f7a724b063dafbe0a296d41fbe152` de `Servitec-api`.
 
 ## 12. Checklist de cierre de D-34
 
@@ -426,3 +562,33 @@ Ejemplo de entrada (§6.5):
       actualizados); fichas e índice regenerados.
 - [x] D-39 y D-50 desbloqueados; D-51 queda solo a la espera de su otra
       dependencia, D-50.
+
+## 13. Registro de actualización (2026-12-15)
+
+- **Fuente actual:** `Servitec-api` (https://github.com/Yax-CalleCas/Servitec-api),
+  rama `main`, commit `8366a31d1f2f7a724b063dafbe0a296d41fbe152`, verificado por
+  lectura de código.
+- **Superficie HTTP:** 32 operaciones en 6 controladores (Auth 2, Catálogo 6,
+  Citas 9, Usuarios 5, Notificaciones 2, Chat 8) y 28 rutas.
+- **Contrato del chat actualizado:** `POST /api/chat/mensaje` devuelve
+  `respuesta`, `recomendaciones`, `proveedor`, `mensajeId` y `usuarioId` y aplica
+  rate limit; nuevas operaciones `POST /api/chat/escalar`,
+  `POST /api/chat/feedback` y `GET /api/chat/analytics` (solo ADMIN); historial
+  propio persistente con 8 campos (incluye `feedback`, `feedbackComentario`,
+  `feedbackEn`); `DELETE /api/chat/limpiar/{usuarioId}` conserva su respuesta
+  heredada sin `usuarioId`; rutas heredadas solo para el dueño (`403` «No
+  autorizado» también para ADMIN).
+- **Rate limit y errores:** `429` por más de 20 mensajes/minuto (ventana
+  deslizante de 60 s) o más de 300/día (hora de Lima) por usuario, en memoria
+  (se reinicia con la API); mensajes exactos documentados en §2.1 y §9.1.
+  Escalamiento notifica a admin y asesores; feedback valida `mensajeId`, `valor`
+  1/-1 y solo mensajes `rol = model`; analytics solo ADMIN.
+- **Límites de la actualización:** no se ejecutaron pruebas ni smoke de la API en
+  vivo; las 3 capturas PNG de `_evidencias/` son de la versión anterior (29
+  operaciones) y no se regeneraron; D-34 no tiene manifiesto ni hashes propios;
+  `Servitec-api` no incluye Springdoc ni archivo OpenAPI, por lo que el YAML
+  sigue siendo manual.
+- **Procedencia histórica:** el monorepo `SERVITEC-Monorepo`
+  (`main@33a17d8fdd0e31fd5b47170ec436b8665210bcb3`; YAML citaba
+  `feat/paul-cambios@824491c8c928f526c32a1a9c910139a267b8b7b9`) y las 29
+  operaciones anteriores se conservan solo como procedencia declarada.

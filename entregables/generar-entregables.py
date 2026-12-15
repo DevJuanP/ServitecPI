@@ -92,7 +92,7 @@ NOTAS = {
     "D-23": "Las tarjetas de los 4 sprints se precargan juntas en la Fase 2; moverlas sprint a sprint después es trabajo mecánico (la cadena D-22→D-25 no se puede paralelizar).",
     "D-27": "Los borradores por sprint se preparan en la Fase 2; el cierre formal es al terminar el cuarto sprint (D-25).",
     "D-28": "Ídem D-27: las actas/capturas por sprint se preparan en la Fase 2 y se cierran formalmente tras D-25.",
-    "D-34": "Sebastian A. apoya a Juan: los 5 controladores REST ya existen en el monorepo; falta documentarlos.",
+    "D-34": "Sebastian A. apoya a Juan: los 6 controladores REST (32 operaciones) existen en el repositorio final Servitec-api; la nota anterior sobre los 5 controladores y el monorepo queda como procedencia histórica.",
     "D-36": "Actualizado 2026-12-15: la aplicación se identifica en tres repositorios finales (Fron-Servitec, Servitec-admin-front y Servitec-api), rama main, un commit cada uno; el monorepo DevJuanP/SERVITEC-Monorepo y la rama feat/paul-cambios citados en la nota anterior quedan como procedencia histórica.",
     "D-37": "No está bloqueado en la práctica (D-35 y D-36 ya están hechos): se puede adelantar el borrador por rol y completarlo tras sanear los datos de demo (D-63).",
     "D-39": "Sebastian F. es el titular y Juan aporta los casos técnicos (matriz de trazabilidad HU↔caso).",

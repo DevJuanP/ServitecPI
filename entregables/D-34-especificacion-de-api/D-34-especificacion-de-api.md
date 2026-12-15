@@ -14,7 +14,7 @@
 
 ## Nota del plan de acción
 
-Sebastian A. apoya a Juan: los 5 controladores REST ya existen en el monorepo; falta documentarlos.
+Sebastian A. apoya a Juan: los 6 controladores REST (32 operaciones) existen en el repositorio final Servitec-api; la nota anterior sobre los 5 controladores y el monorepo queda como procedencia histórica.
 
 ## Qué debe contener
 
@@ -22,7 +22,7 @@ Endpoints, método, contrato de entrada y salida, códigos de error.
 
 ## Dónde está hoy
 
-Especificación de las 29 operaciones REST en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con evidencias Swagger en _evidencias/; auditado contra los controladores del monorepo (main@33a17d8); el asistente IA aparece con DeepSeek como único proveedor.
+Especificación de las 32 operaciones REST (6 controladores, 28 rutas) en D-34-especificacion-api-rest.md y su fuente canónica D-34-openapi.yaml (OpenAPI 3.1), con contrato actualizado de chat (mensaje, escalar, feedback, analytics, historial y limpieza; rutas heredadas solo dueño), rate limit 429 (20/min y 300/día), campos nuevo mensajeId y de feedback y roles (analytics solo ADMIN); auditado por lectura contra Servitec-api (main@8366a31d1f2f7a724b063dafbe0a296d41fbe152) el 2026-12-15; evidencias Swagger en _evidencias/ corresponden a la versión anterior (29 operaciones, monorepo legado) y no se regeneraron; sin springdoc/OpenAPI en el repo final y sin pruebas ni API viva ejecutadas en la auditoría.
 
 ## Qué falta para cerrarlo
 
