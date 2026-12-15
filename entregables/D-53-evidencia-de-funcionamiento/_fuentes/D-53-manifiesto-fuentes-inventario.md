@@ -145,7 +145,7 @@ Fuente: `entregables/D-33-scripts-de-base-de-datos/R__03_seed_catalogo.sql`.
 - **Validación:** `python -c "import json; d=json.load(open('data-entregables.json', encoding='utf-8')); print('json ok', len(d))"` → `json ok 44`; `python -c "import ast; ast.parse(open('entregables/generar-entregables.py', encoding='utf-8').read()); print('syntax ok')"` → `syntax ok`. JSON actualizado solo en `donde` de D-53 (mantiene `estado: hecho`, `falta: ""`, `dependeDe` y `destino`); `generar-entregables.py` actualizado solo en `NOTAS["D-53"]`.
 - **SHA-256 del documento principal** `D-53-evidencia-funcionamiento.md` tras la edición final: `dcbad6ddfbdd3329908b9d2c9c00ecd7ce770ae1d640cc973af659510f77bf8b`. Este manifiesto no se auto-hashea.
 - **Regeneración (en orden, sin editar a mano):** `python build.py` → `Generado: index.html`; `python entregables/generar-entregables.py` → `OK: 44 fichas + README.md (44 completados, 0 iniciados, 0 pendientes)`.
-- **Denegaciones de shell:** ninguna en esta ejecución; no aplica DEC-203.
+- **Denegaciones de shell (DEC-203):** tras el commit de cierre, el comando simple `git rev-parse HEAD` devolvió literalmente `{"error":{"type":"permission.rejected","message":"Permission denied: shell"}}`. Contingencia aplicada con comando simple alternativo: `git log -1 --format=%H` → `57476028ad15ab8ec83df245f7fc408ef8cd7f91` (el commit de cierre original fue `5747602`; los demás pasos de validación, hash, regeneración y comprobación Node se ejecutaron sin denegación). Se anexa DEC-203.
 
 ## 11. Salvedades de la actualización (2026-12-15)
 
