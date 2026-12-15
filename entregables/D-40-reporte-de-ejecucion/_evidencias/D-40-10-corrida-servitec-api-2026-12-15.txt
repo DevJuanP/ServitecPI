@@ -1,0 +1,45 @@
+D-40 — Evidencia de corrida: 3.ª pasada (2026-12-15) contra el repositorio final Servitec-api
+Extracto sanitizado de la salida real de la corrida (log completo fuera del repo: <TEMP>/opencode/d40-smoke-2026-12-15.log). Sin tokens, sin cabeceras Authorization, sin contraseñas, sin JWT, sin hashes BCrypt, sin rutas absolutas de usuario (ruta temporal relativizada a <TEMP>/opencode/...). No se imprimieron SPRING_DATASOURCE_USERNAME/PASSWORD: el subprocess heredó el entorno y solo se fijó SPRING_DATASOURCE_URL. El nombre de usuario de BD que aparece en el error PostgreSQL se redacta como <usuario> (valor por defecto de desarrollo de application-test.yml:4, no transcrito). No se deposita XML crudo de Surefire.
+
+PIN Y MÉTODO DE LECTURA:
+- ../repos-finales/Servitec-api · rama main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152
+- .git/HEAD → "ref: refs/heads/main"; .git/refs/heads/main → "8366a31d1f2f7a724b063dafbe0a296d41fbe152"
+- Copia temporal para ejecutar: <TEMP>/opencode/D-40-run-2026-12-15/Servitec-api (copytree de ../repos-finales/Servitec-api ignorando .git y target; 109 archivos). Clon original intacto: sin target/ y git status --short vacío.
+- Lecturas previas contrastadas: application-test.yml:3 (url defecto servitec_test), :8 (ddl-auto validate), :11-12 (Flyway enabled true; locations ${SPRING_FLYWAY_LOCATIONS:filesystem:db/migrations}); application.yml:18 (ddl-auto update), :22 (locations filesystem:db/migrations), :27-28 (rate-limit chat 20/min y 300/día); pom.xml:7-10 (parent Spring Boot 4.1.0, versión :10) y :22 (java.version 17); db/migrations/ (V1–V5 + R__01–R__04 + README; búsqueda de chat_messages solo en V5__chat_feedback.sql:2 comentario y :5 ALTER TABLE IF EXISTS; ninguna migración crea la tabla); ChatMessage.java:11-40 (entidad @Table(name="chat_messages"), índice idx_chat_messages_usuario, 8 campos); suite 17 métodos en 4 clases.
+
+COMPUERTAS (python -c + subprocess, solo lectura):
+- shutil.which('java') → C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot\bin\java.EXE
+- java -version → openjdk version "25.0.4.1" 2026-08-18 LTS / OpenJDK Runtime Environment Temurin-25.0.4.1+1 / OpenJDK 64-Bit Server VM Temurin-25.0.4.1+1 / RC 0
+- shutil.which('psql') → None; shutil.which('pg_isready') → None
+- socket.connect_ex(('127.0.0.1', 5432)) → 0 (PostgreSQL responde en TCP)
+- variables de entorno del datasource: SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, PGUSER, PGPASSWORD y DATABASE_URL ausentes en el entorno heredado (presencia booleana comprobada; valores no impresos)
+- ["cmd","/c",".\\mvnw.cmd","-version"] (cwd <TEMP>/opencode/D-40-run-2026-12-15/Servitec-api) → RC 0: Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5); Java version: 25.0.4.1, vendor: Eclipse Adoptium; locale es_ES; windows 11 amd64
+
+SMOKE E2/E6 (paso 6):
+Comando exacto (vía python -c + subprocess):
+  subprocess.run(['cmd','/c',r'.\mvnw.cmd','test','-Dtest=BootstrapContextTest'],
+                 cwd='<TEMP>/opencode/D-40-run-2026-12-15/Servitec-api',
+                 env={**os.environ, 'SPRING_DATASOURCE_URL':'jdbc:postgresql://localhost:5432/servitec_test'},
+                 capture_output=True, text=True, timeout=900000)
+Resultado: RC 1 — BUILD FAILURE
+
+Líneas literales filtradas de la consola (rutas absolutas y usuario de SO relativizados/redactados; usuario de BD redactado):
+  2026-12-15T05:51:06.087-05:00  INFO 6740 --- [servitec-api] [main] com.servitec.BootstrapContextTest : Starting BootstrapContextTest using Java 25.0.4.1 with PID 6740 (started by <usuario> in <TEMP>/opencode/D-40-run-2026-12-15/Servitec-api)
+  2026-12-15T05:51:06.088-05:00  INFO 6740 --- [servitec-api] [main] com.servitec.BootstrapContextTest : The following 1 profile is active: "test"
+  2026-12-15T05:51:07.478-05:00  INFO 6740 --- [servitec-api] [main] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Starting...
+  2026-12-15T05:51:08.683-05:00  WARN 6740 --- [servitec-api] [main] o.s.w.c.s.GenericWebApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' ...: Failed to initialize dependency 'flywayInitializer' ...: Unable to obtain connection from database: FATAL: la autentificación password falló para el usuario «<usuario>»
+  Caused by: org.flywaydb.core.internal.exception.sqlExceptions.FlywaySqlUnableToConnectToDbException: Unable to obtain connection from database: FATAL: la autentificación password falló para el usuario «<usuario>»
+  Caused by: org.postgresql.util.PSQLException: FATAL: la autentificación password falló para el usuario «<usuario>»
+  [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.553 s <<< FAILURE! -- in com.servitec.BootstrapContextTest
+  [ERROR] com.servitec.BootstrapContextTest.contextLoads -- Time elapsed: 0.011 s <<< ERROR!
+  [ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+  [INFO] BUILD FAILURE
+
+Nota literal de la salida: NO se emitió línea "Database: jdbc:postgresql://..." ni líneas de Flyway ("Successfully validated N migrations", "Current version of schema", "up to date", migración aplicada) ni la línea de Hibernate "Schema validation: missing table [chat_messages]", porque la conexión falló en autenticación antes de validar/migrar. No se infiere ninguna versión de esquema de Flyway a partir de esta corrida. La URL objetivo fijada en el subprocess fue jdbc:postgresql://localhost:5432/servitec_test; no hubo conexión a la BD principal servitec.
+
+CONCLUSIÓN DEL PRECHEQUEO (2026-12-15):
+- El smoke BootstrapContextTest falla (RC 1, Tests run: 1, Errors: 1) por autenticación PostgreSQL contra servitec_test antes de alcanzar Flyway o el validate de Hibernate.
+- Conforme a D-39 §8 (suspensión si fallan E2/E6), la batería NO se lanzó: no se ejecutó `cmd /c .\mvnw.cmd test -Dtest=ApiIntegrationTest,P07DatabaseFailureTest`; el fallback `mvnw test` no aplicó.
+- Por lectura del repo final (no resultado de esta corrida): el perfil test usa ddl-auto validate (application-test.yml:8) y Flyway V1–V5 no crea chat_messages (V5:1-8 solo ALTER TABLE IF EXISTS ADD COLUMN feedback/feedback_comentario/feedback_en; ninguna migración la crea); la crea Hibernate con ddl-auto=update en ejecución principal (application.yml:18). En una BD de prueba migrada solo por Flyway el validate fallaría por missing table [chat_messages].
+- Declaraciones: no se ejecutaron migraciones manuales, db:migrate, db:reset ni db-setup; no se detuvo PostgreSQL; la BD principal servitec no fue tocada; el clon ../repos-finales/Servitec-api permanece intacto (sin target/, git status vacío); la copia temporal y su target/ quedaron en <TEMP>/opencode/, fuera de ambos repos; no se transcriben secretos ni credenciales; no se deposita XML Surefire crudo.
+- P01–P07 quedan Bloqueado por este motivo (0/7 ejecutados con evidencia). Pasadas históricas 2026-12-10 sobre monorepo legado: _evidencias/D-40-09-smoke-contexto.txt (procedencia histórica).
