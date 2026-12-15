@@ -18,7 +18,7 @@ Diagramas de contexto, componentes y despliegue.
 
 ## Dónde está hoy
 
-Infografía del monorepo con las tres capas en assets/servitec/01-arquitectura-monorepo.png, incorporada en D-30-arquitectura-monorepo.md con copia idéntica en _evidencias/D-30-arquitectura-monorepo.png, y tabla de rutas del capítulo 4 de servitec - docs/SERVITEC_Informe_Final_Grupo10.docx, extraída literalmente en _fuentes/D-30-extraccion-capitulo-4.md.
+Documento vigente D-30-arquitectura-monorepo.md (contenido actualizado 2026-12-15 a los tres repositorios finales Fron-Servitec, Servitec-admin-front y Servitec-api; el nombre del archivo se conserva por remisiones) con figuras vectoriales editables _evidencias/D-30-arquitectura-repos-finales.svg y _evidencias/D-30-despliegue-docker-render.svg (copias idénticas de assets/servitec/12-arquitectura-repos-finales.svg y assets/servitec/13-despliegue-docker-render.svg), manifiesto de pines, hechos y hashes en _fuentes/D-30-manifiesto-repos-finales.md, y extracción histórica del capítulo 4 en _fuentes/D-30-extraccion-capitulo-4.md; la infografía previa del monorepo permanece en _evidencias/D-30-arquitectura-monorepo.png solo como procedencia histórica.
 
 ## Qué falta para cerrarlo
 

@@ -1849,3 +1849,46 @@ todos los campos:
 - **Motivo / fuente:** Precedentes DEC-145/DEC-150/DEC-156/DEC-161; `AGENTS.md` (JSON primero y regeneración obligatoria).
 - **Impacto:** Constancia en `_fuentes/D-36-manifiesto-repos-finales.md` §1/§5 y en este registro. Al reintentar por indicación del orquestador con comandos simples, se ejecutaron satisfactoriamente `python build.py`, `python entregables/generar-entregables.py` y la validación del JSON con Python; el hash de V5 se recalculó y coincide con `c00db92d…`. Los generados no se editaron a mano.
 
+## DEC-166 — D-30 conserva el nombre del archivo y la copia PNG del monorepo como rutas estables; el contenido vigente pasa a los tres repos finales
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-30 — Documento de arquitectura
+- **Decidió:** planificador
+- **Contexto:** El documento vigente se llama `D-30-arquitectura-monorepo.md` y su figura previa `_evidencias/D-30-arquitectura-monorepo.png`. Renombrarlos rompería remisiones existentes de D-36 (`D-36-aplicacion-desarrollada-identificacion.md:34,170`), D-38 (`D-38-guia-instalacion.md:195,411`), D-10, D-70, D-72, D-60 y D-42, entregables fuera del alcance de esta actualización o ya cerrados.
+- **Decisión:** Mantener el nombre `D-30-arquitectura-monorepo.md` y la copia `_evidencias/D-30-arquitectura-monorepo.png` sin borrar; actualizar el contenido del MD en sitio para describir los tres repositorios finales y declarar en el encabezado que el nombre del archivo es histórico. Añadir las figuras nuevas con nombres nuevos (`_evidencias/D-30-arquitectura-repos-finales.svg` y `_evidencias/D-30-despliegue-docker-render.svg`, fuente en `assets/servitec/12-…svg` y `13-…svg`) y actualizar `donde` en `data-entregables.json`.
+- **Alternativas descartadas:** Renombrar el MD/PNG (rompe enlaces de otros entregables y obligaría a tocarlos); borrar la figura previa (rompe D-60/D-70/D-72/D-10 y pierde procedencia histórica); duplicar un archivo nuevo y dejar el anterior con contenido obsoleto (contradice la limpieza de referencias actuales).
+- **Motivo / fuente:** `docs/repos-finales.md` §4–§5 (fila 2); `AGENTS.md` («no tocar entregables fuera de D-xx», procedencia histórica permitida); barrido de enlaces a `D-30-arquitectura-monorepo.md` y `.png`.
+- **Impacto:** `entregables/D-30-documento-de-arquitectura/D-30-arquitectura-monorepo.md`, nuevas figuras en `assets/servitec/` y `_evidencias/`, `data-entregables.json` (solo `donde` de D-30), ficha regenerada e `index.html`. Reversible revirtiendo el diff de la rama.
+
+## DEC-167 — D-30 crea diagramas SVG vectoriales editables y declara no regenerable la infografía PNG previa
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-30 — Documento de arquitectura
+- **Decidió:** planificador
+- **Contexto:** La infografía previa `assets/servitec/01-arquitectura-monorepo.png` es una imagen raster sin fuente editable ni generador en el repositorio; no puede regenerarse ni representa el estado actual de tres repositorios. El entregable exige una nueva infografía/diagrama de contenedores/componentes, despliegue Docker/Render y DeepSeek como servicio externo.
+- **Decisión:** Crear dos figuras SVG vectoriales editables (texto XML) elaboradas solo con hechos verificados de los repos finales: Figura 1 de contexto/contenedores/componentes y Figura 2 de despliegue local/Docker-Render/DeepSeek; guardar fuente en `assets/servitec/12-arquitectura-repos-finales.svg` y `13-despliegue-docker-render.svg` y copias idénticas en `_evidencias/`. Conservar el PNG previo y su hash solo como procedencia histórica en §9; no inventar capturas ni una nueva infografía raster.
+- **Alternativas descartadas:** Editar o simular el PNG previo (no hay fuente y falsearía la autoría); usar capturas de pantalla no obtenidas (prohibido inventar evidencia); dejar solo tablas sin figura nueva (no cumple el tema de la cola).
+- **Motivo / fuente:** `docs/repos-finales.md` §5 (fila 2); `AGENTS.md` (formato prevalente, no inventar); §3.5 de esta spec (figura previa no regenerable).
+- **Impacto:** Dos SVG nuevos en `assets/servitec/` y sus copias en `_evidencias/`, referenciados en el MD de D-30 y en el manifiesto. Reversible eliminando los cuatro archivos nuevos y las referencias.
+
+## DEC-168 — D-30 separa la procedencia histórica (Grupo 10 y monorepo) del estado actual en tres repositorios
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-30 — Documento de arquitectura
+- **Decidió:** planificador
+- **Contexto:** El documento y la extracción `_fuentes/D-30-extraccion-capitulo-4.md` conservan el capítulo 4 del informe Grupo 10, la infografía y el contraste con el monorepo legado (`824491c…`), que ya no describen el estado actual (`docs/repos-finales.md` §3).
+- **Decisión:** Sustituir en el cuerpo las afirmaciones de estado actual por los tres repos finales (pines `163cf4e…`, `da7b5c2…`, `8366a31…`), archivo:línea y ausencias verificadas; conservar la extracción literal, rangos `P[]`/`T[]`, la tabla T[20], los párrafos históricos y la infografía PNG en una sección §9 rotulada «Procedencia histórica — no describe el estado actual», con aviso al inicio de `_fuentes/D-30-extraccion-capitulo-4.md` sin alterar su cuerpo. Crear `_fuentes/D-30-manifiesto-repos-finales.md` con pines, hechos y hashes.
+- **Alternativas descartadas:** Borrar la extracción o la infografía (perdería trazabilidad histórica exigida); dejar el monorepo como estado actual (contradice la auditoría); reescribir el cuerpo literal de la extracción (falsearía el volcado).
+- **Motivo / fuente:** `docs/repos-finales.md` §2–§4; `AGENTS.md`; spec D-30 §5.
+- **Impacto:** `D-30-arquitectura-monorepo.md`, `_fuentes/D-30-manifiesto-repos-finales.md`, aviso en `_fuentes/D-30-extraccion-capitulo-4.md`, `data-entregables.json` (`donde`), ficha e `index.html`. Reversible revirtiendo el diff.
+
+## DEC-169 — (CONDICIONAL: anexar solo si hay denegación constatada literal) Denegación de shell en pasos mecánicos de D-30
+
+- **Fecha:** 2026-12-15
+- **Entregable:** D-30 — Documento de arquitectura
+- **Decidió:** ejecutor
+- **Contexto:** Al ejecutar los pasos mecánicos de D-30 (cálculo de hashes SHA-256 con Python, validación del JSON, `python build.py`, `python entregables/generar-entregables.py` o commit), el shell devolvió literalmente `Permission denied: shell` en esta ejecución (2026-12-15).
+- **Decisión:** Consignar el literal exacto en `_fuentes/D-30-manifiesto-repos-finales.md` y en el reporte, aplicar la contingencia de comando simple o `python -c` si funciona, no afirmar como ejecutado lo denegado, no escribir hashes inventados (usar «No calculado — Permission denied: shell») y dejar los pasos pendientes señalados al orquestador; no editar a mano `index.html` ni la ficha.
+- **Alternativas descartadas:** Reintentar en bucle; editar a mano los generados; inventar hashes o afirmar la regeneración/commit sin ejecutarlos.
+- **Motivo / fuente:** Precedentes DEC-145/DEC-150/DEC-156/DEC-161/DEC-164/DEC-165; `AGENTS.md` (JSON primero y regeneración obligatoria).
+- **Impacto:** Constancia en el manifiesto y en este registro. Si la contingencia funciona, se ejecutan y se consigna el resultado real; los generados no se editan a mano.
