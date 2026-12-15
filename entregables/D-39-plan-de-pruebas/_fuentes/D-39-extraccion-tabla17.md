@@ -79,5 +79,8 @@ sus literales: los códigos P01–P07 de la Tabla 17 real (§3.2.4) son literale
 de la fuente y designan escenarios distintos (en particular, su P07 es «API sin
 conexión a BD», no migraciones). Los nombres de archivos JUnit citados en
 P[227] (`ApiIntegrationTest`, `BootstrapContextTest`, `P07DatabaseFailureTest`)
-pertenecen a otro sistema de códigos (monorepo; D-30 §D/D-36) y no se usan
-como evidencia de caso alguno.
+existen en `Servitec-api/src/test/java/com/servitec/` (auditoría 2026-12-15;
+suite real de 17 métodos en 4 clases, junto con `ChatRateLimitServiceTest`),
+pero se conservan solo como referencia histórica de la tabla y no se usan como
+evidencia de caso alguno en la Tabla 17: su existencia no equivale a prueba
+ejecutada.

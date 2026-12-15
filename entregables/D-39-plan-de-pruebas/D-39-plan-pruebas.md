@@ -4,7 +4,7 @@
 |---|---|
 | Entregable | D-39 — Plan de pruebas (Proyecto Integrador 02423) |
 | Responsables | Sebastian F. (titular), Juan (apoyo) |
-| Fuentes | **Tabla 17 real** del informe Grupo 10, §3.2.4 (caption literal P[196]; extracción en `_fuentes/D-39-extraccion-tabla17.md`); D-20 (45 HU); D-34 (29 operaciones); D-26 (HD2/HD3, R1/R2, excepciones); D-12 (OBJ2); D-38 (entorno); D-33 (esquema/seeds, solo contexto de entorno) |
+| Fuentes | **Tabla 17 real** del informe Grupo 10, §3.2.4 (caption literal P[196]; extracción en `_fuentes/D-39-extraccion-tabla17.md`); D-20 (45 HU); D-34 (32 operaciones; actualización 2026-12-15); D-26 (HD2/HD3, R1/R2, excepciones); D-12 (OBJ2); D-38 (entorno); D-33 (esquema/seeds, solo contexto de entorno); repos finales Fron-Servitec/Servitec-admin-front/Servitec-api (auditoría 2026-12-15, `docs/repos-finales.md`) y suite de pruebas de Servitec-api (17 métodos/4 clases, no ejecutada en la auditoría) |
 | Destino | `entregables/D-39-plan-de-pruebas/` |
 | **Nota de control** | **Plan sin ejecuciones: ningún resultado de D-40 se afirma en este documento.** P[198]: «los casos están definidos para ejecución futura; no se asigna la condición de "aprobado" ni métricas de rendimiento sin pruebas realizadas». |
 
@@ -19,6 +19,8 @@
 > verificó reabriéndolo (conteos por fórmula: Directa 7 / Parcial 6 / Sin caso
 > directo 32). Precedencia: el XLSX manda en matriz/conteos y este MD en
 > casos/criterios; ante divergencia se regenera, nunca se edita uno contra el otro.
+
+> **Actualización 2026-12-15 (auditoría de repos finales).** Fuente actual: `Fron-Servitec` `main@163cf4e9d0d055ffaa932dc70186d17554291760`, `Servitec-admin-front` `main@da7b5c28b94abc8a0e9afc4c48490ad95babf544` y `Servitec-api` `main@8366a31d1f2f7a724b063dafbe0a296d41fbe152` (auditoría 2026-12-15; `docs/repos-finales.md` §1–§3). La API tiene **32 operaciones en 6 controladores** (Auth 2, Catálogo 6, Citas 9, Usuarios 5, Notificaciones 2, Chat 8); el chat incluye `POST /api/chat/escalar`, `POST /api/chat/feedback`, `GET /api/chat/analytics` (solo ADMIN), `GET/DELETE /api/chat/historial`, rutas heredadas solo para el dueño, y rate limit de 20 mensajes/minuto y 300/día por usuario con respuesta `429`; `POST /api/chat/mensaje` devuelve `respuesta`, `recomendaciones`, `proveedor`, `mensajeId`, `usuarioId`. Existe `V5__chat_feedback.sql`; `chat_messages` la crea Hibernate con `ddl-auto=update` (8 campos, índice `idx_chat_messages_usuario`; 10 tablas y 57 campos en runtime). La suite real en `Servitec-api/src/test/java/com/servitec/` es de **17 métodos en 4 clases**: `ApiIntegrationTest` (12: p01–p06, p08–p13), `BootstrapContextTest` (1: `contextLoads`), `P07DatabaseFailureTest` (1: `p07BaseDeDatosCaida`, simulado con mock) y `ChatRateLimitServiceTest` (3). **Ninguna prueba fue ejecutada en esta auditoría; no se afirma resultado alguno.** El perfil `test` usa `ddl-auto: validate` y Flyway V1–V5 no crea `chat_messages`; por lectura, un contexto contra una BD de test limpia falla por `missing table [chat_messages]` (el reporte D-40 `hecho` registra ese intento bloqueado, 0/7, sin aprobación). Se conservan como procedencia histórica la Tabla 17, la T[22] de contraste, la inspección de la rama preexistente y las menciones al monorepo legado; no describen el estado actual. D-39 no tiene manifiesto ni hashes propios.
 
 ## 1. Objeto, alcance y fuera de alcance
 
@@ -39,11 +41,12 @@ solo el rechazo de acceso no autorizado P02/HD4); los casos del asistente IA
 | Fuente | Uso en este plan |
 |---|---|
 | `_fuentes/D-39-extraccion-tabla17.md` | **Tabla 17 real (§3.2.4)** literal con método de barrido propio `python-docx` (índice 16, posición 213, caption P[196], P[198]) y T[22] de §4.5 como contraste distinto |
-| D-20 XLSX «Product Backlog» (vía extracción directa de D-21, líneas 13–63) | 45 HU: ID, módulo, prioridad, criterio de aceptación literal y estado en código |
-| D-34 `D-34-especificacion-api-rest.md` §§2.1, 3, 4–9, 10, 11 | Mapa de 29 endpoints, códigos de error, huecos declarados; **no define** un código/mensaje para el supuesto «API sin conexión a BD» (P07) |
+| D-20 XLSX «Product Backlog» (vía extracción directa de D-21, líneas 13–63) | 45 HU: ID, módulo, prioridad, criterio de aceptación literal y estado en código; reauditoría 2026-12-15 (DEC-180) mantiene 45 HU, 44 hechas en código y 1 parcial (HU-44 observación, HU-45 parcial), HU-44/HU-45 excepción y E-03 vigente |
+| D-34 `D-34-especificacion-api-rest.md` §§2.1, 3, 4–9, 10, 11 | Mapa de 32 operaciones/28 rutas, códigos de error, huecos declarados; **no define** un contrato específico para el supuesto «API sin conexión a BD» (P07): §2.1 solo define un 500 genérico («Error interno del servidor») |
 | D-26 acuerdo DoR/DoD §§5.1 (HD2 línea 60, HD3 línea 61), 5.3 (R1/R2 líneas 79–80), 8 (líneas 100–107), 9 (línea 113) | Verificación proporcional HD2, defecto crítico, condición de release R2, excepciones HU-44/HU-45 |
 | D-12 objetivos (OE2, línea 18; matriz línea 26) | OBJ2: ≥6 casos de funciones prioritarias, 100% de críticos aprobados, evidencia «Plan de pruebas, capturas y logs» |
-| D-38 guía de instalación §§4.4/5 y D-33 manifiesto | Entorno local para P01–P06 (`db:verify`, API :8080, front :5173, admin :5174); entorno aislado para P07 |
+| D-38 guía de instalación §§4.4/5 y D-33 manifiesto | Entorno local para P01–P06 (API :8080, front :5173, admin :5174; sin `tools/db-setup` ni `db:verify` en los repos finales); entorno aislado para P07 |
+| `docs/repos-finales.md` y lectura de los repos finales (auditoría 2026-12-15) | Servitec-api: `ChatController.java`, `service/` (ChatService, ChatEscalationService, ChatAnalyticsService, ChatRateLimitService), `model/ChatMessage.java`, `db/migrations/V5__chat_feedback.sql`, `application.yml`, `application-test.yml`, `src/test/java/com/servitec/`; Fron-Servitec: `package.json`, `tests/users.test.ts`, `src/componentes/bot/chatBot.jsx`; Servitec-admin-front: `package.json`, `src/components/Chatbot.jsx` |
 
 ### 2.1 Resultado medido de la inspección de `feat/D-39-plan-de-pruebas` (solo lectura)
 
@@ -290,11 +293,63 @@ caso, el literal de la columna Evidencia (tabla §10).
   comprobar que la API vuelve a responder (sonda `GET /api/productos` 200).
 - **Observable exigible:** error controlado en (2), asiento en log en (3) y
   recuperación en (4). **Postcondición:** entorno restablecido y verificado
-  antes de cualquier otra ejecución; prohibido `db:reset` salvo autorización
-  registrada en D-40. P07 **no** es condición de entrada de P01–P06 (§8).
+  antes de cualquier otra ejecución; prohibido reiniciar/borrar la BD demo
+  compartida; usar entorno aislado; en los repos finales no existe
+  `tools/db-setup` ni `db:reset`. P07 **no** es condición de entrada de
+  P01–P06 (§8).
+- **Contraste con los repos finales (auditoría 2026-12-15):** D-34 §2.1 define
+  un 500 genérico («Error interno del servidor»), no un contrato específico
+  para BD caída; `P07DatabaseFailureTest.p07BaseDeDatosCaida`
+  (`src/test/java/com/servitec/P07DatabaseFailureTest.java:30-38`) simula la
+  caída con `@MockitoBean ProductoService` y espera 500 con `$.error` no vacío;
+  es el método B simulado, no una parada real, y no fue ejecutado en la
+  auditoría.
 
 **Tipo (los siete):** «funcional — derivación; modo (manual UI/API/automatizado):
 a completar en D-40» — no se fija en este plan porque la Tabla 17 no lo escribe.
+
+### 5.1 Cobertura complementaria propuesta para funciones de chat (no es la batería Tabla 17)
+
+Verificaciones complementarias propuestas fuera de la batería cerrada P01–P07 y
+fuera de OBJ2; no tienen HU directa en el backlog (funciones fuera del backlog,
+DEC-180); no alteran los conteos 45 / 7 / 6 / 32 ni los críticos P01–P06; no
+ejecutadas en la auditoría 2026-12-15; no se afirma resultado.
+
+| Código | Escenario propuesto | Endpoint (fuente) | Resultado esperado | Cobertura HU | Crítico OBJ2 | Estado en la auditoría 2026-12-15 |
+|---|---|---|---|---|---|---|
+| C-01 | Escalar atención humana | `POST /api/chat/escalar` (`ChatController.java:71-77`; `ChatEscalationService.java:35-61`) | 200 con `mensaje`, `notificados`, `usuarioId`, `correoContacto`; crea notificación tipo chat para admin/asesores | Fuera del backlog (DEC-180); sin HU directa | No | No ejecutado (auditoría 2026-12-15) |
+| C-02 | Feedback respuesta bot | `POST /api/chat/feedback` (`ChatController.java:80-91`; `ChatService.java:146-162`) | 200 «Gracias por tu opinión»; persiste `feedback` 1/-1, `feedbackComentario` (máx. 300) y `feedbackEn`; 400 por `mensajeId` ausente/valor inválido/rol no `model`; 404 si el mensaje es ajeno o inexistente | Fuera del backlog (DEC-180); sin HU directa | No | No ejecutado (auditoría 2026-12-15) |
+| C-03 | Analytics chat solo ADMIN | `GET /api/chat/analytics` (`ChatController.java:94-100`; `ChatAnalyticsService.java:28-54`) | 200 con `totalMensajes`, `mensajesUsuario`, `mensajesBot`, `usuarios`, `feedbackPositivo`, `feedbackNegativo`, `ultimos7Dias`, `topPreguntas`; 403 si no es ADMIN | Fuera del backlog (DEC-180); sin HU directa | No | No ejecutado (auditoría 2026-12-15) |
+| C-04 | Rate limit chat 429 | `POST /api/chat/mensaje` (`ChatController.java:53`; `ChatRateLimitService.java:27-71`; `application.yml:25-28`) | Superar 20/min o 300/día por usuario → 429 con mensaje de espera o límite diario; la memoria se reinicia con la API | Fuera del backlog (DEC-180); sin HU directa | No | No ejecutado (auditoría 2026-12-15); cubierto por unitario `ChatRateLimitServiceTest` (3 métodos, tampoco ejecutados) |
+
+### 5.2 Suite automatizada existente en Servitec-api (lectura 2026-12-15; no ejecutada)
+
+| Clase | Método | Líneas | Qué cubre | Mapeo/uso | Resultado en la auditoría 2026-12-15 |
+|---|---|---|---|---|---|
+| ApiIntegrationTest | p01LoginValido | 59-66 | Login válido, token y rol cliente | P01 | No ejecutado |
+| ApiIntegrationTest | p02AccesoNoAutorizado | 68-76 | 401 sin token y 403 cliente en /api/user | P02 | No ejecutado |
+| ApiIntegrationTest | p03CrearCitaDisponible | 78-94 | Crear cita 201, estado Pendiente, persistencia BD | P03 (API sin UI) | No ejecutado |
+| ApiIntegrationTest | p04ConflictoDeHorario | 96-111 | Primer 201, segundo POST misma franja 409 | P04 | No ejecutado |
+| ApiIntegrationTest | p05CancelarCita | 113-127 | Cancelar 200, estado Cancelada BD | P05 | No ejecutado |
+| ApiIntegrationTest | p06CatalogoPorCategoria | 129-142 | Listado laptops coherente con repositorio y stock>0 | P06 | No ejecutado |
+| ApiIntegrationTest | p08ControlDeStock | 144-166 | Agotados fuera público, presentes admin; stock -1 → 400 | Complementario | No ejecutado |
+| ApiIntegrationTest | p09ConsultarCitas | 168-184 | Citas myInfo y agenda asesor ordenadas | Complementario | No ejecutado |
+| ApiIntegrationTest | p10ConsultarDisponibilidad | 186-203 | 7 franjas y fecha inválida 400 | Complementario | No ejecutado |
+| ApiIntegrationTest | p11CicloDeEstados | 205-234 | Aprobar, completar con observación, estado Realizada, re-aprobar 409 | Complementario | No ejecutado |
+| ApiIntegrationTest | p12AltaDeAsesores | 236-267 | Admin crea asesor 201; cliente 403; duplicado 409 | Complementario | No ejecutado |
+| ApiIntegrationTest | p13CancelarPorAsesorYNotificacion | 269-298 | Otro asesor 403; asesor cancela 200; notificación Cancelada; doble cancelación 409 | Complementario | No ejecutado |
+| P07DatabaseFailureTest | p07BaseDeDatosCaida | 30-38 | Mock ProductoService DataAccessResourceFailureException; espera 500 y $.error no vacío | P07 método B simulado | No ejecutado |
+| BootstrapContextTest | contextLoads | 11-13 | Carga contexto Spring perfil test | Prechequeo E2/E6 | No ejecutado |
+| ChatRateLimitServiceTest | bloqueaAlSuperarElLimitePorMinuto | 14-23 | 429 al exceder límite minuto | C-04 unitario | No ejecutado |
+| ChatRateLimitServiceTest | losLimitesSonIndependientesPorUsuario | 25-32 | Límites independientes por usuario | C-04 unitario | No ejecutado |
+| ChatRateLimitServiceTest | bloqueaAlSuperarElLimiteDiario | 34-43 | 429 al exceder límite diario | C-04 unitario | No ejecutado |
+
+Total 17 métodos en 4 clases (12+1+1+3). No hay pruebas de integración para
+`/api/chat/escalar`, `/feedback`, `/analytics` ni historial; el front público
+`tests/users.test.ts` (Playwright) no tiene `playwright.config.*` ni script
+`test` en `package.json`; el admin no tiene tests; ningún repo tiene
+`.github/workflows`; `tools/chat-eval` (7 casos) apunta por defecto a una URL
+de Render no verificada. Nada de lo anterior se afirma como ejecutado.
 
 ## 6. Matriz de trazabilidad (resumen)
 
@@ -366,13 +421,15 @@ D-34. «—» = sin operación dedicada declarada en D-34.
 | HU-36 | — | Sin caso directo | — sin operación dedicada (agregación dashboard front; datos #5/#12) |
 | HU-37 | — | Sin caso directo | — sin operación dedicada (dashboard/catálogo stock 0/≤3) |
 | HU-38 | P02 | Parcial | — vista asesor solo citas (alcance #12); P02 ejercita el rechazo |
-| HU-39 | — | Sin caso directo | #25 POST /api/chat/mensaje |
-| HU-40 | — | Sin caso directo | #25 ChatService (temas frecuentes) |
-| HU-41 | — | Sin caso directo | #26 GET /api/chat/historial |
-| HU-42 | — | Sin caso directo | #27 DELETE historial |
+| HU-39 | — | Sin caso directo | #25 POST /api/chat/mensaje (respuesta, recomendaciones, proveedor, mensajeId, usuarioId) |
+| HU-40 | — | Sin caso directo | #25 ChatService (temas frecuentes; respuesta local/DeepSeek) |
+| HU-41 | — | Sin caso directo | #29 GET /api/chat/historial |
+| HU-42 | — | Sin caso directo | #30 DELETE /api/chat/historial |
 | HU-43 | — | Sin caso directo | #25 campo recomendaciones (RespuestaChatDto) |
-| HU-44 | — | Sin caso directo | #25 recomendar + presupuesto (excepción §9) |
-| HU-45 | — | Sin caso directo | #25 fallback local (excepción §9) |
+| HU-44 | — | Sin caso directo | #25 recomendar + presupuesto (E-03 vigente; excepción §9) |
+| HU-45 | — | Sin caso directo | #25 fallback local (proveedor=local; excepción §9) |
+
+Nota: las rutas #31 `GET /api/chat/historial/{usuarioId}` y #32 `DELETE /api/chat/limpiar/{usuarioId}` son de compatibilidad, solo para el dueño; no cambian la cobertura de HU-41/HU-42.
 
 ## 7. HU sin caso directo y justificación de parciales
 
@@ -388,6 +445,10 @@ el filtro por texto de HU-23 consta en D-20 pero no en D-34. Reclasificaciones
 de esta corrección: **HU-17** sin directo porque consultar por categoría (P06)
 no es ordenar por precio; **HU-04** sin directo porque la confirmación en
 interfaz de P03 es del cliente que crea, no la agenda ordenada del asesor.
+
+**Funciones de chat fuera del backlog D-20** (escalamiento, feedback, analytics,
+rate limit, DeepSeek/respaldo local, persistencia): listadas como C-01–C-04 en
+§5.1; no tienen HU ni caso directo en la batería y no alteran la matriz.
 
 **Parciales (6) y por qué no bastan:** HU-10 (falta contrastar `myInfo`),
 HU-11 (falta provocar la expiración y observar limpieza/redirección; primario
@@ -405,12 +466,17 @@ cada una nace del escenario literal remapeado.
 
 - **E1.** Este plan vigente (D-39 `hecho` en el JSON, con revisión cruzada
   registrada) y la matriz sin blancos de HU ni de casos.
-- **E2.** Entorno según D-38 §5 **para P01–P06**: base migrada, `db:verify` sin
-  error registrado, API en :8080 (`GET /api/productos` 200), front :5173 y
-  admin :5174 arriba, CORS coherente. Se registra build/rama/HEAD realmente
-  ejecutado (referencia auditada: monorepo `main@33a17d8…`, D-36/D-34; si
-  difiere, se anota el real). P07 **no** usa este entorno: usa su entorno
-  aislado con la BD detenida (§5 P07) y no forma parte de E2.
+- **E2.** Entorno según D-38 §5 **para P01–P06**: base migrada (Flyway V1–V5 +
+  semillas R__01–R__04; `chat_messages` la crea Hibernate con `ddl-auto=update`
+  en la ejecución principal), API en :8080 (`GET /api/productos` 200), front
+  :5173 y admin :5174 arriba, CORS coherente. Se registra build/rama/HEAD real
+  de los tres repos finales (referencia auditada 2026-12-15: `Fron-Servitec
+  main@163cf4e9d0d055ffaa932dc70186d17554291760`, `Servitec-admin-front
+  main@da7b5c28b94abc8a0e9afc4c48490ad95babf544`, `Servitec-api
+  main@8366a31d1f2f7a724b063dafbe0a296d41fbe152`; si difiere, se anota el
+  real). No existen `tools/db-setup` ni `db:verify` en los repos finales. P07
+  **no** usa este entorno: usa su entorno aislado con la BD detenida (§5 P07)
+  y no forma parte de E2.
 - **E3.** Datos demo por rol (cuentas cliente/asesor/admin de las semillas
   D-33), catálogo y tipos sembrados, y al menos una franja libre y una ocupada
   identificables para P03/P04. Sin contraseñas en los textos: solo roles/cuentas
@@ -424,7 +490,12 @@ cada una nace del escenario literal remapeado.
   matriz/§4. Todo cambio exige DEC nueva antes de ejecutar.
 - **E6.** Smoke previo de P01–P06: login demo válido y `GET /api/productos`
   responden. Un fallo aquí suspende P01–P06 (no es ejecución parcial); P07 no
-  depende de E6 porque se ejecuta con la BD detenida a propósito.
+  depende de E6 porque se ejecuta con la BD detenida a propósito. En el perfil
+  `test` de Servitec-api (`application-test.yml:6-12`) `ddl-auto: validate` y
+  Flyway V1–V5 (que no crea `chat_messages`) hacen que, por lectura, un
+  contexto contra una BD de test limpia falle; el intento ya está registrado
+  en D-40 como bloqueado por `missing table [chat_messages]`. D-39 no ejecuta
+  ni afirma resultado.
 - **E7.** Roles registrados por caso: ejecuta Sebastian A. (titular de la Fase 3
   en el plan; responsable de D-40), corrige Juan, supervisa Sebastian F. El rol
   ejecutor de cada fila de D-40 se registra expresamente.
@@ -489,6 +560,12 @@ caso. (c) Solo la corrección + reverificación, o la reformulación del criteri
 en refinamiento con DEC nueva (D-26 §8), retira la excepción. Este plan no
 promete recomendación garantizada dentro del presupuesto (límites D-37/DEC-063).
 
+Reauditoría de D-20 (2026-12-15, DEC-180): se mantienen 44 HU hechas en código y
+1 parcial (HU-44 con observación; HU-45 parcial). E-03 sigue vigente en
+`ChatService.recomendar` (`ChatService.java:606-618`): si ningún producto cabe
+en el presupuesto, recomienda igual fuera de él. No se asume 106/111 ni se
+mueve el Done estricto de D-27.
+
 ## 10. Relación con D-40: evidencia por caso
 
 D-40 registrará por fila: código P, fecha, entorno/build, rol ejecutor,
@@ -496,8 +573,11 @@ entradas/datos usados sin secretos, resultado actual, veredicto
 (aprobado/reprobado/bloqueado), defecto asociado si lo hay, y referencia de
 evidencia. Además registrará, separadas de los veredictos P, las verificaciones
 proporcionales de las HU Parcial/Sin caso directo que ejecute. D-39 no ejecuta,
-no captura y no afirma resultado alguno: **D-40 sigue `falta` tras cerrar D-39**
-(su dependencia queda satisfecha, su ejecución pendiente).
+no captura y no afirma resultado alguno. D-40 está `hecho` en el JSON y su
+reporte registra el intento bloqueado (0/7 ejecutados con evidencia; smoke
+E2/E6 fallido por `missing table [chat_messages]`), sin aprobación de ningún
+caso; la batería sigue pendiente de que el esquema de test incorpore la tabla
+que exige Hibernate `validate`.
 
 | Caso | Evidencia prevista en D-40 (literal Tabla 17) |
 |---|---|
@@ -518,10 +598,18 @@ con lo observado en D-40); huecos del contrato D-34 §11 (sin detalle por id
 para HU-18, sin edición/borrado de usuarios, rutas heredadas del chat); datos
 demo y limpieza pendientes de D-63. La T[22] de §4.5 ya no alimenta ningún caso.
 
+Riesgos y limitaciones añadidas en la auditoría 2026-12-15: la suite real no fue
+ejecutada; el perfil `test` (`ddl-auto: validate`) frente a `chat_messages`
+fuera de Flyway; no hay pruebas de integración de chat (solo unitarias de rate
+limit); Playwright del front público sin `playwright.config.*` ni script
+`test`; admin sin tests; CI ausente en los tres repos; `tools/chat-eval`
+(7 casos) apunta por defecto a una URL de Render no verificada; E-03 sigue
+vigente; HU-44/HU-45 excepción intacta; sin manifiesto ni hashes propios.
+
 ## 12. Anexo: checklist de preparación de D-40 (copiable)
 
 - [ ] E1 Este plan `hecho` y revisado; matriz sin blancos.
-- [ ] E2 Entorno D-38 §5 arriba **para P01–P06**; `db:verify` sin error; puertos y CORS registrados (build/rama/HEAD real). Entorno aislado de P07 preparado por separado.
+- [ ] E2 Entorno D-38 §5 arriba **para P01–P06** (sin `tools/db-setup` ni `db:verify` en los repos finales); puertos y CORS registrados (build/rama/HEAD reales de Fron-Servitec, Servitec-admin-front y Servitec-api: referencia auditada main@163cf4e9d0d055ffaa932dc70186d17554291760, main@da7b5c28b94abc8a0e9afc4c48490ad95babf544 y main@8366a31d1f2f7a724b063dafbe0a296d41fbe152). Entorno aislado de P07 preparado por separado.
 - [ ] E3 Cuentas demo por rol identificadas sin transcribir secretos; catálogo/tipos sembrados; franja libre y ocupada identificables.
 - [ ] E4 Los 7 casos con precondiciones/datos/pasos completos (sin «a completar en D-40» abiertos) y fechados; endpoint representativo y aislamiento de P07 cerrados.
 - [ ] E5 Categorías y críticos P01–P06 congelados (cambio = DEC previa).
@@ -530,3 +618,73 @@ demo y limpieza pendientes de D-63. La T[22] de §4.5 ya no alimenta ningún cas
 - [ ] Por caso (registrar en D-40): código P · fecha · entorno/build · rol ejecutor · entradas sin secretos · resultado actual · veredicto · defecto asociado · referencia de evidencia.
 - [ ] Verificaciones proporcionales de HU Parcial/Sin caso directo registradas por separado.
 - [ ] HU-44/HU-45 mostradas como excepción aunque la batería cumpla (§9).
+- [ ] Resumen actualizado con 32 operaciones, tres repos finales y suite real de 17 métodos en 4 clases; sin referencias actuales a 29 operaciones, monorepo o `db:verify`.
+- [ ] Sin resultados de pruebas afirmados.
+
+## 13. Anexo de verificación de repos finales (auditoría 2026-12-15)
+
+Fuente: `docs/repos-finales.md` §1–§3 y lectura directa de los clones de solo
+lectura en `../repos-finales/` (2026-12-15).
+
+- **Tres repositorios raíz, sin `.github/workflows`:** Fron-Servitec
+  `main@163cf4e9d0d055ffaa932dc70186d17554291760`, Servitec-admin-front
+  `main@da7b5c28b94abc8a0e9afc4c48490ad95babf544`, Servitec-api
+  `main@8366a31d1f2f7a724b063dafbe0a296d41fbe152` (`docs/repos-finales.md:7-13`).
+- **32 operaciones en 6 controladores** (`Servitec-api/src/main/java/com/servitec/controller/`):
+  `AuthController.java` (2: L28, 34), `ProductoController.java` (6: L31, 36,
+  43, 49, 55, 60), `CitaController.java` (9: L38, 43, 48, 54, 63, 70, 76, 82,
+  88), `UserController.java` (5: L34, 41, 46, 51, 56), `NotificacionController.java`
+  (2: L28, 33) y `ChatController.java` (8: L44, 71, 80, 94, 103, 109, 124, 133).
+- **Chat:** `ChatController.java:44-64` (`POST /api/chat/mensaje`, devuelve
+  `respuesta`, `recomendaciones`, `proveedor`, `mensajeId`, `usuarioId` en
+  :56-61; rate limit en :53); `POST /api/chat/escalar` (:71-77;
+  `ChatEscalationService.java:35-61`); `POST /api/chat/feedback` (:80-91;
+  `ChatService.java:146-162`); `GET /api/chat/analytics` solo ADMIN (:94-100;
+  `ChatAnalyticsService.java:28-54`); `GET/DELETE /api/chat/historial`
+  (:103-118); compatibilidad `GET /api/chat/historial/{usuarioId}` y
+  `DELETE /api/chat/limpiar/{usuarioId}` solo dueño (:124-141).
+- **Rate limit y proveedor:** `ChatRateLimitService.java:27-71` (ventana 60 s
+  y tope diario zona Lima; `429` en :52-53 y :66-67); `application.yml:25-28`
+  (defectos 20/min y 300/día); memoria local se reinicia con la API
+  (`ChatRateLimitService.java:19-22`). `application.yml:29-34` DeepSeek;
+  `ChatService.generarRespuesta` (:242-258) devuelve `proveedor=deepseek` si hay
+  clave y respuesta válida, `local` en respaldo; respuestas locales
+  (`ChatService.java:742-801`).
+- **Persistencia:** `application.yml:16-22` (`ddl-auto: update` principal;
+  Flyway `filesystem:db/migrations`); `db/migrations/V5__chat_feedback.sql:1-8`
+  solo añade `feedback`, `feedback_comentario` y `feedback_en` a
+  `chat_messages` y declara que la tabla la crea Hibernate;
+  `ChatMessage.java:11-40` (8 campos; índice `idx_chat_messages_usuario` en
+  :12-14, sin FK declarada). `src/test/resources/application-test.yml:1-19`
+  (`servitec_test` por defecto, `ddl-auto: validate` en :6-9, Flyway
+  `filesystem:db/migrations` en :10-12).
+- **Suite real:** 17 métodos en 4 clases (`src/test/java/com/servitec/`):
+  `ApiIntegrationTest` (12: p01–p06, p08–p13; :31-35 anotaciones de contexto
+  test), `P07DatabaseFailureTest` (1: :30-38), `BootstrapContextTest` (1:
+  :11-13) y `service/ChatRateLimitServiceTest` (3: :14-43). No ejecutados en
+  esta auditoría. `D-40-reporte-ejecucion.md:9,34,129` y el JSON de D-40
+  registran el intento bloqueado (0/7) y el estado `hecho` sin aprobación.
+- **Fronts, CI y herramientas:** `Fron-Servitec/package.json:6-11` (scripts
+  dev/build/lint/preview; sin script `test`; `@playwright/test` en devDeps :27),
+  `tests/users.test.ts:1-32` único test Playwright y sin `playwright.config.*`;
+  `chatBot.jsx` (:58 historial, :136 mensaje, :180 borrar historial, :195
+  feedback, :145-146 y :277-280 recomendaciones, :314-342 feedback).
+  `Servitec-admin-front/package.json:6-11` (dev/build/lint con oxlint/preview;
+  sin tests ni deps de test :19-25) y `src/components/Chatbot.jsx`
+  (:89,103 historial en `localStorage`; :151 `POST /api/chat/mensaje`).
+  Existen `.env` y `.env.example` en los fronts (solo se constató su
+  existencia; no se leyeron ni transcribieron). Sin `.github/workflows` en
+  ningún repo; `Dockerfile` en Servitec-api. `tools/chat-eval/README.md:18` y
+  `chat-eval.mjs:15` usan por defecto `https://servitec-api-9ak9.onrender.com`
+  (no verificada); 7 casos (`README.md:37-45`, `chat-eval.mjs:70-114`); sin
+  evidencia de ejecución.
+- **E-03 y HU-44/HU-45:** `ChatService.recomendar` (:606-618) deja el
+  presupuesto sin filtrar si nada cabe dentro; E-03 vigente
+  (`docs/repos-finales.md:61`); reauditoría D-20 (DEC-180,
+  `docs/decisiones.md:2006-2015`) mantiene 44 HU hechas en código y 1 parcial.
+- **No verificado en esta auditoría:** el XLSX no fue abierto por el
+  planificador (esta actualización lo edita con openpyxl y lo reabre para
+  verificar); ninguna prueba, smoke, `chat-eval`, Playwright ni lint fue
+  ejecutada; no se leyó ningún `.env`, secreto, token ni hash; no se verificó
+  la URL de Render ni ningún despliegue; D-39 no tiene manifiesto ni hashes
+  propios (DEC-064).
