@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="960" viewBox="0 0 1500 960" role="img" aria-labelledby="tituloFigura2">
+  <defs>
+    <style>
+      .titulo { font: 700 25px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .panel { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 12; ry: 12; }
+      .panelNoConsta { fill: #fef2f2; stroke: #b91c1c; stroke-width: 2; rx: 12; ry: 12; }
+      .panelTitle { font: 700 20px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .subtitulo { font: 700 15px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .texto { font: 14px Arial, Helvetica, sans-serif; fill: #1e293b; }
+      .textoMono { font: 13px Consolas, "Courier New", monospace; fill: #1e293b; }
+      .nota { font: 12px Arial, Helvetica, sans-serif; fill: #64748b; }
+      .caja { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; rx: 8; ry: 8; }
+      .cajaExterna { fill: #fff7ed; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 7 4; rx: 8; ry: 8; }
+      .flecha { stroke: #334155; stroke-width: 2; fill: none; marker-end: url(#flecha2); }
+      .x { font: 700 14px Arial, Helvetica, sans-serif; fill: #b91c1c; }
+    </style>
+    <marker id="flecha2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="960" fill="#ffffff"/>
+  <text id="tituloFigura2" x="40" y="48" class="titulo">SERVITEC — Despliegue local y Docker/Render (documentado; no verificado en vivo)</text>
+
+  <!-- Panel Desarrollo local -->
+  <rect x="40" y="110" width="450" height="790" class="panel"/>
+  <text x="62" y="148" class="panelTitle">Desarrollo local</text>
+
+  <rect x="62" y="172" width="406" height="62" class="caja"/>
+  <text x="76" y="196" class="subtitulo">Fron-Servitec :5173</text>
+  <text x="76" y="220" class="texto">Vite dev (VITE_PORT) · VITE_API_URL</text>
+
+  <rect x="62" y="246" width="406" height="62" class="caja"/>
+  <text x="76" y="270" class="subtitulo">Servitec-admin-front :5174</text>
+  <text x="76" y="294" class="texto">Vite dev (VITE_PORT) · VITE_API_URL</text>
+
+  <line x1="265" y1="308" x2="265" y2="336" class="flecha"/>
+  <text x="275" y="328" class="nota">HTTP/REST + Bearer JWT</text>
+
+  <rect x="62" y="338" width="406" height="158" class="caja"/>
+  <text x="76" y="362" class="subtitulo">Servitec-api :8080</text>
+  <text x="76" y="388" class="textoMono">SPRING_FLYWAY_LOCATIONS=filesystem:db/migrations</text>
+  <text x="76" y="412" class="textoMono">DB_HOST=localhost</text>
+  <text x="76" y="436" class="textoMono">DB_PORT=5432</text>
+  <text x="76" y="460" class="textoMono">DB_NAME=servitec</text>
+  <text x="76" y="484" class="texto">Java 17 (pom.xml) · Maven wrapper (mvnw / mvnw.cmd)</text>
+
+  <line x1="265" y1="496" x2="265" y2="528" class="flecha"/>
+  <text x="275" y="518" class="nota">JDBC</text>
+
+  <rect x="62" y="530" width="406" height="58" class="caja"/>
+  <text x="76" y="554" class="subtitulo">PostgreSQL local :5432</text>
+  <text x="76" y="578" class="texto">Migraciones V1–V5 + semillas R__01–R__04</text>
+
+  <rect x="62" y="608" width="406" height="106" class="cajaExterna"/>
+  <text x="76" y="632" class="subtitulo">DeepSeek API externa opcional</text>
+  <text x="76" y="656" class="texto">Salida HTTP desde la API · DEEPSEEK_API_KEY</text>
+  <text x="76" y="678" class="texto">DEEPSEEK_MODEL · DEEPSEEK_URL</text>
+  <text x="76" y="700" class="texto">sin clave o si falla → respaldo local</text>
+
+  <path d="M 468 417 L 500 417 L 500 660 L 468 660" class="flecha" style="fill:none"/>
+  <text x="506" y="530" class="nota" transform="rotate(90 506 530)">HTTPS POST (opcional)</text>
+
+  <text x="62" y="750" class="subtitulo">CORS</text>
+  <text x="62" y="776" class="texto">CORS por CORS_ALLOWED_ORIGINS</text>
+  <text x="62" y="800" class="textoMono">(defecto http://localhost:5173,</text>
+  <text x="62" y="822" class="textoMono">http://localhost:5174)</text>
+  <text x="62" y="858" class="nota">Puertos y variables según vite.config.js, application.yml y README.md.</text>
+
+  <!-- Panel Docker / Render (API) -->
+  <rect x="510" y="110" width="540" height="790" class="panel"/>
+  <text x="532" y="148" class="panelTitle">Docker / Render (API)</text>
+
+  <rect x="532" y="172" width="496" height="52" class="caja"/>
+  <text x="546" y="204" class="texto">Render Web Service (Docker) ← Servitec-api (raíz)</text>
+
+  <line x1="780" y1="224" x2="780" y2="250" class="flecha"/>
+
+  <rect x="532" y="252" width="496" height="150" class="caja"/>
+  <text x="546" y="278" class="subtitulo">Dockerfile</text>
+  <text x="546" y="302" class="texto">build: maven:3.9-eclipse-temurin-21 → runtime: eclipse-temurin:21-jre</text>
+  <text x="546" y="326" class="texto">copia db/migrations</text>
+  <text x="546" y="350" class="textoMono">SPRING_FLYWAY_LOCATIONS=filesystem:/app/db/migrations</text>
+  <text x="546" y="374" class="textoMono">SERVER_PORT=8080</text>
+  <text x="546" y="396" class="textoMono">EXPOSE 8080 · entrypoint ${PORT:-8080}</text>
+
+  <rect x="532" y="418" width="496" height="132" class="caja"/>
+  <text x="546" y="444" class="subtitulo">Health check</text>
+  <text x="546" y="468" class="textoMono">/api/productos</text>
+  <text x="546" y="494" class="subtitulo">Variables por entorno</text>
+  <text x="546" y="518" class="textoMono">DB_HOST / DB_PORT / DB_NAME / DB_USER / DB_PASSWORD</text>
+  <text x="546" y="538" class="textoMono">JWT_SECRET · DEEPSEEK_API_KEY · DEEPSEEK_MODEL · CORS_ALLOWED_ORIGINS</text>
+
+  <line x1="660" y1="550" x2="660" y2="580" class="flecha"/>
+  <text x="670" y="570" class="nota">JDBC</text>
+  <rect x="532" y="582" width="496" height="58" class="caja"/>
+  <text x="546" y="616" class="texto">PostgreSQL externo</text>
+
+  <rect x="532" y="660" width="496" height="66" class="cajaExterna"/>
+  <text x="546" y="686" class="subtitulo">DeepSeek externo</text>
+  <text x="546" y="710" class="texto">Servicio opcional desde la API; sin clave responde localmente</text>
+
+  <text x="532" y="760" class="subtitulo">Documentado en</text>
+  <text x="532" y="784" class="texto">Servitec-api/README.md:58-78 y Dockerfile (raíz del repo)</text>
+  <text x="532" y="808" class="nota">No hay archivo render.yaml en ningún repositorio.</text>
+  <text x="532" y="830" class="nota">El comentario de application.yml:11 menciona un render.yaml inexistente.</text>
+
+  <!-- Panel No consta -->
+  <rect x="1070" y="110" width="390" height="470" class="panelNoConsta"/>
+  <text x="1092" y="148" class="panelTitle" style="fill:#b91c1c">No consta</text>
+
+  <text x="1092" y="190" class="x">✕</text>
+  <text x="1120" y="190" class="texto">sin render.yaml</text>
+
+  <text x="1092" y="230" class="x">✕</text>
+  <text x="1120" y="230" class="texto">sin .github/workflows</text>
+
+  <text x="1092" y="270" class="x">✕</text>
+  <text x="1120" y="270" class="texto">sin configuración de despliegue</text>
+  <text x="1120" y="292" class="texto">de los fronts en sus repos</text>
+
+  <text x="1092" y="332" class="x">✕</text>
+  <text x="1120" y="332" class="texto">sin evidencia de despliegue vivo</text>
+
+  <text x="1092" y="372" class="x">✕</text>
+  <text x="1120" y="372" class="texto">tools/chat-eval URL por defecto</text>
+  <text x="1120" y="394" class="texto">https://servitec-api-9ak9.onrender.com</text>
+  <text x="1120" y="416" class="texto">no verificada</text>
+
+  <text x="1092" y="470" class="nota">No se afirma ejecución de pruebas ni</text>
+  <text x="1092" y="492" class="nota">operación en vivo de la API o del bot.</text>
+
+  <text x="40" y="932" class="nota">Fuente vectorial editable elaborada solo con hechos verificados de los repos finales (auditoría 2026-12-15). Copia idéntica en entregables/D-30-documento-de-arquitectura/_evidencias/D-30-despliegue-docker-render.svg.</text>
+</svg>

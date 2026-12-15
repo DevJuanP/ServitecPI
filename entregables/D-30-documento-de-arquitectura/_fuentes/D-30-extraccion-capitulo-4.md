@@ -1,5 +1,7 @@
 # D-30 — Extracción del capítulo 4 del informe del Grupo 10
 
+> **Aviso de procedencia histórica (añadido 2026-12-15).** Esta extracción conserva el texto literal del capítulo 4 de `servitec - docs/SERVITEC_Informe_Final_Grupo10.docx` y el contraste con el monorepo legado `../SERVITEC-Monorepo` en `feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9`. **No describe el estado actual del sistema**; el estado actual son los tres repositorios finales (`Fron-Servitec`, `Servitec-admin-front`, `Servitec-api`) documentados en `../D-30-arquitectura-monorepo.md` y en `../../docs/repos-finales.md` (auditoría 2026-12-15). Su cuerpo se conserva íntegro como trazabilidad histórica.
+
 > **Insumo del entregable D-30 (Documento de arquitectura), bloque 3 · AT2.**
 > Volcado literal del capítulo 4 de `servitec - docs/SERVITEC_Informe_Final_Grupo10.docx`,
 > más la lectura panel por panel de la infografía y el contraste de solo lectura con el

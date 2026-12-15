@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="tituloFigura1">
+  <defs>
+    <marker id="flecha" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#334155"/>
+    </marker>
+    <marker id="flechaDiscontinua" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .titulo { font: 700 26px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .caja { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 10; ry: 10; }
+      .cajaExterna { fill: #fff7ed; stroke: #b45309; stroke-width: 2; stroke-dasharray: 8 5; rx: 10; ry: 10; }
+      .cajaActor { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 18; ry: 18; }
+      .nombre { font: 700 18px Arial, Helvetica, sans-serif; fill: #0f172a; }
+      .texto { font: 14px Arial, Helvetica, sans-serif; fill: #1e293b; }
+      .etiqueta { font: 13px Arial, Helvetica, sans-serif; fill: #334155; }
+      .flecha { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#flecha); }
+      .flechaInterna { stroke: #b45309; stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; marker-end: url(#flechaDiscontinua); }
+      .notaEvento { font: 12px Arial, Helvetica, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1500" height="900" fill="#ffffff"/>
+  <text id="tituloFigura1" x="40" y="44" class="titulo">SERVITEC — Arquitectura de los repositorios finales (auditoría 2026-12-15)</text>
+
+  <!-- Actores -->
+  <rect x="190" y="72" width="220" height="48" class="cajaActor"/>
+  <text x="300" y="102" text-anchor="middle" class="nombre">Usuario / cliente</text>
+
+  <rect x="790" y="72" width="260" height="48" class="cajaActor"/>
+  <text x="920" y="102" text-anchor="middle" class="nombre">Administrador / asesor</text>
+
+  <!-- Flechas actores -> SPAs -->
+  <line x1="300" y1="120" x2="300" y2="168" class="flecha"/>
+  <line x1="920" y1="120" x2="920" y2="168" class="flecha"/>
+
+  <!-- Fron-Servitec -->
+  <rect x="60" y="172" width="580" height="176" class="caja"/>
+  <text x="80" y="200" class="nombre">Fron-Servitec (portal público)</text>
+  <text x="80" y="228" class="texto">React 19.1.1 + Vite 7.1.2 · dev :5173 (VITE_PORT) · axios VITE_API_URL (def. http://localhost:8080)</text>
+  <text x="80" y="252" class="texto">Bearer JWT (localStorage)</text>
+  <text x="80" y="280" class="texto">chat: /api/chat/mensaje, /historial, /feedback</text>
+  <text x="80" y="310" class="notaEvento">Raíz del repositorio · package.json, vite.config.js, src/servicios/api.js, src/componentes/bot/chatBot.jsx</text>
+
+  <!-- Servitec-admin-front -->
+  <rect x="700" y="172" width="620" height="176" class="caja"/>
+  <text x="720" y="200" class="nombre">Servitec-admin-front (panel)</text>
+  <text x="720" y="228" class="texto">React 19.2.8 + Vite 8.3.0 · dev :5174 · roles admin/asesor</text>
+  <text x="720" y="254" class="texto">/login, /, /catalogo, /citas, /citas/nueva, /usuarios</text>
+  <text x="720" y="280" class="texto">Chatbot → /api/chat/mensaje · historial en localStorage</text>
+  <text x="720" y="310" class="notaEvento">Raíz del repositorio · package.json, vite.config.js, src/App.jsx, src/components/Chatbot.jsx</text>
+
+  <!-- Flechas SPAs -> API -->
+  <line x1="350" y1="348" x2="350" y2="468" class="flecha"/>
+  <text x="360" y="420" class="etiqueta">HTTP/REST + Bearer JWT</text>
+  <line x1="1010" y1="348" x2="1010" y2="468" class="flecha"/>
+  <text x="1020" y="400" class="etiqueta">HTTP/REST + Bearer JWT</text>
+
+  <!-- Servitec-api -->
+  <rect x="60" y="470" width="900" height="250" class="caja"/>
+  <text x="80" y="500" class="nombre">Servitec-api (API REST)</text>
+  <text x="80" y="530" class="texto">Spring Boot 4.1.0 · Java 17 (pom) / Docker Java 21 · Maven wrapper · 6 controladores · 32 operaciones</text>
+  <text x="80" y="556" class="texto">Spring Security OAuth2 Resource Server (JWT HS256, 120 min) · CORS</text>
+  <text x="80" y="582" class="texto">rate limit chat 20/min y 300/día → 429</text>
+  <text x="80" y="608" class="texto">Flyway V1–V5 + R__01–R__04 · Hibernate ddl-auto=update</text>
+  <text x="80" y="640" class="notaEvento">Raíz del repositorio · pom.xml, Dockerfile, db/migrations/, src/main/resources/application.yml</text>
+  <!-- Flecha discontinua de fallback local dentro de la API -->
+  <line x1="620" y1="676" x2="760" y2="676" class="flechaInterna"/>
+  <text x="600" y="668" text-anchor="end" class="etiqueta" style="fill:#b45309">fallback local</text>
+  <text x="780" y="681" class="notaEvento">ChatService responde con datos locales si DeepSeek no está configurado o falla</text>
+
+  <!-- PostgreSQL -->
+  <rect x="1060" y="500" width="400" height="190" class="caja"/>
+  <text x="1080" y="530" class="nombre">PostgreSQL</text>
+  <text x="1080" y="560" class="texto">10 tablas en runtime (9 de Flyway</text>
+  <text x="1080" y="584" class="texto">+ chat_messages creada por Hibernate) · 57 campos</text>
+  <text x="1080" y="614" class="notaEvento">Migraciones V1–V5 + semillas R__01–R__04 en db/migrations</text>
+  <text x="1080" y="640" class="notaEvento">chat_messages: entidad ChatMessage con 8 campos e índice</text>
+
+  <!-- Flecha API -> PostgreSQL -->
+  <line x1="960" y1="555" x2="1058" y2="555" class="flecha"/>
+  <text x="968" y="542" class="etiqueta">JDBC</text>
+
+  <!-- DeepSeek API externa -->
+  <rect x="1060" y="140" width="400" height="190" class="cajaExterna"/>
+  <text x="1080" y="170" class="nombre">DeepSeek API</text>
+  <text x="1080" y="198" class="texto">servicio externo · DEEPSEEK_URL (def.</text>
+  <text x="1080" y="222" class="texto">https://api-cdn.deploy.com/api/v1/chat/completions)</text>
+  <text x="1080" y="248" class="texto">DEEPSEEK_MODEL (def. deepseek-ai/deepseek-v4.1-flash-1017)</text>
+  <text x="1080" y="276" class="texto">solo si DEEPSEEK_API_KEY está definida;</text>
+  <text x="1080" y="300" class="texto">si falta o falla → respaldo local en ChatService</text>
+  <text x="1080" y="322" class="texto">(proveedor=local)</text>
+
+  <!-- Flecha API -> DeepSeek -->
+  <path d="M 960 500 L 1010 500 L 1010 330 L 1058 330" class="flecha"/>
+  <text x="900" y="470" class="etiqueta">HTTPS POST (opcional)</text>
+
+  <text x="40" y="870" class="notaEvento">Fuente vectorial editable elaborada solo con hechos verificados de los repos finales (auditoría 2026-12-15). Copia idéntica en entregables/D-30-documento-de-arquitectura/_evidencias/D-30-arquitectura-repos-finales.svg.</text>
+</svg>
