@@ -1,4 +1,5 @@
 D-40 — Evidencia P03 (Crear cita disponible)
+[Bloque 2026-12-10 (pasadas 1.ª–2.ª) sobre monorepo legado — procedencia histórica; el intento vigente 2026-12-15 está al final]
 Fecha: 2026-12-10 (hora no constatada: shell denegó los comandos de compuerta)
 Caso: P03 · Método previsto: ApiIntegrationTest.p03CrearCitaDisponible · Endpoint: POST /api/cita/agregarCita (#13)
 HEAD real constatado por lectura (.git/HEAD + refs/heads/feat/paul-cambios): feat/paul-cambios @ 824491c8c928f526c32a1a9c910139a267b8b7b9
@@ -9,7 +10,15 @@ INTENTO DE EJECUCIÓN (paso 2, compuerta de herramientas):
 - `.\mvnw.cmd -version` (workdir ../SERVITEC-Monorepo/apps/api) → "Permission denied: shell"
 
 Resultado del método en Surefire: NO EJECUTADO. Sin testcase, sin línea txt de clase, sin líneas de consola.
-Veredicto: Bloqueado — motivo actual (2.ª corrida, 2026-12-10): java/mvn SÍ funcionan vía python -c + subprocess (Java 25.0.4.1, Maven 3.9.16), pero el smoke de contexto BootstrapContextTest falla en Hibernate validate por «missing table [chat_messages]» también contra servitec_test con la URL explícita (Flyway v4 «up to date», sin migraciones aplicadas); según D-39 §8 la batería se suspende. Evidencia: D-40-09-smoke-contexto.txt.
+Veredicto (histórico): Bloqueado — motivo histórico (2.ª corrida, 2026-12-10): java/mvn SÍ funcionan vía python -c + subprocess (Java 25.0.4.1, Maven 3.9.16), pero el smoke de contexto BootstrapContextTest falla en Hibernate validate por «missing table [chat_messages]» también contra servitec_test con la URL explícita (Flyway v4 «up to date», sin migraciones aplicadas); según D-39 §8 la batería se suspende. Evidencia: D-40-09-smoke-contexto.txt.
 Observable esperado (Tabla 17 literal «Registro en BD y confirmación en interfaz» operacionalizado): POST → 201, mensaje «Cita registrada con éxito», cita.estado=Pendiente y findById presente en el repositorio (BD de prueba).
 HUECO DECLARADO: no se produjo captura de interfaz web en esta corrida (no se constató stack/front arriba y la spec prohíbe reutilizar capturas de assets/ como evidencia de corrida). La confirmación en interfaz queda sin evidencia; el subchequeo de consulta OBJ2 vía p09ConsultarCitas tampoco se ejecutó.
 Sanitización: sin tokens, contraseñas ni rutas absolutas.
+
+============================================================
+INTENTO 2026-12-15 (3.ª PASADA, REPOS FINALES — Servitec-api main @ 8366a31d1f2f7a724b063dafbe0a296d41fbe152)
+Pin leído en ../repos-finales/Servitec-api: .git/HEAD → ref: refs/heads/main; .git/refs/heads/main → 8366a31d1f2f7a724b063dafbe0a296d41fbe152. Ejecución sobre copia temporal en <TEMP>/opencode/D-40-run-2026-12-15/Servitec-api (clon intacto, sin target/).
+Comando smoke: cmd /c .\mvnw.cmd test -Dtest=BootstrapContextTest (cwd copia temporal; env heredado + SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/servitec_test).
+Resultado smoke: RC 1 — BUILD FAILURE — Tests run: 1, Failures: 0, Errors: 1, Skipped: 0 (3.553 s) — error literal: FATAL: la autentificación password falló para el usuario «<usuario>» (sin línea Database: ni Flyway/Hibernate validate alcanzados).
+Resultado del método en Surefire: NO EJECUTADO. Sin testcase, sin línea txt de clase, sin líneas de consola (batería ApiIntegrationTest/P07DatabaseFailureTest no lanzada por D-39 §8).
+Veredicto: Bloqueado — motivo actual (3.ª pasada, 2026-12-15): smoke BootstrapContextTest falla con RC 1 / Errors: 1 por autenticación PostgreSQL contra servitec_test; por lectura, perfil test validate exige chat_messages, que ninguna migración Flyway V1–V5 crea (V5:1-8 solo ALTER TABLE IF EXISTS; la crea Hibernate ddl-auto=update principal); según D-39 §8 la batería se suspende. Evidencia: _evidencias/D-40-10-corrida-servitec-api-2026-12-15.txt. El hueco de interfaz web sigue declarado (stack no levantado ni constatado; no se reutilizan capturas).
