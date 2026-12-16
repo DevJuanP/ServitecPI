@@ -162,7 +162,7 @@ kbd {
 /* Riel de actos dentro de la lámina */
 .stage-rail {
   position: absolute; left: 5.2cqw; right: 5.2cqw; bottom: 2.35cqw; z-index: 6;
-  display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35cqw;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35cqw;
   font-family: var(--font-display); font-size: 0.86cqw; letter-spacing: 0.03em;
 }
 .stage-rail button {
@@ -280,7 +280,7 @@ kbd {
 .cover-team b { color: #fff; font-weight: 600; }
 
 /* 02 Mapa del proceso */
-.process-line { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.7em; margin: 0.6em 0 1.25em; padding-top: 1.5em; }
+.process-line { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.7em; margin: 0.6em 0 1.25em; padding-top: 1.5em; }
 .process-line::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55em; height: 2px; background: var(--line); }
 .process-step { position: relative; padding-right: 0.4em; }
 .process-step::before { content: ""; position: absolute; left: 0; top: -1.22em; width: 0.72em; height: 0.72em; border-radius: 50%; background: var(--surface); border: 0.2em solid var(--blue); }
@@ -367,18 +367,12 @@ kbd {
 .rel-block span { font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
 .rel-block strong { font-family: var(--font-display); font-size: 1.2em; color: var(--blue-deep); }
 .rel-block small { font-size: 0.62em; color: var(--ink-3); line-height: 1.2; }
-.s6-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; margin-top: 0.9em; }
-.moscow { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0.4em 0 0.2em; }
-.moscow-head { display: flex; justify-content: space-between; gap: 1em; margin-bottom: 0.42em; font-family: var(--font-display); font-size: 0.9em; color: var(--ink-2); }
-.moscow-bar { display: flex; height: 1.65em; border-radius: 3px; overflow: hidden; background: var(--line-soft); font-family: var(--font-mono); font-size: 0.74em; color: #fff; }
+.moscow { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 0.2em 0 0.7em; padding: 1.1em 1.25em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.moscow-head { display: flex; justify-content: space-between; gap: 1em; margin-bottom: 0.65em; font-family: var(--font-display); font-size: 1.05em; color: var(--ink-2); }
+.moscow-bar { display: flex; height: 2.3em; border-radius: 3px; overflow: hidden; background: var(--line-soft); font-family: var(--font-mono); font-size: 0.88em; color: #fff; }
 .moscow-bar span { display: flex; align-items: center; padding-left: 0.7em; white-space: nowrap; }
 .moscow-bar span + span { border-left: 2px solid var(--surface); }
-.moscow-legend { display: flex; flex-wrap: wrap; gap: 0.4em 1.3em; margin-top: 0.45em; font-size: 0.76em; color: var(--ink-3); }
-.rule-box { padding: 0.75em 0.9em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; }
-.rule-box h3 { margin: 0 0 0.25em; font-family: var(--font-display); font-size: 1.02em; }
-.rule-box p { margin: 0; font-size: 0.8em; line-height: 1.38; color: var(--ink-2); }
-.rule-tags { display: flex; flex-wrap: wrap; gap: 0.3em; margin-top: 0.45em; }
-.rule-tags span { font-family: var(--font-mono); font-size: 0.66em; padding: 0.2em 0.38em; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 3px; color: var(--ink-2); }
+.moscow-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4em 1.3em; margin-top: 0.75em; font-size: 0.88em; color: var(--ink-3); }
 /* 07 Arquitectura */
 .arch { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; min-height: 0; padding-right: 19%; }
 .arch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; width: 100%; }
@@ -458,21 +452,7 @@ kbd {
 .board-line { margin: 0.6em 0 0; font-family: var(--font-mono); font-size: 0.68em; color: var(--ink-3); }
 .s10-grid + .callout { margin-top: 0.75em; }
 
-/* 11 Calidad, CI y seguridad */
-.s11-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.95em; flex: 1; min-height: 0; align-content: center; align-items: stretch; }
-.q-col { padding: 0.75em 0.85em; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: var(--r-sm); background: #fff; display: flex; flex-direction: column; }
-.q-col:nth-child(2) { border-top-color: var(--violet); }
-.q-col:nth-child(3) { border-top-color: var(--amber); }
-.q-col h3 { margin: 0 0 0.1em; font-family: var(--font-display); font-size: 1.05em; }
-.q-col .q-sub { margin: 0 0 0.5em; font-family: var(--font-mono); font-size: 0.66em; color: var(--ink-3); }
-.q-col ul { margin: 0; padding-left: 1em; font-size: 0.76em; line-height: 1.42; color: var(--ink-2); }
-.q-col li + li { margin-top: 0.25em; }
-.q-stat { margin-top: auto; padding-top: 0.55em; border-top: 1px solid var(--line-soft); font-size: 0.72em; line-height: 1.35; color: var(--ink-3); }
-.q-stat strong { color: var(--ink); }
-.q-flag { display: inline-block; margin-top: 0.35em; padding: 0.2em 0.45em; background: var(--amber-soft); color: var(--amber-ink); border-radius: 3px; font-family: var(--font-mono); font-size: 0.82em; }
-.q-flag.ok { background: var(--teal-soft); color: var(--teal); }
-
-/* 12 Asistente */
+/* 11 Asistente */
 .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35em; margin: 0.5em 0 0.9em; }
 .flow-step { position: relative; padding: 0.55em 0.5em 0.55em; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; font-size: 0.72em; line-height: 1.3; color: var(--ink-2); }
 .flow-step:not(:last-child)::after { content: "→"; position: absolute; right: -0.72em; top: 50%; transform: translateY(-50%); z-index: 1; color: var(--rose); font-family: var(--font-mono); font-size: 0.85em; background: var(--surface); padding: 0 0.12em; }
@@ -518,7 +498,7 @@ kbd {
 /* Anexos */
 .anexo .slide-inner { padding-bottom: 4.2cqw; }
 .cov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.22em 1.1em; flex: 1; align-content: start; margin-top: 0.5em; }
-.cov-row { display: grid; grid-template-columns: 1fr 3.4em; gap: 0.4em; align-items: baseline; padding: 0.27em 0; border-bottom: 1px solid var(--line-soft); font-size: 0.72em; }
+.cov-row { display: grid; grid-template-columns: 1fr 5.6em; gap: 0.4em; align-items: baseline; padding: 0.27em 0; border-bottom: 1px solid var(--line-soft); font-size: 0.72em; }
 .cov-row span:first-child { color: var(--ink-2); }
 .cov-row span:last-child { font-family: var(--font-mono); font-size: 0.9em; color: var(--blue-deep); text-align: right; }
 .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em 1em; flex: 1; align-content: start; margin-top: 0.4em; }
@@ -717,7 +697,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                   <div class="cover-body">
                     <p class="cover-kicker">Del problema al prototipo documentado</p>
                     <h1 class="cover-title">Cómo se<br><span>desarrolló</span><br>SERVITEC</h1>
-                    <p class="cover-sub">Siete actos contados a través de sus artefactos. Sin demo de la aplicación; sin código.</p>
+                    <p class="cover-sub">Seis actos contados a través de sus artefactos. Sin demo de la aplicación; sin código.</p>
                   </div>
                   <aside class="cover-index" aria-label="Recorrido de la exposición">
                     <span class="cover-index-label">El recorrido</span>
@@ -726,9 +706,8 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                       <li><span>02</span>Plan</li>
                       <li><span>03</span>Diseño</li>
                       <li><span>04</span>Sprints</li>
-                      <li><span>05</span>Calidad</li>
-                      <li><span>06</span>Asistente</li>
-                      <li><span>07</span>Cierre</li>
+                      <li><span>05</span>Asistente</li>
+                      <li><span>06</span>Cierre</li>
                     </ol>
                   </aside>
                   <div class="cover-team">
@@ -746,24 +725,23 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s2">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 01 · El proceso en una mirada</span>
-                    <span class="slide-num">02 / 14</span>
+                    <span class="slide-num">02 / 13</span>
                   </header>
-                  <h2 class="slide-title">Siete actos, un mismo hilo</h2>
+                  <h2 class="slide-title">Seis actos, un mismo hilo</h2>
                   <p class="slide-lead">Cada decisión dejó un artefacto que abrió la siguiente. Así se lee el proceso de extremo a extremo:</p>
-                  <div class="process-line" aria-label="Siete actos del proceso">
+                  <div class="process-line" aria-label="Seis actos del proceso">
                     <div class="process-step"><span class="p-num">01</span><h3>Problema</h3><p>Diagnóstico, SEPTE, objetivos y alcance</p><span class="p-ids">D-11 · D-12</span></div>
-                    <div class="process-step"><span class="p-num">02</span><h3>Plan</h3><p>Gestión, backlog, release y DoR/DoD</p><span class="p-ids">D-01…D-05<br>D-20 · D-21 · D-26</span></div>
+                    <div class="process-step"><span class="p-num">02</span><h3>Plan</h3><p>Gestión, backlog y release</p><span class="p-ids">D-01…D-05<br>D-20 · D-21</span></div>
                     <div class="process-step"><span class="p-num">03</span><h3>Diseño</h3><p>Arquitectura, datos, API y prototipos</p><span class="p-ids">D-30…D-36</span></div>
                     <div class="process-step"><span class="p-num">04</span><h3>Sprints</h3><p>Cuatro incrementos de dos semanas</p><span class="p-ids">D-22…D-25<br>D-27 · D-28</span></div>
-                    <div class="process-step"><span class="p-num">05</span><h3>Calidad</h3><p>Pruebas, integración continua y seguridad</p><span class="p-ids">D-39…D-42</span></div>
-                    <div class="process-step"><span class="p-num">06</span><h3>Asistente</h3><p>Diseño, integración, skill y pruebas del bot</p><span class="p-ids">D-50…D-54</span></div>
-                    <div class="process-step"><span class="p-num">07</span><h3>Cierre</h3><p>Conclusiones, informes y paquete de entrega</p><span class="p-ids">D-10 · D-13<br>D-70…D-72</span></div>
+                    <div class="process-step"><span class="p-num">05</span><h3>Asistente</h3><p>Diseño, integración, skill y pruebas del bot</p><span class="p-ids">D-50…D-54</span></div>
+                    <div class="process-step"><span class="p-num">06</span><h3>Cierre</h3><p>Conclusiones, informes y paquete de entrega</p><span class="p-ids">D-10 · D-13<br>D-70…D-72</span></div>
                   </div>
                   <div class="process-facts">
                     <div><strong>45 HU · 111 pts</strong><span>Product Backlog priorizado y estimado</span></div>
                     <div><strong>4 sprints · 8 semanas</strong><span>Planning, daily, review, retro y grooming</span></div>
                     <div><strong>3 repos</strong><span>32 operaciones REST · PostgreSQL · Docker para Render</span></div>
-                    <div><strong>44 artefactos</strong><span>Un libro consolidado de 29 hojas y un informe de 23 páginas</span></div>
+                    <div><strong>29 hojas</strong><span>Libro consolidado · informe de 23 páginas</span></div>
                   </div>
                 </div>
               </article>
@@ -773,7 +751,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s3">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 01 · Diagnóstico (D-11)</span>
-                    <span class="slide-num">03 / 14</span>
+                    <span class="slide-num">03 / 13</span>
                   </header>
                   <h2 class="slide-title">La atención técnica vivía dispersa</h2>
                   <div class="s3-grid">
@@ -795,7 +773,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                       <div class="compare-row" role="row"><span class="dim" role="cell">Trazabilidad</span><span role="cell">No se reconstruye el historial ni el estado de cada atención</span><span role="cell">Estados de cita, notificaciones y recomendaciones verificables</span></div>
                     </div>
                   </div>
-                  <p class="note-line"><strong>Línea base:</strong> 45 minutos de respuesta y 15 % de cancelación son una hipótesis de trabajo, no una medición cerrada.</p>
+                  <p class="note-line"><strong>El diagnóstico conectó ambos problemas:</strong> la gestión dispersa de citas y catálogo terminaba afectando la atención al cliente.</p>
                 </div>
               </article>
 
@@ -804,7 +782,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s4">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 01 · SEPTE, objetivos y alcance (D-11 · D-12)</span>
-                    <span class="slide-num">04 / 14</span>
+                    <span class="slide-num">04 / 13</span>
                   </header>
                   <h2 class="slide-title">El entorno marcó prioridades; tres metas, un alcance</h2>
                   <div class="s4-grid">
@@ -845,7 +823,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s5">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 02 · Gestión del proyecto (D-01 a D-05)</span>
-                    <span class="slide-num">05 / 14</span>
+                    <span class="slide-num">05 / 13</span>
                   </header>
                   <h2 class="slide-title">Gestionar antes de construir</h2>
                   <div class="s5-grid">
@@ -880,8 +858,8 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
               <article class="slide" id="s6" data-slide="6" data-act="plan" data-theme="light" data-title="Planificación Scrum" hidden>
                 <div class="slide-inner s6">
                   <header class="slide-head">
-                    <span class="slide-tag"><i class="tag-dot"></i>Acto 02 · Planificación Scrum (D-20 · D-21 · D-26)</span>
-                    <span class="slide-num">06 / 14</span>
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 02 · Planificación Scrum (D-20 · D-21)</span>
+                    <span class="slide-num">06 / 13</span>
                   </header>
                   <h2 class="slide-title">Un plan que cabe en cuatro sprints</h2>
                   <div class="s6-top">
@@ -903,18 +881,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                     </div>
                     <div class="moscow-legend"><span>Alta: 22 HU / 64 pts</span><span>Media: 21 HU / 45 pts</span><span>Baja: 2 HU / 2 pts</span></div>
                   </div>
-                  <div class="s6-bottom">
-                    <div class="rule-box">
-                      <h3>DoR · listo para entrar</h3>
-                      <p>Ocho criterios de entrada: formato de historia, criterio verificable, prioridad, estimación, respaldo trazable y tamaño acordado.</p>
-                      <div class="rule-tags"><span>DR1</span><span>DR2</span><span>DR3</span><span>DR4</span><span>DR5</span><span>DR6</span><span>DR7</span><span>DR8</span></div>
-                    </div>
-                    <div class="rule-box">
-                      <h3>DoD · listo para contar</h3>
-                      <p>Definición de terminado por niveles: por historia (HD1–HD6), por incremento del sprint (ID1–ID4) y por cierre de release (R1–R4).</p>
-                      <div class="rule-tags"><span>HD1–HD6</span><span>ID1–ID4</span><span>R1–R4</span></div>
-                    </div>
-                  </div>
+                  <p class="note-line">El Release Plan repartió las 45 historias en cuatro sprints de dos semanas; cada sprint arrancó con un lote priorizado.</p>
                 </div>
               </article>
 
@@ -923,7 +890,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s7">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 03 · Diseño · Arquitectura (D-30 · D-36)</span>
-                    <span class="slide-num">07 / 14</span>
+                    <span class="slide-num">07 / 13</span>
                   </header>
                   <h2 class="slide-title">Tres repositorios, tres capas, un flujo</h2>
                   <div class="arch">
@@ -950,7 +917,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s8">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 03 · Datos, contrato y prototipos (D-31 a D-35)</span>
-                    <span class="slide-num">08 / 14</span>
+                    <span class="slide-num">08 / 13</span>
                   </header>
                   <h2 class="slide-title">Lo que el diseño dejó por escrito</h2>
                   <div class="s8-grid">
@@ -991,7 +958,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 <div class="slide-inner s9">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Acto 04 · Ejecución (D-22 a D-25)</span>
-                    <span class="slide-num">09 / 14</span>
+                    <span class="slide-num">09 / 13</span>
                   </header>
                   <h2 class="slide-title">Cuatro sprints, cuatro incrementos</h2>
                   <p class="slide-lead">Cuatro bloques de dos semanas, cada uno con una meta y un lote de historias comprometido.</p>
@@ -1027,7 +994,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                       <p>Panel de administración y asesor, más el asistente que recomienda hardware según presupuesto.</p>
                       <ul class="sprint-points"><li>Panel de administración y asesor</li><li>Asistente con seis intenciones</li><li>Recomendación por presupuesto y feedback</li></ul>
                       <div class="sprint-meta"><b>12 HU</b><span>27 pts</span></div>
-                      <div class="sprint-exc"><span>HU-44 No Done</span><span>HU-45 parcial</span></div>
+                      <div class="sprint-exc"><span>HU-44 sin cerrar</span><span>HU-45 parcial</span></div>
                     </div>
                   </div>
                   <p class="note-line">Cada sprint empezó con una meta, un lote de historias y una lista de tareas por responsable. El cuarto dejó dos excepciones visibles.</p>
@@ -1038,8 +1005,8 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
               <article class="slide" id="s10" data-slide="10" data-act="sprints" data-theme="light" data-title="Ceremonias y avance" hidden>
                 <div class="slide-inner s10">
                   <header class="slide-head">
-                    <span class="slide-tag"><i class="tag-dot"></i>Acto 04 · Ceremonias y avance (D-26 a D-28)</span>
-                    <span class="slide-num">10 / 14</span>
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 04 · Ceremonias y avance (D-27 · D-28)</span>
+                    <span class="slide-num">10 / 13</span>
                   </header>
                   <h2 class="slide-title">El proceso se revisa en cada vuelta</h2>
                   <div class="s10-grid">
@@ -1058,73 +1025,20 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                       <div class="advance-row"><span>Comprometido</span><b>111 pts</b><em>45 HU · 28 / 27 / 29 / 27</em></div>
                       <div class="advance-row"><span>Código sin excepción</span><b>106 pts</b><em>28 / 27 / 29 / 22</em></div>
                       <div class="advance-row"><span>Con HU-44 en observación</span><b>109 pts</b><em>HU-45 queda parcial</em></div>
-                      <div class="advance-row muted"><span>Done estricto (DoD)</span><b>0 pts</b><em>falta verificación por historia (HD2) y cierre de HD6</em></div>
-                      <p class="board-line">Tablero: 49 en revisión · 0 en Terminado · 1 en DoR</p>
+                      <div class="advance-row muted"><span>Verificación registrada</span><b>0 pts</b><em>falta registrar las pruebas por historia</em></div>
+                      <p class="board-line">Tablero: 49 en revisión · 0 en Terminado</p>
                     </section>
                   </div>
-                  <p class="callout"><strong>El DoD hizo su trabajo:</strong> no se declaró terminado lo que todavía no tenía verificación registrada.</p>
+                  <p class="callout"><strong>La verificación quedó pendiente:</strong> no se declaró terminado lo que todavía no tenía pruebas registradas.</p>
                 </div>
               </article>
 
-              <!-- 11 Calidad, CI y seguridad -->
-              <article class="slide" id="s11" data-slide="11" data-act="calidad" data-theme="light" data-title="Calidad, CI y seguridad" hidden>
-                <div class="slide-inner s11">
-                  <header class="slide-head">
-                    <span class="slide-tag"><i class="tag-dot"></i>Acto 05 · Calidad y control (D-39 a D-42)</span>
-                    <span class="slide-num">11 / 14</span>
-                  </header>
-                  <h2 class="slide-title">Verificar también es parte de construir</h2>
-                  <div class="s11-grid">
-                    <section class="q-col">
-                      <h3>Pruebas</h3>
-                      <p class="q-sub">D-39 · D-40</p>
-                      <ul>
-                        <li>7 casos: P01–P07 (acceso, permisos, citas, catálogo y fallo de BD).</li>
-                        <li>Matriz sobre 45 HU: 7 con cobertura directa, 6 parcial y 32 sin caso directo.</li>
-                        <li>Suite en el repo: 17 métodos en 4 clases, incluido P07 simulado y rate limit.</li>
-                      </ul>
-                      <div class="q-stat">
-                        <strong>Corrida pendiente:</strong> el perfil de test valida el esquema y <code>chat_messages</code> no está en Flyway; sin veredictos aprobados.
-                        <span class="q-flag">0 / 7 con evidencia</span>
-                      </div>
-                    </section>
-                    <section class="q-col">
-                      <h3>Integración continua</h3>
-                      <p class="q-sub">D-41</p>
-                      <ul>
-                        <li>GitHub Flow: <code>main</code> más ramas cortas y PR con revisión cruzada.</li>
-                        <li>G1: tests de backend con PostgreSQL efímero.</li>
-                        <li>G2: lint y build del portal; G3: lint y build del panel.</li>
-                      </ul>
-                      <div class="q-stat">
-                        <strong>Pipeline propuesto, no instalado:</strong> ninguno de los tres repositorios tiene workflows todavía.
-                        <span class="q-flag">Plan + YAML anexo</span>
-                      </div>
-                    </section>
-                    <section class="q-col">
-                      <h3>Seguridad</h3>
-                      <p class="q-sub">D-42 · ISO/IEC 27001:2022</p>
-                      <ul>
-                        <li>5 controles constatados por lectura: 8.5, 8.3, 8.24, 8.26 y 8.15.</li>
-                        <li>Ya existen: rate limit de chat (20/min, 300/día), analytics solo admin, feedback validado y escalamiento.</li>
-                        <li>Residuales: fallback de JWT por defecto, sin MFA, sin auditoría completa ni rate limit en login.</li>
-                      </ul>
-                      <div class="q-stat">
-                        <strong>8 riesgos en la matriz.</strong> Sin pruebas de penetración ni conformidad afirmada.
-                        <span class="q-flag">Controles parciales abiertos</span>
-                      </div>
-                    </section>
-                  </div>
-                  <p class="note-line">Lo que falta también se documenta: el proceso sirvió para hacer visibles los huecos antes de declarar terminado.</p>
-                </div>
-              </article>
-
-              <!-- 12 Asistente IA -->
-              <article class="slide" id="s12" data-slide="12" data-act="asistente" data-theme="light" data-title="Asistente IA" hidden>
+              <!-- 11 Asistente IA -->
+              <article class="slide" id="s11" data-slide="11" data-act="asistente" data-theme="light" data-title="Asistente IA" hidden>
                 <div class="slide-inner s12">
                   <header class="slide-head">
-                    <span class="slide-tag"><i class="tag-dot"></i>Acto 06 · Asistente IA (D-50 a D-54)</span>
-                    <span class="slide-num">12 / 14</span>
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 05 · Asistente IA (D-50 a D-54)</span>
+                    <span class="slide-num">11 / 13</span>
                   </header>
                   <h2 class="slide-title">Un asistente que responde con datos, no con inventos</h2>
                   <div class="flow" aria-label="Flujo de una consulta al asistente">
@@ -1153,41 +1067,41 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                     <aside class="s12-limits">
                       <h3>Lo que el proceso dejó declarado</h3>
                       <p><strong>Sin Watson:</strong> DeepSeek por créditos y respaldo local con los mismos datos del catálogo. La identidad y el rol salen del JWT, nunca del cuerpo.</p>
-                      <p><strong>Límites vigentes:</strong> HU-44 quedó No Done y HU-45 parcial; el caso E-03 sigue abierto cuando ningún producto cabe en el presupuesto. La persistencia del historial vive en <code>chat_messages</code>, la tabla que Hibernate crea fuera de Flyway.</p>
+                      <p><strong>Límites vigentes:</strong> HU-44 quedó sin cerrar y HU-45 parcial; el caso E-03 sigue abierto cuando ningún producto cabe en el presupuesto. La persistencia del historial vive en <code>chat_messages</code>, la tabla que Hibernate crea fuera de Flyway.</p>
                     </aside>
                   </div>
                   <p class="note-line">El asistente no es un adorno: tiene contrato, reglas de error, rate limit, feedback, escalamiento y pruebas definidas.</p>
                 </div>
               </article>
 
-              <!-- 13 Estado, conclusiones y recomendaciones -->
-              <article class="slide" id="s13" data-slide="13" data-act="cierre" data-theme="light" data-title="Estado, conclusiones y recomendaciones" hidden>
+              <!-- 12 Estado, conclusiones y recomendaciones -->
+              <article class="slide" id="s12" data-slide="12" data-act="cierre" data-theme="light" data-title="Estado, conclusiones y recomendaciones" hidden>
                 <div class="slide-inner s13">
                   <header class="slide-head">
-                    <span class="slide-tag"><i class="tag-dot"></i>Acto 07 · Cierre (D-13 · D-27 · D-40 · D-70)</span>
-                    <span class="slide-num">13 / 14</span>
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 06 · Cierre (D-13 · D-27 · D-40 · D-70)</span>
+                    <span class="slide-num">12 / 13</span>
                   </header>
                   <h2 class="slide-title">Lo que el proceso dejó, y lo que falta</h2>
                   <div class="s13-grid">
                     <section class="status-block">
-                      <h3>Estado del prototipo al cierre de esta lectura</h3>
-                      <div class="status-item"><div><strong>Construido y documentado de extremo a extremo</strong><p>Tres repositorios, 32 operaciones, 10 tablas en runtime, 44 entregables y un informe consolidado de 23 páginas.</p></div></div>
-                      <div class="status-item"><div><strong>En revisión, no en Done</strong><p>El avance en código no se declara incremento cerrado: falta la verificación registrada por historia que exige el DoD.</p></div></div>
-                      <div class="status-item"><div><strong>Pendientes declarados</strong><p>Ejecutar la batería P01–P07 tras corregir el esquema de pruebas, cerrar HU-44 y HU-45 e instalar el pipeline de CI.</p></div></div>
+                      <h3>Estado del prototipo</h3>
+                      <div class="status-item"><div><strong>Construido y documentado</strong><p>El portal público, el panel de administración y la API trabajan sobre una misma base de datos. El prototipo incluye catálogo, citas, notificaciones y asistente, y el informe consolidado reúne todo el detalle.</p></div></div>
+                      <div class="status-item"><div><strong>Avanzado, pero falta confirmarlo formalmente</strong><p>La parte funcional está muy avanzada; sin embargo, las pruebas registradas por historia aún no se completaron, así que todavía no podemos dar el prototipo por cerrado.</p></div></div>
+                      <div class="status-item"><div><strong>Pendientes declarados</strong><p>Corregir la base de datos que usan las pruebas y ejecutar las siete pruebas del plan, cerrar HU-44 y HU-45, y activar la verificación automática de los repositorios.</p></div></div>
                     </section>
                     <section class="closing-block">
-                      <h3>Conclusiones C1–C3</h3>
+                      <h3>Conclusiones</h3>
                       <ol class="list-num">
-                        <li><b>C1</b><span>Avance integrado de extremo a extremo, sin cierre verificado en sentido Done.</span></li>
-                        <li><b>C2</b><span>La planificación documental está completa; la ejecución verificada todavía no consta.</span></li>
-                        <li><b>C3</b><span>Quedan riesgos residuales abiertos: el prototipo no está terminado ni es conforme.</span></li>
+                        <li><b>C1</b><span>El equipo logró un prototipo integrado y documentado de principio a fin.</span></li>
+                        <li><b>C2</b><span>La planificación está completa, pero todavía faltan pruebas que confirmen el funcionamiento antes de darlo por terminado.</span></li>
+                        <li><b>C3</b><span>Quedan pendientes de seguridad y de verificación; por eso el prototipo aún no puede considerarse cerrado ni conforme.</span></li>
                       </ol>
                       <div class="rec-list">
-                        <h3>Recomendaciones R1–R3</h3>
+                        <h3>Recomendaciones</h3>
                         <ol class="list-num">
-                          <li><b>R1</b><span>Llevar <code>chat_messages</code> a Flyway y ejecutar P01–P07 antes de reclasificar cualquier Done.</span></li>
-                          <li><b>R2</b><span>Retirar el secreto JWT por defecto y endurecer autenticación, auditoría y límites de acceso.</span></li>
-                          <li><b>R3</b><span>Instalar el workflow de CI en los tres repos y correr su primera verificación.</span></li>
+                          <li><b>R1</b><span>Alinear la base de datos de pruebas con la de producción y ejecutar las siete pruebas del plan antes de cerrar las historias pendientes.</span></li>
+                          <li><b>R2</b><span>Quitar la clave de seguridad que viene por defecto y reforzar el acceso: verificación en dos pasos, registro de actividad y límites de intentos.</span></li>
+                          <li><b>R3</b><span>Activar la verificación automática en los tres repositorios para que cada cambio pase pruebas y compilación antes de integrarse.</span></li>
                         </ol>
                       </div>
                     </section>
@@ -1195,17 +1109,17 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                 </div>
               </article>
 
-              <!-- 14 Cierre -->
-              <article class="slide" id="s14" data-slide="14" data-act="cierre" data-theme="dark" data-title="Cierre" hidden>
+              <!-- 13 Cierre -->
+              <article class="slide" id="s13" data-slide="13" data-act="cierre" data-theme="dark" data-title="Cierre" hidden>
                 <div class="slide-inner s-closing">
                   <header class="slide-head">
-                    <span class="slide-tag"><i class="tag-dot"></i>Acto 07 · Cierre</span>
-                    <span class="slide-num">14 / 14</span>
+                    <span class="slide-tag"><i class="tag-dot"></i>Acto 06 · Cierre</span>
+                    <span class="slide-num">13 / 13</span>
                   </header>
                   <p class="closing-quote">Un proceso correcto no oculta lo que falta: <span>lo hace visible y verificable.</span></p>
                   <div class="closing-foot">
                     <strong>Gracias.</strong>
-                    <span>44 entregables · 29 hojas consolidadas · 23 páginas de informe</span>
+                    <span>29 hojas consolidadas · 23 páginas de informe</span>
                     <span>¿Preguntas?</span>
                   </div>
                   <p class="closing-team">SERVITEC · Proyecto Integrador 02423 · Juan Pajuelo · Oscar Carrillo · Yaxon Calle · Sebastian F. Egusquiza · Sebastian A. Alegría</p>
@@ -1213,14 +1127,14 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
               </article>
 
               <!-- A1 Cobertura del libro consolidado -->
-              <article class="slide anexo" id="s15" data-slide="15" data-act="anexo" data-theme="light" data-title="Anexo A · Cobertura del libro consolidado" hidden>
+              <article class="slide anexo" id="s14" data-slide="14" data-act="anexo" data-theme="light" data-title="Anexo A · Cobertura del libro consolidado" hidden>
                 <div class="slide-inner">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Anexo A · fuera de los 10 minutos</span>
                     <span class="slide-num">A1</span>
                   </header>
-                  <h2 class="slide-title">Cobertura del libro consolidado (29 hojas)</h2>
-                  <p class="slide-lead">Cada hoja del libro `SERVITEC-Documentacion-02423.xlsx` queda cubierta por una lámina o por la línea de tiempo.</p>
+                  <h2 class="slide-title">Cobertura del libro consolidado</h2>
+                  <p class="slide-lead">Las hojas del libro SERVITEC-Documentacion-02423.xlsx se relacionan con la lámina o la línea de tiempo donde se explican.</p>
                   <div class="cov-grid">
                     <div class="cov-row"><span>Presentación</span><span>L01</span></div>
                     <div class="cov-row"><span>Índice</span><span>L02</span></div>
@@ -1237,26 +1151,24 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                     <div class="cov-row"><span>Beneficiarios</span><span>L04</span></div>
                     <div class="cov-row"><span>Interesados</span><span>L05</span></div>
                     <div class="cov-row"><span>Riesgos</span><span>L05</span></div>
-                    <div class="cov-row"><span>DoR</span><span>L06</span></div>
-                    <div class="cov-row"><span>DoD</span><span>L06</span></div>
-                    <div class="cov-row"><span>Plan de pruebas</span><span>L11</span></div>
-                    <div class="cov-row"><span>Plan de CI</span><span>L11</span></div>
+                    <div class="cov-row"><span>Plan de pruebas</span><span>Línea de tiempo</span></div>
+                    <div class="cov-row"><span>Plan de CI</span><span>Línea de tiempo</span></div>
                     <div class="cov-row"><span>Informes de avance</span><span>L10</span></div>
-                    <div class="cov-row"><span>Seguridad</span><span>L11</span></div>
+                    <div class="cov-row"><span>Seguridad</span><span>Línea de tiempo</span></div>
                     <div class="cov-row"><span>API REST</span><span>L08</span></div>
-                    <div class="cov-row"><span>Skill · intenciones</span><span>L12</span></div>
-                    <div class="cov-row"><span>Skill · entidades</span><span>L12</span></div>
-                    <div class="cov-row"><span>Skill · mensajes</span><span>L12</span></div>
-                    <div class="cov-row"><span>Skill · reglas</span><span>L12</span></div>
+                    <div class="cov-row"><span>Skill · intenciones</span><span>L11</span></div>
+                    <div class="cov-row"><span>Skill · entidades</span><span>L11</span></div>
+                    <div class="cov-row"><span>Skill · mensajes</span><span>L11</span></div>
+                    <div class="cov-row"><span>Skill · reglas</span><span>L11</span></div>
                     <div class="cov-row"><span>Diccionario de datos</span><span>L08</span></div>
-                    <div class="cov-row"><span>Entregables</span><span>L14</span></div>
+                    <div class="cov-row"><span>Entregables</span><span>L13</span></div>
                     <div class="cov-row"><span>Equipo</span><span>L01</span></div>
                   </div>
                 </div>
               </article>
 
               <!-- A2 Preguntas previsibles -->
-              <article class="slide anexo" id="s16" data-slide="16" data-act="anexo" data-theme="light" data-title="Anexo B · Preguntas previsibles" hidden>
+              <article class="slide anexo" id="s15" data-slide="15" data-act="anexo" data-theme="light" data-title="Anexo B · Preguntas previsibles" hidden>
                 <div class="slide-inner">
                   <header class="slide-head">
                     <span class="slide-tag"><i class="tag-dot"></i>Anexo B · fuera de los 10 minutos</span>
@@ -1267,7 +1179,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
                     <div class="qa-item"><strong>¿Por qué tres repositorios y no un monorepo?</strong><p>Portal, panel y API evolucionan con responsables y despliegues distintos; la API concentra el contrato y las migraciones, y ambos fronts consumen la misma API.</p></div>
                     <div class="qa-item"><strong>¿Por qué no se usó IBM Watson?</strong><p>Era un servicio de pago. Se implementó DeepSeek por créditos con respaldo local usando los mismos datos del catálogo; el diseño del skill queda en D-50 y D-52.</p></div>
                     <div class="qa-item"><strong>¿Las pruebas pasaron?</strong><p>No se afirma: la suite existe (17 métodos), pero la corrida quedó bloqueada porque el perfil de test valida el esquema y <code>chat_messages</code> no está en Flyway. Sin veredictos aprobados hasta corregir y ejecutar.</p></div>
-                    <div class="qa-item"><strong>¿El sistema está terminado?</strong><p>El prototipo está implementado y documentado; la aceptación formal sigue en revisión. Bajo el DoD, el Done estricto es 0 y HU-44/HU-45 quedaron como excepciones declaradas.</p></div>
+                    <div class="qa-item"><strong>¿El sistema está terminado?</strong><p>El prototipo está implementado y documentado; la aceptación formal sigue en revisión. HU-44 y HU-45 quedaron como excepciones declaradas.</p></div>
                     <div class="qa-item"><strong>¿Por qué no hay un pipeline activo?</strong><p>El plan de CI y su YAML están propuestos (D-41); ninguno de los tres repositorios tiene workflows instalados. Instalarlo y correr la primera verificación es la recomendación R3.</p></div>
                     <div class="qa-item"><strong>¿Qué aporta el asistente?</strong><p>Seis intenciones, respuestas con datos reales del catálogo, historial en <code>chat_messages</code>, feedback, escalamiento a un asesor y rate limit. Sus límites (E-03 y HU-44/HU-45) están declarados.</p></div>
                   </div>
@@ -1282,7 +1194,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
               <button class="btn" type="button" id="btnNext" aria-label="Lámina siguiente">Siguiente →</button>
             </div>
             <div class="deck-counter" aria-live="polite">
-              <strong id="slideCounter">01 / 14</strong>
+              <strong id="slideCounter">01 / 13</strong>
               <span id="slideActLabel">Problema</span>
             </div>
             <div class="deck-nav-right">
@@ -1294,7 +1206,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
         <aside class="notes" id="notesPanel" aria-label="Guion de la lámina">
           <div class="notes-head">
             <div class="notes-overline">
-              <span id="notesOverline">Lámina 01 / 14</span>
+              <span id="notesOverline">Lámina 01 / 13</span>
               <span class="speaker-badge" id="notesSpeaker">Oscar</span>
             </div>
             <h2 id="notesTitle">Portada</h2>
@@ -1318,7 +1230,7 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
       <div class="timeline-head">
         <div>
           <h1>Línea de tiempo del proceso</h1>
-          <p>Los 44 artefactos ordenados por fase: qué se produjo, qué pregunta respondió y en qué lámina se cuenta. Haz clic en cualquier artefacto para ver su ficha.</p>
+          <p>Los artefactos ordenados por fase: qué se produjo, qué pregunta respondió y en qué lámina se cuenta. Haz clic en cualquier artefacto para ver su ficha.</p>
         </div>
         <div class="legend" aria-label="Bloques de trabajo">
           <span><i style="background:var(--blue)"></i>Gestión e informe</span>
@@ -1341,14 +1253,14 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
 
     <section class="view view-guion" id="view-guion" role="tabpanel" aria-labelledby="tab-guion" hidden>
       <div class="guion-head">
-        <h1>Reparto y guion de 10 minutos</h1>
-        <p>Plan base con dos voces: Oscar abre y cierra; Juan sostiene el bloque técnico. Si el profesor permite tres, Yaxon toma las láminas 11 y 12 sin tocar el resto.</p>
+        <h1>Reparto y guion de la exposición</h1>
+        <p>Plan base con dos voces: Oscar abre y cierra; Juan sostiene el bloque técnico. Si el profesor permite tres, Yaxon toma la lámina 11 (asistente) sin tocar el resto.</p>
       </div>
       <div class="summary-strip" aria-label="Resumen del reparto">
-        <div><b>10:00</b><span>Duración total · 14 láminas + 2 anexos</span></div>
-        <div><b>Oscar · 4:40</b><span>Láminas 1–6 y 13–14 · apertura, gestión y cierre</span></div>
-        <div><b>Juan · 5:20</b><span>Láminas 7–12 · diseño, ejecución, calidad y asistente</span></div>
-        <div><b>Yaxon · 2:00</b><span>Solo si exponen 3: toma las láminas 11–12</span></div>
+        <div><b>9:00</b><span>Duración total · 13 láminas + 2 anexos</span></div>
+        <div><b>Oscar · 4:40</b><span>Láminas 1–6 y 12–13 · apertura, gestión y cierre</span></div>
+        <div><b>Juan · 4:20</b><span>Láminas 7–11 · diseño, ejecución y asistente</span></div>
+        <div><b>Yaxon · 1:00</b><span>Solo si exponen 3: toma la lámina 11</span></div>
       </div>
       <div class="guion-layout">
         <div class="table-wrap">
@@ -1364,8 +1276,8 @@ body.is-presenting .present-exit:hover, body.is-presenting .present-exit:focus-v
           <div class="side-card">
             <h2>Entregas de voz</h2>
             <ul class="handoff-list">
-              <li><b>2:25 · Oscar → Juan</b>«Hasta aquí el porqué y el plan; Juan cuenta cómo se construyó.»</li>
-              <li><b>8:20 · Juan → Oscar</b>«Con el asistente cerramos la construcción; Oscar retoma para el estado y el cierre.»</li>
+              <li><b>3:00 · Oscar → Juan</b>«Hasta aquí el porqué y el plan; Juan cuenta cómo se construyó.»</li>
+              <li><b>7:20 · Juan → Oscar</b>«Con el asistente cerramos la construcción; Oscar retoma para el estado y el cierre.»</li>
             </ul>
           </div>
           <div class="side-card dark">
@@ -1395,14 +1307,14 @@ const SLIDES = [
     guide: 'Buenas tardes. Somos el equipo de SERVITEC y en los próximos diez minutos les vamos a contar cómo desarrollamos este proyecto. No mostraremos la aplicación ni código: mostraremos el proceso, los artefactos que lo hicieron trazable y las decisiones que nos llevaron del problema a un prototipo documentado.',
     transition: 'Empecemos por entender el proceso completo.',
     cue: 'Saludo breve; no afirmar que se mostrará la app.' },
-  { n: 2, label: '02', act: 'problema', title: 'El proceso en una mirada', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 25, artifacts: ['D-11', 'D-20', 'D-30', 'D-22', 'D-39', 'D-50', 'D-70'],
-    guide: 'El proyecto lo ordenamos en siete actos: entender el problema, planificar el producto, diseñar la solución, ejecutarlo en cuatro sprints, verificar la calidad, construir el asistente y cerrar con evidencia. La idea que atraviesa todo es simple: cada decisión dejó un artefacto que alimentó la siguiente.',
+  { n: 2, label: '02', act: 'problema', title: 'El proceso en una mirada', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 25, artifacts: ['D-11', 'D-20', 'D-30', 'D-22', 'D-50', 'D-70'],
+    guide: 'El proyecto lo ordenamos en seis actos: entender el problema, planificar el producto, diseñar la solución, ejecutarlo en cuatro sprints, construir el asistente y cerrar con evidencia. La idea que atraviesa todo es simple: cada decisión dejó un artefacto que alimentó la siguiente.',
     transition: 'Todo empieza con un problema concreto.',
     cue: 'Señalar la línea de actos; es el mapa de toda la exposición.' },
   { n: 3, label: '03', act: 'problema', title: 'Diagnóstico', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-11'],
-    guide: 'La atención técnica de SERVITEC se apoyaba en mensajería y hojas de cálculo sueltas. No había un lugar único para citas, catálogo e historial; la disponibilidad del inventario no se controlaba y cada cliente vivía una experiencia distinta. La línea base de cuarenta y cinco minutos y quince por ciento de cancelación es una hipótesis de trabajo, no una medición cerrada. El diagnóstico dejó dos adversidades encadenadas: gestión manual y asesorías sobre especialistas saturados.',
+    guide: 'La atención técnica de SERVITEC se apoyaba en mensajería y hojas de cálculo sueltas. No había un lugar único para citas, catálogo e historial; la disponibilidad del inventario no se controlaba y cada cliente vivía una experiencia distinta. El diagnóstico mostró dos problemas encadenados: la gestión manual de citas y catálogo generaba duplicados, errores y demoras; y los asesores trabajaban saturados, con stock poco confiable, lo que producía reclamos y pérdida de confianza. Frente a eso, planteamos una atención centralizada, con roles claros y trazabilidad de cada cita.',
     transition: 'Para responder a ese diagnóstico miramos el entorno y fijamos metas medibles.',
-    cue: 'La línea base es hipótesis, no medición.' },
+    cue: 'Explicar los dos problemas encadenados y cómo afectan la atención al cliente.' },
   { n: 4, label: '04', act: 'problema', title: 'SEPTE, objetivos y alcance', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-11', 'D-12'],
     guide: 'El análisis SEPTE mostró que el entorno empujaba en la misma dirección: usuarios sin conocimientos técnicos, compras sobredimensionadas, una ley de protección de datos y un stack maduro. Con eso escribimos tres objetivos SMART: reducir al menos treinta por ciento el tiempo de registro de citas; ejecutar al menos seis casos de prueba con el cien por ciento de los críticos aprobados; y lograr respuestas de tres segundos o menos con usabilidad de cuatro sobre cinco. El alcance se cerró en un prototipo funcional: sin pagos ni producción.',
     transition: 'Antes de construir, había que gestionar el encargo.',
@@ -1411,8 +1323,8 @@ const SLIDES = [
     guide: 'La gestión se documentó en cinco piezas: la ficha de propuesta, el acta de constitución, el registro de ocho interesados en una matriz poder–interés, seis riesgos con respuesta y responsable, y un informe de viabilidad con presupuesto de once mil cuatrocientos noventa y cinco soles, incluyendo diez por ciento de contingencia. No eran documentos decorativos: fijaron expectativas, responsables y límites.',
     transition: 'Con el encargo claro, pasamos a planificar el producto.',
     cue: 'Mencionar la matriz y el presupuesto; no leer cada documento.' },
-  { n: 6, label: '06', act: 'plan', title: 'Planificación Scrum', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-20', 'D-21', 'D-26'],
-    guide: 'Planificamos con Scrum. El Product Backlog quedó en cuarenta y cinco historias y ciento once puntos, priorizadas con MoSCoW y estimadas en Fibonacci. El Release Plan las repartió en cuatro sprints de dos semanas: veintiocho, veintisiete, veintinueve y veintisiete puntos. Y definimos un acuerdo de DoR y DoD: ocho criterios de entrada y una definición de terminado por niveles, de historia, de incremento y de release. Sin ese acuerdo, terminado habría sido una opinión.',
+  { n: 6, label: '06', act: 'plan', title: 'Planificación Scrum', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-20', 'D-21'],
+    guide: 'Planificamos con Scrum. El Product Backlog quedó en cuarenta y cinco historias y ciento once puntos, priorizadas con MoSCoW y estimadas en Fibonacci. El Release Plan las repartió en cuatro sprints de dos semanas: veintiocho, veintisiete, veintinueve y veintisiete puntos. Cada sprint arrancó con un lote priorizado y un objetivo claro.',
     transition: 'Hasta aquí el porqué y el plan; ahora Juan cuenta cómo se construyó.',
     cue: 'Cambio de voz a Juan al terminar esta lámina.' },
   { n: 7, label: '07', act: 'diseno', title: 'Arquitectura', speaker2: 'Juan', speaker3: 'Juan', seconds: 35, artifacts: ['D-30', 'D-36', 'D-33'],
@@ -1424,33 +1336,29 @@ const SLIDES = [
     transition: 'Con el diseño cerrado, empezó la ejecución.',
     cue: 'Aclarar que chat_messages no está en Flyway; no es un detalle menor.' },
   { n: 9, label: '09', act: 'sprints', title: 'Cuatro sprints, cuatro incrementos', speaker2: 'Juan', speaker3: 'Juan', seconds: 70, artifacts: ['D-22', 'D-23', 'D-24', 'D-25'],
-    guide: 'El trabajo se ejecutó en cuatro sprints. El primero levantó la base: once historias y veintiocho puntos para registro, inicio de sesión con roles y catálogo administrable. El segundo resolvió el flujo de citas sin solapamientos: nueve historias y veintisiete puntos para disponibilidad, solicitud, aprobación, cancelación y avisos. El tercero cubrió la operación diaria: trece historias y veintinueve puntos para inventario, agenda y notificaciones. Y el cuarto cerró el prototipo con doce historias y veintisiete puntos: panel de administración y de asesor, más el asistente que recomienda hardware según presupuesto. En el último sprint quedaron dos excepciones declaradas: HU cuarenta y cuatro No Done y HU cuarenta y cinco parcial.',
+    guide: 'El trabajo se ejecutó en cuatro sprints. El primero levantó la base: once historias y veintiocho puntos para registro, inicio de sesión con roles y catálogo administrable. El segundo resolvió el flujo de citas sin solapamientos: nueve historias y veintisiete puntos para disponibilidad, solicitud, aprobación, cancelación y avisos. El tercero cubrió la operación diaria: trece historias y veintinueve puntos para inventario, agenda y notificaciones. Y el cuarto cerró el prototipo con doce historias y veintisiete puntos: panel de administración y de asesor, más el asistente que recomienda hardware según presupuesto. En el último sprint quedaron dos excepciones declaradas: HU cuarenta y cuatro sin cerrar y HU cuarenta y cinco parcial.',
     transition: 'Los sprints no avanzaron solos: cada uno tuvo sus ceremonias y su control.',
     cue: 'Recorrer S1 a S4 con el dedo; no leer cada tarjeta.' },
-  { n: 10, label: '10', act: 'sprints', title: 'Ceremonias y avance', speaker2: 'Juan', speaker3: 'Juan', seconds: 55, artifacts: ['D-26', 'D-27', 'D-28'],
-    guide: 'Cada sprint tuvo planning, daily, review, retrospectiva y grooming. El planning desglosó las historias en tareas con tipo y responsable; el daily quedó como registro consolidado de avance e impedimentos; el review mostró el incremento; la retrospectiva dejó acciones de mejora; y el grooming refinó las historias con problemas. El resultado honesto: de ciento once puntos comprometidos, ciento seis quedaron en código sin excepción; con HU cuarenta y cuatro suman ciento nueve. Pero el Done estricto es cero: faltaba verificación registrada por historia y el cierre formal del DoD. El tablero terminó con cuarenta y nueve tarjetas en revisión, cero en terminado. Eso no es un fracaso: es el DoD funcionando.',
-    transition: 'Para cerrar esa verificación estaba el plan de pruebas, junto con CI y seguridad.',
-    cue: 'No decir que los sprints cerraron en Done; el Done estricto es 0.' },
-  { n: 11, label: '11', act: 'calidad', title: 'Calidad, CI y seguridad', speaker2: 'Juan', speaker3: 'Yaxon', seconds: 60, artifacts: ['D-39', 'D-40', 'D-41', 'D-42'],
-    guide: 'El plan de pruebas definió siete casos, P cero uno a P cero siete, y una matriz sobre las cuarenta y cinco historias: siete con cobertura directa, seis parcial y treinta y dos sin caso directo. La suite en el repositorio ya tiene diecisiete métodos en cuatro clases, pero la corrida quedó bloqueada: el perfil de pruebas valida el esquema y chat_messages no está en Flyway, así que no se registraron veredictos aprobados. El plan de integración continua propone tres compuertas —tests de backend, lint y build del portal, lint y build del panel— pero todavía no está instalado en ninguno de los tres repos. En seguridad documentamos cinco controles ISO 27001 a partir de lectura de código y ocho riesgos; ya existen rate limit en el chat, analytics solo admin y feedback validado, pero siguen abiertos el secreto JWT por defecto, MFA y auditoría. No afirmamos conformidad.',
-    transition: 'Y el diferencial del producto fue el asistente conversacional.',
-    cue: 'Nunca afirmar pruebas aprobadas ni conformidad; si exponen 3, esta lámina pasa a Yaxon.' },
-  { n: 12, label: '12', act: 'asistente', title: 'Asistente IA', speaker2: 'Juan', speaker3: 'Yaxon', seconds: 60, artifacts: ['D-50', 'D-51', 'D-52', 'D-53', 'D-54'],
+  { n: 10, label: '10', act: 'sprints', title: 'Ceremonias y avance', speaker2: 'Juan', speaker3: 'Juan', seconds: 55, artifacts: ['D-27', 'D-28'],
+    guide: 'Cada sprint tuvo planning, daily, review, retrospectiva y grooming. El planning desglosó las historias en tareas con tipo y responsable; el daily quedó como registro consolidado de avance e impedimentos; el review mostró el incremento; la retrospectiva dejó acciones de mejora; y el grooming refinó las historias con problemas. El resultado honesto: de ciento once puntos comprometidos, ciento seis quedaron en código sin excepción; con HU cuarenta y cuatro suman ciento nueve. Pero la verificación registrada quedó en cero: faltaba documentar las pruebas por historia. El tablero terminó con cuarenta y nueve tarjetas en revisión y cero en terminado. No es un fracaso: es la verificación haciendo su trabajo.',
+    transition: 'Con el avance claro, pasamos al asistente conversacional.',
+    cue: 'No decir que los sprints cerraron como terminados; la verificación quedó pendiente.' },
+  { n: 11, label: '11', act: 'asistente', title: 'Asistente IA', speaker2: 'Juan', speaker3: 'Yaxon', seconds: 60, artifacts: ['D-50', 'D-51', 'D-52', 'D-53', 'D-54'],
     guide: 'El asistente se diseñó con seis intenciones, once entidades y ocho mensajes de error; el JSON del skill reúne cincuenta y dos enunciados y diez diálogos de prueba. Funciona por turnos: recibe el mensaje con identidad tomada del JWT, aplica rate limit de veinte mensajes por minuto y trescientos por día, consulta el catálogo o los datos del usuario y responde con DeepSeek; si no hay API key o el proveedor falla, responde localmente con los mismos datos. Guarda el historial en chat_messages, permite feedback útil o no útil y escala a un asesor humano con una notificación. Los límites siguen declarados: HU cuarenta y cuatro y cuarenta y cinco no están cerradas y el caso E cero tres sigue vigente.',
     transition: 'Con el asistente cerramos la construcción; Oscar retoma para el estado y el cierre.',
-    cue: 'Si exponen 3, Yaxon presenta 11 y 12; cambio de voz a Oscar al terminar.' },
-  { n: 13, label: '13', act: 'cierre', title: 'Estado, conclusiones y recomendaciones', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 65, artifacts: ['D-13', 'D-27', 'D-40', 'D-41', 'D-42', 'D-70'],
-    guide: '¿Qué resultó? Un prototipo construido y documentado de extremo a extremo: tres repositorios, treinta y dos operaciones, diez tablas en ejecución y cuarenta y cuatro entregables. Pero el avance en código no es un incremento cerrado: la verificación quedó pendiente. De ahí salen tres conclusiones: hubo avance integrado pero sin cierre verificado; la planificación completa no equivale a ejecución verificada; y los riesgos residuales siguen abiertos. Las recomendaciones son concretas: primero, llevar chat_messages a una migración Flyway y ejecutar la batería P cero uno a P cero siete antes de reclasificar cualquier historia; segundo, retirar el secreto JWT por defecto y endurecer autenticación y auditoría; tercero, instalar el workflow de CI y correr su primera verificación.',
+    cue: 'Si exponen 3, Yaxon presenta esta lámina; cambio de voz a Oscar al terminar.' },
+  { n: 12, label: '12', act: 'cierre', title: 'Estado, conclusiones y recomendaciones', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 65, artifacts: ['D-13', 'D-27', 'D-40', 'D-41', 'D-42', 'D-70'],
+    guide: '¿En qué quedó el prototipo? Está armado y documentado: el portal público, el panel de administración y la API comparten una misma base de datos, y el informe consolidado reúne el detalle. Lo que falta es confirmar su funcionamiento con las pruebas registradas; por eso todavía no lo damos por cerrado. De ahí salen tres conclusiones: el equipo logró un prototipo integrado y documentado; la planificación está completa, pero aún faltan pruebas que confirmen que todo funciona como se espera; y quedan pendientes de seguridad y verificación. Las recomendaciones son concretas: primero, alinear la base de datos de pruebas con la de producción y ejecutar las siete pruebas del plan antes de cerrar las historias pendientes; segundo, quitar la clave de seguridad por defecto y reforzar el acceso con verificación en dos pasos, registro de actividad y límites de intentos; tercero, activar la verificación automática en los tres repositorios para que cada cambio se pruebe antes de integrarse.',
     transition: 'Cerramos con una idea y con el equipo.',
     cue: 'Tono honesto y constructivo: el proceso hizo visibles los pendientes.' },
-  { n: 14, label: '14', act: 'cierre', title: 'Cierre', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-70', 'D-71', 'D-72'],
-    guide: 'Un proceso correcto no oculta lo que falta: lo hace visible y verificable. Eso es lo que dejamos: cuarenta y cuatro entregables, un libro consolidado de veintinueve hojas y un informe de veintitrés páginas, todo trazable. Muchas gracias por su atención; quedamos atentos a sus preguntas.',
+  { n: 13, label: '13', act: 'cierre', title: 'Cierre', speaker2: 'Oscar', speaker3: 'Oscar', seconds: 35, artifacts: ['D-70', 'D-71', 'D-72'],
+    guide: 'Un proceso correcto no oculta lo que falta: lo hace visible y verificable. Eso es lo que dejamos: un libro consolidado de veintinueve hojas y un informe de veintitrés páginas, todo trazable. Muchas gracias por su atención; quedamos atentos a sus preguntas.',
     transition: 'Fin de la exposición.',
     cue: 'Invitar preguntas; no volver a abrir la aplicación.' },
-  { n: 15, label: 'A1', act: 'anexo', title: 'Anexo A · Cobertura del libro consolidado', speaker2: '—', speaker3: '—', seconds: 0, appendix: true, artifacts: [],
-    guide: 'Lámina de apoyo para preguntas o para verificar cobertura. No se muestra en los diez minutos. Relaciona las 29 hojas del libro consolidado con las láminas donde se explican.',
+  { n: 14, label: 'A1', act: 'anexo', title: 'Anexo A · Cobertura del libro consolidado', speaker2: '—', speaker3: '—', seconds: 0, appendix: true, artifacts: [],
+    guide: 'Lámina de apoyo para preguntas o para verificar cobertura. No se muestra en los diez minutos. Relaciona las hojas del libro consolidado con las láminas donde se explican.',
     transition: '', cue: 'Solo si el profesor pregunta por la cobertura del libro.' },
-  { n: 16, label: 'A2', act: 'anexo', title: 'Anexo B · Preguntas previsibles', speaker2: '—', speaker3: '—', seconds: 0, appendix: true, artifacts: [],
+  { n: 15, label: 'A2', act: 'anexo', title: 'Anexo B · Preguntas previsibles', speaker2: '—', speaker3: '—', seconds: 0, appendix: true, artifacts: [],
     guide: 'Lámina de apoyo con respuestas cortas a las preguntas más probables. No se muestra en los diez minutos; sirve para tenerlas a mano durante el turno de preguntas.',
     transition: '', cue: 'Solo para el turno de preguntas.' }
 ];
@@ -1459,13 +1367,12 @@ const ACTS = [
   { id: 'plan', label: 'Plan', full: 'Planificar el producto', first: 5 },
   { id: 'diseno', label: 'Diseño', full: 'Diseñar la solución', first: 7 },
   { id: 'sprints', label: 'Sprints', full: 'Construir y revisar', first: 9 },
-  { id: 'calidad', label: 'Calidad', full: 'Verificar y asegurar', first: 11 },
-  { id: 'asistente', label: 'Asistente', full: 'Asistente IA', first: 12 },
-  { id: 'cierre', label: 'Cierre', full: 'Cerrar con evidencia', first: 13 }
+  { id: 'asistente', label: 'Asistente', full: 'Asistente IA', first: 11 },
+  { id: 'cierre', label: 'Cierre', full: 'Cerrar con evidencia', first: 12 }
 ];
 const PHASES = [
   { id: 'definicion', num: '01', name: 'Definición', cat: 'gestion', when: 'Antes de S1', blurb: 'Problema, metas, encargo y gestión inicial.', artifacts: ['D-01', 'D-11', 'D-12', 'D-02', 'D-04', 'D-05', 'D-03'] },
-  { id: 'planificacion', num: '02', name: 'Planificación', cat: 'scrum', when: 'Antes de S1', blurb: 'Qué se construye y con qué criterios de entrada y salida.', artifacts: ['D-20', 'D-21', 'D-26'] },
+  { id: 'planificacion', num: '02', name: 'Planificación', cat: 'scrum', when: 'Antes de S1', blurb: 'Qué se construye, en qué orden y con qué prioridad.', artifacts: ['D-20', 'D-21'] },
   { id: 'diseno', num: '03', name: 'Diseño', cat: 'tecnico', when: 'En paralelo a S1', blurb: 'Arquitectura, datos, contrato, prototipos y repositorios.', artifacts: ['D-30', 'D-33', 'D-31', 'D-32', 'D-34', 'D-35', 'D-36', 'D-38'] },
   { id: 'sprints', num: '04', name: 'Sprints', cat: 'scrum', when: 'Semanas 1–8', blurb: 'Cuatro incrementos de dos semanas; 45 HU y 111 puntos.', artifacts: ['D-22', 'D-23', 'D-24', 'D-25'] },
   { id: 'ceremonias', num: '05', name: 'Ceremonias y avance', cat: 'scrum', when: 'Cierre de cada sprint', blurb: 'Planning, daily, review, retro y grooming convertidos en registro.', artifacts: ['D-27', 'D-28'] },
@@ -1484,12 +1391,11 @@ const ARTIFACTS = {
   'D-03': { name: 'Informe de viabilidad', cat: 'gestion', phase: 'definicion', slide: 5, blurb: 'Viabilidad técnica, económica y operativa; presupuesto S/ 11,495 con contingencia del 10 %.' },
   'D-20': { name: 'Product Backlog', cat: 'scrum', phase: 'planificacion', slide: 6, blurb: '45 historias HU-01…HU-45 con prioridad MoSCoW, puntos Fibonacci y criterios de aceptación.' },
   'D-21': { name: 'Release Plan', cat: 'scrum', phase: 'planificacion', slide: 6, blurb: 'Cuatro sprints de dos semanas: 28 + 27 + 29 + 27 = 111 puntos.' },
-  'D-26': { name: 'DoR y DoD', cat: 'scrum', phase: 'planificacion', slide: 6, blurb: 'Criterios de entrada DR1–DR8 y definición de terminado por historia, incremento y release.' },
   'D-22': { name: 'Sprint Backlog 1', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S1 · 11 historias / 28 puntos: base de acceso, roles y catálogo.' },
   'D-23': { name: 'Sprint Backlog 2', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S2 · 9 historias / 27 puntos: flujo de citas sin solapamientos.' },
   'D-24': { name: 'Sprint Backlog 3', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S3 · 13 historias / 29 puntos: operación diaria, inventario, agenda y avisos.' },
   'D-25': { name: 'Sprint Backlog 4', cat: 'scrum', phase: 'sprints', slide: 9, blurb: 'S4 · 12 historias / 27 puntos: panel y asistente; excepciones HU-44 y HU-45.' },
-  'D-27': { name: 'Informes de avance', cat: 'scrum', phase: 'ceremonias', slide: 10, blurb: 'Planificado contra ejecutado por sprint: 106 / 111 puntos en código y Done estricto 0.' },
+  'D-27': { name: 'Informes de avance', cat: 'scrum', phase: 'ceremonias', slide: 10, blurb: 'Planificado contra ejecutado por sprint: 106 / 111 puntos en código y cierre verificado pendiente.' },
   'D-28': { name: 'Evidencia de ceremonias', cat: 'scrum', phase: 'ceremonias', slide: 10, blurb: 'Actas de review y retrospectiva por sprint y capturas del tablero al cierre.' },
   'D-30': { name: 'Documento de arquitectura', cat: 'tecnico', phase: 'diseno', slide: 7, blurb: 'Tres repositorios, tres capas y el flujo SPA → API REST → PostgreSQL.' },
   'D-33': { name: 'Scripts de base de datos', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: 'V1–V5 y R__01–R__04: esquema, semillas y feedback del chat.' },
@@ -1499,24 +1405,24 @@ const ARTIFACTS = {
   'D-35': { name: 'Prototipos de interfaz', cat: 'tecnico', phase: 'diseno', slide: 8, blurb: '10 pantallas por rol y flujo (P-01 a P-10) con sus estados documentados.' },
   'D-36': { name: 'Aplicación desarrollada', cat: 'tecnico', phase: 'diseno', slide: 7, blurb: 'Identificación trazable de los tres repositorios finales y sus HEADs.' },
   'D-38': { name: 'Guía de instalación', cat: 'tecnico', phase: 'diseno', slide: 7, blurb: 'Requisitos, configuración y despliegue de los tres repositorios.' },
-  'D-39': { name: 'Plan de pruebas', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'Siete casos P01–P07 y matriz de trazabilidad sobre 45 historias.' },
-  'D-40': { name: 'Reporte de ejecución', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'Intento de corrida bloqueado por chat_messages en el perfil de test; sin veredictos aprobados.' },
-  'D-41': { name: 'Plan de integración continua', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'GitHub Flow y tres compuertas G1–G3; propuesto y aún no instalado.' },
-  'D-42': { name: 'Documento de seguridad', cat: 'calidad', phase: 'calidad', slide: 11, blurb: 'Cinco controles ISO/IEC 27001:2022 y matriz de ocho riesgos residuales.' },
-  'D-50': { name: 'Diseño del asistente', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Seis intenciones, once entidades, ocho mensajes y flujo por turnos.' },
-  'D-51': { name: 'Integración con la API', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Chat del portal y del panel conectados a la API con JWT y rate limit.' },
-  'D-52': { name: 'JSON del skill', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Configuración exportable: seis intenciones, 52 enunciados y reglas de comportamiento.' },
-  'D-54': { name: 'Guion y pruebas del bot', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Diez diálogos G-01…G-10 con oráculos contra el catálogo.' },
-  'D-53': { name: 'Evidencia de funcionamiento', cat: 'ia', phase: 'asistente', slide: 12, blurb: 'Guion de evidencia y smoke de siete casos contra la API desplegada.' },
-  'D-13': { name: 'Conclusiones y aparato crítico', cat: 'cierre', phase: 'cierre', slide: 13, blurb: 'Conclusiones C1–C3, recomendaciones R1–R3, glosario y bibliografía APA 7.' },
+  'D-39': { name: 'Plan de pruebas', cat: 'calidad', phase: 'calidad', slide: null, blurb: 'Siete casos P01–P07 y matriz de trazabilidad sobre 45 historias.' },
+  'D-40': { name: 'Reporte de ejecución', cat: 'calidad', phase: 'calidad', slide: null, blurb: 'Intento de corrida bloqueado por chat_messages en el perfil de test; sin veredictos aprobados.' },
+  'D-41': { name: 'Plan de integración continua', cat: 'calidad', phase: 'calidad', slide: null, blurb: 'GitHub Flow y tres compuertas G1–G3; propuesto y aún no instalado.' },
+  'D-42': { name: 'Documento de seguridad', cat: 'calidad', phase: 'calidad', slide: null, blurb: 'Cinco controles ISO/IEC 27001:2022 y matriz de ocho riesgos residuales.' },
+  'D-50': { name: 'Diseño del asistente', cat: 'ia', phase: 'asistente', slide: 11, blurb: 'Seis intenciones, once entidades, ocho mensajes y flujo por turnos.' },
+  'D-51': { name: 'Integración con la API', cat: 'ia', phase: 'asistente', slide: 11, blurb: 'Chat del portal y del panel conectados a la API con JWT y rate limit.' },
+  'D-52': { name: 'JSON del skill', cat: 'ia', phase: 'asistente', slide: 11, blurb: 'Configuración exportable: seis intenciones, 52 enunciados y reglas de comportamiento.' },
+  'D-54': { name: 'Guion y pruebas del bot', cat: 'ia', phase: 'asistente', slide: 11, blurb: 'Diez diálogos G-01…G-10 con oráculos contra el catálogo.' },
+  'D-53': { name: 'Evidencia de funcionamiento', cat: 'ia', phase: 'asistente', slide: 11, blurb: 'Guion de evidencia y smoke de siete casos contra la API desplegada.' },
+  'D-13': { name: 'Conclusiones y aparato crítico', cat: 'cierre', phase: 'cierre', slide: 12, blurb: 'Conclusiones C1–C3, recomendaciones R1–R3, glosario y bibliografía APA 7.' },
   'D-10': { name: 'Informe del proyecto', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Informe completo en tres capítulos, cierre y anexos.' },
   'D-37': { name: 'Manual de usuario', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Recorrido por rol: cliente, asesor y administrador.' },
   'D-63': { name: 'Datos de demostración', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Relato demo y SQL de agenda relativa; semillas intactas.' },
   'D-62': { name: 'Video de respaldo', cat: 'cierre', phase: 'cierre', slide: null, blurb: 'Guion de recorrido funcional de 10:00; sin video grabado en esta corrida.' },
-  'D-70': { name: 'Informe consolidado', cat: 'cierre', phase: 'cierre', slide: 13, blurb: 'Informe consolidado en Markdown, DOCX y PDF de 23 páginas.' },
-  'D-72': { name: 'Índice de anexos', cat: 'cierre', phase: 'cierre', slide: 14, blurb: '18 anexos correlativos con su ubicación exacta y estado en el paquete.' },
-  'D-71': { name: 'Paquete de entrega', cat: 'cierre', phase: 'cierre', slide: 14, blurb: 'ZIP con informe editable y PDF, repositorios y presentación.' },
-  'D-60': { name: 'PPT de sustentación', cat: 'expo', phase: 'expo', slide: null, blurb: 'Presentación de 15 láminas y guion de diez minutos (versión base).' },
+  'D-70': { name: 'Informe consolidado', cat: 'cierre', phase: 'cierre', slide: 12, blurb: 'Informe consolidado en Markdown, DOCX y PDF de 23 páginas.' },
+  'D-72': { name: 'Índice de anexos', cat: 'cierre', phase: 'cierre', slide: 13, blurb: '18 anexos correlativos con su ubicación exacta y estado en el paquete.' },
+  'D-71': { name: 'Paquete de entrega', cat: 'cierre', phase: 'cierre', slide: 13, blurb: 'ZIP con informe editable y PDF, repositorios y presentación.' },
+  'D-60': { name: 'PPT de sustentación', cat: 'expo', phase: 'expo', slide: null, blurb: 'Presentación de sustentación y guion de diez minutos (versión base).' },
   'D-61': { name: 'Guion del orador', cat: 'expo', phase: 'expo', slide: null, blurb: 'Texto por lámina, transiciones y reparto en cinco tramos.' },
   'D-64': { name: 'Ensayo cronometrado', cat: 'expo', phase: 'expo', slide: null, blurb: 'Plan de dos ensayos cronometrados y plan de contingencia.' }
 };
@@ -1566,7 +1472,7 @@ const ARTIFACTS = {
     const s = SLIDES[state.slide];
     notesSpeaker.textContent = s.speaker2;
     notesSpeaker.className = `speaker-badge ${speakerClass(s.speaker2)}`;
-    notesOverline.textContent = s.appendix ? `Anexo ${s.label}` : `Lámina ${s.label} / 14`;
+    notesOverline.textContent = s.appendix ? `Anexo ${s.label}` : `Lámina ${s.label} / 13`;
     notesTitle.textContent = s.title;
     if (s.appendix) {
       notesMeta.textContent = 'Fuera de los 10 minutos · solo para preguntas';
@@ -1603,12 +1509,12 @@ const ARTIFACTS = {
       el.hidden = !active;
     });
     const s = SLIDES[next];
-    stage.dataset.theme = s.act === 'anexo' ? 'light' : (s.theme || (s.n === 1 || s.n === 14 ? 'dark' : 'light'));
+    stage.dataset.theme = s.act === 'anexo' ? 'light' : (s.theme || (s.n === 1 || s.n === 13 ? 'dark' : 'light'));
     renderRail();
     renderNotes();
     btnPrev.disabled = next === 0;
     btnNext.disabled = next === slideEls.length - 1;
-    slideCounter.textContent = s.appendix ? `${s.label} / A2` : `${s.label} / 14`;
+    slideCounter.textContent = s.appendix ? `${s.label} / A2` : `${s.label} / 13`;
     slideActLabel.textContent = s.appendix ? 'Anexo · fuera de los 10 minutos' : actById.get(s.act).full;
     if (!skipHash) syncHash();
   }
@@ -1637,7 +1543,7 @@ const ARTIFACTS = {
 
   function artifactSub(id) {
     const a = ARTIFACTS[id];
-    return a && a.slide ? `Lámina ${String(a.slide).padStart(2, '0')}` : 'Ficha de cierre';
+    return a && a.slide ? `Lámina ${String(a.slide).padStart(2, '0')}` : 'Sin lámina propia';
   }
 
   function renderTimeline() {
@@ -1674,14 +1580,14 @@ const ARTIFACTS = {
       artifactDetail.style.removeProperty('--cat');
       artifactDetail.innerHTML = `
         <span class="detail-kicker"><i></i>Línea de tiempo</span>
-        <div class="detail-big">44 artefactos.<br>Un proceso.</div>
+        <div class="detail-big">Del problema<br>al prototipo.</div>
         <p>Haz clic en cualquier artefacto para ver qué pregunta respondió, en qué fase vive y en qué lámina se cuenta.</p>
         <p>Las ocho columnas siguen el recorrido del proceso: de la definición al cierre documental. El color indica el bloque de trabajo.</p>
         <div class="detail-stats">
           <div><b>8</b><span>fases del proceso</span></div>
           <div><b>29</b><span>hojas en el libro consolidado</span></div>
-          <div><b>14</b><span>láminas de la exposición</span></div>
-          <div><b>10:00</b><span>minutos de recorrido</span></div>
+          <div><b>13</b><span>láminas de la exposición</span></div>
+          <div><b>9:00</b><span>minutos de recorrido</span></div>
         </div>`;
       return;
     }
